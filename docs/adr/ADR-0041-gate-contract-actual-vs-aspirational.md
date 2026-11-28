@@ -6,7 +6,7 @@
 
 ## Context
 
-The `agent-delivery-doctrine.md` (effective 2026-11-24, ADR-0040) stated that the commit hook runs only `make check CHECK_PHASE=primary` and CI runs `CI=Y make check CHECK_PHASE=primary` plus `CI=Y make tests`. It also claimed `make check` absorbs `gen`, `fix`, `fmt` internally and there are no public `gen`, `fix`, `fmt` verbs.
+The `agent-delivery-doctrine.md` (effective 2026-11-24, ADR-0040) stated that the commit hook runs only `make check` and CI runs `make check` plus `make tests`. It also claimed `make check` absorbs `gen`, `fix`, `fmt` internally and there are no public `gen`, `fix`, `fmt` verbs.
 
 Measurement on 2026-11-25 (agents dev `b8c1d6ea`, PRs #444/#445) revealed:
 
@@ -29,7 +29,7 @@ This repository is pre-#2791 and its actual gate contract is:
 - **Public verbs:** `gen`, `fix`, `fmt`, `test`, `ci`, `check`, `test-full`, etc. remain public and are run locally as needed
 - `CHECK_PHASE` is removed from all documentation
 
-The aspirational FLEXT #2791 cycle (`make check` absorbs `gen`/`fix`/`fmt`, hook runs `make check CHECK_PHASE=primary`) is documented as the target for Phase 2 (FLEXT/ai-hub) but does not apply to this repository today.
+The aspirational FLEXT #2791 cycle (`make check` absorbs `gen`/`fix`/`fmt`, hook runs `make check`) is documented as the target for Phase 2 (FLEXT/ai-hub) but does not apply to this repository today.
 
 ## Consequences
 
