@@ -2,7 +2,7 @@
 name: lane-landing-cycle
 description: "beads, git worktree, landing cycle, pr merge, ci generation, lane retirement"
 metadata:
-  aihub.tags: '["activation:opt-in","decision:ADR-0021","detect:opt-in:lane-landing-cycle","effective:2026-10-29","route:agent","subject:beads","subject:git","subject:github","usage:router"]'
+  aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:lane-landing-cycle","effective:2026-10-29","route:agent","subject:beads","subject:git","subject:github","usage:router"]'
 ---
 
 # Lane landing cycle
@@ -24,12 +24,15 @@ First complete documented alignment, implementation and real public-runtime proo
 (`rules/law.md` items 9 and 12). Only then commit or change regression tests;
 validation is not permission for test-first work.
 
-The commit hook and the integration CI run the gates, in the delivery sequence of
-`rules/workflow/canonical-commands.md`, which also owns deadlines and test selection.
-Run any verb with the selected worktree as the process working directory. For FLEXT
-lanes, the
+Discover public verbs, contexts, population and evidence requirements from the selected
+repository's root Make catalog. `rules/workflow/canonical-commands.md` owns operation
+boundaries, deadlines and test selection. Run each verb with the selected worktree
+as the process working directory. Commit and push the complete slice through its
+native hooks and let the exact-head integration CI gate the merge. Diagnose and
+repair a red hook or CI result at its owner. For FLEXT lanes, use the
 [Engineering SOP](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/standards/engineering-sop.md)
-names the closure evidence.
+for closure evidence. Prove the required generation fixed point through
+its owner.
 Keep the physical environment selected by its owner. A red invocation requires causal
 repair and revalidation in the same phase; recording it alone never clears acceptance.
 

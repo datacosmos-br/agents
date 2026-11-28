@@ -1,8 +1,7 @@
 # ADR-0022 — Global home `~/.agents` as a versioned materialized projection
 
 **Status:** Amended by ADR-0038 **Date:** 2026-09-18 **Scope:** `~/.agents`, the global
-read surface managed by AI Hub (`docs/plans/20260918-handoff-repasse-consolidado.md`);
-publication effects follow laws 8 and 11 of `rules/law.md`
+read surface managed by AI Hub; publication effects follow laws 8 and 11 of `rules/law.md`
 
 ## Context
 
@@ -111,3 +110,9 @@ The conditional recovery procedure is
 [`runtime-heal`](../../skills/domain/runtime-heal/references/procedure.md).
 Provider eligibility and concrete native selectors remain consumer policy; they are
 not copied into this package or inferred by an adapter.
+
+## Amendment 2026-11-27 — generation runs inside `make check`
+
+Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make gen` named above is
+retired; the same checkout-only generation now runs as the first stage of `make check`.
+The projection boundary of this decision is unchanged.
