@@ -1,5 +1,5 @@
 ---
-description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs
+description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs, delivery
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
