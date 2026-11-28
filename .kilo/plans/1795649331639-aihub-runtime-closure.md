@@ -20,7 +20,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   `merge --no-ff origin/dev (deb20153e)`, which carries the merged gateway fix #1874.
 - `make upg` done: agents-governance lock now `b8c1d6ea`; `uv.lock` matches HEAD (no diff).
 - `make setup` done.
-- `make check CHECK_PHASE=primary` was green (lint 0, pyrefly 0) before the latest
+- `make check` was green (lint 0, pyrefly 0) before the latest
   concurrent rewrite; it must be re-run.
 - **A concurrent actor is actively rewriting the config overlay** in this same checkout.
   Current worktree (staged): `src/ai_hub/_config.py`, `docs/guides/configuration.md`,
@@ -80,7 +80,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   still concatenate.
 - Run `pytest tests/unit/test_aihub_config_env_seam.py -q` → all pass, including
   `test_partial_override_preserves_every_governed_domain`.
-- Run `make setup` (mandatory), then `make check CHECK_PHASE=primary`; loop
+- Run `make setup` (mandatory), then `make check`; loop
   setup→check until green. `make check` full is refused above load 20; primary is the
   sanctioned gate.
 - Commit the adopted overlay as its own commit with attribution; it is the concurrent
@@ -107,7 +107,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   observed request authorizes, subsequent `tools/list` exposes that worktree's routes.
 
 ### 4. Validate the runtime from the checkout (before deploy)
-- `make setup` → `make check CHECK_PHASE=primary` → loop.
+- `make setup` → `make check` → loop.
 - Exercise the gateway from this checkout with a home-cwd session (expect empty catalog,
   no error) and a worktree session (expect project tools).
 - Inspect `journalctl --user -u ai-hub-mcp.service --no-pager` for the absence of
@@ -136,7 +136,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 
 ### 7. Land (only after DONE above)
 - `git fetch origin`, `git merge --no-ff origin/dev` into the lane, resolve by adopting
-  the integration tip, re-run `make setup` → `make check CHECK_PHASE=primary` → `make tests`.
+  the integration tip, re-run `make setup` → `make check` → `make tests`.
 - Commit, push, open a PR to `dev`. Required greens: `Runtime-first governance validation`,
   CodeQL, `Analyze` ×5, semgrep. `cubic`/`Kilo Code Review` may stay pending; merge on
   the required set.
@@ -156,7 +156,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 
 ## Validation checklist (evidence required per step)
 - `git -C /home/marlonsc/ai-hub status -sb` clean at the lane tip.
-- `make setup` exit 0; `make check CHECK_PHASE=primary` exit 0 (lint 0, pyrefly 0).
+- `make setup` exit 0; `make check` exit 0 (lint 0, pyrefly 0).
 - `pytest tests/unit/test_aihub_config_env_seam.py` 5 passed.
 - New gateway test: project-less session → `()`; invocation → `NoProjectError`.
 - Worktree test: observe-before-authorize path returns the worktree root.

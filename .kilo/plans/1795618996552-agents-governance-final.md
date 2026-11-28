@@ -5,7 +5,7 @@
 > - PRs #444/#445 merged at `b8c1d6ea` (2026-11-25) — 24 files changed, 1,975 lines deleted
 > - 3 skills moved, 1 lane-guard sentence, 15 plans DELETED (not status-blocked), 1 ADR amended
 > - 0 rules, 0 commands, 0 agents, 0 evals audited
-> - **Gate contract is BROKEN**: doctrine says hook=`make check CHECK_PHASE=primary`, CI=`make check`;
+> - **Gate contract is BROKEN**: doctrine says hook=`make check`, CI=`make check`;
 >   actual hook=`make ci`, CI=`make ci`. `CHECK_PHASE` does not exist in code.
 > - `make check` does NOT absorb gen/fix/fmt (they remain public verbs)
 > - 15 plans DELETED (contrary to plan A2 which required status blocks)
@@ -30,7 +30,7 @@ one cycle (hook + CI) and re-prove.
 
 Authoritative cycle (do not contradict): `rules/workflow/agent-delivery-doctrine.md` —
 `setup → upg → check → build (runtime/artifacts) → tests → commit/PR/CI/merge`; `make
-check` absorbs gen/fix/fmt; hook runs only `make check CHECK_PHASE=primary`; CI is
+check` absorbs gen/fix/fmt; hook runs only `make check`; CI is
 verify-only; `check-full`/`tests-full` are diagnostics; do not hand-run gates "just in
 case".
 
@@ -50,7 +50,7 @@ falsely claim the FLEXT cycle. This contradiction must be resolved (task F1 belo
 ## NOT done (prior claim FALSE)
 - ❌ 0 rules, 0 commands, 0 agents, 0 evals content-audited.
 - ❌ `make waza` never run in cycle (Skeptic ran it; 128 suites pass).
-- ❌ Gate contract contradiction: doctrine/skill/plan claim `make check CHECK_PHASE=primary`; actual hook/CI run `make ci`. `CHECK_PHASE` absent from code.
+- ❌ Gate contract contradiction: doctrine/skill/plan claim `make check`; actual hook/CI run `make ci`. `CHECK_PHASE` absent from code.
 - ❌ `make check` does NOT absorb gen/fix/fmt (they remain public verbs; plan A2 row 14 admits this).
 - ❌ 35 open beads + `ag-b3hm` in progress (`ag-pwmy`/`ag-sa5q` P0, `ag-1jrs` P1, `ag-t8r3`, `ag-24cl`).
 - ❌ Active `pydantic-governance-plan` references deleted artifacts.
@@ -77,7 +77,7 @@ falsely claim the FLEXT cycle. This contradiction must be resolved (task F1 belo
    `make upg` only when the operator authorizes a lock re-resolve after the shim supports
    v4. Out of the source PR. **Warning gone; track only.**
 5. **Gate contract.** The repo is pre-#2791; its hook/CI ARE `make ci`. Either:
-   (a) adopt FLEXT #2791 cycle here (change hook/CI to `make check CHECK_PHASE=primary`,
+   (a) adopt FLEXT #2791 cycle here (change hook/CI to `make check`,
    add `CHECK_PHASE` to Makefile, retire `gen/fix/fmt` from PUBLIC_VERBS via regeneration),
    OR (b) update doctrine, `make-check` skill, alignment plan, and all derived docs to
    describe the ACTUAL `make ci` gate. Operator decision required; record in ADR.
@@ -105,9 +105,9 @@ falsely claim the FLEXT cycle. This contradiction must be resolved (task F1 belo
 - **E Land/prove**: #444/#445 merged; `dev` = `b8c1d6ea` — DONE but gate claims FALSE.
 
 ### F. Gate contract fix (PR 1, highest priority)
-- F1 **Operator decision**: choose (a) adopt FLEXT #2791 cycle here (change hook/CI to `make check CHECK_PHASE=primary`, add `CHECK_PHASE` to Makefile, retire `gen/fix/fmt` from `PUBLIC_VERBS` via `make gen` regeneration) OR (b) update doctrine (`agent-delivery-doctrine.md:41-48`), `make-check` skill (`:18-20`), alignment plan (`20261125.md:25-26`), and all derived docs to describe ACTUAL `make ci` gate. Record in new ADR.
+- F1 **Operator decision**: choose (a) adopt FLEXT #2791 cycle here (change hook/CI to `make check`, add `CHECK_PHASE` to Makefile, retire `gen/fix/fmt` from `PUBLIC_VERBS` via `make gen` regeneration) OR (b) update doctrine (`agent-delivery-doctrine.md:41-48`), `make-check` skill (`:18-20`), alignment plan (`20261125.md:25-26`), and all derived docs to describe ACTUAL `make ci` gate. Record in new ADR.
 - F2 Implement chosen path:
-  - If (a): edit `.githooks/pre-commit` → `make check CHECK_PHASE=primary`; add `CHECK_PHASE?=primary` to Makefile `check` target; regenerate `gen` to retire `gen/fix/fmt` from `PUBLIC_VERBS`; update `eval.yml` CI to `make check`.
+  - If (a): edit `.githooks/pre-commit` → `make check`; add `CHECK_PHASE?=primary` to Makefile `check` target; regenerate `gen` to retire `gen/fix/fmt` from `PUBLIC_VERBS`; update `eval.yml` CI to `make check`.
   - If (b): edit doctrine lines 41-48, `make-check` skill lines 18-20, alignment plan lines 25-26, and any other derived docs to match actual `make ci` gate. Remove `CHECK_PHASE` references.
 - F3 Add ADR recording the decision and rationale.
 - F4 `make check` (includes waza/docs/audit) passes; CI green on PR.
@@ -151,7 +151,7 @@ falsely claim the FLEXT cycle. This contradiction must be resolved (task F1 belo
 - `grep -rn -E 'domain/(clean-architecture|dep-injection|runtime-level)'` (source) → 0.
 - `make audit` loads; 128 skills, 23 commands, 71 agents, 23 rules; ADR bijection holds (`make docs`).
 - `make check` (includes waza/docs/audit) GREEN on PR head.
-- **Gate contract**: either (a) hook/CI run `make check CHECK_PHASE=primary` and `CHECK_PHASE` implemented in Makefile, or (b) doctrine/skill/plan accurately describe `make ci` gate with `CHECK_PHASE` removed from all docs.
+- **Gate contract**: either (a) hook/CI run `make check` and `CHECK_PHASE` implemented in Makefile, or (b) doctrine/skill/plan accurately describe `make ci` gate with `CHECK_PHASE` removed from all docs.
 - All 6 governance beads resolved or explicitly re-scoped with evidence.
 - `pydantic-governance-plan` references current paths or marked historical.
 - Content audit table + sweep report produced and attached to PR.
