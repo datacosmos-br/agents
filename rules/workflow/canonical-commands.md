@@ -1,5 +1,5 @@
 ---
-description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs
+description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs, delivery
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
@@ -23,7 +23,8 @@ taking more than 2 seconds, including setup and teardown, requires causal profil
 verified optimization. Every test has a hard 20-second limit
 (`operator-order-2026-11-15-ci-test-budget`). A generated file names its writer and
 regeneration command; a tool-written block changes only through that tool and loses to
-any rule it contradicts. Text published to a forge or tracker comes from a file. Shell
+any rule it contradicts. Text for a tracker, forge or mail comes from a file (`--file`,
+`--body-file`, or `xargs -0 -a <file>` when the CLI has no file flag). Shell
 invocations run one plain governed command per call, typed without an `rtk` prefix (rtk's
 own hook rewrites eligible commands and never rewrites `git`), with no `;` chaining, pipes,
 `&`, `/dev/null` or file redirections, `cd`, `env -C` or a tool's `-C` (a lane runs with
@@ -39,3 +40,15 @@ every verb or tool that rewrites an `.envrc` re-allows it
 (`operator-order-2026-11-21-setup-self-sufficient`); never run
 silent commands exceeding 10 seconds without progress, and use the project's worktree
 sweep verb for worktree/branch cleanup.
+
+Delivery (operator order, 2026-11-21): the commit hook and the integration CI run the
+gates; a session never reruns fix, fmt, check, tests or mod as separate steps before a
+commit or push. A unit goes commit (the hook gates it), `git merge --no-ff` of the
+integration tip, push, pull request; a red check is fixed at its cause in the same lane
+and the green head merges without `--admin`. The upgrade and generation verbs run only
+when dependencies or generated surfaces change; a full `make mod` or the full test verb
+runs only when ordered. Waiting on a gate queue, CI or a landing runs in the background
+or a subagent while the session keeps working. A red integration branch is repaired,
+adopting its owning lane when that lane is not landing, never waited on; "pre-existing"
+and "another lane's" are no reason to stop, warnings included, and done follows
+[law](../law.md) 8–10.

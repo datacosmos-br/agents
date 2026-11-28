@@ -18,9 +18,9 @@ verbs, deadlines, profiling, locks and test selection.
 - `make setup` runs first in the project's declared commit and CI sequence; elsewhere it
   runs only when the environment is absent or fails its own check. A valid environment is
   reused, and lock changes belong to the upgrade verb.
-- The changed behavior is shown through its real entry point first; then `make check`,
-  any further declared gate verb and the test verb run, each invoked explicitly and never
-  obtained as a side effect of another.
+- The changed behavior is shown through its real entry point first; the commit hook and
+  the integration CI then run the gates, and a gate verb is invoked by hand only to
+  diagnose a red one.
 - Each run records command, directory, exit and decisive output; a focused run proves only
   its own scope.
 
