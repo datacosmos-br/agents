@@ -21,7 +21,7 @@ import pytest
 
 from agents_governance import GovernanceBundle
 
-_BD_STUB = r'''#!/usr/bin/env python3
+_BD_STUB = r"""#!/usr/bin/env python3
 import csv
 import io
 import json
@@ -123,7 +123,7 @@ elif command in {"update", "note"}:
     print(command + " accepted")
 else:
     fail(90, "unexpected command: " + command)
-'''
+"""
 
 
 def _issue(
@@ -212,9 +212,7 @@ class WipCase:
 
 
 @pytest.fixture
-def wip_case(
-    governance_bundle: GovernanceBundle, tmp_path: Path
-) -> WipCase:
+def wip_case(governance_bundle: GovernanceBundle, tmp_path: Path) -> WipCase:
     skill = next(item for item in governance_bundle.skills if item.name == "wip-beads")
     fake_bin = tmp_path / "bin"
     fake_bin.mkdir()
@@ -359,7 +357,12 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
     assert result.returncode == 0, result.stdout + result.stderr
     reports = wip_case.reports()
     assert [row["mode"] for row in reports] == [
-        "collect", "classify", "align", "unblock", "title", "deferred"
+        "collect",
+        "classify",
+        "align",
+        "unblock",
+        "title",
+        "deferred",
     ]
     assert [row["mutated"] for row in reports] == [1, 0, 1, 0, 1, 1]
     assert all(row["processed"] == 1 and row["errors"] == 0 for row in reports)
@@ -372,7 +375,8 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
         assert wip_case.issues()[0]["notes"] == prior_note + "\n" + "\n".join(notes)
         assert all(
             call[2] == "--file" and not Path(call[3]).exists()
-            for call in writes if call[0] == "note"
+            for call in writes
+            if call[0] == "note"
         )
         assert "status open -> deferred" in notes[0]
         assert "receipt=" in notes[0]
@@ -388,7 +392,8 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
 
 @pytest.mark.parametrize("related_status", ["open", "closed"])
 def test_unblock_reports_current_dependencies_without_a_write(
-    wip_case: WipCase, related_status: str,
+    wip_case: WipCase,
+    related_status: str,
 ) -> None:
     dependencies = [
         {"id": "ag-blocker", "status": "closed", "dependency_type": "blocks"},
@@ -512,7 +517,8 @@ def test_write_acknowledgement_without_persistence_is_not_applied(
     assert failure["effect"] == "write_succeeded_postcondition_failed"
     assert all(
         not Path(call[3]).exists()
-        for call in wip_case.calls() if call[0] == "note"
+        for call in wip_case.calls()
+        if call[0] == "note"
     )
 
 
@@ -549,14 +555,14 @@ def test_invalid_cli_input_stops_before_bd(
 @pytest.mark.parametrize(
     "content",
     [
-        "id,title,status,issue_type,priority,parent_id,labels,dep_count\n"
-        'ag-1,"unfinished,open,task,2,ag-epic,,0\n',
+        (
+            "id,title,status,issue_type,priority,parent_id,labels,dep_count\n"
+            'ag-1,"unfinished,open,task,2,ag-epic,,0\n'
+        ),
         "id,title,status\nag-1,title,open\n",
     ],
 )
-def test_malformed_csv_is_rejected_before_bd(
-    wip_case: WipCase, content: str
-) -> None:
+def test_malformed_csv_is_rejected_before_bd(wip_case: WipCase, content: str) -> None:
     wip_case.seed([_issue()])
     source = wip_case.directory / "bad.csv"
     source.write_text(content, encoding="utf-8")
