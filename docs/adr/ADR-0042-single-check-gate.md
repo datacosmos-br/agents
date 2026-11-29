@@ -24,5 +24,5 @@ This repository adopts FLEXT ADR-037 (flext-infra #2791):
 
 ## Consequences
 
-Instructions that name `make gen`, `make fix`, `make fmt` or `make ci` in our
+Instructions that name `make check`, `make check`, `make check` or `make ci` in our
 repositories are stale and are corrected at their owner. Forks keep their upstream verbs.

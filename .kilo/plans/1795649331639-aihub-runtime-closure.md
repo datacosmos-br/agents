@@ -6,6 +6,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 ## Status measured 2026-11-26T00:1xZ
 
 ### agents (DONE — do not redo)
+
 - PRs #444/#445 merged; `dev` = `b8c1d6ea`.
 - 14 delivered/superseded `docs/plans/*` records deleted; only `20260921` (in progress,
   `ag-t8r3`), `20261125` (DONE agents scope) and `pydantic-governance-plan` (ACTIVE) remain.
@@ -16,6 +17,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 - `gc mail` broadcast sent.
 
 ### ai-hub (IN PROGRESS — this plan)
+
 - Lane `runtime/adopt-and-worktree-scope-20261125`, HEAD `715e6c79f` =
   `merge --no-ff origin/dev (deb20153e)`, which carries the merged gateway fix #1874.
 - `make upg` done: agents-governance lock now `b8c1d6ea`; `uv.lock` matches HEAD (no diff).
@@ -47,6 +49,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   ("eu nunca pedi, isso"). Keep `runtime.source: checkout`.
 
 ## Authorities (read before edits)
+
 - `AGENTS.md` + `rules/law.md` (13 outcomes; law 1 truth, 8 fail loud on one path,
   9 repair production not the test, 10 Done, 11 never destroy another's work).
 - `src/ai_hub/config/services.yaml` — `runtime.source: checkout` (deploy from the
@@ -65,6 +68,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 ## Ordered tasks
 
 ### 0. Coordination freeze (do this first)
+
 - Identify the concurrent actor editing `src/ai_hub/_config.py`: `git worktree list`,
   `bd list --status in_progress`, `gc mail inbox` / gc threads. It is writing the
   config overlay in the primary checkout.
@@ -75,6 +79,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 - If the actor cannot be identified, stop and report; do not race it.
 
 ### 1. Adopt and prove the config overlay (operator directive: overrides, no duplicates)
+
 - Read the final `_AiHubConfigOverlaySource` and confirm same-name overlay uses
   `merge_values(..., concatenate_lists=False)`; lists replace, different base files
   still concatenate.
@@ -87,6 +92,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   actor's work, adopted not rewritten.
 
 ### 2. Fix the project-less `tools/list` (the `mcp connected` defect)
+
 - In `catalog_tools` (`gateway_builder.py:188-224`), when
   `mcp_session_has_project()` is false and the filtered route tuple is empty, `return ()`
   instead of raising. Keep the per-route `NoProjectError` on invocation: the listing is
@@ -96,6 +102,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 - Do not add `# noqa`, `type: ignore`, `cast`, `Any`, or `extra="ignore"`.
 
 ### 3. Prove worktree permission inheritance without bypassing activation
+
 - Verify a worktree session lists project tools after the observe step:
   request with header = worktree git root → `mcp_observe_project_root` records it →
   `mcp_authorize_project_root` returns the worktree path.
@@ -107,6 +114,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   observed request authorizes, subsequent `tools/list` exposes that worktree's routes.
 
 ### 4. Validate the runtime from the checkout (before deploy)
+
 - `make setup` → `make check` → loop.
 - Exercise the gateway from this checkout with a home-cwd session (expect empty catalog,
   no error) and a worktree session (expect project tools).
@@ -114,6 +122,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   `no route usable outside a Git repository` and for `POST /mcp ... 200`.
 
 ### 5. Deploy and prove the live service
+
 - Commit everything including `uv.lock` (deploy refuses uncommitted locks).
 - `make upg` if the overlay/dep work changed locks; commit the lock.
 - `make deploy` (checkout source). Then:
@@ -128,6 +137,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   symptom): only the integration checkout deploys.
 
 ### 6. Full tests
+
 - `make tests` (incremental Testmon). If a gate is refused by host load, use the
   sanctioned lighter form for that verb; do not add an admission override unless the
   operator authorizes it.
@@ -135,6 +145,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   require a 2x no-op diff for any generated file.
 
 ### 7. Land (only after DONE above)
+
 - `git fetch origin`, `git merge --no-ff origin/dev` into the lane, resolve by adopting
   the integration tip, re-run `make setup` → `make check` → `make tests`.
 - Commit, push, open a PR to `dev`. Required greens: `Runtime-first governance validation`,
@@ -146,6 +157,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 - Broadcast the landing via `gc mail send --city /home/marlonsc/gc --all ...` (no `--from`).
 
 ### 8. Cleanup (Phase V)
+
 - Delete the superseded agents plan file `.kilo/plans/1795618996552-agents-governance-final.md`.
 - Retire the local duplicate ai-hub MCP history (`1f0c28322`, `88042159e`) that the
   merged #1874 supersedes: keep the branch reachable until the PR merges, then let
@@ -155,6 +167,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   `~/.local/state/ai-hub/workspaces*.json`.
 
 ## Validation checklist (evidence required per step)
+
 - `git -C /home/marlonsc/ai-hub status -sb` clean at the lane tip.
 - `make setup` exit 0; `make check` exit 0 (lint 0, pyrefly 0).
 - `pytest tests/unit/test_aihub_config_env_seam.py` 5 passed.
@@ -166,6 +179,7 @@ scope is complete and its file should be deleted by the implementer (history is 
 - PR merged; `dev` updated; post-merge setup/check/deploy green.
 
 ## Risks / guards
+
 - **Active concurrent writer** on `_config.py`, docs, tests: adopt, never revert; pause
   until stable. Re-checking is mandatory because it reverted the gateway fix once.
 - **No masking**: forbid `# noqa`, `# type: ignore`, `cast`, `Any`, `extra="ignore"`.
@@ -181,6 +195,7 @@ scope is complete and its file should be deleted by the implementer (history is 
   green on the lane tip.
 
 ## Out of scope
+
 - Re-freezing the client/service in `~/.local/bin/ai-hub` (operator rejected it).
 - FLEXT workspace/Makefile regeneration and FLEXT template headers (other owners).
 - Any change to the already-merged agents plan scope.

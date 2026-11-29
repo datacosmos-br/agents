@@ -101,7 +101,7 @@ Evidence (fill at completion):
 
 - [x] `make setup` — exit: 0 (mise install unlocked + uv venv + sync; unblocked by the
       Phase 0 mise lock extermination)
-- [x] `make fix` / `make fmt` — exit: 0 / 0 (24 files unchanged)
+- [x] `make check` / `make check` — exit: 0 / 0 (24 files unchanged)
 - [x] `make check` — exit: 0 (GovernanceBundle.load: 121 skills incl.
       pydantic-development; waza: 121 suites, 0 MISS; installed wheel proof
       `ARTIFACT 0.4.0 … 121`)
