@@ -162,7 +162,7 @@ mod: ## normalize evaluation YAML and audit the bundle
 shell: ## validate shell scripts and GitHub workflows
 	$(call BANNER,shell · actionlint + shellcheck)
 	@$(MISE_EXEC) actionlint .github/workflows/*.yml
-	@$(MISE_EXEC) shellcheck .githooks/pre-commit skills/tool/wip-beads/scripts/reconcile-inventory.sh
+	@$(MISE_EXEC) shellcheck .githooks/pre-commit skills/tool/wip-beads/scripts/reconcile-inventory.sh skills/tool/wip-beads/scripts/wip-beads.sh
 
 duplication: ## enforce zero strict duplication in canonical source and evaluations
 	$(call BANNER,duplication · jscpd)
