@@ -10,6 +10,7 @@ root Make deadline. ``repair`` checkpoints the persistent incremental database.
 from __future__ import annotations
 
 import fcntl
+import hashlib
 import importlib
 import json
 import os
@@ -22,6 +23,8 @@ from pathlib import Path
 from typing import cast
 
 from strict_subprocess import run_strict
+
+from agents_governance import GovernanceBundle, catalog_resources
 
 _DATABASE_TABLES = frozenset(
     {"environment", "file_fp", "test_execution", "test_execution_file_fp"}
@@ -62,6 +65,7 @@ class DatabaseState:
     failures: int
     missing_durations: int
     dependency_edges: int
+    environment_id: int | None
 
 
 @dataclass(frozen=True)
@@ -74,6 +78,19 @@ class PytestAudit:
     warnings: int
     skips: int
     xfails: int
+    environment: tuple[str, int] | None
+
+
+def _catalog_environment(repository: Path) -> str:
+    """Identify the public catalog, without enrolling private SDK configuration."""
+    resources = catalog_resources(GovernanceBundle.load(repository))
+    identities = tuple(
+        (resource.relative_path, resource.mode, resource.sha256)
+        for resource in resources
+    )
+    return hashlib.sha256(
+        json.dumps(identities, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
 
 def _stored_schema(path: Path) -> int:
@@ -85,7 +102,7 @@ def _stored_schema(path: Path) -> int:
         return cast(int, connection.execute("PRAGMA user_version").fetchone()[0])
 
 
-def _database_state(path: Path) -> DatabaseState:
+def _database_state(path: Path, environment: tuple[str, int] | None) -> DatabaseState:
     metadata = path.lstat()
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"testmon database must be a physical file: {path}")
@@ -115,15 +132,37 @@ def _database_state(path: Path) -> DatabaseState:
             raise ValueError(
                 f"testmon database tables missing: {sorted(_DATABASE_TABLES - tables)}"
             )
+        duplicate = connection.execute(
+            "SELECT environment_id, test_name FROM test_execution "
+            "GROUP BY environment_id, test_name HAVING count(*) > 1 LIMIT 1"
+        ).fetchone()
+        if duplicate is not None:
+            raise ValueError(
+                f"testmon database contains duplicate test executions: {duplicate}"
+            )
+        environment_id = environment[1] if environment is not None else None
+        parameters = () if environment_id is None else (environment_id,)
+        condition = "" if environment_id is None else " WHERE environment_id = ?"
+        if environment is not None:
+            observed = connection.execute(
+                "SELECT environment_name FROM environment WHERE id = ?", parameters
+            ).fetchone()
+            if observed != (environment[0],):
+                raise ValueError(
+                    "testmon database environment differs from pytest receipt"
+                )
         rows = tuple(
-            connection.execute("SELECT test_name, failed, duration FROM test_execution")
+            connection.execute(
+                "SELECT test_name, failed, duration FROM test_execution" + condition,
+                parameters,
+            )
         )
         tests = frozenset(str(row[0]) for row in rows)
         edges = connection.execute(
-            "SELECT count(*) FROM test_execution_file_fp"
+            "SELECT count(*) FROM test_execution_file_fp "
+            "JOIN test_execution ON test_execution.id = test_execution_id" + condition,
+            parameters,
         ).fetchone()
-    if len(rows) != len(tests):
-        raise ValueError("testmon database contains duplicate test executions")
     return DatabaseState(
         metadata.st_dev,
         metadata.st_ino,
@@ -132,6 +171,7 @@ def _database_state(path: Path) -> DatabaseState:
         sum(int(row[1]) for row in rows),
         sum(row[2] is None for row in rows),
         int(edges[0]) if edges is not None else 0,
+        environment_id,
     )
 
 
@@ -151,10 +191,28 @@ def _audit_report(path: Path) -> PytestAudit:
         raise TypeError("pytest audit report must be a string-keyed mapping")
     report = cast(dict[str, object], raw)
     expected = frozenset(
-        {"collected", "deselected", "executed", "skips", "warnings", "xfails"}
+        {
+            "collected",
+            "deselected",
+            "environment",
+            "exec_id",
+            "executed",
+            "skips",
+            "warnings",
+            "xfails",
+        }
     )
     if frozenset(report) != expected:
         raise ValueError("pytest audit report fields are not canonical")
+    name = report["environment"]
+    execution_id = report["exec_id"]
+    environment: tuple[str, int] | None
+    if name is None and execution_id is None:
+        environment = None
+    elif type(name) is str and name and type(execution_id) is int and execution_id > 0:
+        environment = (name, execution_id)
+    else:
+        raise TypeError("pytest audit must name a valid testmon environment or none")
 
     def nodeids(field: str) -> frozenset[str]:
         value = report[field]
@@ -180,17 +238,23 @@ def _audit_report(path: Path) -> PytestAudit:
         warnings=count("warnings"),
         skips=count("skips"),
         xfails=count("xfails"),
+        environment=environment,
     )
 
 
-def _pytest(mode: str, repository: Path) -> PytestAudit:
+def _pytest(mode: str, repository: Path, environment_name: str | None) -> PytestAudit:
+    testmon_arguments: tuple[str, ...] = ("-p", "no:pytest-testmon")
+    if mode == "incremental":
+        if environment_name is None:
+            raise ValueError("incremental tests require the public catalog identity")
+        testmon_arguments = ("--testmon", "--testmon-env", environment_name)
     with tempfile.TemporaryDirectory(prefix="testmon-audit-") as staging:
         audit_path = Path(staging) / "audit.json"
         arguments = [
             sys.executable,
             "-m",
             "pytest",
-            *(("--testmon",) if mode == "incremental" else ("-p", "no:pytest-testmon")),
+            *testmon_arguments,
             "-vvv",
             "--maxfail=1",
             "-W",
@@ -204,6 +268,11 @@ def _pytest(mode: str, repository: Path) -> PytestAudit:
         environment["TESTMON_AUDIT_PATH"] = str(audit_path)
         run_strict(tuple(arguments), repository, f"TESTS pytest {mode}", environment)
         audit = _audit_report(audit_path)
+    observed = audit.environment[0] if audit.environment is not None else None
+    if observed != environment_name:
+        raise RuntimeError(
+            "pytest testmon environment differs from the catalog identity"
+        )
     if audit.warnings or audit.skips or audit.xfails:
         raise RuntimeError(
             "pytest emitted a forbidden outcome: "
@@ -218,7 +287,7 @@ def _pytest(mode: str, repository: Path) -> PytestAudit:
 
 
 def _run_full(repository: Path) -> int:
-    audit = _pytest("full", repository)
+    audit = _pytest("full", repository, None)
     if not audit.executed or audit.deselected:
         raise RuntimeError(
             "full accounting mismatch: "
@@ -232,13 +301,14 @@ def _run_full(repository: Path) -> int:
 
 
 def _run(repository: Path, datafile: Path) -> int:
+    environment_name = _catalog_environment(repository)
     # testmon itself discards a database written under another schema version.
     current = datafile.exists() and _stored_schema(datafile) == _testmon_data_version()
     _validate_sidecars(datafile)
-    before = _database_state(datafile) if current else None
-    audit = _pytest("incremental", repository)
+    before = _database_state(datafile, None) if current else None
+    audit = _pytest("incremental", repository, environment_name)
     _validate_sidecars(datafile)
-    after = _database_state(datafile)
+    after = _database_state(datafile, audit.environment)
     if before is not None and (before.device, before.inode) != (
         after.device,
         after.inode,
@@ -263,7 +333,8 @@ def _run(repository: Path, datafile: Path) -> int:
     print(
         f"TESTMON mode=incremental cache={cache} collected={len(after.tests)} "
         f"executed={len(audit.executed)} deselected={len(deselected)} "
-        f"total={after.executions} warnings=0 skips=0 integrity=ok"
+        f"total={after.executions} environment={environment_name} "
+        f"exec_id={after.environment_id} warnings=0 skips=0 integrity=ok"
     )
     return 0
 
@@ -292,7 +363,7 @@ def _repair(datafile: Path) -> int:
                 f"testmon foreign_key_check failed during repair: {foreign_keys[0]}"
             )
     _validate_sidecars(datafile)
-    state = _database_state(datafile)
+    state = _database_state(datafile, None)
     print(
         f"TESTMON repair cache=present tests={len(state.tests)} "
         "sidecars=0 integrity=ok",

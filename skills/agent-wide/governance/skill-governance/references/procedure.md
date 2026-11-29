@@ -92,13 +92,13 @@ one atomic bundle change. Do not publish a router with partial evals.
 
 ## Validation
 
-Run `make runtime` to validate the installed bundle; the commit hook and CI then run the
-gates (`rules/workflow/canonical-commands.md`). The official Waza spec verifier is part
-of the check owner and validates every projected skill/evaluation pair offline at the
-exact threshold. Any advisory or warning is a failed validation; live model execution
-remains an AI Hub concern. Never invoke Waza, pytest, or another underlying tool
-directly. If the skill changes the public semantic contract, migrate all AI Hub
-consumers in the same cutover; AI Hub owns downstream generation.
+Prove the installed bundle through `make runtime` and use the delivery gates in
+`rules/workflow/canonical-commands.md`. The check owner runs the official Waza spec
+verifier over every projected skill/evaluation pair offline at the exact threshold.
+Fix advisory and warning findings at their source. AI Hub owns live model execution.
+If the skill changes the public semantic contract, migrate all AI Hub consumers in
+the same cutover;
+AI Hub owns downstream generation.
 
 Before adding, removing, or renaming a skill, search migration maps, category lists,
 numeric acceptance criteria, fixtures, docs, generated inventories, and CI contracts.

@@ -23,9 +23,17 @@ override export MISE_OVERRIDE_TOOL_VERSIONS_FILENAMES := none
 unexport UV_PYTHON UV_PROJECT
 
 .DEFAULT_GOAL := help
-PUBLIC_VERBS := help setup upg gen docs audit check runtime waza crg-check lint static conform fmt fix mod mod-check shell duplication build test test-full ci validate-artifacts publish profile-waza profile-waza-report
+PUBLIC_VERBS := help setup upg docs audit check runtime waza crg-check lint static conform mod mod-check shell duplication build test test-full validate-artifacts publish profile-waza profile-waza-report
 .PHONY: $(PUBLIC_VERBS)
 .DELETE_ON_ERROR:
+
+CHECK_PHASE ?= primary
+export CHECK_PHASE
+# CI (GITHUB_ACTIONS) verifies only; outside CI `make check` converges gen, fix and fmt first (ADR-0042).
+ifeq ($(GITHUB_ACTIONS),true)
+override CI := Y
+endif
+.PHONY: _converge _gen _fix _fmt
 
 ifeq ($(MAKELEVEL),0)
 $(PUBLIC_VERBS): _bounded
@@ -47,12 +55,13 @@ help: ## show the complete selector-free development surface
 	@awk 'BEGIN{FS=":.*## "} /^## /{sub(/^## */,""); print ""; print} /^[a-z][a-z_-]*:.*## /{printf "  %-14s %s\n",$$1,$$2}' $(MAKEFILE_LIST)
 
 ## environment provisioning
-setup: ## create the declared repository runtime environment
-	$(call BANNER,setup · locked mise install + frozen bun install + uv venv + locked sync)
+setup: ## create the declared repository runtime environment and its commit hook
+	$(call BANNER,setup · locked mise install + frozen bun install + uv venv + locked sync + commit hook)
 	@MISE_LOCKED=true mise install --yes
 	@MISE_LOCKED=true $(MISE_EXEC) bun install --frozen-lockfile --ignore-scripts
 	@MISE_LOCKED=true $(MISE_EXEC) uv venv --python python --clear
 	@MISE_LOCKED=true $(MISE_EXEC) uv sync --all-groups --locked
+	@git config core.hooksPath .githooks
 
 upg: ## resolve newest declared tools and dependencies into committed locks
 	$(call BANNER,upg · mise lock + bun lock + uv lock)
@@ -60,14 +69,32 @@ upg: ## resolve newest declared tools and dependencies into committed locks
 	@MISE_LOCKED=false $(MISE_EXEC) bun update --latest --ignore-scripts
 	@MISE_LOCKED=false $(MISE_EXEC) uv lock --upgrade --refresh
 
-## generation + mutation
-gen: ## project Beads activation and governance provider outputs
+## generation + mutation (private; `make check` runs them outside CI)
+# _converge repeats gen, fix, fmt until the working tree, hashed as a git tree
+# through a throwaway index, stops changing (ADR-0042, FLEXT ADR-037); a tree
+# still moving after CHECK_CONVERGE_MAX_PASSES passes fails. Same shape as the
+# flext-infra template's _builtin_converge_all.
+override CHECK_CONVERGE_MAX_PASSES := 5
+_converge:
+	@tree() { idx="$$(mktemp -u)"; GIT_INDEX_FILE="$$idx" git add -A && GIT_INDEX_FILE="$$idx" git write-tree; rc=$$?; rm -f "$$idx"; return $$rc; }; \
+	before="$$(tree)" || exit 1; pass=0; \
+	while :; do \
+		pass=$$((pass + 1)); \
+		if [ "$$pass" -gt $(CHECK_CONVERGE_MAX_PASSES) ]; then printf '%s\n' "check: gen -> fix -> fmt did not reach a fixed point in $(CHECK_CONVERGE_MAX_PASSES) passes" >&2; exit 1; fi; \
+		$(MAKE) _gen && $(MAKE) _fix && $(MAKE) _fmt || exit 1; \
+		after="$$(tree)" || exit 1; \
+		if [ "$$after" = "$$before" ]; then printf '%s\n' "INFO: check: gen -> fix -> fmt fixed point after $$pass pass(es)"; break; fi; \
+		before="$$after"; \
+	done
+
+_gen:
 	$(call BANNER,gen · Beads activation + governance projections)
 	@$(UV_RUN) python tools/sync_beads_activation.py
 	@$(UV_RUN) python tools/sync_governance.py
 
 ## development gates
-check: ## run package non-test gates; host CRG acceptance uses make crg-check
+check: ## converge gen, fix, fmt outside CI, then run the non-test gates; CRG acceptance uses make crg-check
+	$(if $(filter Y,$(CI)),,+@$(MAKE) _converge)
 	$(call BANNER,check · complete non-test gate composition)
 	+@$(MAKE) --jobs=2 runtime docs static mod-check conform waza
 
@@ -111,12 +138,12 @@ conform: ## validate workflow and zero-duplication conformance
 	@$(MAKE) duplication
 	@git diff --check
 
-fmt: ## apply canonical Python formatting
+_fmt:
 	$(call BANNER,fmt · ruff format)
 	@$(UV_RUN) ruff format src tests tools
 	@PYTHON_RESOURCES_OPERATION=format $(UV_RUN) python tools/python_resources_gate.py
 
-fix: ## apply canonical corrections
+_fix:
 	$(call BANNER,fix · ruff)
 	@$(UV_RUN) ruff check --fix src tests tools
 	@PYTHON_RESOURCES_OPERATION=fix $(UV_RUN) python tools/python_resources_gate.py
@@ -135,7 +162,7 @@ mod: ## normalize evaluation YAML and audit the bundle
 shell: ## validate shell scripts and GitHub workflows
 	$(call BANNER,shell · actionlint + shellcheck)
 	@$(MISE_EXEC) actionlint .github/workflows/*.yml
-	@$(MISE_EXEC) shellcheck skills/tool/wip-beads/scripts/reconcile-inventory.sh
+	@$(MISE_EXEC) shellcheck .githooks/pre-commit skills/tool/wip-beads/scripts/reconcile-inventory.sh skills/tool/wip-beads/scripts/wip-beads.sh
 
 duplication: ## enforce zero strict duplication in canonical source and evaluations
 	$(call BANNER,duplication · jscpd)
@@ -160,13 +187,6 @@ test: ## run affected tests through the testmon database at its tool default
 test-full: ## run the complete local suite without the testmon plugin or database
 	$(call BANNER,test-full · pytest without testmon)
 	$(call RUN_TESTMON,full)
-
-## CI composition: fast external gates and make test only
-ci: ## run the fast external gates and make test; check and test-full stay local
-	@$(MAKE) lint
-	@$(MAKE) shell
-	@$(MAKE) duplication
-	@$(MAKE) test
 
 ## release publication
 publish: ## publish the validated tag artifacts

@@ -10,7 +10,7 @@ metadata:
 # Verification Loop
 
 Before claiming that a change works, is done or is ready, prove it on the smallest real
-runtime (`rules/law.md` law 9); the commit hook and the integration CI run the declared
+runtime (`rules/law.md` law 9). Native hooks and integration CI run the declared
 gates (`rules/workflow/canonical-commands.md`).
 
 - Each claim carries law 1 evidence from this turn; a run that executed nothing is not a
