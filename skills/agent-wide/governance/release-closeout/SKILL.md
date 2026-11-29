@@ -17,10 +17,9 @@ workspace.
 
 ## Member push-sync audit before gitlink commits
 
-Before committing a subproject (gitlink) pointer in the superproject, check every
-touched member: the gitlink moves only when `git -C <member> rev-parse HEAD @{push}`
-prints one SHA twice. A missing, diverged or unreachable `@{push}` would point the
-gitlink at work no lane or CI can see: push the member, or stop and report the blocker.
+Use `ai-hub wip status` from the workspace to verify each touched member.
+Advance the superproject gitlink only once the member's exact SHA is published
+on its integration branch. Use the member's WIP publication receipt as evidence.
 
 ## Projection-only commits under concurrent WIP
 
@@ -65,13 +64,15 @@ every verb runs directly, with no apply selector or mutation guard.
 
 ## Beads evidence contract during closeout
 
-- Per resolved blocker, one evidence comment: command, exit code, decisive output line
-  and pushed SHA range.
-- New discovered work becomes a task bead with
-  `--deps discovered-from:<integration-bead>`.
-- Never close the integration bead until: all members push-synced (audit above),
-  superproject gitlinks committed+pushed, PR merge landed, and gen fixed-point green on
-  the merged tip.
+- For each acceptance criterion, record the native command, working directory,
+  exit code, decisive output and receipt on its Bead. Link the exact reviewed
+  and merged SHA.
+- After the merge, identify the revision consumed by the published runtime
+  and repeat the acceptance through its public entry point. Record the
+  deployment and runtime receipts on that same Bead.
+- Track newly discovered work with `--deps discovered-from:<integration-bead>`.
+  Apply the closure criteria in `rules/workflow/agent-delivery-doctrine.md`.
+
 
 ## Runner environment gates (CI closeout)
 
