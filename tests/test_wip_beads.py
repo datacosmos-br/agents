@@ -161,6 +161,17 @@ class WipCase:
             json.dumps({"issues": issues, **controls}), encoding="utf-8"
         )
 
+    def freeze_clock(self) -> None:
+        date = self.directory / "bin" / "date"
+        date.write_text(
+            "#!/usr/bin/env bash\n"
+            "set -euo pipefail\n"
+            '[[ "$#" -eq 1 && "$1" == "-Iseconds" ]]\n'
+            "printf '%s\\n' '2026-11-29T00:00:00+00:00'\n",
+            encoding="utf-8",
+        )
+        date.chmod(0o755)
+
     def inventory(self, issues: list[dict[str, object]]) -> Path:
         source = self.directory / "inventory.json"
         target = self.directory / "inventory.csv"
@@ -254,6 +265,37 @@ def test_csv_quoting_and_parent_survive_selection(
     assert wip_case.reports()[0]["mutated"] == 0
 
 
+@pytest.mark.parametrize("mode", ["classify", "align", "unblock", "title", "deferred"])
+@pytest.mark.parametrize("explicit_csv", [False, True])
+def test_explicit_selection_ignores_unconsumed_inventory(
+    wip_case: WipCase, mode: str, *, explicit_csv: bool
+) -> None:
+    issue = _issue(title="WIP task", status="deferred", issue_type="bug")
+    wip_case.seed([issue])
+    inventory = wip_case.directory / (
+        "unused.csv" if explicit_csv else "wip-beads-open.csv"
+    )
+    inventory.write_text('id,title\nag-1,"unfinished\n', encoding="utf-8")
+    arguments = ["--mode", mode, "--beads", "ag-1"]
+    if explicit_csv:
+        arguments.extend(("--csv", str(inventory)))
+    if mode == "align":
+        mapping = wip_case.directory / "map.csv"
+        mapping.write_text(
+            "bead_id,desired_parent\nag-1,ag-canonical\n", encoding="utf-8"
+        )
+        arguments.extend(("--map", str(mapping)))
+    result = wip_case.run(*arguments)
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert wip_case.calls() == [["show", "ag-1", "--json"]]
+    assert wip_case.issues() == [issue]
+    report = wip_case.reports()[-1]
+    assert report["processed"] == 1 and report["errors"] == 0
+    if mode == "align":
+        assert "bd update ag-1 --parent ag-canonical" in result.stdout
+
+
 def test_classify_uses_current_parent_and_preserves_literal_empty_argument(
     wip_case: WipCase,
 ) -> None:
@@ -271,15 +313,7 @@ def test_classify_uses_current_parent_and_preserves_literal_empty_argument(
 def test_title_and_labels_are_literal_and_second_run_is_a_noop(
     wip_case: WipCase,
 ) -> None:
-    date = wip_case.directory / "bin" / "date"
-    date.write_text(
-        "#!/usr/bin/env bash\n"
-        "set -euo pipefail\n"
-        '[[ "$#" -eq 1 && "$1" == "-Iseconds" ]]\n'
-        "printf '%s\\n' '2026-11-29T00:00:00+00:00'\n",
-        encoding="utf-8",
-    )
-    date.chmod(0o755)
+    wip_case.freeze_clock()
     title = 'Preserve "quoted", $(printf W10_LITERAL)'
     labels = [" area:a,b ", 'quote"X"', "semi;colon", "priority:P0", "area:a,b"]
     wip_case.seed([_issue(title=f"WIP {title}", labels=labels)])
@@ -388,6 +422,64 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
         assert not writes
         assert all(call[0] == "show" for call in wip_case.calls())
         assert result.stdout.count("[DRY-RUN ") == 4
+
+
+@pytest.mark.parametrize("mode", ["collect", "deferred"])
+def test_note_preview_preserves_the_applied_literal_payload(
+    wip_case: WipCase, mode: str
+) -> None:
+    literal = 'multiline "quoted"\n$(printf NOT_EVALUATED); `printf ALSO_LITERAL`'
+    issue = {**_issue(status="deferred"), "assignee": literal}
+    wip_case.seed([issue])
+    wip_case.freeze_clock()
+    arguments = ["--mode", mode, "--beads", "ag-1"]
+    if mode == "collect":
+        inventory = wip_case.inventory([{**issue, "status": "open"}]).rename(
+            wip_case.directory / f"{literal}.csv"
+        )
+        arguments.extend(("--csv", str(inventory)))
+    dry_run = wip_case.run(*arguments)
+
+    assert dry_run.returncode == 0, dry_run.stdout + dry_run.stderr
+    assert wip_case.calls() == [["show", "ag-1", "--json"]]
+    assert wip_case.issues() == [issue]
+    dry_report = wip_case.reports()[-1]
+    assert dry_report["mutated"] == 1
+    prefix = f"  [DRY-RUN {mode}] ag-1: "
+    command = next(
+        line[len(prefix) :]
+        for line in dry_run.stdout.splitlines()
+        if line.startswith(prefix)
+    )
+    decoded = subprocess.run(
+        ("bash", "-c", f"set -- {command}; printf '%s\\0' \"$@\""),
+        cwd=wip_case.directory,
+        env=wip_case.environment,
+        capture_output=True,
+        check=True,
+        timeout=10,
+    )
+    argv = decoded.stdout.split(b"\0")
+    assert len(argv) == 5 and argv[-1] == b""
+    assert argv[:3] == [b"bd", b"note", b"ag-1"]
+    preview = argv[3].decode("utf-8")
+    assert literal in preview
+    assert not list((wip_case.directory / "logs" / "wip-beads").glob("note.*"))
+
+    applied = wip_case.run(*arguments, "--apply")
+
+    assert applied.returncode == 0, applied.stdout + applied.stderr
+    notes = wip_case.notes()
+    assert len(notes) == 1
+    preview_text, preview_separator, preview_receipt = preview.rpartition("receipt=")
+    applied_text, applied_separator, applied_receipt = notes[0].rpartition("receipt=")
+    assert preview_text == applied_text
+    assert preview_separator == applied_separator == "receipt="
+    assert preview_receipt == f"{dry_report['receipt']}.\n"
+    assert applied_receipt == f"{wip_case.reports()[-1]['receipt']}.\n"
+    writes = [call for call in wip_case.calls() if call[0] == "note"]
+    assert len(writes) == 1 and writes[0][2] == "--file"
+    assert not Path(writes[0][3]).exists()
 
 
 @pytest.mark.parametrize("related_status", ["open", "closed"])
@@ -560,11 +652,16 @@ def test_invalid_cli_input_stops_before_bd(
         "id,title,status\nag-1,title,open\n",
     ],
 )
-def test_malformed_csv_is_rejected_before_bd(wip_case: WipCase, content: str) -> None:
+@pytest.mark.parametrize("mode", ["collect", "all"])
+@pytest.mark.parametrize("selected", [False, True])
+def test_malformed_csv_is_rejected_before_bd(
+    wip_case: WipCase, content: str, mode: str, *, selected: bool
+) -> None:
     wip_case.seed([_issue()])
     source = wip_case.directory / "bad.csv"
     source.write_text(content, encoding="utf-8")
-    result = wip_case.run("--mode", "collect", "--csv", str(source), "--apply")
+    selection = ("--beads", "ag-1") if selected else ()
+    result = wip_case.run("--mode", mode, "--csv", str(source), *selection, "--apply")
 
     assert result.returncode != 0
     assert not wip_case.calls()

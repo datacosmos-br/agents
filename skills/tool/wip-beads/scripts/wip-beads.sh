@@ -203,7 +203,11 @@ PY
 
 load_inputs() {
   local rows entries id encoded row
-  if [[ -f "${CSV_FILE}" ]]; then
+  if [[ -z "${BEADS}" || "${MODE}" == collect || "${MODE}" == all ]]; then
+    if [[ ! -f "${CSV_FILE}" ]]; then
+      printf 'erro: CSV de inventario ausente: %s\n' "${CSV_FILE}" >&2
+      fail_mode 1 "${INVOCATION[@]}"
+    fi
     if rows="$(read_csv_json "${CSV_FILE}" inventory)"; then
       entries="$(jq -r '.[] | [.id, (. | @base64)] | @tsv' <<< "${rows}")"
       while IFS=$'\t' read -r id encoded; do
@@ -216,9 +220,6 @@ load_inputs() {
     else
       fail_mode "$?" python3 -B - "${CSV_FILE}" inventory "${SCRIPT_DIR}"
     fi
-  elif [[ -z "${BEADS}" || "${MODE}" == collect || "${MODE}" == all ]]; then
-    printf 'erro: CSV de inventario ausente: %s\n' "${CSV_FILE}" >&2
-    fail_mode 1 "${INVOCATION[@]}"
   fi
 
   if [[ -n "${BEADS}" ]]; then
@@ -279,6 +280,10 @@ verify_mutation() {
 
 mutate_note() {
   local id="$1" mode="$2" note="$3"
+  if [[ ${APPLY} -eq 0 ]]; then
+    mutate "${id}" "${mode}" note "${note}" bd note "${id}" "${note}"$'\n'
+    return
+  fi
   NOTE_FILE="$(mktemp "${LOGDIR}/note.XXXXXX")"
   printf '%s\n' "${note}" > "${NOTE_FILE}"
   mutate "${id}" "${mode}" note "${note}" bd note "${id}" --file "${NOTE_FILE}"
