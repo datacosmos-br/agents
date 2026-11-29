@@ -516,9 +516,7 @@ def test_write_acknowledgement_without_persistence_is_not_applied(
     assert isinstance(failure, dict)
     assert failure["effect"] == "write_succeeded_postcondition_failed"
     assert all(
-        not Path(call[3]).exists()
-        for call in wip_case.calls()
-        if call[0] == "note"
+        not Path(call[3]).exists() for call in wip_case.calls() if call[0] == "note"
     )
 
 
