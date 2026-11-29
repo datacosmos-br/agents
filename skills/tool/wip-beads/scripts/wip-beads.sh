@@ -331,10 +331,10 @@ declare -A BEAD_JSON_CACHE
 
 cache_batch() {
   local snapshot requested entries id encoded
-  local query='if type != "array" then error("bd show JSON must be an array")
-    elif ([.[].id] | sort) != ($requested | sort) then
-      error("bd show returned IDs do not match requested IDs")
-    else .[] | [.id, (. | @base64)] | @tsv end'
+  local query="if type != \"array\" then error(\"bd show JSON must be an array\")
+    elif ([.[].id] | sort) != (\$requested | sort) then
+      error(\"bd show returned IDs do not match requested IDs\")
+    else .[] | [.id, (. | @base64)] | @tsv end"
   requested="$(jq -cn --args '$ARGS.positional' -- "$@")"
   log_cmd "${ACTIVE_MODE}" bd show "$@" --json
   if snapshot="$(bd show "$@" --json)"; then
@@ -490,9 +490,9 @@ mode_unblock() {
     [[ -z "${deps_json}" ]] || printf '%s\n' "${deps_json}" >&2
     fail_mode "${status}" bd dep list "${id}" --json
   fi
-  local query='if type != "array" then error("bd dep list JSON must be an array")
-    else "  [unblock] \($id): \(length) relacoes observadas; prontidao nao avaliada",
-      (.[] | "  [unblock] \($id): \(tojson)") end'
+  local query="if type != \"array\" then error(\"bd dep list JSON must be an array\")
+    else \"  [unblock] \\(\$id): \\(length) relacoes observadas; prontidao nao avaliada\",
+      (.[] | \"  [unblock] \\(\$id): \\(tojson)\") end"
   local observed
   if observed="$(jq -er --arg id "${id}" "${query}" <<< "${deps_json}")"; then
     printf '%s\n' "${observed}"
