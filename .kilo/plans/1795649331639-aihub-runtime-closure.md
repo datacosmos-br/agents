@@ -63,8 +63,10 @@ copied deployment sequence are retired instructions.
    Do not copy the handoff's absolute home path into current acceptance.
 
 5. **Publication and service proof.** Follow the admission and order selected by
-   AI Hub's current AGENTS, ADR-0030 and selected environment plan, including the
-   bounded recovery-first case. This historical handoff selects no publication mode
+   AI Hub's current AGENTS,
+   [AI Hub ADR-0030](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/adr/0030-install-worktree-deploy-published-release.md)
+   and selected environment plan, including the bounded recovery-first case. This
+   historical handoff selects no publication mode
    or cohort and does not expand that exception. Supply the candidate, publication,
    integration and installed-runtime receipts those owners require. Runtime
    acceptance proves the configured service is active, listing and invocation
