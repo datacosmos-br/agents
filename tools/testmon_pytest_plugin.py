@@ -98,9 +98,13 @@ class TestmonAuditPlugin:
                     f"testmon plugin {plugin} presence is not canonical for {self.mode}"
                 )
         if active:
-            data: object = getattr(self.config, "testmon_data")
-            execution_id: object = getattr(data, "exec_id")
-            environment: object = getattr(data, "environment")
+            if not hasattr(self.config, "testmon_data"):
+                raise TypeError("testmon data is absent from the active pytest config")
+            data: object = self.config.testmon_data
+            if not hasattr(data, "exec_id") or not hasattr(data, "environment"):
+                raise TypeError("testmon data does not expose its active environment")
+            execution_id: object = data.exec_id
+            environment: object = data.environment
             if type(execution_id) is not int or execution_id <= 0:
                 raise TypeError("testmon exec_id must be a positive environment id")
             if type(environment) is not str or not environment:
