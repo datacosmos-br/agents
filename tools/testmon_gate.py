@@ -209,12 +209,7 @@ def _audit_report(path: Path) -> PytestAudit:
     environment: tuple[str, int] | None
     if name is None and execution_id is None:
         environment = None
-    elif (
-        type(name) is str
-        and name
-        and type(execution_id) is int
-        and execution_id > 0
-    ):
+    elif type(name) is str and name and type(execution_id) is int and execution_id > 0:
         environment = (name, execution_id)
     else:
         raise TypeError("pytest audit must name a valid testmon environment or none")
