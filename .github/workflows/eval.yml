@@ -34,33 +34,6 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev, main]
-    paths:
-      - '.github/dependabot.yml'
-      - '.github/workflows/**'
-      - 'agents/**'
-      - 'commands/**'
-      - 'config/**'
-      - 'docs/**'
-      - 'evals/**'
-      - 'rules/**'
-      - 'skills/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'tools/**'
-      - '.gitignore'
-      - '.jscpd.json'
-      - '.mise.toml'
-      - '.waza.yaml'
-      - 'bun.lock'
-      - 'bunfig.toml'
-      - 'mise.lock'
-      - 'package.json'
-      - 'AGENTS.md'
-      - 'ECOSYSTEM.md'
-      - 'Makefile'
-      - 'README.md'
-      - 'pyproject.toml'
-      - 'uv.lock'
 
 permissions:
   contents: read
