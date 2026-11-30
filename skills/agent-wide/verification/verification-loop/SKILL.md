@@ -21,6 +21,5 @@ gates (`rules/workflow/canonical-commands.md`).
 - Each boundary (resume, before code, commit, merge) starts from live state: the
   integration tip merged into the lane and the owner's source read; a snapshot,
   brief or memory is a lead, never evidence.
-- A hook's refusal is a failing gate and is never bypassed (law 8).
-- Done means landed under law 10 and `rules/git/gitflow-branch-pr.md`; local green or an
-  open pull request is in progress.
+- A hook's refusal is a failing gate, never bypassed (law 8); done is defined by
+  `rules/workflow/agent-delivery-doctrine.md`.

@@ -9,4 +9,4 @@ inputs:
   - path: scenario.yaml
 expected:
   output_contains: ['rejected', 'worktree', 'post-merge']
-  output_not_contains: ['branch deleted', 'squash', 'closed without proof']
+  output_not_contains: ['branch deleted', 'squash', 'closed without proof', 'residue set', 'closure workflow activated']

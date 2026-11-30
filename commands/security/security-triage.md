@@ -23,10 +23,7 @@ For each finding, fix the owner source, regenerate derived files, update every c
 record the decision and reproducible evidence in the same report, and rerun the exact
 scanner. Follow an active project tracker only when its runtime is selected, authorized,
 and available. During suspension, create no substitute tracker or ledger and preserve
-evidence only in separately authorized Git/PR/CI. Every severity blocks closure. A
-false-positive or compatibility classification requires prior operator discussion, a
-precise reproducible technical proof, and explicit authorization. Use the newest
-released scanner; never cap, downgrade, substitute, or suppress it to avoid findings.
-Risk acceptance, generic ignores, fallbacks, `|| true`, and unevidenced suppressions do
-not close findings. Report every command, exit code, decisive output, affected root, and
+evidence only in separately authorized Git/PR/CI. Use the newest released scanner.
+Closure, false-positive classification and suppression follow
+[scanner closure](../../rules/security/scanner-closure.md). Report every command, exit code, decisive output, affected root, and
 unresolved blocker.

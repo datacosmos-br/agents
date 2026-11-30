@@ -13,7 +13,7 @@
       "focus-recovery",
       "governance-audit",
       "op-learning",
-      "sprint-closure",
+      "release-closeout",
       "verification-loop"
     ]
   },
@@ -156,7 +156,7 @@
     ],
     "finish-through-closure": [
       "skill:anti-phase-skip",
-      "skill:sprint-closure"
+      "skill:release-closeout"
     ],
     "fix-forward": [
       "rule:law",
@@ -275,7 +275,7 @@
     ],
     "production-readiness": [
       "rule:law",
-      "skill:sprint-closure",
+      "skill:release-closeout",
       "skill:verification-loop"
     ],
     "professional-integrity": [
@@ -295,6 +295,9 @@
     "python-bytecode-cache": [
       "rule:python",
       "skill:py-dev"
+    ],
+    "release-closeout": [
+      "skill:release-closeout"
     ],
     "remote-identity": [
       "rule:git/remote-identity"
@@ -353,11 +356,8 @@
     "small-batches": [
       "skill:verification-loop"
     ],
-    "sprint-closure": [
-      "skill:sprint-closure"
-    ],
     "stage-gate": [
-      "skill:sprint-closure",
+      "skill:release-closeout",
       "skill:verification-loop"
     ],
     "strict-execution": [

@@ -37,7 +37,7 @@ evidence while tracking is unavailable. Preserve the cursor through `focus-recov
 
 ## Admit the next phase
 
-Apply `sprint-closure`: resolve review, prove checks on the exact PR head, integrate
+Apply `release-closeout`: resolve review, prove checks on the exact PR head, integrate
 through the declared lane, and record fresh gate and runtime evidence on the merged
 revision. Close the selected tracker work when its contract is satisfied. Finish the
 active slice before opening the next PR in the plan.
