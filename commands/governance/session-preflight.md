@@ -19,7 +19,10 @@ its surface is absent.
 1. Read `rules/law.md`, the rules the work touches, and the newest handoff in the
    repository's handoff surface with the cursor plan it names. A handoff directory is
    opened by `plan-handoff <directory>`, whose accepted cursor and claim this preflight
-   reuses. State the owning session and the next unexecuted step.
+   reuses. Resolve the project SOP from its governing checkout. Recover the
+   operator's execution preference and the project checkpoint through the
+   activated memory integration, then reconcile the next acceptance criterion
+   with the active Bead and the integration tip.
 2. Read the selected tracker route from its owner
    (`rules/workflow/beads-traceability.md`) and prove the intended identity through its
    declared context command before mutation. Installation, a directory or a local
@@ -54,17 +57,16 @@ its surface is absent.
    route keeps its declared population and acceptance evidence.
 
 Run only discovered public commands under `rules/workflow/canonical-commands.md`.
-Return one evidence-bearing result per inspection, its scope and the first causal
-failure. A missing inspection is unresolved, not a pass. Do not use skip switches to
-omit required ownership or coordination evidence.
+Keep the evidence for each inspection in the session record. Before the first
+effect, publish exactly these five lines with measured values. Use
+`unverified` where evidence is unavailable.
 
-Present the cursor: mission, measured state, ordered next steps with their owners, the
-traps that apply, and the cycle — which integration branch, which gates and what runtime
-proof close the unit (`rules/law.md` item 10). The session keeps that goal and its
-ordered steps in the host's visible task list, current as steps change
-(`operator-order-2026-11-21-done-no-excuses`). Before the first effect, record the actual
-branch and PR state in the coordination channel; a declaration grants no branch creation
-or Git publication authority. Where the selected tracker is available, also claim the
-bead, unless the handoff already did, and record that state there; with it unavailable
-or suspended, keep only separately authorized Git, PR and CI evidence and leave closure
-open. Continue the declared plan; never re-derive what the surfaces already record.
+```text
+Done | last proven acceptance, revision and receipt
+Missing | first open acceptance and its Bead
+Exact Next Step | native action, working directory and expected result
+Red Gates | failing gate, first cause and responsible owner
+Risk | concurrent work, revision mismatch or pending decision
+```
+
+Record the branch and PR in the coordination channel. Where the selected tracker is available, claim the active Bead through it unless the handoff already did; when unavailable or suspended, keep only separately authorized Git, PR and CI evidence and leave closure open. Continue from the first open acceptance in the approved plan. Keep publication and runtime proof on the same integrated revision as required by `rules/workflow/agent-delivery-doctrine.md`.

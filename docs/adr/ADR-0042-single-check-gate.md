@@ -20,7 +20,7 @@ This repository adopts FLEXT ADR-037 (flext-infra #2791):
   (at most five passes, failing loudly otherwise), then runs the read-only gates. In CI
   (`GITHUB_ACTIONS=true`, so `CI := Y`) it converges nothing and is verify-only.
 - `make upg` stays the only lock writer.
-- The commit hook runs `make check`. CI runs `make setup`, `make check` and `make test`.
+- In this repository the commit hook runs `make check`. CI runs `make setup`, `make check` and `make test`. Other projects follow their own accepted gate contract.
 
 ## Consequences
 

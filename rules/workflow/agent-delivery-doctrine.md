@@ -39,9 +39,8 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
    `make upg` re-resolve. `make mod` runs only when a structural rewrite is ordered.
 3. **`make check` is the single gate** (ADR-0042, FLEXT ADR-037). Outside CI it first converges gen → fix → fmt to a fixed point (at most five passes), then runs the
    read-only gates; in CI (`GITHUB_ACTIONS`) it converges nothing and fails on any byte
-   that would change. `gen`, `fix`, `fmt`, `lock` and `ci` are not public verbs. The
-   commit hook runs `make check`; never add a setup row or use `--no-verify`. CI runs
-   `make setup`, `make check` and the test verb. `check-full`/`tests-full` run only on
+   that would change. `gen`, `fix`, `fmt`, `lock` and `ci` are not public verbs. Run the hook and CI rows declared by the
+   repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`/`tests-full` run only on
    the operator's order, never in a PR or CI.
 4. **Validate the runtime.** When the slice ships runtime or artifacts, `make build` and
    prove the behavior at its real entry point, also through other sessions' logs. A slow

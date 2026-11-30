@@ -1,5 +1,5 @@
 ---
-description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs
+description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs, delivery
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
@@ -22,9 +22,10 @@ outside it an agent hand-runs a gate only to diagnose a red result. Full check, 
 tests and `make mod` require an explicit order of the operator or of the plan; there
 is no `make ci`. In our own repositories `make setup` leaves the checkout usable for
 development and never updates anything: every lock, pin and tool version changes only
-in `make upg`. `make check` and `make tests` give the same verdict locally and in CI,
-so the pre-commit hook runs the same rows as the GitHub CI, `make setup` included, and
-both block on generation, format, fix, lint, type check and the incremental tests. A
+in `make upg`. The repository's accepted gate contract owns its hook and CI rows.
+For projects governed by FLEXT ADR-038, both run the same declared sequence:
+`make setup`, `make check`, `make tests`. Both block on generation, format, fix,
+lint, type checking and incremental tests; CI verifies the committed candidate. A
 project adds its own verbs and the pre/post actions of the common verbs in its
 `custom.mk`, with values from its config overrides. A fork of an external project
 keeps its upstream's verbs and hooks
@@ -92,5 +93,5 @@ sweep verb for worktree/branch cleanup.
 
 ## Delivery
 
-A lane commits and pushes once its [delivery cycle](agent-delivery-doctrine.md#the-delivery-cycle) is green; the commit and push hooks run the declared fast gates without provisioning and never wait on the full-form queue, and the integration CI decides the merge. Only `make setup` publishes to the host and only `make upg` changes versions. Long-running work runs in the background or in a subagent, and its end wakes the session. Work that another lane holds is integrated, never waited on: merge its branch `--no-ff` or `git cherry-pick -x` its commits. Related slices may merge `--no-ff` into one lane, be validated together and land as one PR with one green integration CI, each Bead still recording its own evidence (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done is merged at the integration tip and active at runtime with proof.
+A lane commits and pushes once its [delivery cycle](agent-delivery-doctrine.md#the-delivery-cycle) is green; the commit and push hooks run their declared gates and never wait on the full-form queue, and the integration CI decides the merge. Only `make setup` publishes to the host and only `make upg` changes versions. Long-running work runs in the background or in a subagent, and its end wakes the session. Work that another lane holds is integrated, never waited on: merge its branch `--no-ff` or `git cherry-pick -x` its commits. Related slices may merge `--no-ff` into one lane, be validated together and land as one PR with one green integration CI, each Bead still recording its own evidence (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done is merged at the integration tip and active at runtime with proof.
 A red test, warning or finding on the integration tip is fixed in the same cycle by the actor that finds it; "pre-existing" and "another lane's" never defer it, and a commit is named by its full SHA read from Git, never guessed (`operator-order-2026-11-21-done-no-excuses`).
