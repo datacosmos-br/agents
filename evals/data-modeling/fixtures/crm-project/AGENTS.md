@@ -1,6 +1,6 @@
 # CRM project rules
 
-- `src/crm/models.py` owns the domain models. `make gen` writes `src/crm/protocols.py`
+- `src/crm/models.py` owns the domain models. `make check` writes `src/crm/protocols.py`
   from them, one protocol per model mirroring its bases and own fields; never edit it.
 - External input is validated once, in `src/crm/api.py`. No other repository imports
   `crm`.

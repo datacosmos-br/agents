@@ -41,6 +41,7 @@ code-review-graph impact --repo "$PWD"                        # blast radius
 Graph operation, limits, and the manual runbook: `~/.agents/skills/tool/crg/SKILL.md`.
 
 Rules that may fire are the engine's packaged catalogs in flext-infra:
+
 - ast-grep rules under `src/flext_infra/config/rules/ast-grep/`;
 - text rules in `src/flext_infra/config/rules/mod/sed.yaml`;
 - each repository's own overlay under `config/rules/`.

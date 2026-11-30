@@ -43,6 +43,11 @@ def fail(code, message):
     print(message, file=sys.stderr)
     raise SystemExit(code)
 
+readonly = args[0] == "--readonly"
+if readonly:
+    args = args[1:]
+    if state.get("readonly_exit"):
+        fail(state["readonly_exit"], "fixture readonly capability refusal")
 command = args[0]
 if command in {"context", "ping"}:
     if args[1:] != ["--json"]:
@@ -74,10 +79,31 @@ elif command == "show":
             for issue in selected
         ]
         print(json.dumps(selected))
+elif command == "ready":
+    if not readonly or args != ["ready", "--explain", "--json"]:
+        fail(90, "unexpected readiness arguments")
+    if state.get("ready_exit"):
+        fail(state["ready_exit"], "fixture readiness failure")
+    if state.get("bad_ready_json"):
+        print("{not-json")
+    else:
+        print(json.dumps(state.get("explanation", {
+            "ready": [], "blocked": [],
+            "summary": {"total_ready": 0, "total_blocked": 0, "cycle_count": 0},
+        })))
 elif command == "dep":
-    if len(args) != 4 or args[1] != "list" or args[3] != "--json":
+    if not readonly or len(args) != 4 or args[1] not in {"list", "tree"} or args[3] != "--json":
         fail(90, "unexpected dependency arguments")
-    print(json.dumps(state.get("dependencies", {}).get(args[2], [])))
+    if state.get(args[1] + "_exit"):
+        fail(state[args[1] + "_exit"], "fixture dependency " + args[1] + " failure")
+    if args[1] + "_payload" in state:
+        print(json.dumps(state[args[1] + "_payload"]))
+    elif args[1] == "tree":
+        issue = next(item for item in state["issues"] if item["id"] == args[2])
+        root = {**issue, "depth": 0, "parent_id": "", "truncated": False}
+        print(json.dumps(state.get("trees", {}).get(args[2], [root])))
+    else:
+        print(json.dumps(state.get("dependencies", {}).get(args[2], [])))
 elif command in {"update", "note"}:
     state["writes"] = state.get("writes", 0) + 1
     if state["writes"] == state.get("fail_write"):
@@ -109,6 +135,8 @@ elif command in {"update", "note"}:
                 issue["title"] = title
             elif flag == "--parent":
                 issue["parent"] = value or None
+            elif flag in {"--if-status", "--if-assignee"}:
+                pass
             elif flag in {"--set-labels", "--add-label"}:
                 decoded = next(csv.reader(io.StringIO(value))) if value else []
                 labels = [] if flag == "--set-labels" else issue.get("labels", [])
@@ -288,7 +316,15 @@ def test_explicit_selection_ignores_unconsumed_inventory(
     result = wip_case.run(*arguments)
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert wip_case.calls() == [["show", "ag-1", "--json"]]
+    expected_calls = [["show", "ag-1", "--json"]]
+    if mode == "unblock":
+        expected_calls = [
+            ["--readonly", "show", "ag-1", "--json"],
+            ["--readonly", "ready", "--explain", "--json"],
+            ["--readonly", "dep", "tree", "ag-1", "--json"],
+            ["--readonly", "dep", "list", "ag-1", "--json"],
+        ]
+    assert wip_case.calls() == expected_calls
     assert wip_case.issues() == [issue]
     report = wip_case.reports()[-1]
     assert report["processed"] == 1 and report["errors"] == 0
@@ -310,13 +346,28 @@ def test_classify_uses_current_parent_and_preserves_literal_empty_argument(
     assert wip_case.reports()[-1]["mutated"] == 0
 
 
+@pytest.mark.parametrize(
+    ("status", "assignee"),
+    [
+        ("open", 'agent "quoted"\n$(printf W10_ASSIGNEE); `printf ALSO_LITERAL`'),
+        ("deferred", ""),
+        ("in_progress", None),
+    ],
+)
 def test_title_and_labels_are_literal_and_second_run_is_a_noop(
     wip_case: WipCase,
+    status: str,
+    assignee: str | None,
 ) -> None:
     wip_case.freeze_clock()
     title = 'Preserve "quoted", $(printf W10_LITERAL)'
     labels = [" area:a,b ", 'quote"X"', "semi;colon", "priority:P0", "area:a,b"]
-    wip_case.seed([_issue(title=f"WIP {title}", labels=labels)])
+    issue = _issue(title=f"WIP {title}", status=status, labels=labels)
+    if assignee is None:
+        del issue["assignee"]
+    else:
+        issue["assignee"] = assignee
+    wip_case.seed([issue])
     first = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
     second = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
@@ -328,8 +379,11 @@ def test_title_and_labels_are_literal_and_second_run_is_a_noop(
     assert writes[0][4] == "--set-labels"
     normalized = ["area:a,b", "priority:P0", 'quote"X"', "semi;colon"]
     assert next(csv.reader(io.StringIO(writes[0][5]))) == normalized
+    assert writes[0][6:] == ["--if-status", status, "--if-assignee", assignee or ""]
     assert wip_case.issues()[0]["title"] == title
     assert wip_case.issues()[0]["labels"] == normalized
+    assert wip_case.issues()[0]["status"] == status
+    assert wip_case.issues()[0].get("assignee", "") == (assignee or "")
     assert calls[:4] == [
         ["context", "--json"],
         ["ping", "--json"],
@@ -362,7 +416,17 @@ def test_empty_normalized_title_preserves_native_rejection(wip_case: WipCase) ->
     assert report["mutated"] == 0 and report["errors"] == 1
     failure = report["failure"]
     assert isinstance(failure, dict)
-    assert failure["command"] == ["bd", "update", "ag-1", "--title", ""]
+    assert failure["command"] == [
+        "bd",
+        "update",
+        "ag-1",
+        "--title",
+        "",
+        "--if-status",
+        "open",
+        "--if-assignee",
+        "fixture-executor",
+    ]
     assert failure["exit"] == 1
 
 
@@ -420,7 +484,12 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
         assert "reavaliado" not in notes[1]
     else:
         assert not writes
-        assert all(call[0] == "show" for call in wip_case.calls())
+        assert [call for call in wip_case.calls() if call[0] != "show"] == [
+            ["--readonly", "show", "ag-1", "--json"],
+            ["--readonly", "ready", "--explain", "--json"],
+            ["--readonly", "dep", "tree", "ag-1", "--json"],
+            ["--readonly", "dep", "list", "ag-1", "--json"],
+        ]
         assert result.stdout.count("[DRY-RUN ") == 4
 
 
@@ -482,37 +551,166 @@ def test_note_preview_preserves_the_applied_literal_payload(
     assert not Path(writes[0][3]).exists()
 
 
-@pytest.mark.parametrize("related_status", ["open", "closed"])
-def test_unblock_reports_current_dependencies_without_a_write(
+@pytest.mark.parametrize(
+    ("related_status", "apply"), [("open", False), ("closed", True)]
+)
+def test_unblock_reports_native_readiness_and_selected_chains_without_a_write(
     wip_case: WipCase,
     related_status: str,
+    *,
+    apply: bool,
 ) -> None:
+    issues = [_issue(), _issue("ag-2"), _issue("ag-3", status="blocked")]
+    ready = {**issues[0], "resolved_blockers": ["ag-blocker"]}
+    blocked = {
+        **issues[1],
+        "blocked_by": [{"id": "ag-active", "status": "open"}],
+        "blocked_by_count": 1,
+    }
+    explanation = {
+        "ready": [ready, _issue("ag-outside", title="Unselected ready item")],
+        "blocked": [blocked, _issue("ag-hidden", title="Unselected blocked item")],
+        "summary": {"total_ready": 2, "total_blocked": 2, "cycle_count": 0},
+    }
     dependencies = [
         {"id": "ag-blocker", "status": "closed", "dependency_type": "blocks"},
         {"id": "ag-related", "status": related_status, "dependency_type": "relates-to"},
         {"id": "ag-parent", "status": "closed", "dependency_type": "parent-child"},
     ]
+    tree = [
+        {**issues[0], "depth": 0, "parent_id": "", "truncated": False},
+        *[
+            {
+                "id": item["id"],
+                "status": item["status"],
+                "depth": 1,
+                "parent_id": "ag-1",
+                "edge_from_parent": item["dependency_type"],
+                "truncated": False,
+            }
+            for item in dependencies
+            if item["dependency_type"] != "relates-to"
+        ],
+    ]
     wip_case.seed(
-        [_issue(status="blocked")],
+        issues,
+        explanation=explanation,
         dependencies={"ag-1": dependencies},
+        trees={"ag-1": tree},
     )
-    result = wip_case.run("--mode", "unblock", "--beads", "ag-1")
+    arguments = ("--apply",) if apply else ()
+    result = wip_case.run(
+        "--mode", "unblock", "--beads", "ag-1,ag-2,ag-3", "--limits", "1", *arguments
+    )
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "3 relacoes observadas; prontidao nao avaliada" in result.stdout
-    observed = [
-        json.loads(line.partition(": ")[2])
+    assert "[unblock] ag-1: status=open; pronto segundo bd ready" in result.stdout
+    assert "[unblock] ag-2: status=open; bloqueado segundo bd ready" in result.stdout
+    assert (
+        "[unblock] ag-3: status=blocked; fora da explicacao nativa; "
+        "prontidao nao classificada" in result.stdout
+    )
+    assert "ag-outside" not in result.stdout and "ag-hidden" not in result.stdout
+    for label, expected in [("cadeia", tree), ("relacoes", dependencies)]:
+        line = next(
+            line
+            for line in result.stdout.splitlines()
+            if line.startswith(f"  [unblock {label}] ag-1: ")
+        )
+        assert json.loads(line.partition(": ")[2]) == expected
+    line = next(
+        line
         for line in result.stdout.splitlines()
-        if line.startswith("  [unblock] ag-1: {")
+        if line.startswith("  [unblock resumo] ")
+    )
+    assert json.loads(line.partition("] ")[2]) == {
+        "global": explanation["summary"],
+        "selected": {"total": 3, "total_ready": 1},
+    }
+    expected_calls = [
+        ["--readonly", "show", "ag-1", "ag-2", "ag-3", "--json"],
+        ["--readonly", "ready", "--explain", "--json"],
+        *[
+            ["--readonly", "dep", command, identifier, "--json"]
+            for identifier in ["ag-1", "ag-2", "ag-3"]
+            for command in ["tree", "list"]
+        ],
     ]
-    assert observed == dependencies
-    assert "pode desbloquear" not in result.stdout
-    assert "blockers fechados" not in result.stdout
-    assert "destravavel" not in result.stdout
-    assert wip_case.calls() == [
-        ["show", "ag-1", "--json"],
-        ["dep", "list", "ag-1", "--json"],
-    ]
+    if apply:
+        expected_calls[:0] = [
+            ["--readonly", "context", "--json"],
+            ["--readonly", "ping", "--json"],
+        ]
+    assert wip_case.calls() == expected_calls
+    assert wip_case.issues() == issues
+    assert wip_case.reports()[-1]["processed"] == 3
+    assert wip_case.reports()[-1]["mutated"] == 0
+
+
+@pytest.mark.parametrize(
+    ("controls", "command"),
+    [
+        ({"readonly_exit": 27}, ["--readonly", "show", "ag-1", "--json"]),
+        ({"ready_exit": 23}, ["--readonly", "ready", "--explain", "--json"]),
+        ({"tree_exit": 24}, ["--readonly", "dep", "tree", "ag-1", "--json"]),
+        ({"list_exit": 25}, ["--readonly", "dep", "list", "ag-1", "--json"]),
+    ],
+)
+def test_unblock_preserves_native_refusals_without_a_writable_fallback(
+    wip_case: WipCase, controls: dict[str, int], command: list[str]
+) -> None:
+    issue = _issue(status="blocked")
+    wip_case.seed([issue], **controls)
+    result = wip_case.run("--mode", "unblock", "--beads", "ag-1")
+
+    assert result.returncode == next(iter(controls.values()))
+    assert wip_case.calls()[-1] == command
+    assert all(call[0] == "--readonly" for call in wip_case.calls())
+    assert "[unblock resumo]" not in result.stdout
+    assert wip_case.issues() == [issue]
+    report = wip_case.reports()[-1]
+    assert report["errors"] == 1 and report["mutated"] == 0
+    failure = report["failure"]
+    assert isinstance(failure, dict)
+    assert failure["command"] == ["bd", *command]
+    assert failure["exit"] == result.returncode
+
+
+@pytest.mark.parametrize(
+    "controls",
+    [
+        {"bad_ready_json": True},
+        {"explanation": {"ready": [], "blocked": []}},
+        {
+            "explanation": {
+                "ready": [_issue()],
+                "blocked": [],
+                "summary": {"total_ready": 0, "total_blocked": 0},
+            }
+        },
+        {"tree_payload": {}},
+        {"list_payload": {}},
+    ],
+)
+def test_unblock_rejects_missing_or_invalid_native_report_data(
+    wip_case: WipCase, controls: dict[str, object]
+) -> None:
+    issue = _issue()
+    wip_case.seed([issue], **controls)
+    result = wip_case.run("--mode", "unblock", "--beads", "ag-1")
+
+    assert result.returncode != 0
+    assert "[unblock resumo]" not in result.stdout
+    assert not any(
+        line.startswith("  [unblock] ag-1: ") for line in result.stdout.splitlines()
+    )
+    assert wip_case.issues() == [issue]
+    report = wip_case.reports()[-1]
+    assert report["errors"] == 1 and report["mutated"] == 0
+    failure = report["failure"]
+    assert isinstance(failure, dict)
+    assert failure["command"][0] == "jq"
+    assert failure["exit"] == result.returncode
 
 
 @pytest.mark.parametrize(
@@ -588,6 +786,38 @@ def test_readback_failure_reports_the_acknowledged_write(wip_case: WipCase) -> N
     assert isinstance(failure, dict)
     assert failure["effect"] == "write_succeeded_readback_failed"
     assert failure["command"] == ["bd", "show", "ag-1", "--json"]
+
+
+def test_title_propagates_guard_refusal_without_writes(
+    wip_case: WipCase,
+) -> None:
+    issues = [_issue("ag-1", title="WIP title"), _issue("ag-2", title="WIP later")]
+    wip_case.seed(issues, fail_write=1, write_exit=13)
+    result = wip_case.run("--mode", "title", "--beads", "ag-1,ag-2", "--apply")
+
+    assert result.returncode == 13
+    assert "[APPLIED " not in result.stdout
+    assert wip_case.issues() == issues
+    command = [
+        "update",
+        "ag-1",
+        "--title",
+        "title",
+        "--if-status",
+        "open",
+        "--if-assignee",
+        "fixture-executor",
+    ]
+    assert [call for call in wip_case.calls() if call[0] == "update"] == [command]
+    assert wip_case.calls()[-1] == command
+    report = wip_case.reports()[-1]
+    assert report["processed"] == 1
+    assert report["mutated"] == 0 and report["errors"] == 1
+    failure = report["failure"]
+    assert isinstance(failure, dict)
+    assert failure["command"] == ["bd", *command]
+    assert failure["exit"] == 13
+    assert failure["effect"] == "write_outcome_unknown"
 
 
 @pytest.mark.parametrize("mode", ["title", "collect"])
@@ -671,7 +901,7 @@ def test_preloading_is_bounded_to_the_requested_ids(wip_case: WipCase) -> None:
     issues = [_issue(f"ag-{number}") for number in range(201)]
     wip_case.seed(issues)
     ids = ",".join(str(issue["id"]) for issue in issues)
-    result = wip_case.run("--mode", "unblock", "--beads", ids)
+    result = wip_case.run("--mode", "classify", "--beads", ids)
 
     assert result.returncode == 0, result.stdout + result.stderr
     calls = wip_case.calls()

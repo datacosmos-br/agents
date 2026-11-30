@@ -18,4 +18,3 @@ Choose by contract, not taste:
 Decision order: read-only domain data → frozen; external input → strict; mutable state →
 managed; never "flexible" at a boundary; never frozen where the domain requires
 assignment.
-

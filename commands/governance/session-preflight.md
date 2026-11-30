@@ -69,7 +69,4 @@ Red Gates | failing gate, first cause and responsible owner
 Risk | concurrent work, revision mismatch or pending decision
 ```
 
-Record the branch and PR in the coordination channel and claim the active Bead
-through its selected tracker. Continue from the first open acceptance in the
-approved plan. Keep publication and runtime proof on the same integrated
-revision as required by `rules/workflow/agent-delivery-doctrine.md`.
+Record the branch and PR in the coordination channel. Where the selected tracker is available, claim the active Bead through it unless the handoff already did; when unavailable or suspended, keep only separately authorized Git, PR and CI evidence and leave closure open. Continue from the first open acceptance in the approved plan. Keep publication and runtime proof on the same integrated revision as required by `rules/workflow/agent-delivery-doctrine.md`.

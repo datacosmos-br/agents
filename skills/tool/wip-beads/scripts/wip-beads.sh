@@ -29,7 +29,7 @@ Modes (--mode):
   collect     compara status/parent do CSV com bd e anota divergencias
   classify    remove parent de bug/hotfix e relata parent ausente nos demais tipos
   align       re-parent para epics canonicos; valida alinhamento
-  unblock     relata tipos e estados das relacoes de dependencia observadas
+  unblock     relata prontidao nativa e cadeias de dependencia (somente leitura)
   title       melhora titulos/tags de forma padronizada
   deferred    anota pendencia de revalidacao de beads deferred
   all         executa todos os modos em ciclo
@@ -336,13 +336,16 @@ declare -A BEAD_JSON_CACHE
 
 cache_batch() {
   local snapshot requested entries id encoded
+  local -a cmd=(bd)
+  [[ "${ACTIVE_MODE}" == unblock ]] && cmd+=(--readonly)
+  cmd+=(show "$@" --json)
   local query="if type != \"array\" then error(\"bd show JSON must be an array\")
     elif ([.[].id] | sort) != (\$requested | sort) then
       error(\"bd show returned IDs do not match requested IDs\")
     else .[] | [.id, (. | @base64)] | @tsv end"
   requested="$(jq -cn --args '$ARGS.positional' -- "$@")"
-  log_cmd "${ACTIVE_MODE}" bd show "$@" --json
-  if snapshot="$(bd show "$@" --json)"; then
+  log_cmd "${ACTIVE_MODE}" "${cmd[@]}"
+  if snapshot="$("${cmd[@]}")"; then
     if entries="$(jq -er --argjson requested "${requested}" "${query}" <<< "${snapshot}")"; then
       while IFS=$'\t' read -r id encoded; do
         BEAD_JSON_CACHE["${id}"]="$(printf '%s' "${encoded}" | base64 --decode)"
@@ -353,7 +356,7 @@ cache_batch() {
   else
     local status="$?"
     [[ -z "${snapshot}" ]] || printf '%s\n' "${snapshot}" >&2
-    fail_mode "${status}" bd show "$@" --json
+    fail_mode "${status}" "${cmd[@]}"
   fi
 }
 
@@ -475,34 +478,110 @@ mode_align() {
 # ---------------------------------------------------------------
 # Mode: unblock
 # ---------------------------------------------------------------
+declare -A UNBLOCK_EXPLANATION_CACHE
+UNBLOCK_SUMMARY=""
+
+load_unblock_explanation() {
+  local snapshot requested entries kind id encoded
+  UNBLOCK_EXPLANATION_CACHE=()
+  UNBLOCK_SUMMARY=""
+  requested="$(jq -cn --args '$ARGS.positional' -- "${BEAD_IDS[@]}")"
+  log_cmd unblock bd --readonly ready --explain --json
+  if snapshot="$(bd --readonly ready --explain --json)"; then
+    :
+  else
+    local status="$?"
+    [[ -z "${snapshot}" ]] || printf '%s\n' "${snapshot}" >&2
+    fail_mode "${status}" bd --readonly ready --explain --json
+  fi
+  local query="
+    def issues:
+      type == \"array\" and all(.[];
+        type == \"object\" and (.id | type) == \"string\" and (.id | length) > 0
+        and (.status | type) == \"string\");
+    if type != \"object\" then error(\"bd ready explanation must be an object\")
+    elif (.ready | issues | not) or (.blocked | issues | not) then
+      error(\"bd ready explanation must contain ready and blocked issue arrays\")
+    elif (.summary | type) != \"object\"
+      or .summary.total_ready != (.ready | length)
+      or .summary.total_blocked != (.blocked | length) then
+      error(\"bd ready explanation has missing or inconsistent native counts\")
+    elif ([.ready[].id, .blocked[].id] | length)
+      != ([.ready[].id, .blocked[].id] | unique | length) then
+      error(\"bd ready explanation contains repeated or conflicting IDs\")
+    else
+      . as \$explanation
+      | ([\"summary\", \"global\", ({global: .summary, selected: {
+          total: (\$requested | length),
+          total_ready: ([.ready[] | select(.id as \$id | \$requested | index(\$id))] | length)
+        }} | @base64)] | @tsv),
+        (\$requested[] as \$id
+          | [\$explanation.ready[] | select(.id == \$id)] as \$ready
+          | [\$explanation.blocked[] | select(.id == \$id)] as \$blocked
+          | (if (\$ready | length) == 1 then {classification: \"ready\", native: \$ready[0]}
+             elif (\$blocked | length) == 1 then {classification: \"blocked\", native: \$blocked[0]}
+             else {classification: \"unclassified\", native: null} end) as \$item
+          | [\"issue\", \$id, (\$item | @base64)] | @tsv)
+    end"
+  if entries="$(jq -er --argjson requested "${requested}" "${query}" <<< "${snapshot}")"; then
+    while IFS=$'\t' read -r kind id encoded; do
+      if [[ "${kind}" == summary ]]; then
+        UNBLOCK_SUMMARY="$(printf '%s' "${encoded}" | base64 --decode)"
+      else
+        UNBLOCK_EXPLANATION_CACHE["${id}"]="$(printf '%s' "${encoded}" | base64 --decode)"
+      fi
+    done <<< "${entries}"
+  else
+    fail_mode "$?" jq -er --argjson requested "${requested}" "${query}"
+  fi
+}
+
 mode_unblock() {
   local id="$1"
   local status
   status=$(get_bead_field "${id}" "status")
 
-  if [[ "${status}" != "blocked" ]]; then
-    report_skip "unblock" "${id}" "status=${status} (nao blocked)"
-    return
+  local tree_json
+  log_cmd unblock bd --readonly dep tree "${id}" --json
+  if tree_json="$(bd --readonly dep tree "${id}" --json)"; then
+    :
+  else
+    local exit_status="$?"
+    [[ -z "${tree_json}" ]] || printf '%s\n' "${tree_json}" >&2
+    fail_mode "${exit_status}" bd --readonly dep tree "${id}" --json
   fi
 
   # The native list includes blocking and non-blocking relationship types.
   local deps_json
-  log_cmd unblock bd dep list "${id}" --json
-  if deps_json="$(bd dep list "${id}" --json)"; then
+  log_cmd unblock bd --readonly dep list "${id}" --json
+  if deps_json="$(bd --readonly dep list "${id}" --json)"; then
     :
   else
-    local status="$?"
+    local exit_status="$?"
     [[ -z "${deps_json}" ]] || printf '%s\n' "${deps_json}" >&2
-    fail_mode "${status}" bd dep list "${id}" --json
+    fail_mode "${exit_status}" bd --readonly dep list "${id}" --json
   fi
-  local query="if type != \"array\" then error(\"bd dep list JSON must be an array\")
-    else \"  [unblock] \\(\$id): \\(length) relacoes observadas; prontidao nao avaliada\",
-      (.[] | \"  [unblock] \\(\$id): \\(tojson)\") end"
+  local query="
+    if type != \"array\" then error(\"bd dep tree JSON must be an array\")
+    elif (\$dependencies | type) != \"array\" then error(\"bd dep list JSON must be an array\")
+    else
+      \"  [unblock] \\(\$id): status=\\(\$status); \\(
+        if \$explanation.classification == \"ready\" then \"pronto segundo bd ready\"
+        elif \$explanation.classification == \"blocked\" then \"bloqueado segundo bd ready\"
+        else \"fora da explicacao nativa; prontidao nao classificada\" end)\",
+      \"  [unblock explicacao] \\(\$id): \\(\$explanation | tojson)\",
+      \"  [unblock cadeia] \\(\$id): \\(tojson)\",
+      \"  [unblock relacoes] \\(\$id): \\(\$dependencies | tojson)\"
+    end"
   local observed
-  if observed="$(jq -er --arg id "${id}" "${query}" <<< "${deps_json}")"; then
+  if observed="$(jq -er --arg id "${id}" --arg status "${status}" \
+    --argjson explanation "${UNBLOCK_EXPLANATION_CACHE[${id}]}" \
+    --argjson dependencies "${deps_json}" "${query}" <<< "${tree_json}")"; then
     printf '%s\n' "${observed}"
   else
-    fail_mode "$?" jq -er --arg id "${id}" "${query}"
+    fail_mode "$?" jq -er --arg id "${id}" --arg status "${status}" \
+      --argjson explanation "${UNBLOCK_EXPLANATION_CACHE[${id}]}" \
+      --argjson dependencies "${deps_json}" "${query}"
   fi
 }
 
@@ -553,6 +632,8 @@ mode_title() {
       labels_csv="$(jq -r '@csv' <<< "${new_labels}")"
       cmd+=(--set-labels "${labels_csv}")
     fi
+    cmd+=(--if-status "$(get_bead_field "${id}" "status")"
+      --if-assignee "$(get_bead_field "${id}" "assignee")")
     local expected
     expected="$(jq -cn --arg title "${new_title}" --argjson labels "${new_labels}" '{title: $title, labels: $labels}')"
     mutate "${id}" "title" fields "${expected}" "${cmd[@]}"
@@ -591,12 +672,14 @@ total=${#BEAD_IDS[@]}
 printf 'MODE=%s APPLY=%s DRY_RUN=%s total=%d limits=%d\n' "${MODE}" "${APPLY}" "${DRY_RUN}" "${total}" "${LIMITS}"
 
 if [[ ${APPLY} -eq 1 && ${total} -gt 0 ]]; then
+  preflight_cmd=(bd)
+  [[ "${MODE}" == unblock ]] && preflight_cmd+=(--readonly)
   for preflight in context ping; do
-    log_cmd preflight bd "${preflight}" --json
-    if bd "${preflight}" --json; then
+    log_cmd preflight "${preflight_cmd[@]}" "${preflight}" --json
+    if "${preflight_cmd[@]}" "${preflight}" --json; then
       :
     else
-      fail_mode "$?" bd "${preflight}" --json
+      fail_mode "$?" "${preflight_cmd[@]}" "${preflight}" --json
     fi
   done
 fi
@@ -614,6 +697,9 @@ for run_mode in "${MODES_TO_RUN[@]}"; do
   reset_counts
   load_bead_json_cache
   printf '\n=== MODO: %s ===\n' "${run_mode}"
+  if [[ "${run_mode}" == unblock ]]; then
+    load_unblock_explanation
+  fi
 
   batch=0
   for (( i=0; i<total; i+=LIMITS )); do
@@ -633,6 +719,9 @@ for run_mode in "${MODES_TO_RUN[@]}"; do
     done
   done
 
+  if [[ "${run_mode}" == unblock ]]; then
+    printf '\n  [unblock resumo] %s\n' "${UNBLOCK_SUMMARY}"
+  fi
   print_summary "${run_mode}"
   write_json_report "${run_mode}" REPORT_COUNTS
 done

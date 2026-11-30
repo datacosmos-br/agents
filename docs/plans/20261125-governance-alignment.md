@@ -26,6 +26,6 @@ remain public verbs in this pre-#2791 repo. `upg` is the sole lock writer, and a
 integration-side lock conflict is re-resolved by `upg` (never a hand edit); `check-full`/
 `tests-full`/`mod-full` are diagnostics only, never a PR or CI gate. Repositories that
 predate #2791 keep their own verbs — this repo (`gen`/`fix`/`fmt`/`test`/`ci`), ai-hub,
-and mcb (`CI=Y|N`) — and the `@flext-regenerate: make gen` header the generator still
+and mcb (`CI=Y|N`) — and the `@flext-regenerate: make check` header the generator still
 emits stays owned by the FLEXT template. A duplicate cycle section and an `ADR-037`
 reference that resolves to no existing decision were removed.
