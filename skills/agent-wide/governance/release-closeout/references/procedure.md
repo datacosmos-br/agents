@@ -1,4 +1,4 @@
-# Sprint closure procedure
+# Release closeout procedure
 
 ## Preflight
 
@@ -35,6 +35,11 @@ All evidence must describe the same merged integration SHA:
 6. removal of the increment's lane workspace after landing;
 7. net line change for a replacement, or an explicit additive-capability classification
    when nothing was superseded.
+
+Record each acceptance criterion on its Bead: native command, working directory, exit
+code, decisive output and receipt, linked to the exact reviewed and merged SHA. After the
+merge, repeat the acceptance through the published runtime's public entry point and
+record the deployment and runtime receipts on that same Bead.
 
 Do not treat local or branch-only green, an open review, a pushed commit, or an unmerged
 artifact as integration evidence.
