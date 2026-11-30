@@ -17,6 +17,7 @@ from .governance_config import (
     load_governance_config,
 )
 from .law_surface import LawSurface
+from .provenance import published_sha as _published_sha
 from .provenance import version as distribution_version
 from .resources import (
     CatalogResource,
@@ -48,6 +49,12 @@ class GovernanceBundle:
     law: LawSurface
     delivery: DeliverySnapshot
     _catalog_resources: tuple[CatalogResource, ...] = field(repr=False)
+
+    @property
+    def published_sha(self) -> str | None:
+        """Return the published source revision this bundle was loaded from."""
+
+        return _published_sha()
 
     @classmethod
     def load(cls, root: Path | None = None) -> GovernanceBundle:
