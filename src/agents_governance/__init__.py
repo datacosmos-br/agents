@@ -46,6 +46,7 @@ __all__ = (
     "SkillMetadata",
     "SkillRecord",
     "ToolDependency",
+    "__published_sha__",
     "__version__",
     "catalog_resources",
     "published_sha",

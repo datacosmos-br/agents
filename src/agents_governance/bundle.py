@@ -48,13 +48,8 @@ class GovernanceBundle:
     rules: tuple[RuleSpec, ...]
     law: LawSurface
     delivery: DeliverySnapshot
+    published_sha: str | None
     _catalog_resources: tuple[CatalogResource, ...] = field(repr=False)
-
-    @property
-    def published_sha(self) -> str | None:
-        """Return the published source revision this bundle was loaded from."""
-
-        return _published_sha()
 
     @classmethod
     def load(cls, root: Path | None = None) -> GovernanceBundle:
@@ -99,7 +94,8 @@ class GovernanceBundle:
             rules,
             law,
             delivery,
-            captured,
+            published_sha=_published_sha(),
+            _catalog_resources=captured,
         )
 
 
