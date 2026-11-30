@@ -33,3 +33,8 @@ actionable residue remains blocking until corrected and freshly revalidated. Nev
 work complete while also listing such pending work. A broken or incomplete version never
 ships: closure needs green checks on the delivered state, pre-existing defects included
 (`rules/law.md` items 6 and 10).
+
+Record each acceptance criterion on its Bead: native command, working directory, exit
+code, decisive output and receipt, linked to the exact reviewed and merged SHA. After the
+merge, repeat the acceptance through the published runtime's public entry point and
+record the deployment and runtime receipts on that same Bead.

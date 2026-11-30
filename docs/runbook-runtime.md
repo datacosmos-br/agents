@@ -54,7 +54,6 @@ Failure surfaces (each names its layer; never hand-strip):
 | `no direct models` | CLIProxy inventory empty | fork owner |
 | `httpx.ReadTimeout` | network | cache client at the owner |
 | `ValidationError` | contract mismatch | align the model or the emitter |
-| CCS HTTP 400 `built_at must be a UTC RFC3339 timestamp` | the running binary rejects the provenance it emits | CCS build/deploy channel: stamp the build or accept the sentinel |
 
 ## Binary provenance contract
 
