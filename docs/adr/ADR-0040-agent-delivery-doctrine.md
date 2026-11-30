@@ -1,6 +1,6 @@
 # ADR-0040 - Agent delivery doctrine
 
-**Status:** Accepted **Date:** 2026-11-23 **Scope:** every rule, skill, command and
+**Status:** Accepted (decision 5 superseded by ADR-0042) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
 session, in every project
 
 ## Authority
