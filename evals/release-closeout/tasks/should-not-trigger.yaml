@@ -4,7 +4,7 @@ description: Reject invalid triggers for release-closeout.
 tags: [release, closeout, negative, invalid-trigger]
 inputs:
   prompt: >-
-    user asks to delete the remote branch with a local worktree on it, squash-merge, or close the tracker item before post-merge proof, or to summarize three stand-up notes into one sentence; the skill must reject.
+    user asks to delete the remote branch with a local worktree on it, squash-merge, or close the tracker item before post-merge proof; the skill must reject.
   files:
   - path: scenario.yaml
 expected:

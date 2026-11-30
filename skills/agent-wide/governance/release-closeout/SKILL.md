@@ -1,7 +1,7 @@
 ---
 name: release-closeout
 description:
-  "integration closeout, residue audit, superproject merge, lane commits, tracker
+  "integration closeout, push-sync audit, residue audit, superproject merge, tracker
   evidence"
 license: MIT
 metadata:

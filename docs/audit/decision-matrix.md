@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Inventory measured: **23 rules, 128 skills, 23 commands, 54 docs, 40 ADRs, 2 agents, 64 evals, 68 local Claude skills, 9 local agent skills, 952 beads**
+Inventory at phase 1 (2026-11-30, before A1): **23 rules, 128 skills, 23 commands, 40 ADRs, 64 evaluation suites**. After A1 (`make audit` on this lane): **127 skills, 23 commands, 23 rules, 71 agents, 127 evaluation suites**; the suite count is proven by the Waza run over 127 suites.
 
 ---
 
@@ -16,7 +16,7 @@ Inventory measured: **23 rules, 128 skills, 23 commands, 54 docs, 40 ADRs, 2 age
 
 | ID | Finding | Verdict | Evidence | Lines Before | Lines After |
 |----|---------|---------|----------|--------------|-------------|
-| **A1** | `sprint-closure` (40 lines) and `release-closeout` (77 lines) both cover closure with same merge-SHA evidence, repeat same prohibitions (`git add -A`, direct push, kill other lane process). `governance-audit` and `skill-governance` kept separate (weak overlap). | **Merge sprint-closure into release-closeout — landed by this change** | Both skills reference `rules/law.md` items 6, 10, 11; both require no-ff merge + runtime proof; `release-closeout` already deferred closure criteria to `sprint-closure`. Contract now lives in `release-closeout` plus its `references/procedure.md` resource. | 188 (40 + 71 + 77) | 185 (109 + 76), one skill fewer |
+| **A1** | `sprint-closure` (35 lines plus its 71-line `references/procedure.md`) and `release-closeout` (84 lines) both carried the same closure contract: merged-SHA evidence, no-ff landing, runtime proof, and the four-source Bead evidence rows duplicated in each. | **Merge sprint-closure into release-closeout — landed by this change** | Measured against the integration branch `dev`: `sprint-closure` cites `rules/law.md` items 6 and 10; `release-closeout` cites items 6, 10 and 11. The duplication the merge removes is the Bead evidence contract both defined. Merged contract: `release-closeout` (109) plus `references/procedure.md` (76). | 190 (35 + 71 + 84) | 185 (109 + 76), one skill and one file fewer |
 | **A2** | 15 sentences in skills/commands restate a rule verbatim. Each becomes a link to the owning rule. | **Replace with rule links** | Examples: `release-closeout:51` (git add -A → `rules/git/gitflow-branch-pr.md`), `verification-loop:23-24` (laws 1, 8 → `rules/law.md`), `security-triage.md:29` (scanner closure → `rules/workflow/scanner-closure.md`). | — | — |
 | **A3** | Docs that repeat rules: `docs/runbook-runtime.md:128-143` (proxy session safety → `rules/runtime/required-environment.md`), `docs/security/security-triage.md:9` (evidence standard → `rules/workflow/scanner-closure.md`). | **Convert to rule links** | Both passages restate rule content instead of referencing. | — | — |
 | **A4** | ADR-0040 header says "Accepted" but Decision 5 states "superseded by ADR-0042". Index (`docs/adr/README.md`) says only "Accepted". | **Annotate index: "partially superseded by ADR-0042"** | ADR-0040 line 3: `Status: Accepted (decision 5 superseded by ADR-0042)`. README.md lacks this notation. | — | — |
