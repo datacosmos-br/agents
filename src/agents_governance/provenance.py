@@ -62,16 +62,13 @@ def published_sha() -> str | None:
 
     try:
         root = source_root()
-    except (ValueError, OSError):
-        return None
-    try:
         result = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "HEAD"],
             check=True,
             capture_output=True,
             text=True,
         )
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError):
         return None
     sha = result.stdout.strip()
     return sha or None
