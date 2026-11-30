@@ -47,7 +47,7 @@ __all__ = (
     "SkillRecord",
     "ToolDependency",
     "__version__",
-    "published_sha",
     "catalog_resources",
+    "published_sha",
     "render_capsule",
 )
