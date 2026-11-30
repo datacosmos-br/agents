@@ -23,8 +23,9 @@ tests and `make mod` require an explicit order of the operator or of the plan; t
 is no `make ci`. In our own repositories `make setup` leaves the checkout usable for
 development and never updates anything: every lock, pin and tool version changes only
 in `make upg`. The repository's accepted gate contract owns its hook and CI rows.
-For projects governed by FLEXT ADR-038, both run the same declared sequence:
-`make setup`, `make check`, `make tests`. Both block on generation, format, fix,
+In our own (non-FLEXT) repositories the rows are `make setup`, `make check`,
+`make test`. For projects governed by FLEXT ADR-038, both run the same declared
+sequence: `make setup`, `make check`, `make tests`. Both block on generation, format, fix,
 lint, type checking and incremental tests; CI verifies the committed candidate. A
 project adds its own verbs and the pre/post actions of the common verbs in its
 `custom.mk`, with values from its config overrides. A fork of an external project
