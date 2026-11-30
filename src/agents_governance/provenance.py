@@ -52,8 +52,6 @@ def source_root() -> Path:
     return Path(unquote(parsed.path)).resolve(strict=True)
 
 
-
-
 def published_sha() -> str | None:
     """Return the source checkout git HEAD SHA when available."""
 
