@@ -138,6 +138,6 @@ never normalized away.
 
 ## Proxy session safety
 
-The CCS/cliproxy process is a long-running managed daemon: never
+The CLIProxyAPI process (CCS is removed, `rules/runtime/required-environment.md`) is a long-running managed daemon: never
 `systemctl stop`/`disable` it, never edit its configuration while it reads
 them, and never restart it without a recorded operator authorization.
