@@ -36,8 +36,9 @@ write by hand.
    never `--no-verify`.
 4. Agent surfaces (configuration, hooks, MCP, skills, policy) are published by AI Hub
    from declarations; a manual edit or a manual agent command is a defect.
-5. A phase runs the delivered behavior in runtime first, then `make check`, `make check`,
-   `make check` and `make tests` — never the reverse — and ends only with its PR
+5. A phase runs the delivered behavior in runtime first, then `make setup`, `make check` and
+   `make test` (agents, non-FLEXT) or `make tests` (FLEXT, FLEXT ADR-038) — never the reverse —
+   and ends only with its PR
    merged into the integration branch and the delivered behavior proven in runtime
    again on the integrated revision.
 6. Another agent's work is adopted with `git cherry-pick`; never reset, stash, rebase,
