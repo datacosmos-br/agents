@@ -53,7 +53,12 @@ def source_root() -> Path:
 
 
 def published_sha() -> str | None:
-    """Return the source checkout git HEAD SHA when available."""
+    """Return the source checkout git HEAD SHA when available.
+
+    For an editable / development install this is the published revision
+    consumers bind acceptance to. A release wheel has no git checkout and
+    returns ``None``.
+    """
 
     try:
         root = source_root()
