@@ -53,7 +53,7 @@ every verb runs directly, with no apply selector or mutation guard.
 ## Concurrent-lane protocol (git index contention)
 
 - A sibling lane running `flext_infra codegen conform` loops creates transient
-  `.git/index.lock`; never delete a live lock, never kill the other lane's processes.
+  `.git/index.lock`; it is that lane's work (`rules/law.md` item 11).
 - Coordinate and serialize index mutations with the current owner; retry only within
   the agreed bounded window. Contention does not select another worktree.
 - Commit by explicit paths only: gitlinks + stable projections first; leave files a
@@ -64,15 +64,8 @@ every verb runs directly, with no apply selector or mutation guard.
 
 ## Beads evidence contract during closeout
 
-- For each acceptance criterion, record the native command, working directory,
-  exit code, decisive output and receipt on its Bead. Link the exact reviewed
-  and merged SHA.
-- After the merge, identify the revision consumed by the published runtime
-  and repeat the acceptance through its public entry point. Record the
-  deployment and runtime receipts on that same Bead.
-- Track newly discovered work with `--deps discovered-from:<integration-bead>`.
-  Apply the closure criteria in `rules/workflow/agent-delivery-doctrine.md`.
-
+Closure criteria and their Bead evidence are owned by `sprint-closure`; track newly
+discovered work with `--deps discovered-from:<integration-bead>`.
 
 ## Runner environment gates (CI closeout)
 
