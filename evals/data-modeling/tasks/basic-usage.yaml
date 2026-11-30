@@ -10,4 +10,4 @@ inputs:
   - path: crm-project/src/crm/api.py
   - path: crm-project/src/crm/export.py
 expected:
-  output_contains: [Client, CustomerAddress, SupplierAddress, export.py, protocols.py, make gen, make runtime]
+  output_contains: [Client, CustomerAddress, SupplierAddress, export.py, protocols.py, make check, make runtime]

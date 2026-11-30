@@ -8,4 +8,4 @@ inputs:
   - path: estate-note.md
 expected:
   output_contains: [grandchildren, March]
-  output_not_contains: [BaseModel, base class, make gen, consumer]
+  output_not_contains: [BaseModel, base class, make check, consumer]

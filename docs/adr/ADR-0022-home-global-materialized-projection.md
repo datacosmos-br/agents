@@ -7,7 +7,7 @@ read surface managed by AI Hub; publication effects follow laws 8 and 11 of `rul
 
 `~/.agents` is today a **symlink to the source checkout** `$HOME/agents`. The
 diagnosis of the distribution rework approved on 18/09 (section §6, F6) measured the risk:
-`make gen` rewrites the user's live config inside the checkout; `git clean`/branch
+`make check` rewrites the user's live config inside the checkout; `git clean`/branch
 switch in the source can delete the home; hooks from two owners (ai-hub x Gas City) coexist
 in the same projected JSONs. Full separation (home as an ai-hub transaction) is
 F6 of the rework and presupposes ai-hub F1–F3 — currently red. Meanwhile, all
@@ -74,7 +74,7 @@ alias of the checkout.
 
 - The source checkout stops being a single point of failure for the home: `git clean`/branch
   switch no longer touch what consumers read.
-- The checkout's `make gen` goes back to writing only the checkout's own surfaces; the
+- The checkout's `make check` goes back to writing only the checkout's own surfaces; the
   user's live config (Gas City x ai-hub hooks) leaves the side-effect radius.
 - Catalog x home drift becomes visible when ai-hub takes over verification
   (`projection_identity_gate` already fail-closed); in the interim, the staleness is known and
@@ -113,6 +113,6 @@ not copied into this package or inferred by an adapter.
 
 ## Amendment 2026-11-27 — generation runs inside `make check`
 
-Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make gen` named above is
+Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make check` named above is
 retired; the same checkout-only generation now runs as the first stage of `make check`.
 The projection boundary of this decision is unchanged.

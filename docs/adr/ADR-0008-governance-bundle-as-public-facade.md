@@ -49,7 +49,7 @@ references, scripts, and evaluation resources remain part of the read-only packa
 its distribution contract.
 
 **Amendment — 2026-10-29 (development-local generation):** the later `ag-la3h`
-selection and commits `19e64c01` and `8226eafc` retain `make gen` for development
+selection and commits `19e64c01` and `8226eafc` retain `make check` for development
 outputs inside this repository checkout. The renderer in `tools/` is excluded
 from the distribution and proves its generated hooks, plugin and instruction
 pointers reach a deterministic fixed point. This narrows the earlier removal of
@@ -113,6 +113,6 @@ primitives.
 
 ## Amendment 2026-11-27 — development generation runs inside `make check`
 
-Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make gen` route retained
+Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make check` route retained
 above for development-local outputs is retired; that generation is now the first stage
 of `make check`, which then validates. The facade boundary is unchanged.

@@ -14,7 +14,7 @@ never used.
 
 ## Context
 
-Measured in one session on 2026-11-23, in this order: `make gen` refused by gate
+Measured in one session on 2026-11-23, in this order: `make check` refused by gate
 admission because no green `check` preceded it; two `pydantic-census` projection
 drifts; a `portable-home` failure from an absolute home path in an example; a stale
 workspace ledger that refused `workspace-config`; a V1 plugin entry that OpenCode 2
@@ -36,7 +36,7 @@ write by hand.
    never `--no-verify`.
 4. Agent surfaces (configuration, hooks, MCP, skills, policy) are published by AI Hub
    from declarations; a manual edit or a manual agent command is a defect.
-5. A phase runs the delivered behavior in runtime first, then `make fix`, `make fmt`,
+5. A phase runs the delivered behavior in runtime first, then `make check`, `make check`,
    `make check` and `make tests` — never the reverse — and ends only with its PR
    merged into the integration branch and the delivered behavior proven in runtime
    again on the integrated revision.
