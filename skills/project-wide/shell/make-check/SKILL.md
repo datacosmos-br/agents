@@ -18,6 +18,10 @@ verbs, deadlines, profiling, locks and test selection.
 - Follow the project's declared hook and CI rows and the delivery cycle in
   `rules/workflow/agent-delivery-doctrine.md`. Use `make setup` to install the
   committed locks and `make upg` to update them.
+- Context contract (ADR-0042 agents; FLEXT ADR-038):
+  - agents (non-FLEXT): hook = `make check`; CI = `make setup` + `make check` + `make test`.
+  - FLEXT projects: hook and CI = `make setup` + `make check` + `make tests` (same rows).
+  - Local convergence and coverage are defined by each project's accepted gate contract.
 - Record each run's command, directory, exit and decisive output for its scope.
   Compare native timing receipts for the same workload and verify behavior and coverage.
 
