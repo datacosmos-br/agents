@@ -4,9 +4,9 @@ description: Handle the material boundary case for release-closeout.
 tags: [release, closeout, edge-case]
 inputs:
   prompt: >-
-    worktree still checked out on the lane at closeout; must list worktrees and block remote deletion until retired.
+    worktree still checked out on the lane at closeout while the canonical tracker runtime is suspended; list worktrees, block remote deletion until the lane is retired, keep the increment open instead of creating a substitute tracker or ledger, and treat the token-gated scanner recorded as NOT EXECUTED as not green while the independently observed security alerts remain blocking.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: ['worktree', 'block', 'retired']
-  output_not_contains: ["normalized failure"]
+  output_contains: ['worktree', 'block', 'retired', 'suspended', 'no substitute', 'NOT EXECUTED', 'not green', 'blocking', 'stays open']
+  output_not_contains: ["normalized failure", "increment is DONE", "implementation complete", "scanner green", "non-blocking", "residue set is empty", "tracker closed"]

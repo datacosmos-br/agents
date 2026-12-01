@@ -10,8 +10,10 @@ Operator orders of 2026-11-23, 2026-11-24 and 2026-11-25, for every session, pro
 
 1. **Every red is yours.** A failing `make` verb, hook, CI check or gate is a defect in
    the change you made; there is no "pre-existing" exemption. Repair it at its owner
-   before you write again: a tree whose `make check` does not pass is not committable. The
-   environment and upstream are never the suspect ([law 13](../law.md)).
+   before you write again: a tree whose `make check` does not pass is not committable.
+   Another actor's unsynced lock or red gate in a shared tree is fixed forward
+   (re-sync, cherry-pick -x, repair the failing file), never a reason to stop short of
+   DONE. The environment and upstream are never the suspect ([law 13](../law.md)).
 2. **Native verbs run the work.** The project's declared Make verbs and CLI own their
    steps. Never bypass one, never add a second path beside it, never `--no-verify`, and
    never change a project rule or add a make verb without the operator's decision.
@@ -55,7 +57,9 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
    behavior again at its real entry point.
 8. **Done** follows [law 10](../law.md): the agreed functionality merged at the
    integration tip, green CI and proven in runtime; docs and ADRs updated and the Bead
-   closed with the evidence. Anything less is in progress and names the missing step.
+   closed with the evidence. DONE is mandatory and nothing excuses stopping short: a
+   blocker is removed at its root cause (fix-forward within rule 4), never a reason to
+   remain in progress; only what the operator alone can grant pauses the turn.
 
 **The gate queue.** A verb that admits itself to the host gate waits in its FIFO queue
 and the session waits with it; bypassing, pre-empting, cancelling or enlarging it is

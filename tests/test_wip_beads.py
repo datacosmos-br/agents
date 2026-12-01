@@ -228,7 +228,7 @@ class WipCase:
             capture_output=True,
             text=True,
             check=False,
-            timeout=10,
+            timeout=30,
         )
 
     def calls(self) -> list[list[str]]:

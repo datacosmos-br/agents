@@ -23,12 +23,12 @@ capsule_summary: |
   7 Laws are authored data for their checking tool; nothing generates rules.
   8 Fail loud on one path; nothing turns red into green; hooks bind.
   9 Prove behavior at the real entry point.
-  10 Done is the whole scope merged at the integration tip, green CI, live in
-  runtime; otherwise name the missing step.
+  10 Done is the whole scope merged at the tip, green CI, live in runtime; a blocker
+  is removed at its cause, never an excuse to stop short.
   11 Never destroy another actor's work.
   12 Governance stays short.
-  13 The environment is never the suspect: fix the consumer; claim an environment
-  fault only when reproduced and isolated, then stop and report.
+  13 The environment is never the suspect: fix the consumer; a reproduced, isolated
+  fault is repaired at its cause and work continues.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
@@ -99,7 +99,9 @@ cost; everything else proceeds.
    pass.
 10. **Finish the cycle.** Done is the whole agreed plan, every case, merged at the
     integration tip after review and green CI, error-free and live at the agreed level with
-    evidence; anything less is in progress and names the exact missing step.
+    evidence. A blocker—red gate, unsynced lock, another actor's change, a long operation or a
+    reproduced environment fault—is removed at its cause (fix-forward within law 11); DONE is
+    mandatory and only the operator can pause the turn (law 8).
 11. **Never destroy another actor's work.** Keep, integrate and fix forward concurrent and
     unknown changes; never reset, restore, stash, rebase, force-push or roll back shared
     state. Stage your own files by explicit path and check the branch before committing in
@@ -116,4 +118,4 @@ cost; everything else proceeds.
     is assumed healthy. A failure belongs to its consumer and is fixed there, never blamed
     on the environment, tool or Make verb; when the consumer is ours, the upstream is fixed
     at its owner. An environment fault is claimed only when reproduced, evidenced and
-    isolated (law 1); then the agent stops and reports (law 8) instead of guessing.
+    isolated (law 1); the agent repairs it at its cause and continues (law 8).

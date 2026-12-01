@@ -12,7 +12,7 @@ Sole-executor engagements — the operator's recurring "total monopoly, execute 
 completion" directives (2026-09-24 through 2026-10-01) — are governed piecewise:
 `rules/runtime/strict-execution.md`, `rules/coordination/lane-adoption.md`,
 `rules/coordination/full-landing-cycle.md`, the `make-check` and
-`verification-loop` skills, and `sprint-closure`. No single artifact composes
+`verification-loop` skills, and `release-closeout`. No single artifact composes
 them for a cleanup, finalization, or quality campaign, so each session
 reconstructs the contract and drops pieces of it.
 

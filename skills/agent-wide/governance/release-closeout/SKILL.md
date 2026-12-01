@@ -1,15 +1,18 @@
 ---
 name: release-closeout
 description:
-  "integration closeout, push-sync audit, superproject merge, lane commits, tracker
+  "integration closeout, push-sync audit, residue audit, superproject merge, tracker
   evidence"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","usage:router"]'
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Release Closeout
+
+Complete procedure: [`references/procedure.md`](references/procedure.md) — preflight,
+required evidence, zero-residue audit, and atomic closure.
 
 Activate before handoff, closure, integration, or residue audit. Keep the increment
 open until runtime, gates, review, landing, post-merge proof, and tracker contract
