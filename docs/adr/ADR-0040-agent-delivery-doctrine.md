@@ -1,6 +1,6 @@
 # ADR-0040 - Agent delivery doctrine
 
-**Status:** Accepted (decision 5 superseded by the delivery cycle in `rules/workflow/agent-delivery-doctrine.md`) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
+**Status:** Accepted (Decision 5 and Consequence 1 superseded by [the delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#the-delivery-cycle)) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
 session, in every project
 
 ## Authority
