@@ -23,3 +23,6 @@ gates (`rules/workflow/canonical-commands.md`).
   brief or memory is a lead, never evidence.
 - A hook's refusal is a failing gate, never bypassed (law 8); done is defined by
   `rules/workflow/agent-delivery-doctrine.md`.
+- DONE is mandatory: no blocker — another actor's red gate or unsynced lock, a long
+  operation, a reproduced environment fault — excuses stopping short; remove the cause
+  and finish, stopping only for what only the operator can grant (law 10).
