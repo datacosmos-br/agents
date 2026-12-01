@@ -121,4 +121,5 @@ primitives.
 
 Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make check` route retained
 above for development-local outputs is retired; that generation is now the first stage
-of `make check`, which then validates. The facade boundary is unchanged.
+of `make check`, which then validates. The facade boundary is unchanged. Since the
+2026-12-01 amendment that generation is Beads activation only; it emits no provider output.
