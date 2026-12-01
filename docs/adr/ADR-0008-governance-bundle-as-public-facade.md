@@ -58,6 +58,12 @@ installed runtime publisher or another delivery authority. AI Hub alone adapts
 and publishes installed consumer surfaces from the public bundle. Repository
 generation never establishes installed native-agent delivery.
 
+**Amendment — 2026-12-01 (operator decision, ag-5imh):** revokes the 2026-10-29
+development-local generation. `tools/governance_projection.py`,
+`tools/sync_governance.py` and their test are deleted; `make check` writes no provider
+hook, plugin or instruction pointer into any checkout. Their ignored residue blocked
+`ai-hub wip` lane retirement; its removal belongs to the FLEXT Infra projection.
+
 **Amendment — 2026-09-14 (resource contract):** each skill exposes its complete typed
 resource inventory, with format, executable policy, configured mode and SHA-256.
 `config/skills.json` owns that policy. `make runtime` compares installed sdist and wheel

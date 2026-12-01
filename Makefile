@@ -88,9 +88,8 @@ _converge:
 	done
 
 _gen:
-	$(call BANNER,gen · Beads activation + governance projections)
+	$(call BANNER,gen · Beads activation)
 	@$(UV_RUN) python tools/sync_beads_activation.py
-	@$(UV_RUN) python tools/sync_governance.py
 
 ## development gates
 check: ## converge gen, fix, fmt outside CI, then run the non-test gates; CRG acceptance uses make crg-check
