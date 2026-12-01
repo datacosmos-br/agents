@@ -33,8 +33,8 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
 
 1. **Fetch and merge.** Work on a branch cut from the integration tip. `git fetch` the
    integration branch and `git merge --no-ff` it into the lane before any work and again
-   before finishing, and after each completed step merge both ways so the lane never
-   falls behind or accumulates conflicts. The integration branch only receives merges: one lane, one branch,
+   before finishing, and again after each completed step so the lane never falls behind;
+   the integration branch receives the lane only through the step 6 PR. The integration branch only receives merges: one lane, one branch,
    one PR, and coordinate before touching another lane.
 2. **Prepare the lane.** `make setup` provisions the lane. `make upg` is the only writer
    of versions and locks and always resolves the newest integrated tip; never edit
