@@ -1,0 +1,14 @@
+{
+  "sessionId": "2026-11-30-1809",
+  "startedAt": "2026-11-30T21:05:24Z",
+  "endedAt": "2026-11-30T21:09:58Z",
+  "currentFeature": "",
+  "filesChanged": [],
+  "featuresCompleted": [],
+  "featuresFailed": [],
+  "errors": [],
+  "toolCallSequences": [],
+  "rawToolSequence": [],
+  "taskTimeDistribution": {},
+  "pluginUsage": {}
+}
