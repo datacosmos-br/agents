@@ -181,3 +181,35 @@ def test_inventory_does_not_turn_tracker_failure_into_an_empty_census(
     assert result.returncode != 0
     assert "23" in result.stderr
     assert not (root / ".reports" / "governance-audit" / "inventory.json").exists()
+
+
+@pytest.mark.parametrize("scope", ("repository", "home"))
+@pytest.mark.parametrize("change", ("new", "modified"))
+def test_duplicate_analysis_requires_current_content_snapshot(
+    audit_checkout: tuple[Path, dict[str, str]], scope: str, change: str
+) -> None:
+    root, environment = audit_checkout
+    if scope == "home":
+        path = Path(environment["HOME"]) / ".claude" / "skills" / "local" / "SKILL.md"
+        path.parent.mkdir(parents=True)
+    else:
+        path = root / "docs" / ("guide.md" if change == "modified" else "new.md")
+    if change == "modified":
+        path.write_text("# Before\n", encoding="utf-8")
+
+    report = _inventory(root, environment)
+    revision = json.loads(report.read_text(encoding="utf-8"))["source_revision"]
+    path.write_text(
+        "# After\n\nAlways analyze the current catalog content.\n", encoding="utf-8"
+    )
+    result = _run("find_duplicates.py", root, environment)
+    assert result.returncode != 0
+    assert "Inventory source content changed" in result.stderr
+    assert "Total items to analyze:" not in result.stdout
+
+    report = _inventory(root, environment)
+    inventory = json.loads(report.read_text(encoding="utf-8"))
+    assert inventory["source_revision"] == revision
+    result = _run("find_duplicates.py", root, environment)
+    assert result.returncode == 0, result.stderr
+    assert "Total items to analyze:" in result.stdout

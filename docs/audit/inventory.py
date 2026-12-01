@@ -7,8 +7,50 @@ Copyright (c) 2026 Datacosmos. SPDX-License-Identifier: MIT
 import json
 import subprocess
 from datetime import UTC, datetime
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
+
+CATALOG_SCANS = (
+    ("rules", "rules", "*.md", "rule"),
+    ("skills", "skills", "SKILL.md", "skill"),
+    ("commands", "commands", "*.md", "command"),
+    ("docs", "docs", "*.md", "doc"),
+    ("adrs", "docs/adr", "ADR-*.md", "adr"),
+    ("evals", "evals", "*.md", "eval"),
+)
+
+
+def source_digest(base: Path) -> str:
+    """Fingerprint selected paths and contents, including uncommitted local copies."""
+    sources = {}
+    for _category, directory, pattern, _kind in CATALOG_SCANS:
+        for path in (base / directory).rglob(pattern):
+            if path.is_file():
+                sources[("repository", path.relative_to(base).as_posix())] = path
+    for scope, root, directory in (
+        ("repository", base, ".agents/skills"),
+        ("home", Path.home(), ".claude/skills"),
+    ):
+        for path in (root / directory).glob("*/SKILL.md"):
+            if path.is_file():
+                sources[(scope, path.relative_to(root).as_posix())] = path
+    capsule = base / "AGENTS.md"
+    if capsule.is_file():
+        sources[("repository", "AGENTS.md")] = capsule
+
+    records = [
+        [scope, relative, sha256(path.read_bytes()).hexdigest()]
+        for (scope, relative), path in sorted(sources.items())
+    ]
+    agents_dir = base / "agents"
+    if agents_dir.exists():
+        records.extend(
+            ["agent_directory", path.relative_to(base).as_posix()]
+            for path in sorted(agents_dir.iterdir())
+            if path.is_dir()
+        )
+    return sha256(json.dumps(records, ensure_ascii=True).encode("utf-8")).hexdigest()
 
 
 def get_git_info(path: Path, base: Path) -> dict[str, Any]:
@@ -58,6 +100,7 @@ def scan_directory(
 
 def main() -> None:
     base = Path(__file__).resolve().parents[2]
+    snapshot = source_digest(base)
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"],
         cwd=base,
@@ -68,29 +111,22 @@ def main() -> None:
     inventory: dict[str, Any] = {
         "generated_at": datetime.now(UTC).isoformat(),
         "source_revision": revision,
+        "source_digest": snapshot,
         "base_path": ".",
         "categories": {},
         "summary": {},
     }
 
-    rules = scan_directory(base / "rules", "*.md", "rule", base)
-    inventory["categories"]["rules"] = rules
-
-    skills = scan_directory(base / "skills", "SKILL.md", "skill", base)
-    inventory["categories"]["skills"] = skills
-
-    commands = scan_directory(base / "commands", "*.md", "command", base)
-    inventory["categories"]["commands"] = commands
-
-    adrs = scan_directory(base / "docs" / "adr", "ADR-*.md", "adr", base)
-    adr_paths = {item["path"] for item in adrs}
-    docs = [
+    for category, directory, pattern, kind in CATALOG_SCANS:
+        inventory["categories"][category] = scan_directory(
+            base / directory, pattern, kind, base
+        )
+    adr_paths = {item["path"] for item in inventory["categories"]["adrs"]}
+    inventory["categories"]["docs"] = [
         item
-        for item in scan_directory(base / "docs", "*.md", "doc", base)
+        for item in inventory["categories"]["docs"]
         if item["path"] not in adr_paths
     ]
-    inventory["categories"]["docs"] = docs
-    inventory["categories"]["adrs"] = adrs
 
     agents_dir = base / "agents"
     agents = []
@@ -103,9 +139,6 @@ def main() -> None:
                     "type": "agent_directory",
                 })
     inventory["categories"]["agents"] = agents
-
-    evals = scan_directory(base / "evals", "*.md", "eval", base)
-    inventory["categories"]["evals"] = evals
 
     claude_skills = []
     claude_skills_dir = Path.home() / ".claude" / "skills"
@@ -161,6 +194,9 @@ def main() -> None:
     inventory["summary"] = {
         name: len(items) for name, items in inventory["categories"].items()
     }
+
+    if snapshot != source_digest(base):
+        raise ValueError("Inventory inputs changed while scanning; regenerate the inventory")
 
     output_path = base / ".reports" / "governance-audit" / "inventory.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)

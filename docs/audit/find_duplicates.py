@@ -10,6 +10,8 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
+from inventory import source_digest
+
 
 def extract_first_normative_sentence(content: str) -> str:
     """Extract the first body sentence, excluding YAML frontmatter."""
@@ -62,6 +64,9 @@ def main() -> None:
     ).stdout.strip()
     if inventory["source_revision"] != revision:
         raise ValueError("Inventory source revision changed; regenerate the inventory")
+    snapshot = source_digest(base)
+    if inventory.get("source_digest") != snapshot:
+        raise ValueError("Inventory source content changed; regenerate the inventory")
 
     all_items = []
     seen = set()
@@ -86,6 +91,9 @@ def main() -> None:
                     "size": path.stat().st_size,
                     "lines": len(content.splitlines()),
                 })
+
+    if snapshot != source_digest(base):
+        raise ValueError("Inventory inputs changed during analysis; regenerate the inventory")
 
     print(f"Total items to analyze: {len(all_items)}")
 
