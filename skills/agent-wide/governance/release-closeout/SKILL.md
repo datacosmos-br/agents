@@ -95,8 +95,9 @@ every verb runs directly, with no apply selector or mutation guard.
 
 ## Beads evidence contract during closeout
 
-Closure criteria and their Bead evidence are owned by this skill; track newly
-discovered work with `--deps discovered-from:<integration-bead>`.
+The required-evidence rows in `references/procedure.md` are the closure criteria, and
+each one carries its Bead receipt: track newly discovered work with
+`--deps discovered-from:<integration-bead>`.
 
 ## Runner environment gates (CI closeout)
 
