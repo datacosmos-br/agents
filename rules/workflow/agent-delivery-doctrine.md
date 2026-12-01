@@ -33,7 +33,8 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
 
 1. **Fetch and merge.** Work on a branch cut from the integration tip. `git fetch` the
    integration branch and `git merge --no-ff` it into the lane before any work and again
-   before finishing. The integration branch only receives merges: one lane, one branch,
+   before finishing, and again after each completed step so the lane never falls behind;
+   the integration branch receives the lane only through the step 6 PR. The integration branch only receives merges: one lane, one branch,
    one PR, and coordinate before touching another lane.
 2. **Prepare the lane.** `make setup` provisions the lane. `make upg` is the only writer
    of versions and locks and always resolves the newest integrated tip; never edit
@@ -61,7 +62,7 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
    blocker is removed at its root cause (fix-forward within rule 4), never a reason to
    remain in progress; only what the operator alone can grant pauses the turn.
 
-**The gate queue.** A verb that admits itself to the host gate waits in its FIFO queue
+**Host saturation is the agent's defect**: inefficient code or validation beyond what the change touches. **The gate queue.** A verb that admits itself to the host gate waits in its FIFO queue
 and the session waits with it; bypassing, pre-empting, cancelling or enlarging it is
 prohibited. Host load holds only the full forms (`check-full`, `tests-full`, `mod-full`),
 which are diagnostics and never a PR or CI gate; every other verb runs at any load, and

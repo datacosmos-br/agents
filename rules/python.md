@@ -20,5 +20,7 @@ values. Pydantic input is parsed once at the boundary with `model_validate` or
 `model_validate_json` and travels inward as the model. Models compose by inheritance and
 composition, each field declared once at its owner (skill `data-modeling`). Packages,
 modules and directories are named by responsibility in PEP 8 form, never by number,
-fragment or library. Bytecode caching stays on, and importing a module has no side
+fragment or library. In a project built on FLEXT facades (`c`, `t`, `p`, `m`, `u`), a facade's private package is `_<facade>/`, never a
+`_part`/`_parts` name; the facade composes it by MRO through imports, exposes only public
+methods, and consumers and tests use the facade alone. Bytecode caching stays on, and importing a module has no side
 effects; everything else is the [law](law.md).
