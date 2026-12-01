@@ -58,6 +58,12 @@ installed runtime publisher or another delivery authority. AI Hub alone adapts
 and publishes installed consumer surfaces from the public bundle. Repository
 generation never establishes installed native-agent delivery.
 
+**Amendment — 2026-12-01 (operator decision, ag-5imh):** revokes the 2026-10-29
+development-local generation. `tools/governance_projection.py`,
+`tools/sync_governance.py` and their test are deleted; `make check` writes no provider
+hook, plugin or instruction pointer into any checkout. Their ignored residue blocked
+`ai-hub wip` lane retirement; its removal belongs to the FLEXT Infra projection.
+
 **Amendment — 2026-09-14 (resource contract):** each skill exposes its complete typed
 resource inventory, with format, executable policy, configured mode and SHA-256.
 `config/skills.json` owns that policy. `make runtime` compares installed sdist and wheel
@@ -115,4 +121,5 @@ primitives.
 
 Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make check` route retained
 above for development-local outputs is retired; that generation is now the first stage
-of `make check`, which then validates. The facade boundary is unchanged.
+of `make check`, which then validates. The facade boundary is unchanged. Since the
+2026-12-01 amendment that generation is Beads activation only; it emits no provider output.
