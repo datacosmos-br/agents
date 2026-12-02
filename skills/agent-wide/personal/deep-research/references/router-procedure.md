@@ -11,7 +11,7 @@ ferramentas MCP firecrawl e exa.
 - Análise competitiva, avaliação de tecnologia ou dimensionamento de mercado
 - Due diligence sobre empresas, investidores ou tecnologias
 - Qualquer pergunta que exija síntese de múltiplas fontes
-- O usuário diz "research", "deep dive", "investigate" ou "qual é o estado atual de"
+- O usuário diz "research", "deep dive", "investigate", "what's the current state of" ou "qual é o estado atual de"
 
 ### Pré-verificação das ferramentas de pesquisa
 
@@ -92,44 +92,44 @@ de snippets de busca nem pare em uma cota arbitrária de fontes.
 Estruture o relatório:
 
 ```markdown
-# [Topic]: Research Report
+# [Tópico]: Relatório de Pesquisa (Research Report)
 
-_Generated: [date] | Sources: [N] | Confidence: [High/Medium/Low]_
+_Gerado: [data] | Fontes: [N] | Confiança: [Alta/Média/Baixa]_
 
-## Executive Summary
+## Sumário Executivo (Executive Summary)
 
-[3-5 sentence overview of key findings]
+[Visão geral de 3-5 frases dos achados principais]
 
-## 1. [First Major Theme]
+## 1. [Primeiro tema principal]
 
-[Findings with inline citations]
+[Achados com citações inline]
 
-- Key point ([Source Name](url))
-- Supporting data ([Source Name](url))
+- Ponto-chave ([Nome da fonte](url))
+- Dados de apoio ([Nome da fonte](url))
 
-## 2. [Second Major Theme]
-
-...
-
-## 3. [Third Major Theme]
+## 2. [Segundo tema principal]
 
 ...
 
-## Key Takeaways
+## 3. [Terceiro tema principal]
 
-- [Actionable insight 1]
-- [Actionable insight 2]
-- [Actionable insight 3]
+...
 
-## Sources
+## Principais Conclusões (Key Takeaways)
 
-1. [Title](url) — [one-line summary]
+- [Insight acionável 1]
+- [Insight acionável 2]
+- [Insight acionável 3]
+
+## Fontes (Sources)
+
+1. [Título](url) — [resumo em uma linha]
 2. ...
 
-## Methodology
+## Metodologia (Methodology)
 
-Searched [N] queries across web and news. Analyzed [M] sources. Sub-questions
-investigated: [list]
+Pesquisou [N] consultas na web e em notícias. Analisou [M] fontes. Subperguntas
+investigadas: [lista]
 ```
 
 #### Passo 6: Entregue
@@ -150,9 +150,9 @@ investigated: [list]
 ### Exemplos
 
 ```text
-"Research the current state of nuclear fusion energy"
-"Deep dive into Rust vs Go for backend services in 2026"
-"Research the best strategies for bootstrapping a SaaS business"
-"What's happening with the US housing market right now?"
-"Investigate the competitive landscape for AI code editors"
+"Pesquise o estado atual da energia de fusão nuclear"
+"Mergulhe fundo em Rust vs Go para serviços de backend em 2026"
+"Pesquise as melhores estratégias para fazer bootstrap de um negócio SaaS"
+"O que está acontecendo com o mercado imobiliário dos EUA agora?"
+"Investigue o cenário competitivo de editores de código com IA"
 ```

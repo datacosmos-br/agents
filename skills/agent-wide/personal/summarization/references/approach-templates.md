@@ -18,18 +18,18 @@ Para documentos de negócio, relatórios, propostas e decks de estratégia.
 **Padrão de exemplo:**
 
 ```text
-**Recommendation:** [One sentence with the core decision]
+**Recomendação:** [Uma frase com a decisão central]
 
-**Key metrics:** [2-4 data points]
+**Métricas-chave:** [2-4 pontos de dados]
 
-**Findings:**
-- [Most important finding]
-- [Second most important]
-- [Third]
+**Achados:**
+- [Achado mais importante]
+- [Segundo mais importante]
+- [Terceiro]
 
-**Risks:** [1-2 key risks]
+**Riscos:** [1-2 riscos principais]
 
-**Next steps:** [Action items with owners and deadlines]
+**Próximos passos:** [Ações com donos e prazos]
 ```
 
 **Diretrizes para resumos executivos:**

@@ -9,7 +9,7 @@ decisivos sem despejar ambientes inteiros.
 
 ## Atribuir o produtor
 
-Construa a ancestralidade e os descendentes relevantes do processo. Para cada suspeito, registre PID,
+Construa a ancestralidade (process ancestry) e os descendentes relevantes do processo. Para cada suspeito, registre PID,
 PID pai, horário de início, tempo decorrido, identidade do executável, argv, cwd, caminhos de destino abertos,
 crescimento de recursos e sessão ou serviço dono, quando observável. Correlacione essa evidência
 com invocações recentes de ferramentas do agente e timestamps do sistema de arquivos dentro da janela declarada.

@@ -117,7 +117,7 @@ Checklist de recuperação contida:
 Termine com um relatório que torne a recuperação legível para o próximo agente ou humano.
 
 ```markdown
-## Relatório de Autodepuração do Agente
+## Relatório de Autodepuração do Agente (Agent Self-Debug Report)
 
 - Sessão / tarefa:
 - Falha:

@@ -9,9 +9,9 @@ prompt. Não ative para uma edição de texto cuja semântica aprovada deve perm
 
 Antes de emitir um veredito ou reescrita, carregue e valide:
 
-- o prompt original completo;
+- o prompt original (original prompt) completo;
 - seu executor pretendido, autoridade, escopo, entradas, ferramentas e efeitos;
-- toda fonte canônica de instrução aplicável e skill com escopo;
+- toda fonte canônica de instrução (canonical instructions) aplicável e skill com escopo;
 - limites de dados, credenciais, publicação e validação;
 - o artefato de revisão ou substituição solicitado.
 
@@ -32,7 +32,7 @@ Inspecione o prompt validado contra os donos canônicos nesta ordem:
 3. **Escopo e efeitos:** autorização, alvos exatos, entradas, pré-requisitos, rollback
    ou propriedade da limpeza, e destinos de publicação estão completos antes do primeiro
    efeito. Git destrutivo ou mutação fora de escopo é um defeito.
-4. **Semântica de falha:** a primeira falha causal permanece bloqueante. Rejeite
+4. **Semântica de falha:** a primeira falha causal (first causal failure) permanece bloqueante. Rejeite
    catch-and-continue, avisos, skips, retries, fallbacks, defaults concorrentes ou acionados por erro,
    provedores ou credenciais alternativos, status falso-verde e efeitos
    parciais. Um default calculado canônico resolvido por seu dono tipado antes da falha é
@@ -53,7 +53,7 @@ Retorne:
 
 1. o veredito inseguro/seguro e o escopo concreto revisado;
 2. cada defeito confirmado com evidência citada, impacto e dono canônico;
-3. um prompt melhorado completo que remove cada defeito confirmado preservando a
+3. um prompt melhorado (Improved Prompt) completo que remove cada defeito confirmado preservando a
    capacidade autorizada, o limite de ativação e a intenção do usuário;
 4. a evidência de validação executável exigida antes que esse prompt possa governar um
    workflow com efeitos.

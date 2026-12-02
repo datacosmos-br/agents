@@ -18,7 +18,7 @@ Construa candidatos a partir do limite de mercado e classifique-os por papel na 
   decisão sem serem substitutos diretos.
 
 Para cada candidato, registre por que ele pertence, a evidência atual de fonte, a geografia, a
-sobreposição de cliente/oferta e a consequência de incluí-lo. Pode candidatos que
+sobreposição de cliente/oferta e a consequência de incluí-lo. Remova os candidatos que
 não podem mudar a decisão. Não use uma cota fixa como evidência de completude.
 
 ## Construa um benchmark comparável

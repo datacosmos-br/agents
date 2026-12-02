@@ -9,7 +9,7 @@ fantasias.
 
 - o usuário quer publicar a mesma ideia subjacente em várias plataformas
 - um lançamento, atualização, release ou ensaio precisa de versões específicas por plataforma
-- o usuário diz "crosspost", "poste isso em todo lugar" ou "adapte isso para X e LinkedIn"
+- o usuário diz "crosspost", "post this everywhere", "poste isso em todo lugar", "adapt this for X and LinkedIn" ou "adapte isso para X e LinkedIn"
 
 ### Regras centrais
 

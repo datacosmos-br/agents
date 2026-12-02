@@ -76,7 +76,7 @@ A validação de runtime é obrigatória antes dos gates gerais, após mudanças
 após o merge no SHA de integração. Deve chamar o CLI, API, serviço, daemon ou superfície
 de import entregue com entrada representativa e verificar o artefato material ou transição
 de estado. Autenticação, cota, timeout, dependência faltando ou serviço indisponível num
-workflow invocado continua falha nonzero alta; nunca selecione runtime alternativo ou
+workflow invocado continua falha explícita com exit code diferente de zero; nunca selecione runtime alternativo ou
 declare testes equivalentes. Um runtime de token externo excluído no preflight de
 aplicabilidade é reportado como não executado e não fornece evidência de runtime própria.
 

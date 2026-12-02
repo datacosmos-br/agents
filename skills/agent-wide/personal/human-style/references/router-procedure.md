@@ -129,7 +129,7 @@ nem carregue uma referência ausente.
 falar por si. Use a primeira pessoa apenas se o gênero pedir.
 
 **E-mails / Mensagens:** Direto e humano. Varie o comprimento das frases. Não há problema em começar
-frases com "And" ou "But." Contrações são boas. Cortesias humanas breves são adequadas
+frases com "E" ou "Mas". Contrações são boas. Cortesias humanas breves são adequadas
 aqui.
 
 **Marketing / Texto de produto:** Você pode ser entusiasmado, mas fundamente as afirmações em especificidades.
