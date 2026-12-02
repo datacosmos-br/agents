@@ -46,7 +46,8 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
    repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`
    runs only on the operator's order; neither full form runs in a PR or CI. The
    repository's declared check gate runs **once** per slice, at its close (the commit
-   hook's run is that run): never twice and never "until no diff". FLEXT: `make check` converges locally, `make lints` is the
+   hook's run is that run, so commit with nothing left unstaged: the hook then
+   validates exactly the committed candidate): never twice and never "until no diff". FLEXT: `make check` converges locally, `make lints` is the
    fast verb between edits, `make tests-full` is the cleanup and cold Testmon baseline
    from which `make tests` selects incrementally. Own non-FLEXT repos: `make check` and
    `make test`. Forks keep upstream gates. A plan, prompt, skill or bead that asks for a second
