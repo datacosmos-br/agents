@@ -8,5 +8,5 @@ metadata:
 # Escrita de artigo
 
 Escreva conteúdo longo que soa como uma pessoa real com ponto de vista, não um LLM se
-alisando em pasta. Siga o `router procedure` completo (arquivo do projeto) e preserve seus
+achatando em texto genérico. Siga o `router procedure` completo (arquivo do projeto) e preserve seus
 donos, contratos de evidência, propagação de falha e padrão de saída exigido.

@@ -51,9 +51,7 @@ _OPTIONAL_STRING_FIELDS = frozenset({"allowed-tools", "compatibility", "license"
 _BUDGET_FIELDS = frozenset(
     {"router_tokens", "frozen_tokens", "on_demand_tokens", "max_lines"}
 )
-_DESCRIPTION_TOKEN = (
-    r"[a-z0-9\u00c0-\u024f](?:[a-z0-9\u00c0-\u024f+./_-]*[a-z0-9\u00c0-\u024f+])?"
-)
+_DESCRIPTION_TOKEN = r"[a-z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f](?:[a-z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f+./_-]*[a-z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f+])?"
 _DESCRIPTION_TERM = re.compile(
     rf"{_DESCRIPTION_TOKEN}(?: {_DESCRIPTION_TOKEN}){{0,2}}\Z"
 )

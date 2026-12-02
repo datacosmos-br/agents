@@ -45,7 +45,7 @@ mas mortos".
 
 ## Anti-padrões
 
-- Redeployar dist da fonte sem reprovar compatibilidade de binário.
+- Redeployar dist da fonte sem comprovar de novo a compatibilidade do binário.
 - Confiar em `systemctl is-active` duas vezes antes de checar a porta.
 - Diff de blob inteiro quando um diff por campo isola a causa numa leitura.
 - Loops de retry do daemon para absorver uma corrida que o publicador deveria corrigir no

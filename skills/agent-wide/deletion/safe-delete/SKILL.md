@@ -1,6 +1,6 @@
 ---
 name: safe-delete
-description: "exclusão segura, extermínio de código, aposentadoria de artefato, evidência de recuperação"
+description: "exclusão segura, extermínio atômico, aposentadoria de artefato, evidência de recuperação"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-10-01","usage:on-demand"]'

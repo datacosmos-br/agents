@@ -111,8 +111,8 @@ algo novo; se tiver espaço para anotar o que tentou, isso ajuda em passadas fut
 ## Mais sobre escrita no design
 
 Palavras aparecem num design por um motivo: tornar mais fácil entender e, portanto, usar.
-São material de design, não decoração. Traga a mesma intencionalidade à copy que traria a
-espaçamento e cor. Antes de escrever, pergunte o que o design precisa dizer e como isso
+São material de design, não decoração. Traga a mesma intencionalidade à copy que traria ao
+espaçamento e à cor. Antes de escrever, pergunte o que o design precisa dizer e como isso
 pode ser dito para ajudar a pessoa a navegar a experiência.
 
 Escreva do lado do usuário final da tela. Nomeie coisas pelo que as pessoas controlam e

@@ -17,6 +17,6 @@ severidade. Inspecione conteúdo, propriedade, dependências, trabalho vivo e by
 fonte/projeção; timestamps sozinhos não estabelecem obsolescência.
 
 Retorne uma tabela de check, achado, evidência decisiva, ação correta do dono e severidade.
-Um achado bloqueante ou inspeção somente-leitura falha para na primeira causa. Não mute o
+Um achado bloqueante ou inspeção somente-leitura falha na primeira causa. Não mute o
 tracker ou uma projeção, invoque ferramenta suspensa, carregue playbooks de
 worker/orquestrador sem esse papel, ou continue após preflight falho.

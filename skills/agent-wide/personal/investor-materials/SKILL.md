@@ -1,6 +1,6 @@
 ---
 name: investor-materials
-description: "decks de captação, memos de investidor, narrativa de capital, orçamento executivo"
+description: "decks de captação, memos de investidor, narrativa de capital, proposta de conselho"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

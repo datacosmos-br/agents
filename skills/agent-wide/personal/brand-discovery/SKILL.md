@@ -13,7 +13,7 @@ escrita existente; `brand-voice` é dona dos perfis de voz derivados de corpus.
 
 Leia o `interview and synthesis procedure` (arquivo da skill). Preserve a linguagem dos
 participantes como evidência atribuída, separe-a da síntese, e exponha contradições em vez
-de mediá-las.
+de diluí-las.
 
 Mantenha estado de sessão na conversa a menos que o operador peça explicitamente um
 artefato durável e aprove seu destino. Nunca invente caminho de projeto, sobrescreva um

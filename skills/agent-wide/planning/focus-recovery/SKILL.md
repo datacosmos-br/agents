@@ -1,6 +1,6 @@
 ---
 name: focus-recovery
-description: "continuidade de plano, triagem de interrupção, recuperação de desvio"
+description: "continuidade de plano, triagem de interrupção, recuperação de foco, desvio limitado"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:context-canary","supersedes:skill:plan-focus-recovery","supersedes:skill:strategic-compact","usage:router"]'
@@ -16,7 +16,7 @@ esta skill como workflow pessoal de agente; nunca a projete como lei de projeto 
 tecnologia.
 
 Antes do desvio, salve um cursor de execução: objetivo, passo atual, próximo passo
-inacabado, paths de dono, evidência mais recente e gates invalidados pelo novo trabalho.
+inacabado, paths sob responsabilidade do plano, evidência mais recente e gates invalidados pelo novo trabalho.
 Classifique o pedido recebido uma vez:
 
 - Uma substituição supera o plano anterior; atualize o plano explicitamente.

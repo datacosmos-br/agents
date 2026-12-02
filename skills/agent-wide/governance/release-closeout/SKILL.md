@@ -36,7 +36,7 @@ invocadas, sua falha crua de credencial ou runtime bloqueia o fechamento normalm
 exclusão vale só para o workflow indisponível: todo alerta, achado, PR aberto ou outro
 resíduo acionável observado independentemente continua bloqueando até ser corrigido e
 revalidado frescamente. Nunca rotule trabalho como completo enquanto lista trabalho
-pendente. Uma versão quebrada ou incompleta nunca entrega: o fechamento precisa de checks
+pendente. Uma versão quebrada ou incompleta nunca deve ser entregue: o fechamento precisa de checks
 verdes no estado entregue, defeitos pré-existentes incluídos (`rules/law.md` itens 6 e 10).
 
 Ative antes de pousar uma branch de integração: commits de gitlink do superprojeto,
