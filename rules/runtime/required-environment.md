@@ -12,7 +12,7 @@ metadata:
 # Ambiente obrigatório
 
 Só valores que nenhum dono tipado consegue derivar são obrigatórios. Cada um é lido uma
-vez do ambiente do processo no fronteira tipado; um valor ausente, em branco, conflitante,
+vez do ambiente do processo na fronteira tipado; um valor ausente, em branco, conflitante,
 não expandido, inválido ou não autorizado falha antes de qualquer efeito, nunca é aparado,
 reparado, substituído ou preenchido com default, e evidência nunca mostra um segredo, fingerprint ou
 ambiente inteiro. Um serviço externo tem uma variável de credencial para todo projeto e

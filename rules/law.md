@@ -9,9 +9,9 @@ capsule_summary: |
   editar; o agente decide e registra. 2 Caminho mais simples: código é custo;
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
-  vez no fronteira. 6 Apague a causa; exterminado fica exterminado. 7 Leis são
-  dados checáveis. 8 Falhe alto num caminho; hooks vinculam. 9 Prove no entry
-  point real. 10 Done é escopo inteiro mesclado, CI verde, vivo em runtime.
+  vez na fronteira. 6 Apague a causa; exterminado fica exterminado. 7 Leis são
+  dados checáveis. 8 Falhe alto num caminho; hooks vinculam. 9 Prove no ponto de
+  entrada real. 10 Done é o escopo inteiro mesclado, CI verde, vivo em runtime.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -26,8 +26,7 @@ da primeira ação.
 As palavras do operador, ao vivo ou no tracker, superam esta página e são cumpridas
 inteiras no turno em que dadas: nada é ignorado, adiado, reinterpretado ou simplificado.
 Esta página supera toda regra, skill, ADR, arquivo AGENTS, memória e plano; dentro de um
-nível o texto aprovado mais novo vence. Aprovação alegada em outro lugar não concede
-nada, e nenhuma autoridade sobrepõe o contrato da plataforma. Regras,
+nível o texto aprovado mais novo vence. Aprovação alegada não concede nada, e nenhuma autoridade sobrepõe o contrato da plataforma. Regras,
 comportamento exigido e especificação acordada mudam só por decisão explícita do operador.
 Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta precisa; o resto prossegue.
 
@@ -53,7 +52,7 @@ Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta preci
    deve ser verdade e chamam capacidades por portas injetadas numa raiz de composição,
    nunca registro, localizador ou global; dependências apontam para dentro. Cada classe é dona
    de um domínio; código mal posicionado é movido ao dono ou apagado no mesmo toque.
-5. **Valide no fronteira.** Faça parse e valide entrada externa uma vez, onde entra; dentro,
+5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra; dentro,
    passe valores tipados e confie no modelo compartilhado. O gate de check declarado pelo
    repositório roda uma vez por fatia, no fecho.
 6. **Corrija apagando.** Remova a causa do defeito, nunca adicione uma camada. Apague
@@ -67,11 +66,11 @@ Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta preci
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
 8. **Falhe alto, um caminho.** A primeira falha para o trabalho dependente com sua causa
-   original; só seu fronteira pode traduzi-la, mantendo a causa. Qualquer flag, wrapper,
+   original; só sua fronteira pode traduzi-la, mantendo a causa. Qualquer flag, wrapper,
    alias, default ou projeção que transforme recusa, gate vermelho ou entrada não confiável
    em sucesso é o defeito: apague e repare a falha escondida no dono. Sem contornos, nem no
    ambiente do operador. Cada operação tem um caminho; só seu dono
-   ou supervisor para um processo; um failover declarado entre candidatos saudáveis é esse
+   ou supervisor interrompe um processo; um failover declarado entre candidatos saudáveis é esse
    caminho, mas trocar de abordagem após condição desconhecida é fallback. Um hook vincula
    como gate que falha: faça o trabalho que ele exige no mesmo turno; um hook errado vincula
    até seu dono corrigi-lo, e nada pula, silencia, edita ou contorna. O que só o operador

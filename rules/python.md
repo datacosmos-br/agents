@@ -16,7 +16,7 @@ comando pelo verbo de gate do próprio projeto sob a configuração do próprio 
 nenhum segundo formatador, linter ou verificador de tipo roda ao lado deles. Os donos
 declarados de ambiente e lock de cada projeto se aplicam. Um dono de configuração tipado
 por projeto parseia arquivos, ambiente e argumentos uma vez e entrega valores tipados
-congelados aos consumidores. Entrada Pydantic é parseada uma vez no fronteira com
+congelados aos consumidores. Entrada Pydantic é parseada uma vez na fronteira com
 `model_validate` ou `model_validate_json` e viaja para dentro como o modelo. Modelos
 compõem por herança e composição, cada campo declarado uma vez no seu dono (skill
 `data-modeling`). Pacotes, módulos e diretórios são nomeados por responsabilidade na
