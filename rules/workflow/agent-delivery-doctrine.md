@@ -43,12 +43,13 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
 3. **`make check` is the single gate** (ADR-0042, FLEXT ADR-038). Outside CI it first converges gen → fix → fmt to a fixed point (at most five passes), then runs the
    read-only gates; in CI (`GITHUB_ACTIONS`) it converges nothing and fails on any byte
    that would change. `gen`, `fix`, `fmt`, `lock` and `ci` are not public verbs. Run the hook and CI rows declared by the
-   repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`/`tests-full` run only on
-   the operator's order, never in a PR or CI. `make check` runs **once** per slice, at
-   its close: never twice and never "until no diff"; its own convergence is the proof.
-   Fast validation between edits is `make lints`. Any plan, prompt, skill or bead that
-   asks for a second check is corrected at its owner
-   (`operator-order-2026-12-02-check-once-lints-fast`).
+   repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`
+   runs only on the operator's order; neither full form runs in a PR or CI. `make check`
+   runs **once** per slice, at its close: never twice and never "until no diff"; its
+   own convergence is the proof. Fast validation between edits is `make lints`.
+   `make tests-full` is the cleanup and cold Testmon baseline from which `make tests`
+   then selects incrementally. A plan, prompt, skill or bead that asks for a second
+   check is corrected at its owner (`operator-order-2026-12-02-check-once-lints-fast`).
 4. **Validate the runtime.** When the slice ships runtime or artifacts, `make build` and
    prove the behavior at its real entry point, also through other sessions' logs. A slow
    or integration test red in a lane is expected where the lane differs from the
