@@ -77,7 +77,7 @@ Quando você pede ao runtime de agente para criar uma skill chamada "pdf-analyze
 2. Gera diretórios estruturados (scripts/, references/, assets/)
 3. Valida a estrutura da skill
 4. Empacota a skill como arquivo zip
-5. Posta no Slack: "New Skill Created: pdf-analyzer - Advanced PDF analysis and extraction capabilities"
+5. Posta no Slack: "Nova skill criada: pdf-analyzer - Análise e extração avançada de PDFs"
 ```
 
 ## Integração com Rube
