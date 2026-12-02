@@ -35,8 +35,8 @@ residue-free; never infer merge or closure.
   the next change begins.
 - Evidence is runtime, not attestation: paste command, working directory, exit status,
   and decisive output. "Should pass" or "logic is correct" is not evidence.
-- Generated projections are never hand-edited; change the owner input, rerun the
-  generator twice to a fixed point, and record both runs.
+- Generated projections are never hand-edited; change the owner input, run
+  `make check` once at slice close (`make lints` between edits), and record that run.
 - On resume, reconcile bead notes against live `git status`/`git log` first; the
   worktree is fresher than the note and wins.
 

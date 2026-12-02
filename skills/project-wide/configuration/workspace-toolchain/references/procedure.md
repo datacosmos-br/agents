@@ -27,7 +27,7 @@
    version, source/backend, binaries, and platform data required by that owner's schema.
 2. Run the owner's declared generator/installer. It must create or update the derived
    lock, launcher, shim, or environment as one atomic effect.
-3. Run the generator a second time and require no diff. Prove the real command from the
+3. Prove the real command from the
    activated workspace or declared host surface, including its version/identity when the
    task requires a pin.
 4. Remove obsolete entries, duplicate installers, checkout links, aliases, and generated

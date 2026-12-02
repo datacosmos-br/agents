@@ -28,7 +28,7 @@ complete the plan while coding.
 3. Before code, correct the owning ADRs, documentation, selected plan, tracker and
    canonical skills, rules and commands the change would contradict. A projection or
    deployment goes through the existing planner and publisher: each effect is complete
-   or absent, foreign content is kept and a second run changes nothing
+   or absent, foreign content is kept; one `make check` at slice close is the proof
    ([the law](../../rules/law.md) items 5 and 8). Provider-specific decisions stay in
    the consuming project's policy. Generated output conforms at its producer, never
    through a post-generation fixer or an edited projection.

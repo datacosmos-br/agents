@@ -45,6 +45,7 @@ ambiguous value raises unchanged and publishes nothing.
 
 Run the final-format runtime through every supported public entry point before adjusting
 tests. Then prove valid final input, invalid and old input rejection, information
-preservation, a second no-op migration, generated fixed point, and the repository's
+preservation, and the repository's one `make check` at slice close (it converges the
+generated output; `make lints` between edits), plus its
 static, behavioral, security, and build gates. Search the scoped source tree for every
 removed key and term; any live match blocks closure.

@@ -38,7 +38,7 @@ alternate contexts, and credential fallback are forbidden.
 ## Prove the staged artifact
 
 Run native lint, schema, policy, render, values, integration, and security gates for the
-exact staged revision. Render twice and require an unchanged second pass. Inspect
+exact staged revision. Render once through the declared verb and prove it with one `make check` at slice close. Inspect
 resource identity, namespace, ownership, selectors, immutable fields, sync waves, RBAC,
 security context, resources, persistence, disruption behavior, and secret references
 with the real declared consumer.

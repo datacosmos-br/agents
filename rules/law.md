@@ -69,8 +69,8 @@ cost; everything else proceeds.
    registry, locator or global; dependencies point inward. Each class owns one domain;
    misplaced code is moved to its owner or deleted in the same touch.
 5. **Validate at the boundary.** Parse and validate external input once, where it enters;
-   inside, pass typed values and trust the shared model. A second run that changes nothing
-   shows idempotence.
+   inside, pass typed values and trust the shared model. One `make check` at slice close
+   proves it.
 6. **Fix by deletion.** Remove a defect's cause, never add a layer. Delete code without a
    consumer (Git is the recovery); a change rewires its consumers and removes obsolete code,
    fallbacks and compatibility paths at once. A pure deletion lands even on a red base.
