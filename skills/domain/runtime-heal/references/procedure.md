@@ -56,7 +56,8 @@ state.
    authorization and an immutable-release contract are distinct; never substitute
    one for the other or infer the verb's effects from its name.
 2. Use the existing transaction for its complete selected cohort. Recheck accepted
-   identities before effects and prove it with one `make check` at slice close. A source change,
+   identities before effects and prove it with the publisher read-back and the running
+   service; `make check` is the repository gate, not the effect proof. A source change,
    staged file or prepared receipt is not installed-runtime evidence.
 3. Restart only authorized consumers whose accepted configuration, executable binding
    or declared dependencies changed. A no-op neither writes nor restarts. Prove

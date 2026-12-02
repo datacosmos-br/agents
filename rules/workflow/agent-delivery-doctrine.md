@@ -44,11 +44,12 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
    read-only gates; in CI (`GITHUB_ACTIONS`) it converges nothing and fails on any byte
    that would change. `gen`, `fix`, `fmt`, `lock` and `ci` are not public verbs. Run the hook and CI rows declared by the
    repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`
-   runs only on the operator's order; neither full form runs in a PR or CI. `make check`
-   runs **once** per slice, at its close: never twice and never "until no diff"; its
-   own convergence is the proof. Fast validation between edits is `make lints`.
-   `make tests-full` is the cleanup and cold Testmon baseline from which `make tests`
-   then selects incrementally. A plan, prompt, skill or bead that asks for a second
+   runs only on the operator's order; neither full form runs in a PR or CI. The
+   repository's declared check gate runs **once** per slice, at its close: never twice
+   and never "until no diff". FLEXT: `make check` converges locally, `make lints` is the
+   fast verb between edits, `make tests-full` is the cleanup and cold Testmon baseline
+   from which `make tests` selects incrementally. Own non-FLEXT repos: `make check` and
+   `make test`. Forks keep upstream gates. A plan, prompt, skill or bead that asks for a second
    check is corrected at its owner (`operator-order-2026-12-02-check-once-lints-fast`).
 4. **Validate the runtime.** When the slice ships runtime or artifacts, `make build` and
    prove the behavior at its real entry point, also through other sessions' logs. A slow

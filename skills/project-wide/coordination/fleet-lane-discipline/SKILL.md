@@ -81,8 +81,8 @@ evidence-producing and stays within the project Make dispatcher.
   acceptance evidence. Bulk formatting converges inside `make check`. A raw
   `ast-grep scan` invocation is a research probe only — mutations go through the Make
   owner.
-- The generation verb converges to its own fixed point inside one `make check`; never
-  rerun it to prove that. A run that emits unstable diffs is a defect at the generator,
+- Convergence to a fixed point happens in local `make check`; in CI `make check` only
+  verifies the committed bytes (no convergence). Never rerun it to prove that. A run that emits unstable diffs is a defect at the generator,
   never a projection to hand-fix.
 - Language-level ast-grep rules (agent-law contract, hardcoded-value bands, boundary
   bans) are reusable across repos; verify rule ownership and layer scope before assuming

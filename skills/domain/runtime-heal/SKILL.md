@@ -21,8 +21,8 @@ guard interplay, and idempotent-install proof. Every step ends in a captured
 command; a step without captured output did not happen.
 
 Configuration changes go through the existing publisher: each effect is complete or
-absent (`rules/law.md` items 5 and 8; one `make check` at slice close is the proof), proven on the
-running service, never by source edits. Provider eligibility stays in consumer policy.
+absent (`rules/law.md` items 5 and 8), proven by the publisher read-back and on the
+running service, never by source edits; `make check` is the repository gate, not the effect proof. Provider eligibility stays in consumer policy.
 
 A failure is cured at the owner the traceback names — never suppressed,
 retried, bypassed, or normalized; an inherited environment marker is never
