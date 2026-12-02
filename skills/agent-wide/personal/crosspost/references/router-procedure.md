@@ -1,120 +1,120 @@
-# Crosspost procedure
+# Procedimento de crosspost
 
 ## Crosspost
 
-Distribute content across platforms without turning it into the same fake post in four
-costumes.
+Distribua conteúdo entre plataformas sem transformá-lo no mesmo post falso em quatro
+fantasias.
 
-### When to Activate
+### Quando ativar
 
-- the user wants to publish the same underlying idea across multiple platforms
-- a launch, update, release, or essay needs platform-specific versions
-- the user says "crosspost", "post this everywhere", or "adapt this for X and LinkedIn"
+- o usuário quer publicar a mesma ideia subjacente em várias plataformas
+- um lançamento, atualização, release ou ensaio precisa de versões específicas por plataforma
+- o usuário diz "crosspost", "poste isso em todo lugar" ou "adapte isso para X e LinkedIn"
 
-### Core Rules
+### Regras centrais
 
-1. Do not publish identical copy across platforms.
-2. Preserve the author's voice across platforms.
-3. Adapt for constraints, not stereotypes.
-4. One post should still be about one thing.
-5. Do not invent a CTA, question, or moral if the source did not earn one.
+1. Não publique copy idêntica entre plataformas.
+2. Preserve a voz do autor entre plataformas.
+3. Adapte para restrições, não para estereótipos.
+4. Um post ainda deve ser sobre uma coisa.
+5. Não invente um CTA, pergunta ou moral se a fonte não conquistou um.
 
 ### Workflow
 
-Before drafting, validate the source, every requested destination, the factual claims,
-voice owner, and whether the request authorizes drafting only or external publication. A
-missing required item blocks the complete request.
+Antes de rascunhar, valide a fonte, cada destino solicitado, as afirmações factuais, o dono
+da voz e se a solicitação autoriza apenas rascunho ou publicação externa. Um item obrigatório
+ausente bloqueia a solicitação completa.
 
-#### Step 1: Start with the Primary Version
+#### Passo 1: Comece pela versão primária
 
-Pick the strongest source version first:
+Escolha primeiro a versão de origem mais forte:
 
-- the original X post
-- the original article
-- the launch note
-- the thread
-- the memo or changelog
+- o post original no X
+- o artigo original
+- a nota de lançamento
+- a thread
+- o memo ou changelog
 
-Use `content-engine` first if the source still needs voice shaping.
+Use `content-engine` primeiro se a fonte ainda precisar de modelagem de voz.
 
-#### Step 2: Capture the Voice Fingerprint
+#### Passo 2: Capture a impressão digital da voz
 
-Run `brand-voice` first if the source voice is not already captured in the current
-session.
+Execute `brand-voice` primeiro se a voz de origem ainda não estiver capturada na sessão
+atual.
 
-Reuse the resulting `VOICE PROFILE` directly. Do not build a second ad hoc voice
-checklist here unless the user explicitly wants a fresh override for this campaign.
-Failure of the selected voice workflow stops crossposting; do not replace it with a
-generic platform voice.
+Reutilize o `VOICE PROFILE` resultante diretamente. Não construa uma segunda checklist de
+voz ad hoc aqui, a menos que o usuário queira explicitamente uma substituição nova para esta
+campanha. A falha do workflow de voz selecionado interrompe o crosspost; não o substitua por
+uma voz genérica de plataforma.
 
-#### Step 3: Adapt by Platform Constraint
+#### Passo 3: Adapte pela restrição da plataforma
 
 #### X
 
-- keep it compressed
-- lead with the sharpest claim or artifact
-- use a thread only when a single post would collapse the argument
-- avoid hashtags and generic filler
+- mantenha comprimido
+- lidere com a afirmação ou artefato mais afiado
+- use uma thread só quando um único post colapsaria o argumento
+- evite hashtags e enchimento genérico
 
 #### LinkedIn
 
-- add only the context needed for people outside the niche
-- do not turn it into a fake founder-reflection post
-- do not add a closing question just because it is LinkedIn
-- do not force a polished "professional tone" if the author is naturally sharper
+- adicione só o contexto necessário para pessoas fora do nicho
+- não transforme em post falso de reflexão de fundador
+- não adicione uma pergunta de encerramento só porque é LinkedIn
+- não force um "tom profissional" polido se o autor é naturalmente mais afiado
 
 #### Threads
 
-- keep it readable and direct
-- do not write fake hyper-casual creator copy
-- do not paste the LinkedIn version and shorten it
+- mantenha legível e direto
+- não escreva copy falsa de criador hipercasual
+- não cole a versão do LinkedIn e encurte
 
 #### Bluesky
 
-- keep it concise
-- preserve the author's cadence
-- do not rely on hashtags or feed-gaming language
+- mantenha conciso
+- preserve a cadência do autor
+- não dependa de hashtags ou linguagem de jogo de feed
 
-### Posting Order
+### Ordem de postagem
 
-Return a posting order only when the user requests sequencing. Validate all requested
-variants before any authorized publication, then publish the complete approved set
-through its declared atomic owner.
+Retorne uma ordem de postagem só quando o usuário pedir sequenciamento. Valide todas as
+variantes solicitadas antes de qualquer publicação autorizada e depois publique o conjunto
+aprovado completo por meio de seu dono atômico declarado.
 
-Do not add cross-platform references unless useful. Most of the time, the post should
-stand on its own.
+Não adicione referências entre plataformas a menos que útil. Na maioria das vezes, o post deve
+se sustentar sozinho.
 
-### Banned Patterns
+### Padrões proibidos
 
-Delete and rewrite any of these:
+Exclua e reescreva qualquer um destes:
 
 - "Excited to share"
 - "Here's what I learned"
 - "What do you think?"
-- "link in bio" unless that is literally true
-- generic "professional takeaway" paragraphs that were not in the source
+- "link in bio" a menos que seja literalmente verdade
+- parágrafos genéricos de "aprendizado profissional" que não estavam na fonte
 
-### Output Format
+### Formato de saída
 
-Return:
+Retorne:
 
-- the primary platform version
-- adapted variants for each requested platform
-- a short note on what changed and why
-- confirmed non-blocking publishing constraints; a required constraint blocks drafting
-  or publication as applicable
+- a versão da plataforma primária
+- variantes adaptadas para cada plataforma solicitada
+- uma nota curta sobre o que mudou e por quê
+- restrições de publicação não bloqueantes confirmadas; uma restrição obrigatória bloqueia o
+  rascunho ou a publicação, conforme aplicável
 
-### Quality Gate
+### Gate de qualidade
 
-Before delivering:
+Antes de entregar:
 
-- each version reads like the same author under different constraints
-- no platform version feels padded or sanitized
-- no copy is duplicated verbatim across platforms
-- any extra context added for LinkedIn or newsletter use is actually necessary
+- cada versão lê como o mesmo autor sob restrições diferentes
+- nenhuma versão de plataforma parece inflada ou higienizada
+- nenhuma copy é duplicada literalmente entre plataformas
+- qualquer contexto extra adicionado para LinkedIn ou newsletter é realmente necessário
 
-### Related Skills
+### Skills relacionadas
 
-- `brand-voice` for reusable source-derived voice capture
-- `content-engine` for voice capture and source shaping
-- `x-api` for X publishing workflows
+- `brand-voice` para captura de voz reutilizável derivada de fontes
+- `content-engine` para captura de voz e modelagem de fontes
+- `x-api` para workflows de publicação no X

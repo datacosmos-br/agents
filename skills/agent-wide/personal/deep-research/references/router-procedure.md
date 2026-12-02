@@ -1,95 +1,95 @@
-# Deep Research procedure
+# Procedimento de Deep Research
 
 ## Deep Research
 
-Produce thorough, cited research reports from multiple web sources using firecrawl and
-exa MCP tools.
+Produza relatórios de pesquisa completos e citados a partir de múltiplas fontes web usando as
+ferramentas MCP firecrawl e exa.
 
-### When to Activate
+### Quando ativar
 
-- User asks to research any topic in depth
-- Competitive analysis, technology evaluation, or market sizing
-- Due diligence on companies, investors, or technologies
-- Any question requiring synthesis from multiple sources
-- User says "research", "deep dive", "investigate", or "what's the current state of"
+- O usuário pede para pesquisar qualquer tópico a fundo
+- Análise competitiva, avaliação de tecnologia ou dimensionamento de mercado
+- Due diligence sobre empresas, investidores ou tecnologias
+- Qualquer pergunta que exija síntese de múltiplas fontes
+- O usuário diz "research", "deep dive", "investigate" ou "qual é o estado atual de"
 
-### Research Tool Preflight
+### Pré-verificação das ferramentas de pesquisa
 
-Select the complete declared research toolchain before searching. Validate every
-required search, crawl, authentication, and publication capability before the first
-network call. Firecrawl and Exa are supported when the active environment declares them;
-failure of any selected tool stops research without switching to another provider or
-reduced source set.
+Selecione a toolchain de pesquisa declarada completa antes de buscar. Valide toda
+capacidade exigida de busca, crawl, autenticação e publicação antes da primeira chamada de
+rede. Firecrawl e Exa são suportados quando o ambiente ativo os declara; a falha de qualquer
+ferramenta selecionada interrompe a pesquisa sem trocar para outro provedor ou conjunto
+reduzido de fontes.
 
 ### Workflow
 
-#### Step 1: Understand the Goal
+#### Passo 1: Entenda o objetivo
 
-Ask 1-2 quick clarifying questions:
+Faça 1-2 perguntas de esclarecimento rápidas:
 
-- "What's your goal — learning, making a decision, or writing something?"
-- "Any specific angle or depth you want?"
+- "Qual é o seu objetivo — aprender, tomar uma decisão ou escrever algo?"
+- "Algum ângulo ou profundidade específica que você quer?"
 
-If the user says "just research it", proceed with the scope stated in the request and
-disclose low-risk assumptions. Ask one targeted question before any missing
-decision-critical input could change the research outcome.
+Se o usuário disser "só pesquise", prossiga com o escopo declarado na solicitação e
+divulgue suposições de baixo risco. Faça uma pergunta direcionada antes que qualquer entrada
+crítica para a decisão ausente possa mudar o resultado da pesquisa.
 
-#### Step 2: Plan the Research
+#### Passo 2: Planeje a pesquisa
 
-Break the topic into 3-5 research sub-questions. Example:
+Divida o tópico em 3-5 subperguntas de pesquisa. Exemplo:
 
-- Topic: "Impact of AI on healthcare"
-  - What are the main AI applications in healthcare today?
-  - What clinical outcomes have been measured?
-  - What are the regulatory challenges?
-  - What companies are leading this space?
-  - What's the market size and growth trajectory?
+- Tópico: "Impacto da IA na saúde"
+  - Quais são as principais aplicações de IA na saúde hoje?
+  - Quais desfechos clínicos foram medidos?
+  - Quais são os desafios regulatórios?
+  - Quais empresas lideram esse espaço?
+  - Qual é o tamanho de mercado e a trajetória de crescimento?
 
-#### Step 3: Execute Multi-Source Search
+#### Passo 3: Execute busca multi-fonte
 
-For each sub-question, use every search tool selected during preflight:
+Para cada subpergunta, use toda ferramenta de busca selecionada na pré-verificação:
 
-**With firecrawl:**
+**Com firecrawl:**
 
 ```text
 firecrawl_search(query: "<sub-question keywords>", limit: 8)
 ```
 
-**With exa:**
+**Com exa:**
 
 ```text
 web_search_exa(query: "<sub-question keywords>", numResults: 8)
 web_search_advanced_exa(query: "<keywords>", numResults: 5, startPublishedDate: "2025-01-01")
 ```
 
-**Search strategy:**
+**Estratégia de busca:**
 
-- vary queries until each decision-critical facet has authoritative evidence
-- mix source types only when the decision brief requires them
-- Prioritize: academic, official, reputable news > blogs > forums
+- varie as consultas até cada faceta crítica para a decisão ter evidência autoritativa
+- misture tipos de fonte só quando o briefing da decisão exigir
+- Priorize: acadêmico, oficial, notícia de reputação > blogs > fóruns
 
-#### Step 4: Deep-Read Key Sources
+#### Passo 4: Leia a fundo as fontes-chave
 
-For the most promising URLs, fetch full content:
+Para as URLs mais promissoras, busque o conteúdo completo:
 
-**With firecrawl:**
+**Com firecrawl:**
 
 ```text
 firecrawl_scrape(url: "<url>")
 ```
 
-**With exa:**
+**Com exa:**
 
 ```text
 crawling_exa(url: "<url>", tokensNum: 5000)
 ```
 
-Deep-read every source that supports a decision-critical claim. Do not rely only on
-search snippets or stop at an arbitrary source quota.
+Leia a fundo toda fonte que sustente uma afirmação crítica para a decisão. Não dependa apenas
+de snippets de busca nem pare em uma cota arbitrária de fontes.
 
-#### Step 5: Synthesize and Write Report
+#### Passo 5: Sintetize e escreva o relatório
 
-Structure the report:
+Estruture o relatório:
 
 ```markdown
 # [Topic]: Research Report
@@ -132,22 +132,22 @@ Searched [N] queries across web and news. Analyzed [M] sources. Sub-questions
 investigated: [list]
 ```
 
-#### Step 6: Deliver
+#### Passo 6: Entregue
 
-- **Short topics**: Post the full report in chat
-- **Long reports**: publish a file only when the user requested a validated destination;
-  otherwise deliver the complete report in the authorized response
+- **Tópicos curtos**: publique o relatório completo no chat
+- **Relatórios longos**: publique um arquivo só quando o usuário solicitou um destino
+  validado; caso contrário, entregue o relatório completo na resposta autorizada
 
-### Quality Rules
+### Regras de qualidade
 
-1. **Every claim needs a source.** No unsourced assertions.
-2. **Cross-reference.** If only one source says it, flag it as unverified.
-3. **Recency matters.** Prefer sources from the last 12 months.
-4. **Acknowledge gaps.** If you couldn't find good info on a sub-question, say so.
-5. **No hallucination.** If you don't know, say "insufficient data found."
-6. **Separate fact from inference.** Label estimates, projections, and opinions clearly.
+1. **Toda afirmação precisa de uma fonte.** Nenhuma asserção sem fonte.
+2. **Referência cruzada.** Se só uma fonte diz, sinalize como não verificado.
+3. **Recência importa.** Prefira fontes dos últimos 12 meses.
+4. **Reconheça lacunas.** Se você não conseguiu boa informação sobre uma subpergunta, diga.
+5. **Sem alucinação.** Se você não sabe, diga "dados insuficientes encontrados".
+6. **Separe fato de inferência.** Rotule estimativas, projeções e opiniões claramente.
 
-### Examples
+### Exemplos
 
 ```text
 "Research the current state of nuclear fusion energy"

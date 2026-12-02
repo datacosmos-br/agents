@@ -1,7 +1,7 @@
-# Strategic Compact
+# Compactação estratégica
 
-Activate when a long session needs a durable context boundary or recovery packet. Read
-the [compaction procedure](compaction-procedure.md) before compacting and do so only at a proven
-logical boundary. Do not use compaction to hide red gates, unpublished WIP, or an
-unresolved owner decision. When a handoff has a file-owned plan, transfer through
-`plan-handoff`, not a source transcript.
+Ative quando uma sessão longa precisa de fronteira de contexto durável ou pacote de
+recuperação. Leia o [procedimento de compactação](compaction-procedure.md) antes de
+compactar e faça isso só numa fronteira lógica comprovada. Não use compactação para
+esconder gates vermelhos, WIP não publicado ou decisão de dono não resolvida. Quando um
+handoff tem plano em arquivo, transfira por `plan-handoff`, não por transcrição da fonte.

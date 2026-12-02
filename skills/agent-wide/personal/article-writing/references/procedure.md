@@ -1,81 +1,81 @@
-# Article Writing — Procedure
+# Redação de artigos — Procedimento
 
-Write long-form content that sounds like an actual person with a point of view, not an
-LLM smoothing itself into paste.
+Escreva conteúdo de formato longo que soe como uma pessoa real com um ponto de vista, não
+como um LLM se alisando até virar pasta.
 
-## When to Activate
+## Quando ativar
 
-- drafting blog posts, essays, launch posts, guides, tutorials, or newsletter issues
-- turning notes, transcripts, or research into polished articles
-- matching an existing founder, operator, or brand voice from examples
-- tightening structure, pacing, and evidence in already-written long-form copy
+- rascunhar posts de blog, ensaios, posts de lançamento, guias, tutoriais ou edições de newsletter
+- transformar notas, transcrições ou pesquisa em artigos polidos
+- reproduzir a voz de um fundador, operador ou marca existente a partir de exemplos
+- apertar estrutura, ritmo e evidência em textos longos já escritos
 
-## Core Rules
+## Regras centrais
 
-1. Lead with the concrete thing: artifact, example, output, anecdote, number,
-   screenshot, or code.
-2. Explain after the example, not before.
-3. Keep sentences tight unless the source voice is intentionally expansive.
-4. Use proof instead of adjectives.
-5. Never invent facts, credibility, or customer evidence.
+1. Comece pela coisa concreta: artefato, exemplo, saída, anedota, número,
+   screenshot ou código.
+2. Explique depois do exemplo, não antes.
+3. Mantenha as frases enxutas, a menos que a voz de origem seja intencionalmente expansiva.
+4. Use prova em vez de adjetivos.
+5. Nunca invente fatos, credibilidade ou evidência de cliente.
 
-## Voice Handling
+## Tratamento de voz
 
-If the user wants a specific voice, run `brand-voice` first and reuse its
-`VOICE PROFILE`. Do not duplicate a second style-analysis pass here unless the user
-explicitly asks for one.
+Se o usuário quiser uma voz específica, execute `brand-voice` primeiro e reutilize seu
+`VOICE PROFILE`. Não duplique uma segunda passada de análise de estilo aqui, a menos que o
+usuário peça explicitamente uma.
 
-If no specific voice is requested, do not invent one or invoke another source; write
-directly from the supplied evidence in clear, concrete language.
+Se nenhuma voz específica for solicitada, não invente uma nem invoque outra fonte; escreva
+diretamente a partir da evidência fornecida, em linguagem clara e concreta.
 
-## Banned Patterns
+## Padrões proibidos
 
-Delete and rewrite any of these:
+Exclua e reescreva qualquer um destes:
 
 - "In today's rapidly evolving landscape"
 - "game-changer", "cutting-edge", "revolutionary"
-- "here's why this matters" as a standalone bridge
-- fake vulnerability arcs
-- a closing question added only to juice engagement
-- biography padding that does not move the argument
-- generic AI throat-clearing that delays the point
+- "here's why this matters" como ponte isolada
+- arcos de vulnerabilidade falsos
+- uma pergunta de encerramento adicionada só para inflar o engajamento
+- enchimento biográfico que não move o argumento
+- limpeza de garganta genérica de IA que adia o ponto
 
-## Writing Process
+## Processo de escrita
 
-1. Clarify the audience and purpose.
-2. Validate the required sources and claims before drafting; a missing source blocks the
-   affected article rather than producing a partial substitute.
-3. Build a hard outline with one job per section.
-4. Start sections with proof, artifact, conflict, or example.
-5. Expand only where the next sentence earns space.
-6. Cut anything that sounds templated, overexplained, or self-congratulatory.
+1. Esclareça o público e o propósito.
+2. Valide as fontes e afirmações necessárias antes de rascunhar; uma fonte ausente bloqueia o
+   artigo afetado em vez de produzir um substituto parcial.
+3. Construa um esqueleto rígido com um trabalho por seção.
+4. Comece as seções com prova, artefato, conflito ou exemplo.
+5. Expanda apenas onde a próxima frase conquista espaço.
+6. Corte tudo que soe template, superexplicado ou autoparabenizante.
 
-## Structure Guidance
+## Orientação de estrutura
 
-### Technical Guides
+### Guias técnicos
 
-- open with what the reader gets
-- use code, commands, screenshots, or concrete output in major sections
-- end with actionable takeaways, not a soft recap
+- abra com o que o leitor ganha
+- use código, comandos, screenshots ou saída concreta nas seções principais
+- termine com takeaways acionáveis, não com uma recapitulação mole
 
-### Essays / Opinion
+### Ensaios / Opinião
 
-- start with tension, contradiction, or a specific observation
-- keep one argument thread per section
-- make opinions answer to evidence
+- comece com tensão, contradição ou uma observação específica
+- mantenha um fio de argumento por seção
+- faça as opiniões responderem à evidência
 
 ### Newsletters
 
-- keep the first screen doing real work
-- do not front-load diary filler
-- use section labels only when they improve scanability
+- mantenha a primeira tela fazendo trabalho real
+- não coloque enchimento de diário na frente
+- use rótulos de seção só quando melhorarem a escaneabilidade
 
-## Quality Gate
+## Gate de qualidade
 
-Before delivering:
+Antes de entregar:
 
-- factual claims are backed by provided sources
-- generic AI transitions are gone
-- the voice matches the supplied examples or the agreed `VOICE PROFILE`
-- every section adds something new
-- formatting matches the intended medium
+- as afirmações factuais são sustentadas pelas fontes fornecidas
+- transições genéricas de IA sumiram
+- a voz corresponde aos exemplos fornecidos ou ao `VOICE PROFILE` acordado
+- toda seção acrescenta algo novo
+- a formatação corresponde ao meio pretendido

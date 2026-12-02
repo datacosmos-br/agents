@@ -1,45 +1,45 @@
-# Video Editing procedure
+# Procedimento do Video Editing
 
 ## Video Editing
 
-Activate for cutting, assembling, processing, or delivering edits from existing source
-footage. Do not activate for prompt-only video generation.
+Ative para cortar, montar, processar ou entregar edições a partir de gravações de origem existentes. Não
+ative para geração de vídeo apenas por prompt.
 
 ### Preflight
 
-Before creating a proxy, segment, transcript, or output, load and validate:
+Antes de criar um proxy, segmento, transcrição ou saída, carregue e valide:
 
-- every exact source path, stream, duration, frame rate, and usage right;
-- the complete edit decision list, ordering, and requested creative assets;
-- output container, codecs, resolution, frame rate, loudness, destination, and overwrite
-  policy;
-- the one operator- or project-selected editing toolchain and its versions;
-- destination-filesystem staging, capacity, publication, cleanup, and recovery
-  ownership;
-- every non-derivable environment value genuinely required by an explicitly selected
-  external service. Owner-calculated defaults require no consumer input.
+- cada caminho exato de origem, stream, duração, taxa de quadros e direito de uso;
+- a lista completa de decisões de edição, a ordenação e os assets criativos solicitados;
+- container de saída, codecs, resolução, taxa de quadros, loudness, destino e política
+  de sobrescrita;
+- a única toolchain de edição selecionada pelo operador ou pelo projeto e suas versões;
+- staging no sistema de arquivos de destino, capacidade, publicação, limpeza e
+  responsabilidade de recuperação;
+- todo valor de ambiente não derivável realmente exigido por um serviço externo
+  selecionado explicitamente. Padrões calculados pelo dono não exigem entrada do consumidor.
 
-Missing, empty, conflicting, unreadable, or unexpanded input stops at the first defect
-with zero media or filesystem effects. Credentials come only from the validated current
-process environment; keyring, secret-tool, profiles, aliases, and embedded secrets are
-prohibited.
+Entrada ausente, vazia, conflitante, ilegível ou não expandida para no primeiro defeito
+com zero efeitos em mídia ou sistema de arquivos. Credenciais vêm apenas do ambiente de processo
+atual validado; keyring, secret-tool, perfis, aliases e segredos embutidos são
+proibidos.
 
-### Edit contract
+### Contrato de edição
 
-1. Preserve source media byte-for-byte and write only to the approved staging and
-   destination paths.
-2. Convert the validated decision list into deterministic operations for the selected
-   toolchain. Do not add cuts, captions, generated footage, music, voice, reframe,
-   provider, or model that the operator did not request.
-3. Execute child processes causally. The first nonzero exit, timeout, signal, or
-   incomplete output stops the edit with its original failure; never catch and continue,
-   retry, change encoder, switch provider/model, or finish manually.
-4. Verify the staged artifact's exact segment order, duration, streams, codecs,
-   resolution, frame rate, loudness, and requested content before publication.
-5. Publish the complete verified artifact atomically. A failed verification or
-   publication leaves no destination artifact and no proxy, segment, transcript, list,
-   or partial render residue.
+1. Preserve a mídia de origem byte a byte e escreva apenas nos caminhos de staging e
+   destino aprovados.
+2. Converta a lista de decisões validada em operações determinísticas para a toolchain
+   selecionada. Não adicione cortes, legendas, gravações geradas, música, voz, reenquadramento,
+   provider ou modelo que o operador não solicitou.
+3. Execute processos filhos de forma causal. O primeiro código de saída diferente de zero, timeout, sinal ou
+   saída incompleta interrompe a edição com sua falha original; nunca capture e continue,
+   tente novamente, troque o encoder, mude de provider/modelo ou finalize manualmente.
+4. Verifique a ordem exata de segmentos, duração, streams, codecs, resolução,
+   taxa de quadros, loudness e conteúdo solicitado do artefato em staging antes da publicação.
+5. Publique o artefato verificado completo de forma atômica. Uma verificação ou
+   publicação falha não deixa artefato no destino nem resíduo de proxy, segmento, transcrição, lista
+   ou render parcial.
 
-Cleanup may catch only to attach a secondary cleanup failure while re-raising the
-original cause. Report the material artifact, preserved source, exact verification
-evidence, and zero-residue result. Do not offer an alternate or reduced deliverable.
+A limpeza pode capturar apenas para anexar uma falha secundária de limpeza enquanto relança a
+causa original. Relate o artefato material, a origem preservada, a evidência exata de verificação,
+e o resultado de zero resíduo. Não ofereça um entregável alternativo ou reduzido.

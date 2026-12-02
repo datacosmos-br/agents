@@ -1,91 +1,91 @@
-# Market Research procedure
+# Procedimento de Pesquisa de Mercado
 
-## Market Research
+## Pesquisa de Mercado
 
-Produce research that supports decisions, not research theater.
+Produza pesquisa que sustenta decisões, não teatro de pesquisa.
 
-### When to Activate
+### Quando ativar
 
-- researching a market, category, company, investor, or technology trend
-- building TAM/SAM/SOM estimates
-- comparing competitors or adjacent products
-- preparing investor dossiers before outreach
-- pressure-testing a thesis before building, funding, or entering a market
+- pesquisar um mercado, categoria, empresa, investidor ou tendência tecnológica
+- construir estimativas TAM/SAM/SOM
+- comparar concorrentes ou produtos adjacentes
+- preparar dossiês de investidores antes da abordagem
+- testar uma tese sob pressão antes de construir, financiar ou entrar em um mercado
 
-### Research Standards
+### Padrões de pesquisa
 
-1. Every important claim needs a source.
-2. Prefer recent data and call out stale data.
-3. Include contrarian evidence and downside cases.
-4. Translate findings into a decision, not just a summary.
-5. Separate fact, inference, and recommendation clearly.
+1. Toda afirmação importante precisa de uma fonte.
+2. Prefira dados recentes e sinalize dados desatualizados.
+3. Inclua evidência contrária e cenários de queda.
+4. Traduza os achados em uma decisão, não apenas um resumo.
+5. Separe claramente fato, inferência e recomendação.
 
-Before research calls or drafting, validate the decision, audience, geography, customer
-definition, source requirements, selected research tools, and required report sections.
-A selected source/tool failure ends the report; do not replace it with an alternate
-provider, stale fact, or reduced analysis.
+Antes de chamadas de pesquisa ou da redação, valide a decisão, a audiência, a geografia, a
+definição de cliente, os requisitos de fonte, as ferramentas de pesquisa selecionadas e as seções
+obrigatórias do relatório. A falha de uma fonte/ferramenta selecionada encerra o relatório; não a substitua por
+outro provedor, fato desatualizado ou análise reduzida.
 
-### Common Research Modes
+### Modos comuns de pesquisa
 
-#### Investor / Fund Diligence
+#### Diligência de investidor / fundo
 
-Collect:
+Colete:
 
-- fund size, stage, and typical check size
-- relevant portfolio companies
-- public thesis and recent activity
-- reasons the fund is or is not a fit
-- any obvious red flags or mismatches
+- tamanho do fundo, estágio e tamanho típico de cheque
+- empresas relevantes do portfólio
+- tese pública e atividade recente
+- razões pelas quais o fundo é ou não adequado
+- quaisquer sinais de alerta óbvios ou incompatibilidades
 
-#### Competitive Analysis
+#### Análise competitiva
 
-Collect:
+Colete:
 
-- product reality, not marketing copy
-- funding and investor history if public
-- traction metrics if public
-- distribution and pricing clues
-- strengths, weaknesses, and positioning gaps
+- realidade do produto, não texto de marketing
+- histórico de financiamento e investidores, se público
+- métricas de tração, se públicas
+- pistas de distribuição e precificação
+- forças, fraquezas e lacunas de posicionamento
 
-For a decision-grade competitive benchmark, read the `competitive analysis procedure`
-(skill file). It owns scoping, evidence-calibrated scoring, bias controls, and report
-assembly. Use a confirmed positioning brief from `brand-discovery` when the decision
-depends on the client's intended position; do not invent one.
+Para um benchmark competitivo de nível de decisão, leia o `competitive analysis procedure`
+(arquivo da skill). Ele é dono do escopo, da pontuação calibrada por evidência, dos controles de viés e da
+montagem do relatório. Use um briefing de posicionamento confirmado do `brand-discovery` quando a decisão
+depender da posição pretendida do cliente; não invente um.
 
-#### Market Sizing
+#### Dimensionamento de mercado
 
 Use:
 
-- top-down estimates from reports or public datasets
-- bottom-up sanity checks from realistic customer acquisition assumptions
-- explicit assumptions for every leap in logic
+- estimativas top-down de relatórios ou datasets públicos
+- verificações de sanidade bottom-up a partir de premissas realistas de aquisição de clientes
+- premissas explícitas para cada salto de lógica
 
-#### Technology / Vendor Research
+#### Pesquisa de tecnologia / fornecedor
 
-Collect:
+Colete:
 
-- how it works
-- trade-offs and adoption signals
-- integration complexity
-- lock-in, security, compliance, and operational risk
+- como funciona
+- trade-offs e sinais de adoção
+- complexidade de integração
+- lock-in, segurança, conformidade e risco operacional
 
-### Output Format
+### Formato de saída
 
-Required decision-report structure:
+Estrutura obrigatória do relatório de decisão:
 
-1. executive summary
-2. key findings
-3. implications
-4. risks and caveats
-5. recommendation
-6. sources
+1. sumário executivo
+2. achados principais
+3. implicações
+4. riscos e ressalvas
+5. recomendação
+6. fontes
 
-### Quality Gate
+### Gate de qualidade
 
-Before delivering:
+Antes de entregar:
 
-- all numbers are sourced or labeled as estimates
-- old data is flagged
-- the recommendation follows from the evidence
-- risks and counterarguments are included
-- the output makes a decision easier
+- todos os números têm fonte ou estão rotulados como estimativas
+- dados antigos estão sinalizados
+- a recomendação decorre da evidência
+- riscos e contra-argumentos estão incluídos
+- a saída torna uma decisão mais fácil

@@ -1,39 +1,39 @@
-# Process and session forensics for agent loops
+# Forense de processos e sessões para loops de agentes
 
-## Evidence boundary
+## Fronteira de evidência
 
-Resolve the affected user, time window, host, workspace, symptom, and permission to
-inspect local process/session metadata. Preserve message bodies, prompt text, secret
-values, and unrelated user activity. Record exact commands, cwd, exit, and decisive
-metadata without dumping full environments.
+Resolva o usuário afetado, a janela de tempo, o host, o workspace, o sintoma e a permissão para
+inspecionar metadados locais de processo/sessão. Preserve corpos de mensagem, texto de prompt, valores
+de segredo e atividade não relacionada do usuário. Registre comandos exatos, cwd, exit e metadados
+decisivos sem despejar ambientes inteiros.
 
-## Attribute the producer
+## Atribuir o produtor
 
-Build the relevant process ancestry and descendants. For each suspect record PID, parent
-PID, start time, elapsed time, executable identity, argv, cwd, open target paths,
-resource growth, and owning session or service when observable. Correlate that evidence
-with recent agent tool invocations and filesystem timestamps inside the declared window.
+Construa a ancestralidade e os descendentes relevantes do processo. Para cada suspeito, registre PID,
+PID pai, horário de início, tempo decorrido, identidade do executável, argv, cwd, caminhos de destino abertos,
+crescimento de recursos e sessão ou serviço dono, quando observável. Correlacione essa evidência
+com invocações recentes de ferramentas do agente e timestamps do sistema de arquivos dentro da janela declarada.
 
-Inspect persistence owners that can recreate the process: shell startup files,
-environment loaders, executable shims, service or user units, timers, cron,
-login/session hooks, editor/provider hooks, and declared project runtime. A deleted
-executable does not prove the producer is gone if a startup owner will recreate it.
+Inspecione os donos de persistência que podem recriar o processo: arquivos de inicialização de shell,
+carregadores de ambiente, shims de executáveis, units de serviço ou de usuário, timers, cron,
+hooks de login/sessão, hooks de editor/provider e runtime declarado do projeto. Um
+executável apagado não prova que o produtor sumiu se um dono de inicialização o recriar.
 
-## Containment and correction
+## Contenção e correção
 
-Before effects, identify exact PIDs and exact canonical source files. Do not kill all
-processes sharing an interpreter name and do not recursively delete a broad binary or
-configuration directory. Stop the narrow producer only when the active request
-authorizes containment and its impact is known.
+Antes de efeitos, identifique PIDs exatos e arquivos-fonte canônicos exatos. Não mate todos os
+processos que compartilham um nome de interpretador e não apague recursivamente um diretório amplo de binários
+ou configuração. Pare apenas o produtor estreito quando a solicitação ativa
+autoriza contenção e seu impacto é conhecido.
 
-Correct the persistent canonical owner, not a generated loader or running symptom.
-Remove only attributable generated residue through its cleanup owner. Preserve the first
-failure and every unrelated process/file.
+Corrija o dono canônico persistente, não um carregador gerado ou um sintoma em execução.
+Remova apenas resíduos gerados atribuíveis por meio do seu dono de limpeza. Preserve a primeira
+falha e todo processo/arquivo não relacionado.
 
-## Proof
+## Prova
 
-Exercise the corrected startup or invocation path, verify the loader does not recurse or
-respawn, observe the process tree for the relevant window, and prove a second invocation
-is stable. Report producer, persistence owner, correction, contained PIDs/files, runtime
-evidence, remaining processes, and any boundary that could not be inspected. Stable CPU
-alone is not root-cause proof.
+Exercite o caminho de inicialização ou invocação corrigido, verifique que o carregador não entra em
+recursão nem reexecuta o processo, observe a árvore de processos na janela relevante e prove que uma segunda invocação
+é estável. Relate produtor, dono de persistência, correção, PIDs/arquivos contidos, evidência de
+runtime, processos restantes e qualquer fronteira que não pôde ser inspecionada. CPU estável
+sozinha não é prova de causa raiz.

@@ -1,168 +1,168 @@
-# Agent Introspection Debugging — Procedure
+# Depuração por Introspecção de Agente — Procedimento
 
-Use this skill when an agent run is failing repeatedly, consuming tokens without
-progress, looping on the same tools, or drifting away from the intended task.
+Use esta skill quando uma execução de agente está falhando repetidamente, consumindo tokens sem
+progresso, entrando em loop nas mesmas ferramentas ou se desviando da tarefa pretendida.
 
-This is a workflow skill, not a hidden runtime. It teaches the agent to debug itself
-systematically before escalating to a human.
+Isto é uma skill de workflow, não um runtime oculto. Ela ensina o agente a depurar a si mesmo
+sistematicamente antes de escalar para um humano.
 
-## When to Activate
+## Quando Ativar
 
-- Maximum tool call / loop-limit failures
-- Repeated attempts with no forward progress
-- Context growth or prompt drift that starts degrading output quality
-- File-system or environment state mismatch between expectation and reality
-- Tool failures that require a read-only discriminating check before any correction
+- Falhas de limite máximo de chamadas de ferramenta / loop
+- Tentativas repetidas sem progresso
+- Crescimento de contexto ou deriva de prompt que começa a degradar a qualidade da saída
+- Divergência de estado do sistema de arquivos ou do ambiente entre expectativa e realidade
+- Falhas de ferramenta que exigem uma verificação discriminante somente leitura antes de qualquer correção
 
-## Scope Boundaries
+## Fronteiras de Escopo
 
-Activate this skill for:
+Ative esta skill para:
 
-- capturing the first causal failure before taking another action
-- diagnosing common agent-specific failure patterns
-- applying contained recovery actions
-- producing a structured human-readable debug report
+- capturar a primeira falha causal antes de tomar outra ação
+- diagnosticar padrões comuns de falha específicos de agente
+- aplicar ações de recuperação contidas
+- produzir um relatório de depuração estruturado e legível por humanos
 
-Do not use this skill as the primary source for:
+Não use esta skill como fonte primária para:
 
-- feature verification after code changes; use `verification-loop`
-- framework-specific debugging when a narrower technology skill already exists
-- runtime promises the current harness cannot enforce automatically
+- verificação de funcionalidade após mudanças de código; use `verification-loop`
+- depuração específica de framework quando já existe uma skill de tecnologia mais estreita
+- promessas de runtime que o harness atual não consegue impor automaticamente
 
-## Four-Phase Loop
+## Loop de Quatro Fases
 
-### Phase 1: Failure Capture
+### Fase 1: Captura da Falha
 
-Before trying to recover, record the failure precisely.
+Antes de tentar recuperar, registre a falha com precisão.
 
 Capture:
 
-- error type, message, and stack trace when available
-- last meaningful tool call sequence
-- what the agent was trying to do
-- current context pressure: repeated prompts, oversized pasted logs, duplicated plans,
-  or runaway notes
-- current environment assumptions: cwd, branch, relevant service state, expected files
+- tipo de erro, mensagem e stack trace quando disponíveis
+- última sequência significativa de chamadas de ferramenta
+- o que o agente estava tentando fazer
+- pressão atual de contexto: prompts repetidos, logs colados superdimensionados, planos duplicados,
+  ou notas descontroladas
+- suposições atuais de ambiente: cwd, branch, estado de serviço relevante, arquivos esperados
 
-Minimum capture template:
+Modelo mínimo de captura:
 
 ```markdown
-## Failure Capture
+## Captura da Falha
 
-- Session / task:
-- Goal in progress:
-- Error:
-- Last successful step:
-- Last failed tool / command:
-- Repeated pattern seen:
-- Environment assumptions to verify:
+- Sessão / tarefa:
+- Objetivo em andamento:
+- Erro:
+- Último passo bem-sucedido:
+- Última ferramenta / comando com falha:
+- Padrão repetido observado:
+- Suposições de ambiente a verificar:
 ```
 
-### Phase 2: Root-Cause Diagnosis
+### Fase 2: Diagnóstico de Causa Raiz
 
-Match the failure to a known pattern before changing anything.
+Associe a falha a um padrão conhecido antes de mudar qualquer coisa.
 
-| Pattern                                    | Likely Cause                                    | Check                                                                  |
+| Padrão                                     | Causa provável                                  | Verificação                                                            |
 | ------------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------- |
-| Maximum tool calls / repeated same command | loop or no-exit observer path                   | inspect the last N tool calls for repetition                           |
-| Context overflow / degraded reasoning      | unbounded notes, repeated plans, oversized logs | inspect recent context for duplication and low-signal bulk             |
-| `ECONNREFUSED` / timeout                   | selected service path failed                    | preserve the causal error and verify the configured endpoint read-only |
-| `429` / quota exhaustion                   | selected external path is unavailable           | preserve the response and stop without another request                 |
-| file missing after write / stale diff      | race, wrong cwd, or branch drift                | re-check path, cwd, git status, and actual file existence              |
-| tests still failing after "fix"            | wrong hypothesis                                | isolate the exact failing test and re-derive the bug                   |
+| Máximo de chamadas de ferramenta / mesmo comando repetido | loop ou caminho de observador sem saída | inspecione as últimas N chamadas de ferramenta em busca de repetição |
+| Overflow de contexto / raciocínio degradado | notas ilimitadas, planos repetidos, logs superdimensionados | inspecione o contexto recente em busca de duplicação e volume de baixo sinal |
+| `ECONNREFUSED` / timeout                   | caminho de serviço selecionado falhou            | preserve o erro causal e verifique o endpoint configurado em modo somente leitura |
+| `429` / esgotamento de cota                | caminho externo selecionado está indisponível    | preserve a resposta e pare sem outra solicitação                       |
+| arquivo ausente após escrita / diff obsoleto | corrida, cwd errado ou deriva de branch        | reverifique caminho, cwd, git status e existência real do arquivo      |
+| testes ainda falhando após a "correção"    | hipótese errada                                  | isole o teste exato que falha e refaça a derivação do bug              |
 
-Diagnosis questions:
+Perguntas de diagnóstico:
 
-- is this a logic failure, state failure, environment failure, or policy failure?
-- did the agent lose the real objective and start optimizing the wrong subtask?
-- what exact evidence distinguishes the leading hypothesis from the alternatives?
-- what is the smallest reversible action that would validate the diagnosis?
+- isto é uma falha de lógica, falha de estado, falha de ambiente ou falha de política?
+- o agente perdeu o objetivo real e começou a otimizar a subtarefa errada?
+- qual evidência exata distingue a hipótese principal das alternativas?
+- qual é a menor ação reversível que validaria o diagnóstico?
 
-For runaway shell, interpreter, loader, or agent processes, read the
-`process-forensics procedure` (skill file) before containment. It owns producer
-attribution, persistence discovery, and narrow process/file boundaries.
+Para processos descontrolados de shell, interpretador, carregador ou agente, leia o
+`process-forensics procedure` (arquivo da skill) antes da contenção. Ele é dono da atribuição
+do produtor, da descoberta de persistência e das fronteiras estreitas de processo/arquivo.
 
-### Phase 3: Contained Recovery
+### Fase 3: Recuperação Contida
 
-Run exactly one read-only check that discriminates the chosen hypothesis. If it fails,
-preserve that causal failure and stop. If it succeeds, preflight the one authorized
-correction completely before applying it.
+Execute exatamente uma verificação somente leitura que discrimine a hipótese escolhida. Se ela falhar,
+preserve essa falha causal e pare. Se ela passar, faça o preflight completo da única correção autorizada
+antes de aplicá-la.
 
-Safe recovery actions:
+Ações seguras de recuperação:
 
-- stop repeated attempts and restate the hypothesis
-- trim low-signal context and keep only the active goal, blockers, and evidence
-- re-check the actual filesystem / branch / process state
-- narrow the task to one failing command, one file, or one test
-- switch from speculative reasoning to direct observation
-- escalate to a human when the failure is high-risk or externally blocked
+- pare tentativas repetidas e reafirme a hipótese
+- reduza o contexto de baixo sinal e mantenha apenas o objetivo ativo, os bloqueios e a evidência
+- reverifique o estado real do sistema de arquivos / branch / processo
+- estreite a tarefa para um único comando com falha, um arquivo ou um teste
+- troque o raciocínio especulativo por observação direta
+- escale para um humano quando a falha for de alto risco ou bloqueada externamente
 
-Do not claim unsupported auto-healing actions like "reset agent state" or "update
-harness config" unless you are actually doing them through real tools in the current
-environment.
+Não afirme ações de auto-cura não suportadas como "resetar o estado do agente" ou "atualizar
+a configuração do harness", a menos que você esteja realmente fazendo isso por meio
+de ferramentas reais no ambiente atual.
 
-Contained recovery checklist:
-
-```markdown
-## Recovery Action
-
-- Diagnosis chosen:
-- Smallest action taken:
-- Why this is safe:
-- What evidence would prove the fix worked:
-```
-
-### Phase 4: Introspection Report
-
-End with a report that makes the recovery legible to the next agent or human.
+Checklist de recuperação contida:
 
 ```markdown
-## Agent Self-Debug Report
+## Ação de Recuperação
 
-- Session / task:
-- Failure:
-- Root cause:
-- Recovery action:
-- Result: success | blocked
-- Token / time burn risk:
-- Preventive follow-up after the current failure is resolved:
-- Preventive change to encode later:
+- Diagnóstico escolhido:
+- Menor ação tomada:
+- Por que isto é seguro:
+- Qual evidência provaria que a correção funcionou:
 ```
 
-## Recovery Heuristics
+### Fase 4: Relatório de Introspecção
 
-Prefer these interventions in order:
+Termine com um relatório que torne a recuperação legível para o próximo agente ou humano.
 
-1. Restate the real objective in one sentence.
-2. Verify the world state instead of trusting memory.
-3. Shrink the failing scope.
-4. Run one discriminating check.
-5. Only then apply the single authorized correction.
+```markdown
+## Relatório de Autodepuração do Agente
 
-Bad pattern:
+- Sessão / tarefa:
+- Falha:
+- Causa raiz:
+- Ação de recuperação:
+- Resultado: sucesso | bloqueado
+- Risco de consumo de tokens / tempo:
+- Acompanhamento preventivo após a resolução da falha atual:
+- Mudança preventiva a codificar depois:
+```
 
-- repeating the same failed action with slightly different wording
+## Heurísticas de Recuperação
 
-Good pattern:
+Prefira estas intervenções, nesta ordem:
 
-- capture failure
-- classify the pattern
-- run one direct check
-- change the plan only if the check supports it
+1. Reafirme o objetivo real em uma frase.
+2. Verifique o estado do mundo em vez de confiar na memória.
+3. Reduza o escopo que falha.
+4. Execute uma verificação discriminante.
+5. Só então aplique a única correção autorizada.
 
-## Integration
+Padrão ruim:
 
-- Use `verification-loop` after recovery if code was changed.
-- Record a durable preventive change only after the current failure and every
-  attributable effect are resolved through the active project's declared owner.
+- repetir a mesma ação que falhou com uma redação ligeiramente diferente
 
-## Output Standard
+Padrão bom:
 
-When this skill is active, do not end with "I fixed it" alone.
+- capturar a falha
+- classificar o padrão
+- executar uma verificação direta
+- mudar o plano apenas se a verificação apoiar isso
 
-Always provide:
+## Integração
 
-- the failure pattern
-- the root-cause hypothesis
-- the recovery action
-- the evidence that the situation is now better or still blocked
+- Use `verification-loop` após a recuperação se o código foi alterado.
+- Registre uma mudança preventiva durável apenas depois que a falha atual e cada
+  efeito atribuível forem resolvidos por meio do dono declarado do projeto ativo.
+
+## Padrão de Saída
+
+Quando esta skill está ativa, não termine com "eu consertei" sozinho.
+
+Sempre forneça:
+
+- o padrão de falha
+- a hipótese de causa raiz
+- a ação de recuperação
+- a evidência de que a situação está agora melhor ou ainda bloqueada

@@ -1,54 +1,55 @@
-# Strategic context compaction
+# Compactação estratégica de contexto
 
-## Use
+## Uso
 
-Compact when context pressure is high and a phase has ended: research has become an
-approved plan, an integrated increment has closed, or the next action belongs to a
-materially different problem.
+Compacte quando a pressão de contexto é alta e uma fase terminou: pesquisa virou plano
+aprovado, incremento integrado fechou, ou a próxima ação pertence a um problema
+materialmente diferente.
 
-Do not compact while a command, edit, conflict resolution, diagnosis, review, or
-unrecorded decision is in flight.
+Não compacte enquanto um comando, edição, resolução de conflito, diagnóstico, review ou
+decisão não registrada estiver em voo.
 
-Validate the complete continuation record and its durable owner before invoking the
-harness's single selected compaction action. Missing, conflicting, or transient-only
-context stops without compacting; never substitute an invented persistence surface or
-reduced recovery packet.
+Valide o registro completo de continuação e seu dono durável antes de invocar a única ação
+de compactação selecionada do harness. Contexto faltante, conflitante ou só transitório
+para sem compactar; nunca substitua por superfície de persistência inventada ou pacote de
+recuperação reduzido.
 
-## Boundary test
+## Teste de fronteira
 
-Before suggesting the active harness's compaction action, prove all of these:
+Antes de sugerir a ação de compactação do harness ativo, prove tudo isto:
 
-1. The current phase has a decisive outcome, not merely elapsed time or many tool calls.
-2. Intent, constraints, touched paths, owners, evidence, blockers, and the exact next
-   action are stored in the repository's authorized durable surface.
-3. No secret, partial edit, transient terminal output, or unrecorded operator correction
-   is the only copy of required context.
-4. The next phase can re-read its authority and repository state without guessing.
+1. A fase atual tem resultado decisivo, não apenas tempo decorrido ou muitas chamadas de
+   ferramenta.
+2. Intenção, restrições, paths tocados, donos, evidência, bloqueios e a próxima ação exata
+   estão armazenados na superfície durável autorizada do repositório.
+3. Nenhum segredo, edição parcial, saída de terminal transitória ou correção não registrada
+   do operador é a única cópia de contexto exigido.
+4. A próxima fase consegue reler sua autoridade e o estado do repositório sem adivinhar.
 
-## Continuation record
+## Registro de continuação
 
-Preserve only verified facts:
+Preserve só fatos verificados:
 
-- objective and exclusions;
-- current branch and integration target;
-- changed and attributed WIP;
-- commands, exits, and decisive output;
-- active blockers and unresolved decisions;
-- next owner action and invalidated evidence that must be rerun.
+- objetivo e exclusões;
+- branch atual e alvo de integração;
+- WIP mudado e atribuído;
+- comandos, exits e saída decisiva;
+- bloqueios ativos e decisões não resolvidas;
+- próxima ação do dono e evidência invalidada que deve ser reexecutada.
 
-Keep the record minimal and reference-backed: identify each canonical owner, current
-source path and revision, current checkout and integration ref, measured gate
-command/cwd/exit, and the exact next action. For mutable facts record when and against
-which revision they were verified; a changed source, ref or input invalidates only the
-dependent evidence. Link the complete evidence instead of copying transcripts or
-inventories. Reuse the selected tracker or the existing operator-authorized plan/PR
-surface; never introduce a parallel status ledger.
+Mantenha o registro mínimo e apoiado em referências: identifique cada dono canônico, path
+e revisão da fonte atual, checkout e ref de integração atuais, comando/cwd/exit do gate
+medido e a próxima ação exata. Para fatos mutáveis registre quando e contra qual revisão
+foram verificados; fonte, ref ou entrada mudada invalida só a evidência dependente. Link a
+evidência completa em vez de copiar transcrições ou inventários. Reuse o tracker
+selecionado ou a superfície de plano/PR já autorizada pelo operador; nunca introduza um
+ledger de status paralelo.
 
-After compaction, reload project law, the durable record, and live repository state.
-Treat summaries as navigation, never as a substitute for current files or runtime
-evidence. Reload referenced owners and check freshness first; repeat discovery only
-where a dependency changed, evidence is missing, or a claim no longer matches measured
-state.
+Após a compactação, recarregue a lei do projeto, o registro durável e o estado vivo do
+repositório. Trate resumos como navegação, nunca como substituto de arquivos atuais ou
+evidência de runtime. Recarregue donos referenciados e cheque frescor primeiro; repita
+descoberta só onde uma dependência mudou, evidência falta ou uma alegação não casa mais com
+o estado medido.
 
-Persist the complete record before compaction as one atomic boundary. If that write
-fails, propagate the cause and leave the active context intact.
+Persista o registro completo antes da compactação como uma fronteira atômica. Se essa
+escrita falhar, propague a causa e deixe o contexto ativo intacto.

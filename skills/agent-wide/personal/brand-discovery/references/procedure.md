@@ -1,64 +1,64 @@
-# Brand identity interview and synthesis
+# Entrevista e síntese de identidade de marca
 
-## Preflight
+## Pré-verificação
 
-Resolve the brand, decision this work must support, participants and their authority,
-existing source material, session format, required deliverable, and whether persistence
-was requested. When a durable destination was requested, validate its physical owner,
-existing content, privacy boundary, and write authorization before the first effect.
+Resolva a marca, a decisão que este trabalho deve sustentar, os participantes e sua autoridade,
+o material de origem existente, o formato da sessão, o entregável exigido e se a persistência
+foi solicitada. Quando um destino durável foi solicitado, valide seu dono físico, o conteúdo
+existente, a fronteira de privacidade e a autorização de escrita antes do primeiro efeito.
 
-Missing participants or decision purpose blocks the interview. Missing evidence does not
-authorize a generic identity, archetype, audience, or positioning statement.
+Participantes ausentes ou propósito de decisão ausente bloqueiam a entrevista. Evidência
+ausente não autoriza uma identidade, arquétipo, público ou declaração de posicionamento
+genéricos.
 
-## Interview modules
+## Módulos da entrevista
 
-Work in the smallest useful module and summarize current state before resuming a later
-session:
+Trabalhe no menor módulo útil e resuma o estado atual antes de retomar uma sessão posterior:
 
-1. **Purpose and boundaries:** founding conviction, behavior it requires, and what the
-   brand refuses to do.
-2. **Positioning:** target situation, alternatives, differentiated value, credible
-   proof, and the position the organization intends to own.
-3. **Audience:** decision maker, trigger, prior attempts, desired outcome,
-   disqualifiers, and evidence from real customers.
-4. **Personality:** desired character, behavioral examples, tensions, and explicit
-   anti-character.
-5. **Voice context:** admired and rejected real samples, stable voice traits, and
-   contextual tone changes. Hand corpus analysis to `brand-voice`.
-6. **Narrative:** origin, conflict, transformation, customer as beneficiary, and
-   invitation.
-7. **Founder and organization:** current dependency on founder reputation, desired
-   boundary, transition evidence, and risk.
+1. **Propósito e fronteiras:** convicção fundadora, comportamento que ela exige e o que a
+   marca se recusa a fazer.
+2. **Posicionamento:** situação-alvo, alternativas, valor diferenciado, prova crível e a
+   posição que a organização pretende ocupar.
+3. **Público:** tomador de decisão, gatilho, tentativas anteriores, resultado desejado,
+   desqualificadores e evidência de clientes reais.
+4. **Personalidade:** caráter desejado, exemplos de comportamento, tensões e anti-caráter
+   explícito.
+5. **Contexto de voz:** amostras reais admiradas e rejeitadas, traços de voz estáveis e
+   mudanças de tom contextuais. Entregue a análise de corpus ao `brand-voice`.
+6. **Narrativa:** origem, conflito, transformação, cliente como beneficiário e convite.
+7. **Fundador e organização:** dependência atual da reputação do fundador, fronteira
+   desejada, evidência de transição e risco.
 
-Ask from concrete stories toward abstractions. Capture attributed raw statements before
-interpretations. Keep unresolved disagreement visible by participant and ask the
-decision owner to resolve only choices that materially change the brief.
+Pergunte de histórias concretas em direção a abstrações. Capture declarações brutas
+atribuídas antes das interpretações. Mantenha divergências não resolvidas visíveis por
+participante e peça ao dono da decisão para resolver apenas escolhas que mudam materialmente
+o briefing.
 
-## Synthesis contract
+## Contrato de síntese
 
-Produce one concise briefing packet:
+Produza um único pacote de briefing conciso:
 
-- evidence summary and unresolved contradictions;
-- purpose and behavioral principles;
-- target audience and disqualifiers;
-- category, alternatives, differentiated value, and proof;
-- personality and anti-personality;
-- narrative and founder/organization boundary;
-- positioning brief for competitive research;
-- inputs handed to `brand-voice` for a source-derived voice profile;
-- open decisions and confidence limits.
+- resumo de evidência e contradições não resolvidas;
+- propósito e princípios comportamentais;
+- público-alvo e desqualificadores;
+- categoria, alternativas, valor diferenciado e prova;
+- personalidade e anti-personalidade;
+- narrativa e fronteira fundador/organização;
+- briefing de posicionamento para pesquisa competitiva;
+- entradas entregues ao `brand-voice` para um perfil de voz derivado de fontes;
+- decisões abertas e limites de confiança.
 
-Do not present interview preference as market fact. A positioning hypothesis becomes
-externally supported only after the selected research owner validates it.
+Não apresente preferência de entrevista como fato de mercado. Uma hipótese de posicionamento
+só se torna apoiada externamente depois que o dono de pesquisa selecionado a valida.
 
-## Persistence and completion
+## Persistência e conclusão
 
-When persistence is authorized, re-read the destination immediately before the write,
-preserve compatible current content, and publish the complete updated artifact
-atomically. Record module status in that same owner; do not create a parallel checkpoint
-database or fixed home-directory convention.
+Quando a persistência for autorizada, releia o destino imediatamente antes da escrita,
+preserve o conteúdo atual compatível e publique o artefato atualizado completo de forma
+atômica. Registre o status do módulo nesse mesmo dono; não crie um banco de checkpoints
+paralelo nem uma convenção fixa de diretório pessoal.
 
-Completion requires every requested module, attributed evidence, explicit
-contradictions, a decision-owner disposition for blocking conflicts, and a reviewed
-synthesis. Otherwise return the first missing input and the completed modules without
-claiming a finished brandbook.
+A conclusão exige todos os módulos solicitados, evidência atribuída, contradições explícitas,
+uma disposição do dono da decisão para conflitos bloqueantes e uma síntese revisada. Caso
+contrário, retorne a primeira entrada ausente e os módulos concluídos sem alegar um brandbook
+finalizado.
