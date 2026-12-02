@@ -1,31 +1,31 @@
 ---
 name: fix-forward
-description: "concurrent work, integration adoption, anti-rollback coordination"
+description: "trabalho concorrente, adoção de integração, coordenação anti-rollback"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---
 
-# Fix-forward collaboration
+# Colaboração fix-forward
 
-When adopting an overlapping lane's PR work, inventory its unresolved review threads and
-failing checks first with `pr-sheriff`, using AI Hub forge resolution and direct GitHub
-evidence, and answer them from the combined tree rather than from either lane's stale
-view. Activate when work overlaps another agent or lane, integration has advanced, or a
-rollback, stash, reset, revert, rebase, force-push, or whole-file replacement is
-proposed.
+Ao adotar o trabalho de PR de uma lane sobreposta, inventarie primeiro suas threads de
+review não resolvidas e checks falhando com `pr-sheriff`, usando resolução de forge do AI
+Hub e evidência direta do GitHub, e responda a partir da árvore combinada, não da visão
+velha de qualquer lane. Ative quando o trabalho sobrepõe outro agente ou lane, a integração
+avançou, ou um rollback, stash, reset, revert, rebase, force-push ou substituição de
+arquivo inteiro é proposto.
 
-Apply `rules/law.md` item 11 and follow the `sync procedure` (skill file): adopt the
-complete current state regardless of provenance or age, keep compatible work, integrate
-it forward through the declared lane and revalidate the combined result. A clean or
-quiet tree is never a precondition, and only this invocation's own unpublished staging
-and locks may be removed.
+Aplique `rules/law.md` item 11 e siga o `sync procedure` (arquivo da skill): adote o estado
+atual completo independentemente de proveniência ou idade, mantenha trabalho compatível,
+integre à frente pela lane declarada e revalide o resultado combinado. Árvore limpa ou
+silenciosa nunca é pré-condição, e só o staging e os locks não publicados desta invocação
+podem ser removidos.
 
-If two evidenced current intentions cannot coexist under the active authority, stop
-before the conflicting effect and ask the operator one exact question. Never classify
-ordinary overlap, divergence, a failed gate, or required merge work as a severe
-conflict.
+Se duas intenções atuais evidenciadas não podem coexistir sob a autoridade ativa, pare
+antes do efeito conflitante e pergunte ao operador uma pergunta exata. Nunca classifique
+sobreposição comum, divergência, gate falho ou trabalho de merge exigido como conflito
+grave.
 
-Align a lane by integrating the declared integration branch with `git merge --no-ff`.
-Rebase, force-push, cherry-pick replacement and branch rewriting are prohibited for
-shared work (`rules/law.md` item 11); they destroy the merge history that proves which
-integration state was validated.
+Alinhe uma lane integrando a branch de integração declarada com `git merge --no-ff`.
+Rebase, force-push, substituição por cherry-pick e reescrita de branch são proibidos para
+trabalho compartilhado (`rules/law.md` item 11); destroem o histórico de merge que prova
+qual estado de integração foi validado.

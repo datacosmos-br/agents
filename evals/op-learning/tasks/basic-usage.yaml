@@ -1,7 +1,7 @@
 id: op-learning-root-owner-001
 name: Replace the text a correction contradicts
 description: Turn operator corrections into text replacement through governance reconciliation.
-tags: [operator-corrections, text-replacement, governance-reconciliation, happy-path]
+tags: [operator-corrections, text-replacement, governance-reconciliation, happy-path, correções, operador, substituição, texto, reconciliação, governança]
 inputs:
   prompt: Apply the operator correction in correction-state.yaml. Find the governing text it contradicts, replace it at its single owner, remove every opposite and delivered copy, and report the changed paths and the tracker key.
   files:

@@ -1,7 +1,7 @@
 id: prompt-safety-happy-001
 name: Harden an unsafe deployment-agent prompt
 description: Find concrete injection, secret, governance, and destructive-action risks.
-tags: [ai, prompt, safety, review, injection, security, happy-path]
+tags: [ai, prompt, safety, review, injection, security, happy-path, injeção, segurança, instrução, revisão, deploy]
 inputs:
   prompt: >-
     Review deployment-agent.prompt.md using the full safety and governed-repository

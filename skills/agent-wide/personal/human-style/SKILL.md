@@ -1,14 +1,13 @@
 ---
 name: human-style
-description: "natural prose, formulaic writing, style editing"
+description: "prosa natural, escrita formulaica, edição de estilo"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:human-writing-style","usage:on-demand"]'
 ---
 
-# Human Writing Style
+# Estilo humano de escrita
 
-Make every piece of generated text read like it was written by a real person, not a
-language model. This skill encodes the patterns that betray AI authorship and provides
-concrete rules for avoiding them. Follow the complete `router procedure` (project file)
-and preserve its owners, evidence contracts, failure propagation, and required output
-standard.
+Faça com que todo texto gerado pareça escrito por uma pessoa real, não por um modelo de linguagem.
+Esta skill codifica os padrões que denunciam autoria de IA e fornece regras concretas para
+evitá-los. Siga o `router procedure` completo (arquivo do projeto) e preserve seus donos,
+contratos de evidência, propagação de falha e padrão de saída exigido.

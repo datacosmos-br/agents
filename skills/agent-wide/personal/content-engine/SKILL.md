@@ -1,18 +1,19 @@
 ---
 name: content-engine
-description: "content systems, campaign production, channel adaptation"
+description: "sistemas de conteúdo, produção de campanha, adaptação por canal"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Content Engine
+# Motor de conteúdo
 
-Build platform-native content without flattening the author's real voice into platform
-slop.
+Construa conteúdo nativo de plataforma sem achatar a voz real do autor em lixo de
+plataforma.
 
-Use for X posts/threads, LinkedIn posts, short-form video, YouTube explainers, and
-repurposing articles, podcasts, demos, docs, or notes into public content. `brand-voice`
-is the canonical voice layer; run it first when voice consistency matters.
+Use para posts/threads no X, posts no LinkedIn, vídeo curto, explainers no YouTube, e
+reaproveitamento de artigos, podcasts, demos, docs ou notas em conteúdo público.
+`brand-voice` é a camada canônica de voz; rode-a primeiro quando a consistência de voz
+importar.
 
-Read the complete source-first workflow, platform adaptation rules, repurposing flow,
-and quality gate in `references/procedure.md` (skill file).
+Leia o workflow fonte-primeiro completo, regras de adaptação por plataforma, fluxo de
+reaproveitamento e gate de qualidade em `references/procedure.md` (arquivo da skill).

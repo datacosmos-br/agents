@@ -1,46 +1,46 @@
 ---
 name: web-guidelines
-description: "ui review, interface guidelines, accessibility audit, ux compliance"
+description: "review de ui, diretrizes de interface, auditoria de acessibilidade, conformidade ux"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Web Interface Guidelines
+# Diretrizes de interface web
 
-Review files for compliance with Web Interface Guidelines.
+Revise arquivos quanto à conformidade com as Web Interface Guidelines.
 
-## Provenance
+## Proveniência
 
-- Origin: <https://github.com/vercel-labs/agent-skills> (`web-design-guidelines`)
+- Origem: <https://github.com/vercel-labs/agent-skills> (`web-design-guidelines`)
 - Commit: `f8a72b9603728bb92a217a879b7e62e43ad76c81`
-- License: MIT
+- Licença: MIT
 
-## How It Works
+## Como funciona
 
-1. Fetch the latest guidelines from the source URL below
-2. Read the specified files (or prompt user for files/pattern)
-3. Check against all rules in the fetched guidelines
-4. Output findings in the terse `file:line` format
+1. Busque as diretrizes mais recentes da URL-fonte abaixo
+2. Leia os arquivos especificados (ou pergunte ao usuário arquivos/padrão)
+3. Cheque contra todas as regras das diretrizes buscadas
+4. Emita achados no formato terso `file:line`
 
-## Guidelines Source
+## Fonte das diretrizes
 
-Fetch fresh guidelines before each review:
+Busque diretrizes frescas antes de cada review:
 
 ```text
 https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md
 ```
 
-Use WebFetch to retrieve the latest rules. The fetched content contains all the rules
-and output format instructions.
+Use WebFetch para recuperar as regras mais recentes. O conteúdo buscado contém todas as
+regras e instruções de formato de saída.
 
-## Usage
+## Uso
 
-When a user provides a file or pattern argument:
+Quando um usuário fornece um arquivo ou argumento de padrão:
 
-1. Fetch guidelines from the source URL above
-2. Read the specified files
-3. Apply all rules from the fetched guidelines
-4. Output findings using the format specified in the guidelines
+1. Busque diretrizes na URL-fonte acima
+2. Leia os arquivos especificados
+3. Aplique todas as regras das diretrizes buscadas
+4. Emita achados usando o formato especificado nas diretrizes
 
-If no files specified, ask the user which files to review.
+Se nenhum arquivo for especificado, pergunte ao usuário quais arquivos revisar.

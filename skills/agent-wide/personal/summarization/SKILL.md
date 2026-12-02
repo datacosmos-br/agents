@@ -1,28 +1,28 @@
 ---
 name: summarization
-description: "source compression, bounded summaries, factual fidelity"
+description: "compressão de fonte, resumos limitados, fidelidade factual"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
   version: 3.0.0
 ---
 
-# Summarization
+# Sumarização
 
-Compress supplied material without changing facts, attribution, uncertainty, or decision
-context. Select the audience-specific structure from `approach templates` (skill file).
+Comprima material fornecido sem mudar fatos, atribuição, incerteza ou contexto de decisão.
+Selecione a estrutura específica de audiência em `approach templates` (arquivo da skill).
 
-## Contract
+## Contrato
 
-1. Establish audience, purpose, source set, and requested length.
-2. Lead with the decision, result, or conclusion the reader needs.
-3. Preserve decisive numbers, units, dates, owners, interfaces, limitations,
-   disagreements, and open questions.
-4. Distinguish source statements, inference, correlation, and causation.
-5. Remove repetition and supporting detail that does not change understanding or action;
-   never invent missing content.
-6. For multiple sources, reconcile agreement and conflict with attribution instead of
-   flattening them into a false consensus.
+1. Estabeleça audiência, propósito, conjunto de fontes e comprimento pedido.
+2. Lidere com a decisão, resultado ou conclusão que o leitor precisa.
+3. Preserve números decisivos, unidades, datas, donos, interfaces, limitações,
+   discordâncias e perguntas abertas.
+4. Distinga declarações de fonte, inferência, correlação e causalidade.
+5. Remova repetição e detalhe de apoio que não muda entendimento ou ação; nunca invente
+   conteúdo faltante.
+6. Para múltiplas fontes, reconcilie concordância e conflito com atribuição em vez de
+   achatá-los num consenso falso.
 
-Missing, inaccessible, empty, or conflicting required source material blocks a factual
-summary before writing begins. Name the first causal defect and produce no partial
-summary, inferred replacement, generic template, or alternate source.
+Material-fonte obrigatório ausente, inacessível, vazio ou conflitante bloqueia um resumo
+factual antes da escrita começar. Nomeie o primeiro defeito causal e não produza resumo
+parcial, substituto inferido, template genérico ou fonte alternativa.

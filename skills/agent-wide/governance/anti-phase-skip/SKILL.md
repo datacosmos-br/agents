@@ -1,37 +1,37 @@
 ---
 name: anti-phase-skip
-description: "phase lifecycle, runtime validation, integration closure"
+description: "ciclo de fase, validação de runtime, fechamento de integração"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
   version: 1.1.0
 ---
 
-# Anti Phase Skip
+# Anti-pulo de fase
 
-Skipping a phase cycle is a critical delivery defect. It creates false DONE claims,
-unmerged behavior, stale validation, open tracker state, abandoned WIP, and runtime
-failures that green unit tests cannot expose.
+Pular um ciclo de fase é defeito crítico de entrega. Cria alegações falsas de DONE,
+comportamento não mesclado, validação estagnada, estado de tracker aberto, WIP abandonado
+e falhas de runtime que testes unitários verdes não expõem.
 
-Activate before changing tasks, advancing a plan phase, handing off, or claiming
-completion. Read the `complete procedure` (skill file).
+Ative antes de mudar tarefas, avançar uma fase do plano, fazer handoff ou alegar
+conclusão. Leia o `complete procedure` (arquivo da skill).
 
-A phase is DONE only when `rules/law.md` item 10 holds with fresh evidence: real
-runtime, native gates, a reviewed PR merged into the integration branch, post-merge
-runtime, zero residue and tracker closure. Every phase boundary and the plan's end
-apply this; a phase without its integrated PR is open
-(`operator-order-2026-11-21-integration-pr-every-phase`). A missing step keeps the
-phase open, nothing starts beside it, and incomplete work is pushed only to a
-preservation ref.
+Uma fase só é DONE quando o item 10 de `rules/law.md` vale com evidência fresca: runtime
+real, gates nativos, PR revisado mesclado na branch de integração, runtime pós-merge, zero
+resíduo e fechamento do tracker. Toda fronteira de fase e o fim do plano aplicam isto; uma
+fase sem seu PR integrado fica aberta
+(`operator-order-2026-11-21-integration-pr-every-phase`). Um passo faltando mantém a fase
+aberta, nada começa ao lado dela, e trabalho incompleto é empurrado só para uma ref de
+preservação.
 
-An external-token validation excluded before invocation is recorded as `NOT EXECUTED`,
-not green, and does not become a missing phase step. If invoked, it is applicable and
-any credential or runtime failure remains red.
+Uma validação de token externo excluída antes da invocação é registrada como
+`NOT EXECUTED`, não verde, e não vira passo faltante da fase. Se invocada, é aplicável e
+qualquer falha de credencial ou runtime continua vermelha.
 
-Only an explicit operator decision may pause, reorder, or replace a phase. A failed
-check, actionable review, open PR, pending approval, or merge conflict is work inside
-the phase: fix, publish, revalidate, and continue through landing. Report and request
-help only after every authorized correction is exhausted and the remaining condition is
-external or requires new authority. During tracker suspension, create no substitute
-tracker or ledger, preserve evidence only in separately authorized Git/PR/CI, and keep
-closure unavailable.
+Só decisão explícita do operador pode pausar, reordenar ou substituir uma fase. Check
+falho, review acionável, PR aberto, aprovação pendente ou conflito de merge é trabalho
+dentro da fase: corrija, publique, revalide e continue até o pouso. Reporte e peça ajuda
+só depois de esgotar toda correção autorizada e a condição restante for externa ou exigir
+nova autoridade. Durante suspensão de tracker, não crie tracker ou ledger substituto,
+preserve evidência só em Git/PR/CI separadamente autorizados, e mantenha o fechamento
+indisponível.

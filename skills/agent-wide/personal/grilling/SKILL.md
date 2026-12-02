@@ -1,22 +1,23 @@
 ---
 name: grilling
-description: "grilling, shared understanding, recommended answer, plan"
+description: "grilling, entendimento compartilhado, resposta recomendada, plano"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-Interview me relentlessly about every aspect of this plan until we reach a shared
-understanding. Walk down each branch of the design tree, resolving dependencies between
-decisions one-by-one. For each question, provide your recommended answer.
+Entreviste-me incansavelmente sobre cada aspecto deste plano até chegarmos a um
+entendimento compartilhado. Percorra cada ramo da árvore de design, resolvendo dependências
+entre decisões uma a uma. Para cada pergunta, forneça sua resposta recomendada.
 
-Ask the questions one at a time, waiting for feedback on each question before
-continuing. Asking multiple questions at once is bewildering.
+Faça as perguntas uma de cada vez, esperando feedback em cada pergunta antes de continuar.
+Fazer várias perguntas de uma vez é desnorteante.
 
-If a question can be answered by exploring the codebase, explore the codebase instead.
+Se uma pergunta puder ser respondida explorando o codebase, explore o codebase em vez
+disso.
 
-## Provenance
+## Proveniência
 
-- Origin: <https://github.com/mattpocock/skills> (`grilling`)
+- Origem: <https://github.com/mattpocock/skills> (`grilling`)
 - Commit: `8370e760d0251a3738e006aeacec6d1cb31dd208`
-- License: MIT
+- Licença: MIT

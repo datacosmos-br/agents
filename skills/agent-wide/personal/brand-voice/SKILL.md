@@ -1,13 +1,13 @@
 ---
 name: brand-voice
-description: "brand voice, corpus analysis, writing consistency"
+description: "voz da marca, análise de corpus, consistência de escrita"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Brand Voice
+# Voz da marca
 
-Build a durable voice profile from real source material, then reuse that profile
-everywhere instead of re-deriving style from scratch or defaulting to generic AI copy.
-Follow the complete `router procedure` (skill file) and preserve its owners, evidence
-contracts, failure propagation, and required output standard.
+Construa um perfil de voz durável a partir de material-fonte real, depois reutilize esse
+perfil em todo lugar em vez de re-derivar estilo do zero ou cair em copy genérica de IA.
+Siga o `router procedure` completo (arquivo da skill) e preserve seus donos, contratos de
+evidência, propagação de falha e padrão de saída exigido.
