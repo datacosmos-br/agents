@@ -94,7 +94,7 @@ Estruture o relatório:
 ```markdown
 # [Tópico]: Relatório de Pesquisa (Research Report)
 
-_Gerado: [data] | Fontes: [N] | Confiança: [Alta/Média/Baixa]_
+_Gerado: [data] | Fontes: [N] | Confiança (Confidence): [Alta/Média/Baixa]_
 
 ## Sumário Executivo (Executive Summary)
 
