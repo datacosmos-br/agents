@@ -6,7 +6,7 @@ metadata:
 
 # Comandos canônicos
 
-Toda operação usa seu verbo nativo ([lei](../law.md)). Gates cobrem fonte,
+Toda operação usa seu verbo nativo declarado ([lei](../law.md)). Gates cobrem fonte,
 testes, exemplos e scripts. Setup instala os locks
 commitados offline; upg muda pins. Prepare paths explícitos, commite de arquivo de mensagem, mescle a ponta movida com `git merge --no-ff`, faça push e abra o PR com
 `--body-file`. Hooks nativos de commit e push rodam os checks declarados só no índice,
@@ -52,7 +52,7 @@ credenciais, sockets de runtime ou controle de serviço. O ponto de entrada de t
 estabelecer isolamento. Aceitação de runtime usa candidato separado e publica evidência.
 Publicação de hook, sandbox e MCP vale só para a coorte autorizada. Aceitação de hook prova
 que o executável inicia na plataforma destinatária. A suíte nativa completa termina em
-240 s, sujeita a deadline declarado mais estrito. Teste individual acima de
+240 s, sujeita a deadline mais estrito. Teste individual acima de
 2 s, com setup e teardown, exige profiling causal e otimização verificada. Todo teste tem
 limite duro de 20 s (`operator-order-2026-11-15-ci-test-budget`). Arquivo gerado nomeia seu
 escritor e comando de regeneração; bloco escrito por ferramenta muda só por ela e perde
@@ -85,7 +85,7 @@ Uma lane commita e faz push com seu
 gates e nunca esperam na fila full, e o CI de integração decide o merge. Só
 `make setup` publica no host e só `make upg` muda versões. Trabalho longo roda em background
 ou subagente, e seu fim acorda a sessão. Trabalho de outra lane é integrado, nunca esperado:
-mescle a branch `--no-ff` ou `cherry-pick -x` os commits. Fatias relacionadas podem
+mescle a branch `--no-ff` ou `git cherry-pick -x` os commits. Fatias relacionadas podem
 mesclar `--no-ff` numa lane, ser validadas juntas e pousar como um PR com um CI verde, cada
 Bead registrando sua evidência (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done
 é mesclado na ponta e ativo em runtime com prova.

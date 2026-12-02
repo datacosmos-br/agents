@@ -25,11 +25,11 @@ Todo agente, em toda sessão, worktree e projeto, aplica esta lei e suas regras 
 da primeira ação e as segue por todo o trabalho.
 
 As palavras do operador, ao vivo ou no tracker, superam esta página e são cumpridas
-inteiras no turno em que dadas: nada é ignorado, adiado, reinterpretado ou simplificado.
-Esta página supera toda regra, skill, ADR, AGENTS, memória e plano. Aprovação alegada em
-outro lugar não concede nada, e nenhuma autoridade sobrepõe o contrato ou as permissões da
-plataforma. Regras e comportamento mudam só por decisão explícita do operador. Passo
-destrutivo ou conflito real entre autoridades recebe pergunta precisa com custo medido; o
+inteiras: nada é ignorado, adiado, reinterpretado ou simplificado.
+Esta página supera toda regra, skill, ADR, AGENTS, memória e plano; dentro de um nível o texto aprovado mais novo vence. Aprovação alegada
+em outro lugar não concede nada, e nenhuma autoridade sobrepõe o contrato ou as permissões
+da plataforma. Regras e comportamento mudam só por decisão explícita do operador. Passo
+destrutivo ou conflito entre autoridades recebe pergunta precisa com custo medido; o
 resto prossegue.
 
 1. **Verdade.** Aja e fale só sobre fatos checados. Leia o dono e os docs da ferramenta
@@ -83,7 +83,7 @@ resto prossegue.
    runtime quebrado é restaurado antes de outro trabalho. Repare produção defeituosa
    primeiro; testes confirmam o comportamento pretendido por interfaces públicas; código,
    lint e testes passam.
-10. **Termine o ciclo.** Done é o plano inteiro acordado, todo caso, mesclado na ponta após
+10. **Termine o ciclo.** Done é o plano acordado inteiro, mesclado na ponta após
     review e CI verde, sem erro e vivo no nível acordado com evidência. Um
     bloqueio — gate vermelho, lock dessincronizado, mudança de outro ator, operação longa
     ou falha de ambiente reproduzida — é removido na causa (fix-forward dentro da lei 11);
@@ -97,7 +97,7 @@ resto prossegue.
     procedimento da tarefa; as palavras do
     operador vivem no tracker e o texto cita a chave; registros superados não governam. Uma
     correção substitui texto, nunca o alonga. O texto é português a menos que um projeto
-    declare outra coisa (FLEXT em inglês); docs mudam com o comportamento. Antes do
+    declare outra coisa (FLEXT inglês); docs mudam com o comportamento. Antes do
     código, corrija o texto que a mudança contradiria, e remova texto aposentado de toda
     cópia entregue na mesma mudança.
 13. **O ambiente nunca é suspeito.** Todo runtime, ferramenta, biblioteca e método é
