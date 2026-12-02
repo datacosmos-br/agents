@@ -1,36 +1,38 @@
 ---
-description: Publishing work — commit, push, pull request, merge and lane retirement.
+description: Publicação de trabalho — commit, push, pull request, merge e aposentadoria de lane.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
 ---
 
-# Branch and pull request
+# Branch e pull request
 
-Each repository declares its integration branch; promotion past it needs the operator.
-Work continues in the authorized checkout, in a dedicated worktree when the project's
-lane rules ask for one. A PR has one Git root and carries one complete work step.
-When the operator authorizes aggregation, combine related local branches into one
-complete work step, one PR and one exact-head integration CI per repository.
-Unfinished work goes only to an authorized preservation ref. A moved base enters by
-`git merge --no-ff`; the project's declared integration actor lands a lane on
-its exact green head, in the method its branch class declares, once the declared checks
-pass and review conversations are resolved, never with `--no-verify` or `[skip ci]`; an
-administrative merge is the operator's own act, never an agent's. The merged revision
-is re-proven ([law](../law.md) 10). Local work, in any repository or subproject, is discarded only
-once each real contribution in it is on the forge in an authorized preservation ref
-referenced by a tracker item; a patch or local copy is not preservation. Its owner, or
-the actor the operator authorized to adopt it, then deletes a lane, local and remote,
-once a just-fetched base shows it holds nothing unique. A landed lane is retired the
-same way in the same cycle; a primary or shared checkout and an integration branch are
-never retired. Preservation and retirement run through the
-operator's runtime tooling, which a consumer project never integrates or documents as
-usage (tracker `operator-order-2026-11-05-preserve-on-forge`).
+Cada repositório declara sua branch de integração; promoção além dela precisa do
+operador. O trabalho continua no checkout autorizado, num worktree dedicado quando as
+regras de lane do projeto pedirem. Um PR tem uma raiz Git e carrega um passo de trabalho
+completo. Quando o operador autoriza agregação, combine branches locais relacionadas num
+passo completo, um PR e um CI de integração no head exato por repositório. Trabalho
+inacabado vai apenas para uma ref de preservação autorizada. Uma base movida entra por
+`git merge --no-ff`; o ator de integração declarado pelo projeto aterrissa uma lane no
+seu head verde exato, no método que sua classe de branch declara, uma vez que os checks
+declarados passam e as conversas de review estão resolvidas, nunca com `--no-verify` ou
+`[skip ci]`; um merge administrativo é ato do próprio operador, nunca de um agente. A
+revisão mesclada é revalidada ([lei](../law.md) 10). Trabalho local, em qualquer
+repositório ou subprojeto, é descartado só quando cada contribuição real nele está na
+forge numa ref de preservação autorizada referenciada por um item do tracker; um patch
+ou cópia local não é preservação. Seu dono, ou o ator que o operador autorizou a
+adotá-lo, então apaga uma lane, local e remota, uma vez que uma base recém-buscada
+mostre que ela não tem nada único. Uma lane aterrissada é aposentada do mesmo jeito no
+mesmo ciclo; um checkout primário ou compartilhado e uma branch de integração nunca são
+aposentados. Preservação e aposentadoria rodam pela ferramenta de runtime do operador,
+que um projeto consumidor nunca integra nem documenta como uso (tracker
+`operator-order-2026-11-05-preserve-on-forge`).
 
-A pull request needs the native hook and exact-head CI evidence defined by
-[canonical commands](../workflow/canonical-commands.md) and the real entry point proof
-in [law 9](../law.md). Integration CI runs the project's test verb; a CI that omits it
-is a defect at its CI owner (`operator-order-2026-11-21-done-no-excuses`). Integrate the step before the same actor opens the next one
-(`operator-order-2026-11-15-pr-is-one-validated-step`). At the end of every plan phase
-and of the plan, each green PR is merged into the integration branch with a merge
-commit, and a red one is fixed forward before the next phase starts
+Um pull request precisa do hook nativo e da evidência de CI no head exato definidos em
+[comandos canônicos](../workflow/canonical-commands.md) e da prova no ponto de entrada real em
+[lei 9](../law.md). O CI de integração roda o verbo de teste do projeto; um CI que o
+omite é defeito no seu dono de CI (`operator-order-2026-11-21-done-no-excuses`). Integre
+o passo antes que o mesmo ator abra o próximo
+(`operator-order-2026-11-15-pr-is-one-validated-step`). Ao fim de cada fase do plano e
+do plano, cada PR verde é mesclado na branch de integração com um merge commit, e um
+vermelho é corrigido à frente antes que a próxima fase comece
 (`operator-order-2026-11-21-integration-pr-every-phase`).

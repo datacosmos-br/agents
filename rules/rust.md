@@ -1,16 +1,16 @@
 ---
 globs: ["*.rs", "**/*.rs", "Cargo.toml"]
-description: Rust facts its compiler and linters do not enforce
+description: Fatos de Rust que seu compilador e linters não impõem
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
 # Rust
 
-The project's declared toolchain and Cargo workspace own builds, features and
-dependencies; no other repository's architecture is imposed. Failure travels as `Result`
-through `?` and is never discarded; `unwrap` and `expect` appear only in tests or behind
-an invariant the project documents. Lifetimes are written only where the compiler needs
-them or they clarify a public contract. Public APIs document their contract, and every
-`unsafe` block states its local invariant and passes the repository's safety review.
-Everything else is the [law](law.md).
+A toolchain declarada e o workspace Cargo do projeto são donos de builds, features e
+dependências; nenhuma arquitetura de outro repositório é imposta. Falha viaja como
+`Result` através de `?` e nunca é descartada; `unwrap` e `expect` aparecem só em testes
+ou atrás de um invariante que o projeto documenta. Lifetimes são escritos só onde o
+compilador precisa deles ou eles esclarecem um contrato público. APIs públicas
+documentam seu contrato, e todo bloco `unsafe` declara seu invariante local e passa pela
+revisão de segurança do repositório. O resto é a [lei](law.md).

@@ -1,49 +1,53 @@
 ---
-description: An architectural change, and any statement of what a rule, a check result or a check configuration is, carries full proof before it is proposed or relied on
+description: Uma mudança arquitetural, e qualquer afirmação sobre o que uma regra, um resultado de check ou uma configuração de check é, carrega prova completa antes de ser proposta ou usada
 capsule_summary: |
-  Every operator statement is a global rule. Agents persist it with its scope.
-  Only the operator authors rules. Agent proposals require the operator's decision.
+  Toda declaração do operador é regra global. Agentes a persistem com seu escopo.
+  Só o operador escreve regras. Propostas de agente exigem decisão do operador.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-14","route:both"]'
 ---
 
-# Change admission
+# Admissão de mudança
 
-Persist each operator statement under the [law](../law.md), preserving its full scope.
-Only the operator authors rules. A proposal or report from an agent has no authority
-to change them. When work seems to need a rule to exist or change, that part stops: the
-current rule is quoted with `file:line`, the exact proposed text is put to the operator,
-one rule per question, and no code, commit, pull request, merge or delegated brief assumes
-it before the explicit yes. A rule text that reached a branch without it is put to the
-operator at once. Every brief to a delegated agent carries this ban.
+Persista cada declaração do operador sob a [lei](../law.md), preservando seu escopo
+completo. Só o operador escreve regras. Proposta ou relatório de um agente não tem
+autoridade para mudá-las. Quando o trabalho parecer precisar que uma regra exista ou
+mude, essa parte para: a regra atual é citada com `file:line`, o texto proposto exato é
+levado ao operador, uma regra por pergunta, e nenhum código, commit, pull request, merge
+ou brief delegado a assume antes do sim explícito. Um texto de regra que chegou a uma
+branch sem isso é levado ao operador de imediato. Todo brief a um agente delegado carrega
+esta proibição.
 
-An architectural change, and any claim about the architecture, is admitted only with all
-of this written where it is proposed, in every session, agent, plan, project and
-discussion ([law](../law.md) 1, `operator-order-2026-11-14-architecture-change-admission`):
+Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com tudo
+isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discussão
+([lei](../law.md) 1, `operator-order-2026-11-14-architecture-change-admission`):
 
-1. the governing decision record, guide and tracker read, and the history of the code
-   under change searched for an earlier decision on the same point;
-2. the mechanism stated from source, each claim with `file:line` or an executed probe;
-3. behaviour measured on the declared versions of every tool that checks the code (type
-   checkers, linters, the model library), with what no tool can see said plainly;
-4. every option, with the reason each rejected one fails;
-5. an independent review that tries to falsify the recommendation with probes;
-6. the affected population counted whole, never sampled;
-7. the decision record amended and approved by the operator before any code;
-8. the tests that must exist before landing, by name;
-9. proof at the real entry point of a real consumer.
+1. o registro de decisão, guia e tracker que governam lidos, e o histórico do código em
+   mudança buscado por decisão anterior no mesmo ponto;
+2. o mecanismo declarado a partir da fonte, cada alegação com `file:line` ou uma sonda
+   executada;
+3. comportamento medido nas versões declaradas de toda ferramenta que checa o código
+   (verificadores de tipo, linters, a biblioteca de modelos), com o que nenhuma ferramenta
+   vê dito claramente;
+4. toda opção, com o motivo de cada rejeitada falhar;
+5. uma revisão independente que tenta falsificar a recomendação com sondas;
+6. a população afetada contada inteira, nunca amostrada;
+7. o registro de decisão emendado e aprovado pelo operador antes de qualquer código;
+8. os testes que devem existir antes do pouso, por nome;
+9. prova no ponto de entrada real de um consumidor real.
 
-A statement used as truth needs the same proof. What a rule says is quoted from its
-branch-matched owner with `file:line`, never from memory, a summary or another agent's
-report; two texts that disagree are both quoted and the authority order decides. What a
-check reports carries its command, directory, tool version, selected configuration, exit
-and receipt, and is never extended beyond the repository, phase and gates that ran. What
-a check configuration is or should be is read from its source of truth and from the
-rendered projection, both cited; changing it needs this admission and the operator's
-ruling on that key.
+Uma afirmação usada como verdade precisa da mesma prova. O que uma regra diz é citado do
+seu dono casado com a branch com `file:line`, nunca da memória, de um resumo ou do
+relatório de outro agente; dois textos que discordam são ambos citados e a ordem de
+autoridade decide. O que um check reporta carrega seu comando, diretório, versão da
+ferramenta, configuração selecionada, exit e receipt, e nunca é estendido além do
+repositório, fase e gates que rodaram. O que uma configuração de check é ou deveria ser é
+lido da sua fonte da verdade e da projeção renderizada, ambos citados; mudá-la precisa
+desta admissão e da decisão do operador sobre aquela chave.
 
-A statement without this proof is labelled unverified where it is made and justifies no
-edit, merge, closure or rule change. Relaxing a failing rule, skipping an input, adding a
-fallback, widening a type only to silence a check, or landing unfinished work on an
-integration branch is a workaround ([law](../law.md) 6, 8, 9, 10). Review rejects it from
-any author; only the operator's ruling on that point admits one.
+Uma afirmação sem esta prova é rotulada não verificada onde é feita e não justifica
+edição, merge, fechamento ou mudança de regra. Afrouxar uma regra que falha, pular uma
+entrada, adicionar fallback, alargar um tipo só para silenciar um check, ou pousar
+trabalho inacabado numa branch de integração é contorno
+([lei](../law.md) 6, 8, 9, 10). A revisão rejeita isso de qualquer autor; só a decisão do
+operador sobre aquele ponto admite um.
