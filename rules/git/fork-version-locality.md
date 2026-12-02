@@ -1,16 +1,16 @@
 ---
 description:
-  A managed fork versions itself as its measured upstream release plus a local suffix.
+  Um fork gerenciado se versiona como o release upstream medido mais um sufixo local.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Fork version locality
+# Localidade da versão do fork
 
-A managed fork's version is the latest published upstream release plus a local suffix:
-`+dc.N` (PEP 440) for Python, `-fc.N` where the ecosystem uses that form. That release
-is measured from the upstream release API, tags or manifest when the fork release is
-cut, never recalled or taken from a branch, PR or draft. N grows by one per fork release
-and restarts at 1 when a new upstream release is merged in with `git merge --no-ff`. All
-version surfaces agree, and tests and docs use the current scheme or an explicitly fake
-version, never an invented one.
+A versão de um fork gerenciado é o último release publicado do upstream mais um sufixo
+local: `+dc.N` (PEP 440) para Python, `-fc.N` onde o ecossistema usa essa forma. Esse
+release é medido da API de releases, tags ou manifesto do upstream no corte do release
+do fork, nunca lembrado nem tirado de branch, PR ou rascunho. N cresce um por release do
+fork e reinicia em 1 quando um novo release upstream é mesclado com
+`git merge --no-ff`. Todas as superfícies de versão concordam, e testes e docs usam o
+esquema atual ou uma versão explicitamente falsa, nunca uma inventada.

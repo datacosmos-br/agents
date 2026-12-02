@@ -1,10 +1,11 @@
 ---
-description: Communicate precisely
+description: Comunicar com precisão
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Communicate precisely
+# Comunicar com precisão
 
-All prose is concise, objective, evidence-led and states purpose (skill `caveman`);
-style never changes reasoning, commands, evidence, decisions, safety or law.
+Toda prosa é concisa, objetiva, guiada por evidência e declara o propósito (skill
+`caveman`); estilo nunca muda raciocínio, comandos, evidência, decisões, segurança ou
+lei.

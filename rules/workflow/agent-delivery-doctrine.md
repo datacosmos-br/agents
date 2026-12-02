@@ -1,76 +1,84 @@
 ---
-description: Every red is the agent's; integration tip, native verbs, finish the DONE cycle in runtime
+description: Todo vermelho é do agente; ponta de integração, verbos nativos, feche o ciclo DONE em runtime
 metadata:
   aihub.tags: '["decision:ADR-0040","effective:2026-11-24","route:both"]'
 ---
 
-# Agent delivery doctrine
+# Doutrina de entrega do agente
 
-Operator orders of 2026-11-23, 2026-11-24 and 2026-11-25, for every session, project and agent.
+Ordens do operador de 2026-11-23, 2026-11-24 e 2026-11-25, para toda sessão, projeto e agente.
 
-1. **Every red is yours.** A failing `make` verb, hook, CI check or gate is a defect in
-   the change you made; there is no "pre-existing" exemption. Repair it at its owner
-   before you write again: a tree whose `make check` does not pass is not committable.
-   Another actor's unsynced lock or red gate in a shared tree is fixed forward
-   (re-sync, cherry-pick -x, repair the failing file), never a reason to stop short of
-   DONE. The environment and upstream are never the suspect ([law 13](../law.md)).
-2. **Native verbs run the work.** The project's declared Make verbs and CLI own their
-   steps. Never bypass one, never add a second path beside it, never `--no-verify`, and
-   never change a project rule or add a make verb without the operator's decision.
-3. **No agent surface is touched by hand.** Agent configuration, hooks, MCP entries,
-   skills and policy are published by AI Hub from its declarations; a manual edit or a
-   manual agent command is a defect: change the declaration and run the verb.
-4. **Adopt, never duplicate.** Another agent's work is taken with `git cherry-pick -x`
-   from its branch. Never reset, stash, rebase, discard or force-push it, and never open
-   a second lane for the same work.
-5. **One owner per value, file and surface.** Read and repair it at the owner; a copy is
-   a defect. A definition fix propagates atomically to every user, never through
-   compatibility code.
+1. **Todo vermelho é seu.** Um verbo `make`, hook, check de CI ou gate falhando é defeito
+   na mudança que você fez; não existe isenção "pré-existente". Repare no seu dono antes
+   de escrever de novo: uma árvore cujo `make check` não passa não é commitável. Lock
+   dessincronizado ou gate vermelho de outro ator numa árvore compartilhada é corrigido à
+   frente (re-sync, cherry-pick -x, reparar o arquivo que falha), nunca motivo para parar
+   antes do DONE. O ambiente e o upstream nunca são suspeitos ([lei 13](../law.md)).
+2. **Verbos nativos rodam o trabalho.** Os verbos Make e CLI declarados pelo projeto são
+   donos dos seus passos. Nunca pule um, nunca adicione um segundo caminho ao lado dele,
+   nunca `--no-verify`, e nunca mude regra de projeto ou adicione verbo make sem decisão
+   do operador.
+3. **Nenhuma superfície de agente é tocada à mão.** Configuração de agente, hooks,
+   entradas MCP, skills e política são publicadas pelo AI Hub a partir das suas
+   declarações; edição manual ou comando manual de agente é defeito: mude a declaração e
+   rode o verbo.
+4. **Adote, nunca duplique.** Trabalho de outro agente é tomado com `git cherry-pick -x`
+   da branch dele. Nunca o resete, stashe, rebase, descarte ou force-push, e nunca abra
+   uma segunda lane para o mesmo trabalho.
+5. **Um dono por valor, arquivo e superfície.** Leia e repare no dono; uma cópia é
+   defeito. Um fix de definição propaga atomicamente a todo usuário, nunca por código de
+   compatibilidade.
 
-## The delivery cycle
+## O ciclo de entrega
 
-Strict and ordered; no skill, ADR, project instruction or memory may contradict it.
+Estrito e ordenado; nenhuma skill, ADR, instrução de projeto ou memória pode contradizê-lo.
 
-1. **Fetch and merge.** Work on a branch cut from the integration tip. `git fetch` the
-   integration branch and `git merge --no-ff` it into the lane before any work and again
-   before finishing, and again after each completed step so the lane never falls behind;
-   the integration branch receives the lane only through the step 6 PR. The integration branch only receives merges: one lane, one branch,
-   one PR, and coordinate before touching another lane.
-2. **Prepare the lane.** `make setup` provisions the lane. `make upg` is the only writer
-   of versions and locks and always resolves the newest integrated tip; never edit
-   `uv.lock`/`mise.lock` by hand — on a lock conflict take the integration side and let
-   `make upg` re-resolve. `make mod` runs only when a structural rewrite is ordered.
-3. **`make check` is the single gate** (ADR-0042, FLEXT ADR-038). Outside CI it first converges gen → fix → fmt to a fixed point (at most five passes), then runs the
-   read-only gates; in CI (`GITHUB_ACTIONS`) it converges nothing and fails on any byte
-   that would change. `gen`, `fix`, `fmt`, `lock` and `ci` are not public verbs. Run the hook and CI rows declared by the
-   repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`
-   runs only on the operator's order; neither full form runs in a PR or CI. The
-   repository's declared check gate runs **once** per slice, at its close (the commit
-   hook's run is that run, so commit with nothing left unstaged: the hook then
-   validates exactly the committed candidate): never twice and never "until no diff". FLEXT: `make check` converges locally, `make lints` is the
-   fast verb between edits, `make tests-full` is the cleanup and cold Testmon baseline
-   from which `make tests` selects incrementally. Own non-FLEXT repos: `make check` and
-   `make test`. Forks keep upstream gates. A plan, prompt, skill or bead that asks for a second
-   check is corrected at its owner (`operator-order-2026-12-02-check-once-lints-fast`).
-4. **Validate the runtime.** When the slice ships runtime or artifacts, `make build` and
-   prove the behavior at its real entry point, also through other sessions' logs. A slow
-   or integration test red in a lane is expected where the lane differs from the
-   integration tip; CI deselects it — never weaken the test or the lock to go green.
-5. **Do not hand-run** a gate "just in case": `make check`, the hook and CI are that gate.
-6. **Commit, push, PR, merge.** Commit only after the cycle is green, with explicit paths
-   from a message file, push, open one PR on the exact head, pass the required
-   integration CI, merge into the integration branch. A new change reopens the cycle at
+1. **Fetch e merge.** Trabalhe numa branch cortada da ponta de integração. `git fetch` a
+   branch de integração e `git merge --no-ff` nela para a lane antes de qualquer trabalho
+   e de novo antes de terminar, e de novo após cada passo concluído para a lane nunca
+   ficar atrás; a branch de integração recebe a lane só pelo PR do passo 6. A branch de
+   integração só recebe merges: uma lane, uma branch, um PR, e coordene antes de tocar
+   outra lane.
+2. **Prepare a lane.** `make setup` provisiona a lane. `make upg` é o único escritor de
+   versões e locks e sempre resolve a ponta integrada mais nova; nunca edite
+   `uv.lock`/`mise.lock` à mão — em conflito de lock tome o lado da integração e deixe
+   `make upg` re-resolver. `make mod` roda só quando uma reescrita estrutural é ordenada.
+3. **`make check` é o gate único** (ADR-0042, FLEXT ADR-038). Fora do CI ele primeiro
+   converge gen → fix → fmt até um ponto fixo (no máximo cinco passadas), depois roda os
+   gates somente-leitura; no CI (`GITHUB_ACTIONS`) ele não converge nada e falha em
+   qualquer byte que mudaria. `gen`, `fix`, `fmt`, `lock` e `ci` não são verbos públicos.
+   Rode as linhas de hook e CI declaradas pelo contrato de gates do repositório
+   ([comandos canônicos](canonical-commands.md)). `check-full` roda só por ordem do
+   operador; nenhuma forma full roda em PR ou CI. O gate de check declarado pelo
+   repositório roda **uma vez** por fatia, no seu fecho (a execução do hook de commit é
+   essa execução, então commite sem nada não staged: o hook então valida exatamente o
+   candidato commitado): nunca duas vezes e nunca "até não haver diff". FLEXT:
+   `make check` converge localmente, `make lints` é o verbo rápido entre edições,
+   `make tests-full` é a limpeza e baseline fria do Testmon da qual `make tests` seleciona
+   incrementalmente. Repos próprios não-FLEXT: `make check` e `make test`. Forks mantêm os
+   gates do upstream. Um plano, prompt, skill ou bead que peça um segundo check é
+   corrigido no seu dono (`operator-order-2026-12-02-check-once-lints-fast`).
+4. **Valide o runtime.** Quando a fatia entrega runtime ou artefatos, `make build` e prove
+   o comportamento no seu ponto de entrada real, também pelos logs de outras sessões. Um teste
+   lento ou de integração vermelho numa lane é esperado onde a lane difere da ponta de
+   integração; o CI o deseleciona — nunca enfraqueça o teste ou o lock para ficar verde.
+5. **Não rode à mão** um gate "por via das dúvidas": `make check`, o hook e o CI são esse
+   gate.
+6. **Commit, push, PR, merge.** Commite só após o ciclo verde, com paths explícitos de um
+   arquivo de mensagem, faça push, abra um PR no head exato, passe o CI de integração
+   exigido, mescle na branch de integração. Uma nova mudança reabre o ciclo em
    `make setup`.
-7. **Deploy last**, from the integrated revision's published release, and prove the
-   behavior again at its real entry point.
-8. **Done** follows [law 10](../law.md): the agreed functionality merged at the
-   integration tip, green CI and proven in runtime; docs and ADRs updated and the Bead
-   closed with the evidence. DONE is mandatory and nothing excuses stopping short: a
-   blocker is removed at its root cause (fix-forward within rule 4), never a reason to
-   remain in progress; only what the operator alone can grant pauses the turn.
+7. **Deploy por último**, do release publicado da revisão integrada, e prove o
+   comportamento de novo no seu ponto de entrada real.
+8. **Done** segue a [lei 10](../law.md): a funcionalidade acordada mesclada na ponta de
+   integração, CI verde e provada em runtime; docs e ADRs atualizados e a Bead fechada com
+   a evidência. DONE é obrigatório e nada desculpa parar antes: um bloqueio é removido na
+   sua causa raiz (fix-forward dentro da regra 4), nunca motivo para permanecer em
+   andamento; só o que apenas o operador pode conceder pausa o turno.
 
-**Host saturation is the agent's defect**: inefficient code or validation beyond what the change touches. **The gate queue.** A verb that admits itself to the host gate waits in its FIFO queue
-and the session waits with it; bypassing, pre-empting, cancelling or enlarging it is
-prohibited. Host load holds only the full forms (`check-full`, `tests-full`, `mod-full`),
-which are diagnostics and never a PR or CI gate; every other verb runs at any load, and
-their absence never blocks CI.
+**Saturação do host é defeito do agente**: código ineficiente ou validação além do que a
+mudança toca. **A fila do gate.** Um verbo que se admite no gate do host espera na sua
+fila FIFO e a sessão espera com ele; burlar, furar, cancelar ou ampliar é proibido. Carga
+do host segura só as formas full (`check-full`, `tests-full`, `mod-full`), que são
+diagnóstico e nunca gate de PR ou CI; todo outro verbo roda em qualquer carga, e a
+ausência deles nunca bloqueia CI.

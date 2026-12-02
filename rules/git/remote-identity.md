@@ -1,13 +1,13 @@
 ---
 description:
-  Remote access follows the declared Git identity; agents never write SSH configuration.
+  Acesso remoto segue a identidade Git declarada; agentes nunca escrevem configuração SSH.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Remote identity
+# Identidade remota
 
-Remote access uses the repository's declared Git and forge identity. Agents never
-rewrite remote protocols, create identity aliases or write the operator's SSH
-configuration or keys; a broken identity is repaired in Git or reported to the operator,
-never replaced by a generic remote.
+Acesso remoto usa a identidade Git e de forge declarada pelo repositório. Agentes nunca
+reescrevem protocolos remotos, criam aliases de identidade ou escrevem a configuração
+SSH ou chaves do operador; uma identidade quebrada é reparada no Git ou reportada ao
+operador, nunca substituída por um remoto genérico.

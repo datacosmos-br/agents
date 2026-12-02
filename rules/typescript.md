@@ -1,16 +1,16 @@
 ---
 globs: ["*.ts", "*.tsx", "**/*.ts", "**/*.tsx", "tsconfig.json"]
-description: TypeScript facts its compiler and linters do not enforce
+description: Fatos de TypeScript que seu compilador e linters não impõem
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
 # TypeScript
 
-The project's declared runtime, TypeScript version, module system, package manager and
-framework apply; no other repository's architecture is imposed. The compiler runs the
-strictest checks the project supports, with no `any`, unchecked casts or blanket
-suppressions. Nullability is explicit, and untrusted data is validated once at the
-boundary by the project's declared schema owner. Bindings and data are immutable where
-practical, and asynchronous flow uses `async`/`await`. Everything else is the
-[law](law.md).
+O runtime, versão do TypeScript, sistema de módulos, gerenciador de pacotes e framework
+declarados pelo projeto se aplicam; nenhuma arquitetura de outro repositório é imposta.
+O compilador roda os checks mais estritos que o projeto suporta, sem `any`, casts não
+verificados ou supressões em bloco. Nulabilidade é explícita, e dados não confiáveis são
+validados uma vez no fronteira pelo dono de schema declarado pelo projeto. Vínculos e
+dados são imutáveis onde prático, e o fluxo assíncrono usa `async`/`await`. O resto é a
+[lei](law.md).
