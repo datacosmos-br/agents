@@ -1,26 +1,26 @@
 ---
 name: op-learning
-description: "operator corrections, text replacement, governance reconciliation"
+description: "correções do operador, substituição de texto, reconciliação de governança"
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:operator-correction-learning","usage:router"]'
 ---
 
-# Operator correction learning
+# Aprendizado de correção do operador
 
-Activate when the operator corrects behavior. The correction binds its stated scope and
-grants no broader preference.
+Ative quando o operador corrige comportamento. A correção vincula o escopo declarado e não
+concede preferência mais ampla.
 
-A correction replaces text; it never adds a clause, an evaluation role or a new rule. Find
-the governing text it contradicts (rule, skill, ADR, AGENTS file, memory or plan), rewrite
-that text at its single owner, and delete every opposite and every stale delivered copy
-in the same change. The result is no longer than what it replaced. The operator's words live in
-the tracker and the text cites the key (`rules/law.md` 12).
+Uma correção substitui texto; nunca adiciona cláusula, papel de avaliação ou regra nova.
+Encontre o texto que governa o que ela contradiz (regra, skill, ADR, AGENTS, memória ou
+plano), reescreva esse texto no seu dono único, e apague todo oposto e toda cópia entregue
+obsoleta na mesma mudança. O resultado não é maior que o substituído. As palavras do
+operador vivem no tracker e o texto cita a chave (`rules/law.md` 12).
 
-Write the general outcome, never the incident. A mutable value is named by its owner,
-never copied; an invariant is stated once, at its owner.
+Escreva o resultado geral, nunca o incidente. Um valor mutável é nomeado pelo seu dono,
+nunca copiado; um invariante é dito uma vez, no seu dono.
 
-Cite an operator decision only from the operator's own recorded words; anything else is
-unverified. Two current corrections that conflict, or one that would change the agreed
-specification, get one precise question with both texts before any edit.
+Cite decisão do operador só pelas palavras registradas do próprio operador; o resto é não
+verificado. Duas correções atuais que conflitam, ou uma que mudaria a especificação
+acordada, recebem uma pergunta precisa com os dois textos antes de qualquer edição.
 
-When no governing text is wrong, change nothing.
+Quando nenhum texto que governa está errado, não mude nada.

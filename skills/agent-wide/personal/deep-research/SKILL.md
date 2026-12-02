@@ -1,12 +1,13 @@
 ---
 name: deep-research
-description: "multi-source research, authoritative evidence, source citations"
+description: "pesquisa multifonte, evidência autoritativa, citações de fonte"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Deep Research
+# Pesquisa profunda
 
-Produce thorough, cited research reports from multiple web sources using firecrawl and
-exa MCP tools. Follow the complete `router procedure` (project file) and preserve its
-owners, evidence contracts, failure propagation, and required output standard.
+Produza relatórios de pesquisa completos e citados, de múltiplas fontes web, usando as
+ferramentas MCP firecrawl e exa. Siga o `router procedure` completo (arquivo do projeto) e
+preserve seus donos, contratos de evidência, propagação de falha e padrão de saída
+exigido.

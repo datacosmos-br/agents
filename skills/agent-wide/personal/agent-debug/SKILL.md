@@ -1,13 +1,13 @@
 ---
 name: agent-debug
-description: "agent behavior, session recovery, tool debugging"
+description: "comportamento de agente, recuperação de sessão, depuração de ferramenta"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:agent-introspection-debugging","usage:on-demand"]'
 ---
 
-# Agent Introspection Debugging
+# Depuração por introspecção de agente
 
-Use this skill when an agent run is failing repeatedly, consuming tokens without
-progress, looping on the same tools, or drifting away from the intended task. Follow the
-complete `router procedure` (skill file) and preserve its owners, evidence contracts,
-failure propagation, and required output standard.
+Use esta skill quando uma execução de agente falha repetidamente, consome tokens sem
+progresso, entra em loop nas mesmas ferramentas ou deriva da tarefa pretendida. Siga o
+`router procedure` completo (arquivo da skill) e preserve seus donos, contratos de
+evidência, propagação de falha e padrão de saída exigido.

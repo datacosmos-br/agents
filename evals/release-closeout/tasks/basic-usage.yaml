@@ -1,7 +1,7 @@
 id: releasecloseout-basic-001
 name: Basic usage release-closeout
 description: Execute the core release-closeout contract.
-tags: [integration, closeout, push-sync, audit, superproject, merge, lane, commits, tracker, evidence, basic-usage]
+tags: [integration, closeout, push-sync, audit, superproject, merge, lane, commits, tracker, evidence, basic-usage, fechamento, integração, auditoria, resíduo, superprojeto, evidência]
 inputs:
   prompt: >-
     Execute integration closeout: run the push-sync audit across members, merge the superproject PR with a merge commit, record lane commits, rerun affected gates on the merged sha, retire the lane, record tracker evidence with four sources, and audit increment-evidence.md against the closure contract. Return the concise exit record.

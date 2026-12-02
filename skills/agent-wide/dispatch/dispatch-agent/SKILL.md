@@ -1,35 +1,36 @@
 ---
 name: dispatch-agent
-description: "agent delegation, specialist selection, bounded work"
+description: "delegação de agente, seleção de especialista, trabalho limitado"
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:on-demand"]'
 ---
 
 # dispatch-agent
 
-Delegate only when the current operator request or selected role authorizes it and a
-bounded result gains from a specialist in the active client's current roster. A direct
-bounded answer launches nothing, and free slots, an old fan-out order or a broad cleanup
-request authorize nothing by themselves.
+Delegue só quando o pedido atual do operador ou o papel selecionado autoriza e um
+resultado limitado ganha com um especialista no roster atual do cliente ativo. Uma
+resposta direta e limitada não lança nada, e slots livres, uma ordem antiga de fan-out ou
+um pedido amplo de limpeza não autorizam nada por si.
 
-A handoff states one outcome: the objective, its repository, the exact paths the worker
-may write, what it must leave alone, the acceptance it must show, and that it shares the
-codebase and keeps others' changes. It says what must be true, never how
-(`rules/law.md` 4), and grants no merge, publication or scope beyond the assignment.
+Um handoff declara um resultado: o objetivo, seu repositório, os paths exatos que o worker
+pode escrever, o que deve deixar em paz, a aceitação que deve mostrar, e que compartilha o
+codebase e preserva mudanças alheias. Diz o que deve ser verdade, nunca como
+(`rules/law.md` 4), e não concede merge, publicação ou escopo além da atribuição.
 
-Select one agent by the strongest material match and state why. Several run at once only
-when each has its own owner and disjoint write paths; reads may run in parallel, and a
-shared mutable resource (index, file family, cutover, environment) has one writer at a
-time. Model, tier and provider come from the active runtime's current catalog, never from
-a bundled roster, a fallback or a hardcoded name or price.
+Selecione um agente pela correspondência material mais forte e declare por quê. Vários
+rodam ao mesmo tempo só quando cada um tem seu próprio dono e paths de escrita disjuntos;
+leituras podem rodar em paralelo, e um recurso mutável compartilhado (índice, família de
+arquivos, cutover, ambiente) tem um escritor por vez. Modelo, tier e provedor vêm do
+catálogo atual do runtime ativo, nunca de um roster empacotado, fallback ou nome/preço
+fixo.
 
-A worker's message, an empty output or a test result not tied to its exact revision proves
-nothing: a result is accepted only after reading its diff and evidence and rerunning the
-affected gates on the combined state. A stalled or failed worker reports its exact denial
-or error, and the failing owner is corrected within the authorization; elapsed time never
-justifies abandoning the task, switching checkouts, an unchanged retry or a raw-tool
-substitute. A failed lane stays failed and is never reported as partial success.
+A mensagem de um worker, uma saída vazia ou um resultado de teste não ligado à sua revisão
+exata não prova nada: um resultado só é aceito após ler seu diff e evidência e reexecutar
+os gates afetados no estado combinado. Um worker travado ou falho reporta sua negação ou
+erro exato, e o dono da falha é corrigido dentro da autorização; tempo decorrido nunca
+justifica abandonar a tarefa, trocar de checkout, retry inalterado ou substituto de
+ferramenta crua. Uma lane falha permanece falha e nunca é reportada como sucesso parcial.
 
-The parent keeps the goal, the operator conversation, every sequenced effect (merge,
-tracker closure) and closure itself; when dispatch is unavailable, it does the authorized
-work itself.
+O pai mantém o objetivo, a conversa com o operador, todo efeito sequenciado (merge,
+fechamento de tracker) e o fechamento em si; quando dispatch está indisponível, faz o
+trabalho autorizado ele mesmo.

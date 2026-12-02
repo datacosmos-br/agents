@@ -1,7 +1,7 @@
 id: skill-governance-schema-diff-001
 name: Design one missing schema-diff skill
 description: Exercise skill authoring, bundle governance, and semantic evaluation.
-tags: [skill-authoring, bundle-governance, semantic-evaluation, happy-path]
+tags: [skill-authoring, bundle-governance, semantic-evaluation, happy-path, autoria, skill, governança, bundle, avaliação, semântica]
 inputs:
   prompt: Use capability-inventory.md to adjudicate the supplied historical
     governance by behavior. Prove the recurring capability is absent, reject

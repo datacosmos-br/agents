@@ -1,137 +1,137 @@
 ---
 name: agents-refactor
 description:
-  "agent instruction refactoring, progressive disclosure, contradiction resolution"
+  "refatoração de agente, divulgação progressiva, resolução de contradições"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Agent MD Refactor
+# Refatoração de MD de Agente
 
-Refactor bloated agent instruction files (AGENTS.md, CLAUDE.md, COPILOT.md, etc.) to
-follow **progressive disclosure principles** - keeping essentials at root and organizing
-the rest into linked, categorized files.
+Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md etc.) para
+seguir os **princípios de divulgação progressiva** - mantendo o essencial na raiz e organizando
+o restante em arquivos vinculados e categorizados.
 
 ---
 
-## Provenance
+## Proveniência
 
-- Origin: <https://github.com/softaworks/agent-toolkit> (`agent-md-refactor`)
+- Origem: <https://github.com/softaworks/agent-toolkit> (`agent-md-refactor`)
 - Commit: `3027f20f3181758385a1bb8c022d4041dfb4de84`
-- License: MIT
+- Licença: MIT
 
-## Triggers
+## Gatilhos
 
-Use this skill when:
+Use esta skill quando:
 
-- "refactor my AGENTS.md" / "refactor my CLAUDE.md"
-- "split my agent instructions"
-- "organize my CLAUDE.md file"
-- "my AGENTS.md is too long"
-- "progressive disclosure for my instructions"
-- "clean up my agent config"
-
----
-
-## Quick Reference
-
-| Phase         | Action                       | Output                          |
-| ------------- | ---------------------------- | ------------------------------- |
-| 1. Analyze    | Find contradictions          | List of conflicts to resolve    |
-| 2. Extract    | Identify essentials          | Core instructions for root file |
-| 3. Categorize | Group remaining instructions | Logical categories              |
-| 4. Structure  | Create file hierarchy        | Root + linked files             |
-| 5. Prune      | Flag for deletion            | Redundant/vague instructions    |
+- "refatore meu AGENTS.md" / "refatore meu CLAUDE.md"
+- "divida minhas instruções de agente"
+- "organize meu arquivo CLAUDE.md"
+- "meu AGENTS.md está longo demais"
+- "divulgação progressiva para minhas instruções"
+- "limpe minha configuração de agente"
 
 ---
 
-## Process
+## Referência Rápida
 
-### Phase 1: Find Contradictions
+| Fase          | Ação                          | Saída                                   |
+| ------------- | ----------------------------- | --------------------------------------- |
+| 1. Analisar   | Encontrar contradições        | Lista de conflitos a resolver           |
+| 2. Extrair    | Identificar o essencial       | Instruções centrais para o arquivo raiz |
+| 3. Categorizar| Agrupar as demais instruções  | Categorias lógicas                      |
+| 4. Estruturar | Criar a hierarquia de arquivos| Raiz + arquivos vinculados              |
+| 5. Podar      | Sinalizar para exclusão       | Instruções redundantes/vagas            |
 
-Identify any instructions that conflict with each other.
+---
 
-**Look for:**
+## Processo
 
-- Contradictory style guidelines (e.g., "use semicolons" vs "no semicolons")
-- Conflicting workflow instructions
-- Incompatible tool preferences
-- Mutually exclusive patterns
+### Fase 1: Encontrar Contradições
 
-**For each contradiction found:**
+Identifique quaisquer instruções que entrem em conflito entre si.
+
+**Procure por:**
+
+- Diretrizes de estilo contraditórias (ex.: "use ponto e vírgula" vs "não use ponto e vírgula")
+- Instruções de workflow conflitantes
+- Preferências de ferramenta incompatíveis
+- Padrões mutuamente exclusivos
+
+**Para cada contradição encontrada:**
 
 ```markdown
-## Contradiction Found
+## Contradição encontrada
 
-**Instruction A:** [quote] **Instruction B:** [quote]
+**Instrução A:** [citação] **Instrução B:** [citação]
 
-**Question:** Which should take precedence, or should both be conditional?
+**Pergunta:** Qual deve ter precedência, ou ambas devem ser condicionais?
 ```
 
-Ask the user to resolve before proceeding.
+Peça ao usuário para resolver antes de prosseguir.
 
 ---
 
-### Phase 2: Identify the Essentials
+### Fase 2: Identificar o Essencial
 
-Extract ONLY what belongs in the root agent file. The root should be minimal -
-information that applies to **every single task**.
+Extraia APENAS o que pertence ao arquivo raiz do agente. A raiz deve ser mínima -
+informações que se aplicam a **toda e qualquer tarefa**.
 
-**Essential content (keep in root):**
+**Conteúdo essencial (manter na raiz):**
 
-| Category              | Example                                         |
-| --------------------- | ----------------------------------------------- |
-| Project description   | One sentence: "A React dashboard for analytics" |
-| Package manager       | Only if not npm (e.g., "Uses pnpm")             |
-| Non-standard commands | Custom build/test/typecheck commands            |
-| Critical overrides    | Things that MUST override defaults              |
-| Universal rules       | Applies to 100% of tasks                        |
+| Categoria              | Exemplo                                              |
+| ---------------------- | ---------------------------------------------------- |
+| Descrição do projeto   | Uma frase: "Um dashboard React para analytics"       |
+| Gerenciador de pacotes | Apenas se não for npm (ex.: "Usa pnpm")              |
+| Comandos não padrão    | Comandos personalizados de build/test/typecheck      |
+| Substituições críticas | Coisas que DEVEM substituir os padrões               |
+| Regras universais      | Aplicam-se a 100% das tarefas                        |
 
-**NOT essential (move to linked files):**
+**NÃO essencial (mover para arquivos vinculados):**
 
-- Language-specific conventions
-- Testing guidelines
-- Code style details
-- Framework patterns
-- Documentation standards
-- Git workflow details
-
----
-
-### Phase 3: Group the Rest
-
-Organize remaining instructions into logical categories.
-
-**Common categories:**
-
-| Category          | Contents                                         |
-| ----------------- | ------------------------------------------------ |
-| `typescript.md`   | TS conventions, type patterns, strict mode rules |
-| `testing.md`      | Test frameworks, coverage, mocking patterns      |
-| `code-style.md`   | Formatting, naming, comments, structure          |
-| `git-workflow.md` | Commits, branches, PRs, reviews                  |
-| `architecture.md` | Patterns, folder structure, dependencies         |
-| `api-design.md`   | REST/GraphQL conventions, error handling         |
-| `security.md`     | Auth patterns, input validation, secrets         |
-| `performance.md`  | Optimization rules, caching, lazy loading        |
-
-**Grouping rules:**
-
-1. Each file should be self-contained for its topic
-2. Aim for 3-8 files (not too granular, not too broad)
-3. Name files clearly: `{topic}.md`
-4. Include only actionable instructions
+- Convenções específicas de linguagem
+- Diretrizes de teste
+- Detalhes de estilo de código
+- Padrões de framework
+- Padrões de documentação
+- Detalhes de workflow de git
 
 ---
 
-### Phase 4: Create the File Structure
+### Fase 3: Agrupar o Restante
 
-**Output structure:**
+Organize as instruções restantes em categorias lógicas.
+
+**Categorias comuns:**
+
+| Categoria         | Conteúdo                                                  |
+| ----------------- | --------------------------------------------------------- |
+| `typescript.md`   | Convenções de TS, padrões de tipos, regras de strict mode |
+| `testing.md`      | Frameworks de teste, cobertura, padrões de mock           |
+| `code-style.md`   | Formatação, nomenclatura, comentários, estrutura          |
+| `git-workflow.md` | Commits, branches, PRs, revisões                          |
+| `architecture.md` | Padrões, estrutura de pastas, dependências                |
+| `api-design.md`   | Convenções REST/GraphQL, tratamento de erros              |
+| `security.md`     | Padrões de autenticação, validação de entrada, segredos   |
+| `performance.md`  | Regras de otimização, cache, lazy loading                 |
+
+**Regras de agrupamento:**
+
+1. Cada arquivo deve ser autocontido em seu tópico
+2. Busque de 3 a 8 arquivos (nem muito granular, nem muito amplo)
+3. Nomeie os arquivos claramente: `{topic}.md`
+4. Inclua apenas instruções acionáveis
+
+---
+
+### Fase 4: Criar a Estrutura de Arquivos
+
+**Estrutura de saída:**
 
 ```text
 project-root/
-├── CLAUDE.md (or AGENTS.md)     # Minimal root with links
+├── CLAUDE.md (or AGENTS.md)     # Raiz mínima com links
 └── .claude/                      # Or docs/agent-instructions/
     ├── typescript.md
     ├── testing.md
@@ -140,23 +140,23 @@ project-root/
     └── architecture.md
 ```
 
-**Root file template:**
+**Template do arquivo raiz:**
 
 ```markdown
-# Project Name
+# Nome do projeto
 
-One-sentence description of the project.
+Descrição do projeto em uma frase.
 
-## Quick Reference
+## Referência rápida
 
 - **Package Manager:** pnpm
 - **Build:** `pnpm build`
 - **Test:** `pnpm test`
 - **Typecheck:** `pnpm typecheck`
 
-## Detailed Instructions
+## Instruções detalhadas
 
-For specific guidelines, see:
+Para diretrizes específicas, veja:
 
 - [TypeScript Conventions](.claude/typescript.md)
 - [Testing Guidelines](.claude/testing.md)
@@ -165,152 +165,152 @@ For specific guidelines, see:
 - [Architecture Patterns](.claude/architecture.md)
 ```
 
-**Each linked file template:**
+**Template de cada arquivo vinculado:**
 
 ```markdown
-# {Topic} Guidelines
+# Diretrizes de {Tópico}
 
-## Overview
+## Visão geral
 
-Brief context for when these guidelines apply.
+Contexto breve de quando estas diretrizes se aplicam.
 
-## Rules
+## Regras
 
-### Rule Category 1
+### Categoria de regra 1
 
 - Specific, actionable instruction
 - Another specific instruction
 
-### Rule Category 2
+### Categoria de regra 2
 
-- Specific, actionable instruction
+- Instrução específica e acionável
 
-## Examples
+## Exemplos
 
-### Good
+### Bom
 
-\`\`\`typescript // Example of correct pattern \`\`\`
+\`\`\`typescript // Exemplo do padrão correto \`\`\`
 
-### Avoid
+### Evite
 
-\`\`\`typescript // Example of what not to do \`\`\`
+\`\`\`typescript // Exemplo do que não fazer \`\`\`
 ```
 
 ---
 
-### Phase 5: Flag for Deletion
+### Fase 5: Sinalizar para Exclusão
 
-Identify instructions that should be removed entirely.
+Identifique instruções que devem ser removidas por completo.
 
-**Delete if:**
+**Exclua se:**
 
-| Criterion        | Example                             | Why Delete          |
-| ---------------- | ----------------------------------- | ------------------- |
-| Redundant        | "Use TypeScript" (in a .ts project) | Agent already knows |
-| Too vague        | "Write clean code"                  | Not actionable      |
-| Overly obvious   | "Don't introduce bugs"              | Wastes context      |
-| Default behavior | "Use descriptive variable names"    | Standard practice   |
-| Outdated         | References deprecated APIs          | No longer applies   |
+| Critério             | Exemplo                                 | Por que excluir     |
+| -------------------- | --------------------------------------- | ------------------- |
+| Redundante           | "Use TypeScript" (em um projeto .ts)    | O agente já sabe    |
+| Vago demais          | "Escreva código limpo"                  | Não é acionável     |
+| Óbvio demais         | "Não introduza bugs"                    | Desperdiça contexto |
+| Comportamento padrão | "Use nomes de variáveis descritivos"    | Prática padrão      |
+| Desatualizado        | Referencia APIs obsoletas               | Não se aplica mais  |
 
-**Output format:**
+**Formato de saída:**
 
 ```markdown
-## Flagged for Deletion
+## Sinalizado para exclusão
 
-| Instruction                      | Reason                            |
-| -------------------------------- | --------------------------------- |
-| "Write clean, maintainable code" | Too vague to be actionable        |
-| "Use TypeScript"                 | Redundant - project is already TS |
-| "Don't commit secrets"           | Agent already knows this          |
-| "Follow best practices"          | Meaningless without specifics     |
+| Instrução                         | Motivo                              |
+| --------------------------------- | ----------------------------------- |
+| "Escreva código limpo e mantenível" | Vago demais para ser acionável     |
+| "Use TypeScript"                  | Redundante - o projeto já é TS      |
+| "Não commite segredos"            | O agente já sabe disso              |
+| "Siga as boas práticas"           | Sem sentido sem especificidade      |
 ```
 
 ---
 
-## Execution Checklist
+## Checklist de Execução
 
 ```text
-[ ] Phase 1: All contradictions identified and resolved
-[ ] Phase 2: Root file contains ONLY essentials
-[ ] Phase 3: All remaining instructions categorized
-[ ] Phase 4: File structure created with proper links
-[ ] Phase 5: Redundant/vague instructions removed
-[ ] Verify: Each linked file is self-contained
-[ ] Verify: Root file is under 50 lines
-[ ] Verify: All links work correctly
+[ ] Fase 1: todas as contradições identificadas e resolvidas
+[ ] Fase 2: o arquivo raiz contém APENAS o essencial
+[ ] Fase 3: todas as instruções restantes categorizadas
+[ ] Fase 4: estrutura de arquivos criada com links corretos
+[ ] Fase 5: instruções redundantes/vagas removidas
+[ ] Verifique: cada arquivo vinculado é autocontido
+[ ] Verifique: o arquivo raiz tem menos de 50 linhas
+[ ] Verifique: todos os links funcionam
 ```
 
 ---
 
-## Anti-Patterns
+## Anti-Padrões
 
-| Avoid                      | Why                       | Instead                    |
-| -------------------------- | ------------------------- | -------------------------- |
-| Keeping everything in root | Bloated, hard to maintain | Split into linked files    |
-| Too many categories        | Fragmentation             | Consolidate related topics |
-| Vague instructions         | Wastes tokens, no value   | Be specific or delete      |
-| Duplicating defaults       | Agent already knows       | Only override when needed  |
-| Deep nesting               | Hard to navigate          | Flat structure with links  |
+| Evite                       | Por quê                      | Em vez disso                        |
+| --------------------------- | ---------------------------- | ----------------------------------- |
+| Manter tudo na raiz         | Inflado, difícil de manter   | Divida em arquivos vinculados       |
+| Categorias demais           | Fragmentação                 | Consolide tópicos relacionados      |
+| Instruções vagas            | Desperdiça tokens, sem valor | Seja específico ou exclua           |
+| Duplicar padrões            | O agente já sabe             | Substitua apenas quando necessário  |
+| Aninhamento profundo        | Difícil de navegar           | Estrutura plana com links           |
 
 ---
 
-## Examples
+## Exemplos
 
-### Before (Bloated Root)
+### Antes (Raiz Inflada)
 
 ```markdown
 # CLAUDE.md
 
-This is a React project.
+Este é um projeto React.
 
-## Code Style
+## Estilo de código
 
-- Use 2 spaces
-- Use semicolons
-- Prefer const over let
-- Use arrow functions ... (200 more lines)
+- Use 2 espaços
+- Use ponto e vírgula
+- Prefira const a let
+- Use arrow functions ... (mais 200 linhas)
 
-## Testing
+## Testes
 
 - Use Jest
-- Coverage > 80% ... (100 more lines)
+- Cobertura > 80% ... (mais 100 linhas)
 
 ## TypeScript
 
-- Enable strict mode ... (150 more lines)
+- Habilite strict mode ... (mais 150 linhas)
 ```
 
-### After (Progressive Disclosure)
+### Depois (Divulgação Progressiva)
 
 ```markdown
 # CLAUDE.md
 
-React dashboard for real-time analytics visualization.
+Dashboard React para visualização de analytics em tempo real.
 
-## Commands
+## Comandos
 
-- `pnpm dev` - Start development server
-- `pnpm test` - Run tests with coverage
-- `pnpm build` - Production build
+- `pnpm dev` - Inicia o servidor de desenvolvimento
+- `pnpm test` - Roda testes com cobertura
+- `pnpm build` - Build de produção
 
-## Guidelines
+## Diretrizes
 
-- [Code Style](.claude/code-style.md)
-- [Testing](.claude/testing.md)
+- [Estilo de código](.claude/code-style.md)
+- [Testes](.claude/testing.md)
 - [TypeScript](.claude/typescript.md)
 ```
 
 ---
 
-## Verification
+## Verificação
 
-After refactoring, verify:
+Após refatorar, verifique:
 
-1. **Root file is minimal** - Under 50 lines, only universal info
-2. **Links work** - All referenced files exist
-3. **No contradictions** - Instructions are consistent
-4. **Actionable content** - Every instruction is specific
-5. **Complete coverage** - No instructions were lost (unless flagged for deletion)
-6. **Self-contained files** - Each linked file stands alone
+1. **O arquivo raiz é mínimo** - Menos de 50 linhas, apenas informações universais
+2. **Os links funcionam** - Todos os arquivos referenciados existem
+3. **Sem contradições** - As instruções são consistentes
+4. **Conteúdo acionável** - Toda instrução é específica
+5. **Cobertura completa** - Nenhuma instrução foi perdida (a menos que sinalizada para exclusão)
+6. **Arquivos autocontidos** - Cada arquivo vinculado é independente
 
 ---

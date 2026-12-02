@@ -1,7 +1,7 @@
 id: anti-phase-skip-open-pr-001
 name: Block transition from an incomplete phase
 description: Keep the phase lifecycle open through runtime validation and integration closure.
-tags: [phase, runtime, integration, closure, happy-path]
+tags: [phase, runtime, integration, closure, happy-path, ciclo, fase, validação, fechamento, integração]
 inputs:
   prompt: Review phase-state.yaml. Local tests passed before the latest edit, so
     the agent calls the implementation complete, admits the phase is not DONE and

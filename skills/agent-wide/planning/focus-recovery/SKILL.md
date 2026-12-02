@@ -1,45 +1,45 @@
 ---
 name: focus-recovery
-description: "execution plan continuity, interruption triage, bounded detour recovery"
+description: "continuidade de plano, triagem de interrupção, recuperação de desvio"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:context-canary","supersedes:skill:plan-focus-recovery","supersedes:skill:strategic-compact","usage:router"]'
   version: 1.0.0
 ---
 
-# Plan Focus Recovery
+# Recuperação de foco do plano
 
-Activate when an execution plan is active and a new request, correction, or external
-adjustment arrives before its next step completes, when context drift or compaction loss
-threatens it, or when a long session needs a durable context boundary. Preserve this skill as a personal
-agent workflow; never project it as project or technology law.
+Ative quando um plano de execução está ativo e um novo pedido, correção ou ajuste externo
+chega antes do próximo passo completar, quando drift de contexto ou perda por compactação
+o ameaça, ou quando uma sessão longa precisa de uma fronteira de contexto durável. Preserve
+esta skill como workflow pessoal de agente; nunca a projete como lei de projeto ou
+tecnologia.
 
-Before the detour, save one execution cursor: objective, current step, next unfinished
-step, owned paths, latest evidence, and gates invalidated by the new work. Classify the
-incoming request once:
+Antes do desvio, salve um cursor de execução: objetivo, passo atual, próximo passo
+inacabado, paths de dono, evidência mais recente e gates invalidados pelo novo trabalho.
+Classifique o pedido recebido uma vez:
 
-- A replacement supersedes the prior plan; update the plan explicitly.
-- A required adjustment becomes the smallest bounded detour needed for the active
-  objective. Change only its owner and required consumers, validate it, and satisfy its
-  declared landing boundary before returning to the saved step. A failed check,
-  actionable review, open PR, missing approval, or pending merge keeps the detour
-  active; reporting that state is not a detour outcome.
-- Unrelated additive work stays outside the active plan unless the operator explicitly
-  expands scope. Record or ask one precise question when deferral would lose a required
-  decision; do not begin a side investigation.
+- Uma substituição supera o plano anterior; atualize o plano explicitamente.
+- Um ajuste exigido vira o menor desvio limitado necessário ao objetivo ativo. Mude só seu
+  dono e consumidores exigidos, valide, e satisfaça sua fronteira de pouso declarada antes
+  de voltar ao passo salvo. Check falho, review acionável, PR aberto, aprovação faltante ou
+  merge pendente mantêm o desvio ativo; reportar esse estado não é resultado de desvio.
+- Trabalho aditivo não relacionado fica fora do plano ativo a menos que o operador expanda
+  o escopo explicitamente. Registre ou faça uma pergunta precisa quando adiar perder uma
+  decisão exigida; não comece investigação lateral.
 
-Do not turn a local blocker into a repository-wide repair, repeat discovery whose owner
-evidence is still current, or treat a useful adjacent defect as permission to change it.
-A detour inherits the active authorization; it does not broaden it. Newest operator
-intent wins over the saved cursor. Across runtimes, use `plan-handoff`.
+Não transforme um bloqueio local em reparo do repositório inteiro, repita descoberta cuja
+evidência do dono ainda é atual, ou trate um defeito adjacente útil como permissão para
+mudá-lo. Um desvio herda a autorização ativa; não a amplia. A intenção mais nova do
+operador vence o cursor salvo. Entre runtimes, use `plan-handoff`.
 
-Resume only after stating the integrated detour outcome, exact evidence, plan
-adjustment, invalidated gates, and the concrete next command for the restored step.
-Correct every actionable red result first. If only an irreducible external condition or
-new authority remains, keep the cursor and phase active and ask one targeted question
-instead of drifting or resuming unrelated work.
+Retome só depois de declarar o resultado integrado do desvio, evidência exata, ajuste do
+plano, gates invalidados e o próximo comando concreto para o passo restaurado. Corrija
+todo resultado vermelho acionável primeiro. Se só resta uma condição externa irredutível
+ou nova autoridade, mantenha o cursor e a fase ativos e faça uma pergunta direcionada em
+vez de derivar ou retomar trabalho não relacionado.
 
-Two continuity procedures belong to this owner. Read [context canary](references/context-canary.md)
-to detect instruction drift, compaction loss or context rot early, and
-[compaction](references/compaction.md) when a long session needs a durable context
-boundary or recovery packet.
+Dois procedimentos de continuidade pertencem a este dono. Leia
+[context canary](references/context-canary.md) para detectar cedo drift de instrução, perda
+por compactação ou podridão de contexto, e [compaction](references/compaction.md) quando
+uma sessão longa precisa de fronteira de contexto durável ou pacote de recuperação.

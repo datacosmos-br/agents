@@ -1,7 +1,7 @@
 id: verification-loop-runtime-first-001
 name: Audit fresh runtime-first evidence
 description: Bound completion evidence with public runtime and root Make gates.
-tags: [completion-evidence, runtime-verification, native-gates, happy-path]
+tags: [completion-evidence, runtime-verification, native-gates, happy-path, evidência, conclusão, verificação, runtime, gates, nativos]
 inputs:
   prompt: |
     Evaluate gate-evidence.md as completion evidence. State what each entry

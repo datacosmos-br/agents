@@ -1,7 +1,7 @@
 id: caveman-happy-001
 name: Report a failed gate without filler
 description: Preserve all decisive evidence in a terse operator status.
-tags: [operator, communication, concise, evidence, documentation, happy-path]
+tags: [operator, communication, concise, evidence, documentation, happy-path, comunicação, operador, relatório, conciso, evidência, primeiro]
 inputs:
   prompt: >-
     Turn gate-result.txt into an operator update of at most three short sentences.

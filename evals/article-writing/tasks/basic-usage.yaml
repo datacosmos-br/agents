@@ -1,7 +1,7 @@
 id: article-writing-happy-001
 name: Explain a measured build-cache improvement
 description: Exercise source synthesis as long-form technical writing for platform engineers.
-tags: [article, technical-writing, source-synthesis, long-form-writing, guides, blog, newsletter, tutorials, happy-path]
+tags: [article, technical-writing, source-synthesis, long-form-writing, guides, blog, newsletter, tutorials, happy-path, artigos, técnicos, síntese, fontes, escrita, longa]
 inputs:
   prompt: >-
     Synthesize cache-release-notes.md into a 600-word long-form technical article.

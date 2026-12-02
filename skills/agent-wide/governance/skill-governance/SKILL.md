@@ -1,19 +1,19 @@
 ---
 name: skill-governance
-description: "skill authoring, bundle governance, semantic evaluation"
+description: "autoria de skill, governança de bundle, avaliação semântica"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
   version: 2.1.0
 ---
 
-# Skill Governance
+# Governança de skills
 
-Activate when creating, changing, classifying, evaluating, or removing a skill bundle.
-Read the `complete procedure` (skill file), search the active catalog first, and create
-a new identity only for a distinct recurring capability. Do not use this workflow for
-commands, agents, or rules.
+Ative ao criar, mudar, classificar, avaliar ou remover um bundle de skill. Leia o
+`complete procedure` (arquivo da skill), busque primeiro no catálogo ativo, e crie uma
+identidade nova só para uma capacidade recorrente distinta. Não use este workflow para
+comandos, agentes ou regras.
 
-Model specialization as an explicit `extends:<skill>` DAG. Load ancestors from broadest
-to narrowest; each child references `$<parent>` and owns only its delta. Never copy
-language, framework, library, or project detail into a broader skill.
+Modele especialização como um DAG explícito `extends:<skill>`. Carregue ancestrais do mais
+amplo ao mais estreito; cada filho referencia `$<parent>` e é dono só do seu delta. Nunca
+copie detalhe de linguagem, framework, biblioteca ou projeto para uma skill mais ampla.

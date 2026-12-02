@@ -1,13 +1,12 @@
 ---
 name: article-writing
-description: "technical articles, source synthesis, long-form writing"
+description: "artigos técnicos, síntese de fontes, escrita longa"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Article Writing
+# Escrita de artigo
 
-Write long-form content that sounds like an actual person with a point of view, not an
-LLM smoothing itself into paste. Follow the complete `router procedure` (project file)
-and preserve its owners, evidence contracts, failure propagation, and required output
-standard.
+Escreva conteúdo longo que soa como uma pessoa real com ponto de vista, não um LLM se
+alisando em pasta. Siga o `router procedure` completo (arquivo do projeto) e preserve seus
+donos, contratos de evidência, propagação de falha e padrão de saída exigido.

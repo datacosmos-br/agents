@@ -1,96 +1,98 @@
 ---
 name: artifacts
-description: "html artifact, sidebar, client-side routing, inventory"
+description: "artefato html, sidebar, roteamento client-side, inventário"
 license: Apache-2.0
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Artifacts Builder
+# Construtor de artefatos
 
-To build powerful frontend HTML artifacts, follow these steps:
+Para construir artefatos frontend HTML poderosos, siga estes passos:
 
-1. Initialize the frontend repo using `scripts/init-artifact.sh`
-2. Develop your artifact by editing the generated code
-3. Bundle all code into a single HTML file using `scripts/bundle-artifact.sh`
-4. Display artifact to user
-5. (Optional) Test the artifact
+1. Inicialize o repositório frontend com `scripts/init-artifact.sh`
+2. Desenvolva seu artefato editando o código gerado
+3. Empacote todo o código num único arquivo HTML com `scripts/bundle-artifact.sh`
+4. Mostre o artefato ao usuário
+5. (Opcional) Teste o artefato
 
-**Stack**: React 18 + TypeScript + Vite + Parcel (bundling) + Tailwind CSS + shadcn/ui
+**Stack**: React 18 + TypeScript + Vite + Parcel (empacotamento) + Tailwind CSS +
+shadcn/ui
 
-## Provenance
+## Proveniência
 
-- Origin: <https://github.com/ComposioHQ/awesome-claude-skills> (`artifacts-builder`)
+- Origem: <https://github.com/ComposioHQ/awesome-claude-skills> (`artifacts-builder`)
 - Commit: `92568c1edaff1bde5371154f036d959346c145a8`
-- License: Apache-2.0
+- Licença: Apache-2.0
 
-## Design & Style Guidelines
+## Diretrizes de design e estilo
 
-VERY IMPORTANT: To avoid what is often referred to as "AI slop", avoid using excessive
-centered layouts, purple gradients, uniform rounded corners, and Inter font.
+MUITO IMPORTANTE: para evitar o que costuma ser chamado de "AI slop", evite layouts
+excessivamente centralizados, gradientes roxos, cantos arredondados uniformes e a fonte
+Inter.
 
-## Quick Start
+## Início rápido
 
-### Step 1: Initialize Project
+### Passo 1: inicialize o projeto
 
-Run the initialization script to create a new React project:
+Rode o script de inicialização para criar um novo projeto React:
 
 ```bash
 bash scripts/init-artifact.sh <project-name>
 cd <project-name>
 ```
 
-This creates a fully configured project with:
+Isto cria um projeto totalmente configurado com:
 
 - ✅ React + TypeScript (via Vite)
-- ✅ Tailwind CSS 3.4.1 with shadcn/ui theming system
-- ✅ Path aliases (`@/`) configured
-- ✅ 40+ shadcn/ui components pre-installed
-- ✅ All Radix UI dependencies included
-- ✅ Parcel configured for bundling (via .parcelrc)
-- ✅ Node 18+ compatibility (auto-detects and pins Vite version)
+- ✅ Tailwind CSS 3.4.1 com sistema de tema shadcn/ui
+- ✅ Aliases de path (`@/`) configurados
+- ✅ 40+ componentes shadcn/ui pré-instalados
+- ✅ Todas as dependências Radix UI incluídas
+- ✅ Parcel configurado para empacotamento (via .parcelrc)
+- ✅ Compatibilidade Node 18+ (detecta e fixa a versão do Vite)
 
-### Step 2: Develop Your Artifact
+### Passo 2: desenvolva seu artefato
 
-To build the artifact, edit the generated files. See **Common Development Tasks** below
-for guidance.
+Para construir o artefato, edite os arquivos gerados. Veja **Tarefas comuns de
+desenvolvimento** abaixo para orientação.
 
-### Step 3: Bundle to Single HTML File
+### Passo 3: empacote num único arquivo HTML
 
-To bundle the React app into a single HTML artifact:
+Para empacotar o app React num único artefato HTML:
 
 ```bash
 bash scripts/bundle-artifact.sh
 ```
 
-This creates `bundle.html` - a self-contained artifact with all JavaScript, CSS, and
-dependencies inlined. This file can be directly shared in agent sessions that support
-artifacts.
+Isto cria `bundle.html` — um artefato autocontido com todo JavaScript, CSS e dependências
+inline. Este arquivo pode ser compartilhado diretamente em sessões de agente que suportam
+artefatos.
 
-**Requirements**: Your project must have an `index.html` in the root directory.
+**Requisitos**: seu projeto precisa ter um `index.html` no diretório raiz.
 
-**What the script does**:
+**O que o script faz**:
 
-- Installs bundling dependencies (parcel, @parcel/config-default,
+- Instala dependências de empacotamento (parcel, @parcel/config-default,
   parcel-resolver-tspaths, html-inline)
-- Creates `.parcelrc` config with path alias support
-- Builds with Parcel (no source maps)
-- Inlines all assets into single HTML using html-inline
+- Cria a config `.parcelrc` com suporte a alias de path
+- Constrói com Parcel (sem source maps)
+- Faz inline de todos os assets num único HTML usando html-inline
 
-### Step 4: Share Artifact with User
+### Passo 4: compartilhe o artefato com o usuário
 
-Finally, share the bundled HTML file in conversation with the user so they can view it
-as an artifact.
+Por fim, compartilhe o arquivo HTML empacotado na conversa com o usuário para que ele o
+veja como artefato.
 
-### Step 5: Testing/Visualizing the Artifact (Optional)
+### Passo 5: testar/visualizar o artefato (opcional)
 
-Note: This is a completely optional step. Only perform if necessary or requested.
+Nota: este passo é completamente opcional. Só execute se necessário ou pedido.
 
-To test/visualize the artifact, use available tools (including other Skills or built-in
-tools like Playwright or Puppeteer). In general, avoid testing the artifact upfront as
-it adds latency between the request and when the finished artifact can be seen. Test
-later, after presenting the artifact, if requested or if issues arise.
+Para testar/visualizar o artefato, use as ferramentas disponíveis (incluindo outras
+skills ou ferramentas nativas como Playwright ou Puppeteer). Em geral, evite testar o
+artefato de antemão, pois adiciona latência entre o pedido e a visualização do artefato
+final. Teste depois, após apresentar o artefato, se pedido ou se surgirem problemas.
 
-## Reference
+## Referência
 
-- **shadcn/ui components**: <https://ui.shadcn.com/docs/components>
+- **Componentes shadcn/ui**: <https://ui.shadcn.com/docs/components>

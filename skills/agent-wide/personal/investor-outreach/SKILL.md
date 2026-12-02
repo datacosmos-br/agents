@@ -1,12 +1,12 @@
 ---
 name: investor-outreach
-description: "investor outreach, fundraising introductions, follow-up writing"
+description: "contato com investidores, introduções de captação, escrita de follow-up"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Investor Outreach
+# Contato com investidores
 
-Write investor communication that is short, concrete, and easy to act on. Follow the
-complete `router procedure` (project file) and preserve its owners, evidence contracts,
-failure propagation, and required output standard.
+Escreva comunicação para investidores curta, concreta e fácil de agir. Siga o
+`router procedure` completo (arquivo do projeto) e preserve seus donos, contratos de
+evidência, propagação de falha e padrão de saída exigido.
