@@ -44,7 +44,11 @@ Strict and ordered; no skill, ADR, project instruction or memory may contradict 
    read-only gates; in CI (`GITHUB_ACTIONS`) it converges nothing and fails on any byte
    that would change. `gen`, `fix`, `fmt`, `lock` and `ci` are not public verbs. Run the hook and CI rows declared by the
    repository's gate contract ([canonical commands](canonical-commands.md)). `check-full`/`tests-full` run only on
-   the operator's order, never in a PR or CI.
+   the operator's order, never in a PR or CI. `make check` runs **once** per slice, at
+   its close: never twice and never "until no diff"; its own convergence is the proof.
+   Fast validation between edits is `make lints`. Any plan, prompt, skill or bead that
+   asks for a second check is corrected at its owner
+   (`operator-order-2026-12-02-check-once-lints-fast`).
 4. **Validate the runtime.** When the slice ships runtime or artifacts, `make build` and
    prove the behavior at its real entry point, also through other sessions' logs. A slow
    or integration test red in a lane is expected where the lane differs from the
