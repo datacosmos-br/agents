@@ -26,6 +26,6 @@ reivindicada antes do primeiro efeito, e dois escritores nunca compartilham uma 
 (`operator-order-2026-11-21-done-no-excuses`). Outro trabalho ocioso além de
 `coordination.abandonment_threshold_minutes` (`config/governance.json`) é adotado e
 terminado pelo ator que precisa dele, nunca apagado ou fechado
-([lei](../law.md) 11); trabalho ativo é juntado pelo seu dono. Nada é devolvido ao
+([lei](../law.md) 11); o ator se junta ao trabalho ativo por meio do seu dono. Nada é devolvido ao
 operador exceto uma ação que só o operador pode fazer, dada uma vez como passos
 numerados exatos.

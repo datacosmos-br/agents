@@ -18,7 +18,7 @@ decisiva, e estagnação nunca fecha uma demanda real. Escritas em massa vão em
 lotes registrados, cada bead relida antes. `TODO.md` é a visão gerada pelo AI Hub das
 issues abertas, nunca uma entrada. Todo item não-terminal carrega `aihub_project_id` do
 projeto dono; criação sem ele é defeito no criador e bloqueia a publicação do TODO no
-maintain (ADR-0020 proíbe inferir atribuição).
+maintain, que não infere atribuição.
 
 Para os projetos do Marlon, OpenViking é a memória primária. No início de sessão,
 retomada e revisão de plano, recupere a preferência global e o checkpoint do projeto.

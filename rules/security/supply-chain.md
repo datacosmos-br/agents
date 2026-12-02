@@ -11,7 +11,7 @@ definido uma vez na configuração do gerenciador de pacotes dono e do Dependabo
 intervalo relativo, nunca uma data fixa que expira em silêncio. Os pacotes do próprio
 projeto e seus forks são isentos, e um CVE ou correção crítica é isento só por uma
 exceção declarada e tipada; locks mudam só como
-[comandos canônicos](../workflow/canonical-commands.md) diz. Estágios finais de container
+[comandos canônicos](../workflow/canonical-commands.md) dizem. Estágios finais de container
 rodam como usuário não-root dedicado numa base compatível sem achados reproduzíveis de
 scanner. Entrada que entra em LDAP, SQL, shell, templates ou qualquer outro interpretador
 passa pela validação tipada e primitiva de escape do dono, nunca concatenação de strings.

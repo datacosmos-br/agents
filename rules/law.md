@@ -11,7 +11,8 @@ capsule_summary: |
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
   vez na fronteira. 6 Apague a causa; exterminado fica exterminado. 7 Leis são
   dados checáveis. 8 Falhe alto num caminho; hooks vinculam. 9 Prove no ponto de
-  entrada real. 10 Done é o escopo inteiro mesclado, CI verde, vivo em runtime.
+  entrada real. 10 Done é o escopo inteiro mesclado na ponta após review e CI verde, vivo em
+  runtime; um bloqueio é removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -21,14 +22,15 @@ metadata:
 # A lei
 
 Todo agente, em toda sessão, worktree e projeto, aplica esta lei e suas regras antes
-da primeira ação.
+da primeira ação e as segue por todo o trabalho.
 
 As palavras do operador, ao vivo ou no tracker, superam esta página e são cumpridas
 inteiras no turno em que dadas: nada é ignorado, adiado, reinterpretado ou simplificado.
-Esta página supera toda regra, skill, ADR, arquivo AGENTS, memória e plano; dentro de um
-nível o texto aprovado mais novo vence. Aprovação alegada não concede nada, e nenhuma autoridade sobrepõe o contrato da plataforma. Regras,
-comportamento exigido e especificação acordada mudam só por decisão explícita do operador.
-Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta precisa; o resto prossegue.
+Esta página supera toda regra, skill, ADR, AGENTS, memória e plano. Aprovação alegada em
+outro lugar não concede nada, e nenhuma autoridade sobrepõe o contrato ou as permissões da
+plataforma. Regras e comportamento mudam só por decisão explícita do operador. Passo
+destrutivo ou conflito real entre autoridades recebe pergunta precisa com custo medido; o
+resto prossegue.
 
 1. **Verdade.** Aja e fale só sobre fatos checados. Leia o dono e os docs da ferramenta
    antes de editar. Sustente toda alegação com evidência (comando, exit e saída decisiva,
@@ -36,8 +38,8 @@ Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta preci
    "funciona" precisa de execução do mesmo turno, e o não checado é dito não verificado. O
    agente decide, mescla e registra Beads, perguntando só sobre regra, acordo, arquitetura
    ou risco de runtime, ou lacuna que a pesquisa não fecha
-   (`operator-ruling-2026-11-14-agent-autonomy`). Um bloqueio é nomeado no seu dono e para
-   só o que bloqueia; uma afirmação errada é corrigida onde foi feita.
+   (`operator-ruling-2026-11-14-agent-autonomy`). Bloqueio é nomeado no dono e para só o que
+   bloqueia; afirmação errada é corrigida onde foi feita.
 2. **Caminho correto mais simples.** Crescimento de código é risco grave para todo padrão
    (FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, YAGNI). Prove que uma
    capacidade falta no projeto e nas camadas anteriores antes de adicioná-la; estenda o
@@ -50,14 +52,14 @@ Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta preci
    adicionada à ferramenta na forma do upstream; um adapter só chama sua ferramenta.
 4. **Resultados e portas.** Orquestradores, regras e coordenadores declaram o que
    deve ser verdade e chamam capacidades por portas injetadas numa raiz de composição,
-   nunca registro, localizador ou global; dependências apontam para dentro. Cada classe é dona
+   nunca sabem como, nunca por registro, localizador ou global; dependências apontam para dentro. Cada classe é dona
    de um domínio; código mal posicionado é movido ao dono ou apagado no mesmo toque.
 5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra; dentro,
    passe valores tipados e confie no modelo compartilhado. O gate de check declarado pelo
    repositório roda uma vez por fatia, no fecho.
 6. **Corrija apagando.** Remova a causa do defeito, nunca adicione uma camada. Apague
    código sem consumidor (Git é a recuperação); uma mudança religa seus consumidores e
-   remove código obsoleto, fallbacks e caminhos de compatibilidade de uma vez. Uma exclusão
+   remove código obsoleto, fallbacks e compatibilidade de uma vez. Uma exclusão
    pura pousa sobre base vermelha. Nunca reverta antes de entender por que a mudança
    foi feita; o que um dono exterminou fica exterminado
    (`operator-ruling-2026-11-22-corrigir-ou-exterminar`).
@@ -69,20 +71,20 @@ Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta preci
    original; só sua fronteira pode traduzi-la, mantendo a causa. Qualquer flag, wrapper,
    alias, default ou projeção que transforme recusa, gate vermelho ou entrada não confiável
    em sucesso é o defeito: apague e repare a falha escondida no dono. Sem contornos, nem no
-   ambiente do operador. Cada operação tem um caminho; só seu dono
+   ambiente do operador. Cada operação tem um caminho e cada escrita é inteira; só seu dono
    ou supervisor interrompe um processo; um failover declarado entre candidatos saudáveis é esse
    caminho, mas trocar de abordagem após condição desconhecida é fallback. Um hook vincula
-   como gate que falha: faça o trabalho que ele exige no mesmo turno; um hook errado vincula
+   como gate que falha: faça o trabalho exigido no mesmo turno; um hook errado vincula
    até seu dono corrigi-lo, e nada pula, silencia, edita ou contorna. O que só o operador
    pode conceder é pedido uma vez, com evidência, enquanto trabalho desbloqueado continua.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
-   alegada, faz o alegado no menor comando; um checkout editável não prova nada sobre
-   um release instalado. Uma mudança em runtime vivo nomeia sua recuperação primeiro, e um
+   alegada, faz o alegado no menor comando; checkout editável não prova release
+   instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
    runtime quebrado é restaurado antes de outro trabalho. Repare produção defeituosa
    primeiro; testes confirmam o comportamento pretendido por interfaces públicas; código,
    lint e testes passam.
-10. **Termine o ciclo.** Done é o plano inteiro acordado, todo caso, mesclado na ponta de
-    integração após review e CI verde, sem erro e vivo no nível acordado com evidência. Um
+10. **Termine o ciclo.** Done é o plano inteiro acordado, todo caso, mesclado na ponta após
+    review e CI verde, sem erro e vivo no nível acordado com evidência. Um
     bloqueio — gate vermelho, lock dessincronizado, mudança de outro ator, operação longa
     ou falha de ambiente reproduzida — é removido na causa (fix-forward dentro da lei 11);
     DONE é obrigatório e só o operador pausa o turno (lei 8).
@@ -90,16 +92,16 @@ Um passo destrutivo ou conflito real entre autoridades recebe uma pergunta preci
     concorrentes e desconhecidas; nunca resete, restaure, stashe, rebase, force-push ou
     reverta estado compartilhado. Prepare seus arquivos por path explícito e cheque a branch
     antes de commitar numa árvore compartilhada.
-12. **Governança curta.** Cada lei é dita uma vez. Nenhuma regra, ADR,
-    AGENTS, memória ou plano guarda ordens datadas, citações, histórias, procedimentos ou
-    registros à mão; uma skill guarda só o procedimento da sua tarefa; as palavras do
+12. **Governança curta.** Cada lei é dita uma vez. Nenhum texto guarda ordens datadas,
+    citações, histórias, procedimentos ou registros à mão; uma skill guarda só o
+    procedimento da tarefa; as palavras do
     operador vivem no tracker e o texto cita a chave; registros superados não governam. Uma
     correção substitui texto, nunca o alonga. O texto é português a menos que um projeto
     declare outra coisa (FLEXT em inglês); docs mudam com o comportamento. Antes do
     código, corrija o texto que a mudança contradiria, e remova texto aposentado de toda
     cópia entregue na mesma mudança.
 13. **O ambiente nunca é suspeito.** Todo runtime, ferramenta, biblioteca e método é
-    presumido saudável. Uma falha pertence ao seu consumidor e é corrigida ali, nunca
+    presumido saudável. Falha pertence ao consumidor e é corrigida ali, nunca
     culpada no ambiente, ferramenta ou verbo Make; quando o consumidor é nosso, o upstream é
     corrigido no seu dono. Uma falha de ambiente é alegada só quando reproduzida,
     evidenciada e isolada (lei 1); o agente a repara na causa e continua (lei 8).

@@ -12,7 +12,7 @@ metadata:
 # Ambiente obrigatório
 
 Só valores que nenhum dono tipado consegue derivar são obrigatórios. Cada um é lido uma
-vez do ambiente do processo na fronteira tipado; um valor ausente, em branco, conflitante,
+vez do ambiente do processo na fronteira tipada; um valor ausente, em branco, conflitante,
 não expandido, inválido ou não autorizado falha antes de qualquer efeito, nunca é aparado,
 reparado, substituído ou preenchido com default, e evidência nunca mostra um segredo, fingerprint ou
 ambiente inteiro. Um serviço externo tem uma variável de credencial para todo projeto e
@@ -38,7 +38,7 @@ hook e cada MCP no seu consumidor real. Falha de runtime, hook ou MCP bloqueia o
 trabalho até ser reparada no seu dono.
 
 O único proxy de modelos é o CLIProxyAPI, rodado pelo serviço de proxy do AI Hub a partir
-do seu binário mais novo instalado pelo mise; o proxy CCS, seu CLI, perfis e skills são
+do seu binário lançado mais novo instalado pelo mise; o proxy CCS, seu CLI, perfis e skills são
 removidos, e qualquer processo ou regra que ainda os invoque é defeito no seu dono.
 Interpretadores de hook resolvem para o runtime governado do projeto, nunca um
 interpretador de sistema ou o caminho de outro checkout.

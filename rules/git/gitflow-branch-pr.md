@@ -16,7 +16,7 @@ inacabado vai apenas para uma ref de preservação autorizada. Uma base movida e
 seu head verde exato, no método que sua classe de branch declara, uma vez que os checks
 declarados passam e as conversas de review estão resolvidas, nunca com `--no-verify` ou
 `[skip ci]`; um merge administrativo é ato do próprio operador, nunca de um agente. A
-revisão mesclada é reprovada ([lei](../law.md) 10). Trabalho local, em qualquer
+revisão mesclada é revalidada ([lei](../law.md) 10). Trabalho local, em qualquer
 repositório ou subprojeto, é descartado só quando cada contribuição real nele está na
 forge numa ref de preservação autorizada referenciada por um item do tracker; um patch
 ou cópia local não é preservação. Seu dono, ou o ator que o operador autorizou a
