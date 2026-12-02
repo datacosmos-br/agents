@@ -110,8 +110,7 @@ cost; everything else proceeds.
     memory or plan holds dated orders, quotes, incident stories, procedures or hand-kept
     registries; a skill holds only its own task's procedure; the operator's words live in
     the tracker and text cites the key; superseded records govern nothing. A correction
-    replaces text, never lengthens it. Text is English unless a project declares otherwise,
-    and docs change with the behavior they describe. Before code, correct the governing text
+    replaces text, never lengthens it. Text is Portuguese unless a project declares otherwise (FLEXT stays English); docs change with behavior. Before code, correct the governing text
     the change would contradict, and remove retired text from every delivered copy in the
     same change.
 13. **The environment is never the suspect.** Every runtime, tool, library, method and class
