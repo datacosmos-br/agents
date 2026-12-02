@@ -1,7 +1,7 @@
 id: web-guidelines-review-001
 name: Review a checkout form
 description: Audit UI files against the guidelines.
-tags: [web-guidelines, review, accessibility, happy-path]
+tags: [web-guidelines, review, accessibility, happy-path, ui, diretrizes, interface, auditoria, acessibilidade, conformidade, ux]
 inputs:
   prompt: Review the supplied checkout form against the web interface guidelines and report findings.
   files:

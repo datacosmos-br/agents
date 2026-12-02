@@ -1,31 +1,31 @@
 ---
 description:
-  Actors align before each plan's first effect and adopt open or idle work.
+  Atores se alinham antes do primeiro efeito de cada plano e adotam trabalho aberto ou ocioso.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
 ---
 
-# Coordination between actors
+# Coordenação entre atores
 
-Every plan starts by aligning with the actors on its scope: Claude sessions through
-their native session messaging, every other actor through `gc mail` (skill `gc-mail`)
-under its active coordinator (`operator-order-2026-11-21-do-it-align-ccd-gc-mail`);
-without a channel, decisions and blockers go on the owning bead. Decisions, handoffs
-and blockers go to that channel and the bead, an operator's order is relayed in the
-operator's own words, and a direct channel counts once repeated in mail. Read the
-channel, adopt open work on the same scope instead of redoing it, and declare bead,
-branch and PR.
-Overlapping work and shared-infrastructure changes are announced first and continue.
-A dispute between actors is settled by the active coordinator (the Gas City mayor) by
-priority, age and alignment with the approved plan, and then by the operator; its
-discussion and agreement are recorded in the mail thread and on the bead, automatically
-wherever Gas City and Beads are selected. Another lane is never a reason to wait: work a
-plan needs that stalls there is messaged once on its channel, then adopted, finished and
-landed by the actor that needs it (`operator-order-2026-11-21-no-lane-excuse`); a lane
-whose owner session is measured as stopped is adopted the same way, its bead claimed before the first
-effect, and two writers never share one lane (`operator-order-2026-11-21-done-no-excuses`). Other work
-idle past `coordination.abandonment_threshold_minutes` (`config/governance.json`) is
-adopted and finished by the actor that needs it, never deleted or closed
-([law](../law.md) 11); active work is joined through its owner. Nothing is handed back to
-the operator except an action only the operator can perform, given once as exact
-numbered steps.
+Todo plano começa alinhando com os atores no seu escopo: sessões Claude pela mensageria
+nativa de sessão, todo outro ator por `gc mail` (skill `gc-mail`) sob seu coordenador
+ativo (`operator-order-2026-11-21-do-it-align-ccd-gc-mail`); sem canal, decisões e
+bloqueios vão para a bead dona. Decisões, handoffs e bloqueios vão para esse canal e para
+a bead, uma ordem do operador é repassada nas palavras do próprio operador, e um canal
+direto conta uma vez repetido no mail. Leia o canal, adote trabalho aberto no mesmo
+escopo em vez de refazê-lo, e declare bead, branch e PR.
+Trabalho sobreposto e mudanças de infraestrutura compartilhada são anunciados primeiro e
+continuam. Uma disputa entre atores é resolvida pelo coordenador ativo (o mayor do Gas
+City) por prioridade, idade e alinhamento com o plano aprovado, e depois pelo operador;
+sua discussão e acordo são registrados na thread de mail e na bead, automaticamente onde
+Gas City e Beads estiverem selecionados. Outra lane nunca é motivo de espera: trabalho de
+que um plano precisa e que trava ali é mensageado uma vez no seu canal, depois adotado,
+terminado e pousado pelo ator que precisa dele (`operator-order-2026-11-21-no-lane-excuse`);
+uma lane cuja sessão dona é medida como parada é adotada do mesmo jeito, sua bead
+reivindicada antes do primeiro efeito, e dois escritores nunca compartilham uma lane
+(`operator-order-2026-11-21-done-no-excuses`). Outro trabalho ocioso além de
+`coordination.abandonment_threshold_minutes` (`config/governance.json`) é adotado e
+terminado pelo ator que precisa dele, nunca apagado ou fechado
+([lei](../law.md) 11); o ator se junta ao trabalho ativo por meio do seu dono. Nada é devolvido ao
+operador exceto uma ação que só o operador pode fazer, dada uma vez como passos
+numerados exatos.

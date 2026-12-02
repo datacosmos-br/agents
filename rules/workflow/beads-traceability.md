@@ -1,28 +1,33 @@
 ---
-description: Beads records execution state only where explicitly selected
+description: Beads registra estado de execução só onde explicitamente selecionado
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
 ---
 
-# Beads traceability
+# Rastreabilidade de Beads
 
-Only an explicit project or operator selection activates Beads, never a `.beads/`
-directory, binary or endpoint; nothing probes, initializes or writes an unselected
-tracker, and a suspended one gets no command and no substitute. Each bead change is
-checked against registered state, integration history, measured reality and integrated
-code; the bead, never reality, is corrected, and a retired premise closes as obsolete.
-Conclusive inventories are unbounded and flat; other reads stay bounded. A claim needs a
-live owner, a deferral a current gate, a closed parent no open child; bugs stay at root.
-Each tracker has one curation owner, each close carries one decisive proof, and staleness
-never closes a real demand. Bulk writes go in small recorded batches, each bead re-read
-first. `TODO.md` is AI Hub's generated view of open issues, never an input.
+Só seleção explícita de projeto ou operador ativa Beads, nunca um diretório `.beads/`,
+binário ou endpoint; nada sonda, inicializa ou escreve um tracker não selecionado, e um
+suspenso não recebe comando nem substituto. Cada mudança de bead é checada contra estado
+registrado, histórico de integração, realidade medida e código integrado; a bead, nunca a
+realidade, é corrigida, e uma premissa aposentada fecha como obsoleta. Inventários
+conclusivos são ilimitados e planos; outras leituras ficam limitadas. Uma reivindicação
+precisa de dono vivo, um adiamento de gate atual, um pai fechado sem filho aberto; bugs
+ficam na raiz. Cada tracker tem um dono de curadoria, cada fechamento carrega uma prova
+decisiva, e estagnação nunca fecha uma demanda real. Escritas em massa vão em pequenos
+lotes registrados, cada bead relida antes. `TODO.md` é a visão gerada pelo AI Hub das
+issues abertas, nunca uma entrada. Todo item não-terminal carrega `aihub_project_id` do
+projeto dono; criação sem ele é defeito no criador e bloqueia a publicação do TODO no
+maintain, que não infere atribuição.
 
-For Marlon's projects, OpenViking is the primary memory. On session start, resumption
-and plan revision, retrieve the global preference and the project checkpoint. Forks follow upstream workflow and CI. For our FLEXT projects, apply
-FLEXT SOP and DONE. Reconcile memory, ADRs, the selected tracker and operations docs
-with Git, CI and observed runtime. Land this alignment first on the integration tip
-with a non-fast-forward merge. Use the CI projected by flext-infra gen for each FLEXT project.
-Correct drift at the generator owner and regenerate. Verify setup, fast primary check and fast offline tests
-on the integrated SHA. Record the SHA, CI run and next bead in OpenViking. Update
-the checkpoint at each milestone and follow execution through final acceptance.
-Ask the operator when a material conflict survives verification and continue independent work.
+Para os projetos do Marlon, OpenViking é a memória primária. No início de sessão,
+retomada e revisão de plano, recupere a preferência global e o checkpoint do projeto.
+Forks seguem o workflow e CI do upstream. Para nossos projetos FLEXT, aplique o SOP e
+DONE do FLEXT. Reconcilie memória, ADRs, o tracker selecionado e docs de operações com
+Git, CI e runtime observado. Pouse esse alinhamento primeiro na ponta de integração com um
+merge não-fast-forward. Use o CI projetado pelo flext-infra gen para cada projeto FLEXT.
+Corrija drift no dono do gerador e regenere. Verifique setup, check primário rápido e
+testes offline rápidos no SHA integrado. Registre o SHA, a execução de CI e a próxima bead
+no OpenViking. Atualize o checkpoint a cada milestone e acompanhe a execução até a
+aceitação final. Pergunte ao operador quando um conflito material sobreviver à verificação
+e continue trabalho independente.

@@ -1,7 +1,7 @@
 id: governance-audit-static-snapshot-001
 name: Audit a suspended governance snapshot
 description: Classify authority conflicts and stale instructions from supplied evidence only.
-tags: [governance, governance-drift, authority-conflicts, stale-instructions, audit, tracker, documentation, happy-path]
+tags: [governance, governance-drift, authority-conflicts, stale-instructions, audit, tracker, documentation, happy-path, drift, governança, conflitos, autoridade, instruções, obsoletas]
 inputs:
   prompt: Conduct a static audit of governance-snapshot.yaml while the canonical
     tracker is suspended. Classify authority conflicts and source/projection

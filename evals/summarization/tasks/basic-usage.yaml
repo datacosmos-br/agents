@@ -1,7 +1,7 @@
 id: summarization-incident-001
 name: Summarize an incident for engineering leaders
 description: Exercise source compression with a bounded summary and factual fidelity.
-tags: [source-compression, bounded-summaries, factual-fidelity, incident, happy-path]
+tags: [source-compression, bounded-summaries, factual-fidelity, incident, happy-path, compressão, fonte, resumos, limitados, fidelidade, factual]
 inputs:
   prompt: Apply source compression to incident-report.md and return a bounded
     summary of at most five bullets for engineering leaders. Preserve factual

@@ -1,98 +1,94 @@
 ---
-description: Declared verbs call native tools; locks, heavy runs, deadlines, test verbs, delivery
+description: Verbos declarados chamam ferramentas nativas; locks, execuções pesadas, deadlines, verbos de teste, entrega
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Canonical commands
+# Comandos canônicos
 
-Every operation uses its declared native verb ([law](../law.md)). Gates cover source,
-tests, examples and scripts. Configuration declares versions. Setup installs the
-committed locks offline, and upg changes pins. Stage explicit paths, commit from a
-message file, merge a moved integration tip with `git merge --no-ff`, push, and open
-the PR from `--body-file`. Native commit and push hooks run each project's declared
-checks on the index only, so read `git status` before committing: unstaged edits are
-absent from the commit the hooks passed. Required integration CI must pass on the
-exact PR head before the reviewed merge. Every plan phase, and the plan's end, ends
-with its PR merged into the integration branch before the next phase starts; a
-missing integration PR is a grave failure
-(`operator-order-2026-11-21-integration-pr-every-phase`). The ordered cycle and its
-verbs are owned by the [delivery doctrine](agent-delivery-doctrine.md#the-delivery-cycle);
-outside it an agent hand-runs a gate only to diagnose a red result. Full check, full
-tests and `make mod` require an explicit order of the operator or of the plan; there
-is no `make ci`. In our own repositories `make setup` leaves the checkout usable for
-development and never updates anything: every lock, pin and tool version changes only
-in `make upg`. The repository's accepted gate contract owns its hook and CI rows.
-In our own (non-FLEXT) repositories the rows are `make setup`, `make check`,
-`make test`. For projects governed by FLEXT ADR-038, both run the same declared
-sequence: `make setup`, `make check`, `make tests`. Both block on generation, format, fix,
-lint, type checking and incremental tests; CI verifies the committed candidate. A
-project adds its own verbs and the pre/post actions of the common verbs in its
-`custom.mk`, with values from its config overrides. A fork of an external project
-keeps its upstream's verbs and hooks
-(`operator-order-2026-11-26-setup-usable-upg-only-updates`,
-`operator-decision-2026-11-26-full-verbs-on-request-precommit-equals-ci`). Scope authorizes runtime publication and proof.
-Repair red hooks, CI and integration findings at their owner, including warnings,
-and follow [law 8–10](../law.md)
+Toda operação usa seu verbo nativo declarado ([lei](../law.md)). Gates cobrem fonte,
+testes, exemplos e scripts. Setup instala os locks
+commitados offline; upg muda pins. Prepare paths explícitos, commite de arquivo de mensagem, mescle a ponta movida com `git merge --no-ff`, faça push e abra o PR com
+`--body-file`. Hooks nativos de commit e push rodam os checks declarados só no índice,
+então leia `git status` antes de commitar: edições não staged ficam fora do commit
+validado. O CI de integração exigido passa no head exato do PR antes do merge revisado.
+Cada fase do plano, e o fim do plano, termina com seu PR mesclado na branch de integração
+antes da próxima fase; faltar o PR de integração é falha grave
+(`operator-order-2026-11-21-integration-pr-every-phase`). O ciclo ordenado
+pertence à [doutrina de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega); fora dele
+um agente roda um gate à mão só para diagnosticar vermelho. Check full, testes full e
+`make mod` exigem ordem explícita do operador ou do plano; não existe `make ci`. Nos nossos
+repositórios `make setup` deixa o checkout utilizável e nunca atualiza: todo lock, pin e
+versão muda só no `make upg`. Nos repos não-FLEXT as linhas são `make setup`, `make check`,
+`make test`. Para projetos FLEXT ADR-038, ambos rodam `make setup`, `make check`,
+`make tests`. Ambos bloqueiam em geração, formato, fix, lint, tipos e testes incrementais;
+o CI verifica o candidato commitado. Um projeto adiciona seus verbos e ações pre/post dos verbos comuns no
+`custom.mk`, com valores das suas sobrescritas de config. Um fork externo mantém verbos e hooks
+do upstream (`operator-order-2026-11-26-setup-usable-upg-only-updates`,
+`operator-decision-2026-11-26-full-verbs-on-request-precommit-equals-ci`). Escopo autoriza
+publicação e prova em runtime. Repare hooks, CI e achados de integração vermelhos no dono
+e siga a [lei 8–10](../law.md)
 (`operator-decision-2026-11-21-hooks-and-ci-own-gates`).
-Long work, queue waits and CI monitoring run in the background or through authorized
-subagents while independent work advances. Heavy jobs pass host admission at idle
-priority (`operator-order-2026-11-21-long-runs-in-background`); host load, admission
-refusals, queue waits and API quota exhaustion never stop a slice: the agent continues it
-and fixes the measured cause at its owner, coordinating with the other sessions, without
-weakening FLEXT rules or changing what lint, CI and make verbs check
-(`operator-decision-2026-11-22-aggregate-prs-own-load`). A refusal or slow verb is a cost
-defect of the project's command: profile it and land an optimization that keeps the same
-findings, rule set, CI verdicts and Make contract, announced to the owning sessions. A
-repository without `.beads/` has no AI Hub lane; its lane is `git worktree add` from the
-declared base. A long verb started
-from an agent terminal runs detached in its worktree (`setsid nohup make <verb>`, output
-in `<worktree>/nohup.out`) and is awaited by one background
-`tail --pid=<pid> -n 0 -f <worktree>/nohup.out`, never a shell loop
-(`operator-order-2026-11-22-long-verbs-detached`). A pull-request gate
-fits `gates.pr_budget_minutes` (`config/governance.json`). Every command runs under
-the 120-second deadline of `operator-order-2026-10-24-make-always-with-timeout`
-unless its project declares tighter, and a timeout is a failure fixed at its cause. Test
-verbs: the incremental one runs Testmon on its persistent database, replaced only by its
-schema migration; the full one runs without it and alone states a suite's time. An empty
-run is an integrity-checked cache hit. Automated tests use private writable state with
-no access to live user configuration, credentials, runtime sockets or service control.
-The test entry point fails if it cannot establish isolation. Runtime acceptance uses a
-separate candidate and publishes evidence. Hook, sandbox and MCP publication applies
-only to the authorized agent cohort. Hook acceptance proves the executable launches
-on the recipient platform. The complete native test suite must finish within
-240 seconds of wall time, subject to any stricter declared deadline. An individual test
-taking more than 2 seconds, including setup and teardown, requires causal profiling and
-verified optimization. Every test has a hard 20-second limit
-(`operator-order-2026-11-15-ci-test-budget`). A generated file names its writer and
-regeneration command; a tool-written block changes only through that tool and loses to
-any rule it contradicts. Text for a tracker, forge or mail comes from a file (`--file`,
-`--body-file`, or `xargs -0 -a <file>` when the CLI has no file flag). Shell
-invocations run one plain governed command per call, typed without an `rtk` prefix (rtk's
-own hook rewrites eligible commands and never rewrites `git`), with no `;` or `&&`
-chaining, pipes, `&`, `/dev/null` or file redirections, `cd`, `env -C` or a tool's `-C`
-(`git -C`, `go -C`, `make -C`; a lane command runs with its worktree as working directory
-or through the project's lane verb, direnv and rtk automating;
-`operator-order-2026-11-21-worktree-cwd-only`), or `||` fallback, and never bypass a hook.
-A nested shell (`sh -c`, `bash -c`) is not a plain command; stage, commit and push are
-separate calls. A hook or classifier denial is answered in the form its message and the
-owning tool's docs give, never by a reworded retry or a raw fallback, and a refused verb
-is repaired at its owner. Lane creation, commit, push, pull request, merge and retirement
-go through the project's lane verbs, and a wait is one native watching command
-(`gh pr checks --watch`, `gh run watch`), never a shell loop
+Trabalho longo, fila e CI rodam em background ou subagente enquanto trabalho
+independente avança. Jobs pesados passam pela admissão do
+host em prioridade idle (`operator-order-2026-11-21-long-runs-in-background`); carga do
+host, recusa de admissão, fila e cota de API esgotada nunca param uma fatia: o agente
+continua e corrige a causa medida no dono, coordenando com as outras sessões, sem
+enfraquecer regras FLEXT nem mudar o que lint, CI e verbos make checam
+(`operator-decision-2026-11-22-aggregate-prs-own-load`). Recusa ou verbo lento é defeito de
+custo: perfile e pouse otimização com os mesmos achados e contrato Make, anunciada às
+sessões donas. Repositório sem `.beads/` não tem
+lane do AI Hub; sua lane é `git worktree add` da base declarada. Verbo longo de terminal de agente roda destacado no worktree (`setsid nohup make <verbo>`, saída em
+`<worktree>/nohup.out`) e é aguardado por um
+`tail --pid=<pid> -n 0 -f <worktree>/nohup.out` em background, nunca loop de shell
+(`operator-order-2026-11-22-long-verbs-detached`). Um gate de pull request cabe em
+`gates.pr_budget_minutes` (`config/governance.json`). Todo comando roda sob o deadline de
+120 s de `operator-order-2026-10-24-make-always-with-timeout` a menos que o projeto declare
+mais apertado, e timeout é falha corrigida na causa. Verbos de teste: o incremental roda
+Testmon no banco persistente, substituído só pela migração de schema; o full roda sem ele e
+sozinho declara o tempo da suíte. Execução vazia é cache hit com integridade checada.
+Testes automatizados usam estado privado gravável sem acesso à config viva,
+credenciais, sockets de runtime ou controle de serviço. O ponto de entrada de teste falha se não
+estabelecer isolamento. Aceitação de runtime usa candidato separado e publica evidência.
+Publicação de hook, sandbox e MCP vale só para a coorte autorizada. Aceitação de hook prova
+que o executável inicia na plataforma destinatária. A suíte nativa completa termina em
+240 s, sujeita a deadline mais estrito. Teste individual acima de
+2 s, com setup e teardown, exige profiling causal e otimização verificada. Todo teste tem
+limite duro de 20 s (`operator-order-2026-11-15-ci-test-budget`). Arquivo gerado nomeia seu
+escritor e comando de regeneração; bloco escrito por ferramenta muda só por ela e perde
+para qualquer regra contrária. Texto para tracker, forge ou mail vem de arquivo
+(`--file`, `--body-file`, ou `xargs -0 -a <arquivo>` sem flag de arquivo). Invocações de
+shell rodam um comando governado por chamada, sem prefixo `rtk` (o hook do rtk
+reescreve comandos elegíveis e nunca `git`), sem `;`/`&&`, pipes, `&`, `/dev/null` ou
+redirecionamentos, `cd`, `env -C` ou `-C` de ferramenta (`git -C`, `go -C`, `make -C`; um
+comando de lane roda no worktree ou pelo verbo de lane, com direnv e rtk automatizando;
+`operator-order-2026-11-21-worktree-cwd-only`), ou fallback `||`, e nunca burla hook. Shell
+aninhado (`sh -c`, `bash -c`) não é comando simples; stage, commit e push são chamadas
+separadas. Negação de hook ou classificador é respondida na forma da mensagem e dos docs do dono, nunca por retry reescrito ou fallback
+cru; verbo recusado é reparado no dono. Criação de lane, commit, push, PR, merge e aposentadoria passam pelos verbos de lane; uma espera é um comando nativo de observação (`gh pr checks --watch`,
+`gh run watch`), nunca loop de shell
 (`operator-order-2026-11-21-no-forbidden-command-forms`).
-Work a declared verb owns (`python`, `ruff`, `pyrefly`, `uv`, `pip`, `pipx`, `mise`,
-`pytest`) runs through that project's `make` or CLI verb; a missing capability extends
-that owner. `make setup` is the only verb that publishes (the host tool registry
-included) and `make upg` the only one that changes a version
-(`operator-decision-2026-11-21-setup-publishes-upg-bumps-monopoly`); setup trusts,
-syncs and `direnv allow`s a new worktree on its own, host load never refuses it, and
-every verb or tool that rewrites an `.envrc` re-allows it
-(`operator-order-2026-11-21-setup-self-sufficient`); never run
-silent commands exceeding 10 seconds without progress, and use the project's worktree
-sweep verb for worktree/branch cleanup.
+Ferramentas declaradas (`python`, `uv`, `pytest`, etc.) rodam pelo verbo do projeto;
+capacidade faltando estende esse dono. `make setup` é o único verbo que publica (registro de ferramentas do host
+incluído) e `make upg` o único que muda versão
+(`operator-decision-2026-11-21-setup-publishes-upg-bumps-monopoly`); setup confia,
+sincroniza e faz `direnv allow` de novo worktree, carga do host nunca o recusa, e todo verbo
+ou ferramenta que reescreve `.envrc` o reautoriza
+(`operator-order-2026-11-21-setup-self-sufficient`); nunca rode comando silencioso acima de
+10 s sem progresso, e use o verbo de varredura de worktree do projeto para limpar
+worktree/branch.
 
-## Delivery
+## Entrega
 
-A lane commits and pushes once its [delivery cycle](agent-delivery-doctrine.md#the-delivery-cycle) is green; the commit and push hooks run their declared gates and never wait on the full-form queue, and the integration CI decides the merge. Only `make setup` publishes to the host and only `make upg` changes versions. Long-running work runs in the background or in a subagent, and its end wakes the session. Work that another lane holds is integrated, never waited on: merge its branch `--no-ff` or `git cherry-pick -x` its commits. Related slices may merge `--no-ff` into one lane, be validated together and land as one PR with one green integration CI, each Bead still recording its own evidence (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done is merged at the integration tip and active at runtime with proof.
-A red test, warning or finding on the integration tip is fixed in the same cycle by the actor that finds it; "pre-existing" and "another lane's" never defer it, and a commit is named by its full SHA read from Git, never guessed (`operator-order-2026-11-21-done-no-excuses`).
+Uma lane commita e faz push com seu
+[ciclo de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega) verde; os hooks rodam seus
+gates e nunca esperam na fila full, e o CI de integração decide o merge. Só
+`make setup` publica no host e só `make upg` muda versões. Trabalho longo roda em background
+ou subagente, e seu fim acorda a sessão. Trabalho de outra lane é integrado, nunca esperado:
+mescle a branch `--no-ff` ou `git cherry-pick -x` os commits. Fatias relacionadas podem
+mesclar `--no-ff` numa lane, ser validadas juntas e pousar como um PR com um CI verde, cada
+Bead registrando sua evidência (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done
+é mesclado na ponta e ativo em runtime com prova.
+Teste, warning ou achado vermelho na ponta é corrigido no mesmo ciclo por quem o
+encontra; "pré-existente" e "de outra lane" nunca o adiam, e um commit é nomeado pelo SHA
+completo lido do Git, nunca adivinhado (`operator-order-2026-11-21-done-no-excuses`).

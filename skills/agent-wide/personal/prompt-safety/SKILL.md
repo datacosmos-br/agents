@@ -1,13 +1,13 @@
 ---
 name: prompt-safety
-description: "prompt injection, instruction safety, deployment review"
+description: "injeção de prompt, segurança de instrução, revisão de deploy"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:prompt-safety-review","usage:on-demand"]'
 ---
 
-# Prompt Safety Review
+# Revisão de segurança de prompt
 
-Activate for a requested security, injection, privacy, or governed-execution review of a
-prompt. Do not activate for a copy edit whose approved semantics must remain unchanged.
-Follow the complete `router procedure` (project file) and preserve its owners, evidence
-contracts, failure propagation, and required output standard.
+Ative para uma revisão solicitada de segurança, injeção, privacidade ou execução governada
+de um prompt. Não ative para edição de texto cuja semântica aprovada deve permanecer
+inalterada. Siga o `router procedure` completo (arquivo do projeto) e preserve seus donos,
+contratos de evidência, propagação de falha e padrão de saída exigido.

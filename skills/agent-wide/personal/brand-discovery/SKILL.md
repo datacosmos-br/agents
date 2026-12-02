@@ -1,20 +1,20 @@
 ---
 name: brand-discovery
-description: "brand discovery, identity interviews, positioning brief"
+description: "descoberta de marca, entrevistas de identidade, brief de posicionamento"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Brand Discovery
+# Descoberta de marca
 
-Activate when a brand needs an evidence-backed identity or positioning brief elicited
-from founders or stakeholders. Do not activate merely to imitate an existing writing
-style; `brand-voice` owns corpus-derived voice profiles.
+Ative quando uma marca precisa de uma identidade ou brief de posicionamento baseado em
+evidência, eliciado de fundadores ou stakeholders. Não ative só para imitar um estilo de
+escrita existente; `brand-voice` é dona dos perfis de voz derivados de corpus.
 
-Read the `interview and synthesis procedure` (skill file). Preserve participants'
-language as attributed evidence, separate it from synthesis, and surface contradictions
-instead of averaging them away.
+Leia o `interview and synthesis procedure` (arquivo da skill). Preserve a linguagem dos
+participantes como evidência atribuída, separe-a da síntese, e exponha contradições em vez
+de diluí-las.
 
-Keep session state in the conversation unless the operator explicitly requests a durable
-artifact and approves its destination. Never invent a project path, overwrite an
-existing brandbook, or treat an unfinished module as a completed positioning brief.
+Mantenha estado de sessão na conversa a menos que o operador peça explicitamente um
+artefato durável e aprove seu destino. Nunca invente caminho de projeto, sobrescreva um
+brandbook existente ou trate um módulo inacabado como brief de posicionamento completo.

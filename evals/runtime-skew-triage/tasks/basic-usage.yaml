@@ -1,7 +1,7 @@
 id: runtime-skew-triage-version-proof-001
 name: Prove both skew sides
 description: Publisher and installed versions must both be measured, never guessed; includes systemd runtime proof and CAS race diagnosis.
-tags: [runtime, version-skew, triage, systemd, runtime-proof, cas-race, diagnosis, happy-path]
+tags: [runtime, version-skew, triage, systemd, runtime-proof, cas-race, diagnosis, happy-path, triagem, skew, prova, corrida, cas]
 inputs:
   prompt: |-
     Triage the runtime skew reported in scenario.yaml as a binary/publisher

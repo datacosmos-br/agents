@@ -1,33 +1,34 @@
 ---
-description: Agents use only pipeline-propagated models; routing serves what providers serve; no hardcoded model lists
+description: Agentes usam só modelos propagados pelo pipeline; o roteamento serve o que os provedores servem; nenhuma lista fixa de modelos
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Pipeline models
+# Modelos do pipeline
 
-An agent, surface or projection selects a model only from the generation the model
-pipeline published; nothing names a model the pipeline did not propagate. The routing
-consumer routes exactly the models the configured providers serve now: a served model is
-resolved and routed, never dropped because a catalog does not describe it, and a model a
-provider stops serving leaves routing in the next generation. No code, configuration,
-template, test or document holds a hardcoded list, default or prefix table of model
-identifiers; model identity and selection come only from the providers' live inventory
-through the pipeline. Recorded evidence (captured logs, fixtures that replay them, dated
-plans) may quote an identifier it observed; it never selects one.
+Um agente, superfície ou projeção seleciona um modelo só da geração que o pipeline de
+modelos publicou; nada nomeia um modelo que o pipeline não propagou. O consumidor de
+roteamento roteia exatamente os modelos que os provedores configurados servem agora: um
+modelo servido é resolvido e roteado, nunca descartado porque um catálogo não o descreve,
+e um modelo que um provedor deixa de servir sai do roteamento na próxima geração. Nenhum
+código, configuração, template, teste ou documento mantém lista, default ou tabela de
+prefixos fixa de identificadores de modelo; identidade e seleção de modelo vêm só do
+inventário vivo dos provedores através do pipeline. Evidência registrada (logs
+capturados, fixtures que os reproduzem, planos datados) pode citar um identificador que
+observou; nunca seleciona um.
 
-AI Hub publishes directly to the serving proxy and projects agent configuration only
-after runtime readback confirms the generation. The proxy serves it and owns account
-operations. Management interfaces do not publish or replace the generation.
+O AI Hub publica direto no proxy que serve e projeta configuração de agente só depois que
+a leitura de runtime confirma a geração. O proxy a serve e é dono das operações de conta.
+Interfaces de gestão não publicam nem substituem a geração.
 
-Pipeline probing never spends a provider's quota faster than its declared budget:
-evidence is reused until the inventory or a credential changes, route health comes
-from the proxy's own quota and cooldown signals, and a probe is one minimal request
-per model, protocol and quota domain. No fast, priority or service-tier option is
-projected to any agent, and a free tier serves only the agent its provider names.
-Each consuming agent receives dedicated routes on both the OpenAI and Anthropic
-protocols, and every consumer, including tests and memory servers, names a route from
-configuration, never the real model. A shared local model serves only the consumers
-the operator names, through the proxy, with its rate and threads declared in
-configuration. While the operator's temporary free-tier ruling stands, the proxy
-admits only free-tier models from free accounts.
+A sondagem do pipeline nunca gasta a cota de um provedor mais rápido que seu orçamento
+declarado: evidência é reutilizada até o inventário ou uma credencial mudar, a saúde de
+rota vem dos próprios sinais de cota e cooldown do proxy, e uma sonda é uma requisição
+mínima por modelo, protocolo e domínio de cota. Nenhuma opção fast, priority ou
+service-tier é projetada para qualquer agente, e um free tier serve só o agente que seu
+provedor nomeia. Cada agente consumidor recebe rotas dedicadas nos protocolos OpenAI e
+Anthropic, e todo consumidor, incluindo testes e servidores de memória, nomeia uma rota da
+configuração, nunca o modelo real. Um modelo local compartilhado serve só os consumidores
+que o operador nomeia, pelo proxy, com sua taxa e threads declaradas na configuração.
+Enquanto a decisão temporária de free tier do operador valer, o proxy admite só modelos
+free tier de contas free.

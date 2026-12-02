@@ -1,7 +1,7 @@
 id: video-editing-demo-001
 name: Build one deterministic finished demo cut
 description: Exercise video editing through footage assembly into one finished cut.
-tags: [video-editing, footage-assembly, finished-cuts, happy-path]
+tags: [video-editing, footage-assembly, finished-cuts, happy-path, edição, vídeo, montagem, footage, cortes, finais]
 inputs:
   prompt: >-
     Apply video editing to edit-decision-list.md: define deterministic
