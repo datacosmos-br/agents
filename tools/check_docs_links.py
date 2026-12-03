@@ -16,7 +16,6 @@ Any defect exits non-zero with the full defect list; silence proves green.
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
@@ -85,4 +84,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from strict_subprocess import run_main
+
+    run_main(main)
