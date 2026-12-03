@@ -1,10 +1,10 @@
-# Mandatory Base CSS
+# CSS Base Obrigatório
 
-Copy this block into every generated presentation and then theme on top of it.
+Copie este bloco para toda apresentação gerada e depois aplique o tema por cima dele.
 
 ```css
 /* ===========================================
-   VIEWPORT FITTING: MANDATORY BASE STYLES
+   AJUSTE AO VIEWPORT: ESTILOS BASE OBRIGATÓRIOS
    =========================================== */
 
 html,

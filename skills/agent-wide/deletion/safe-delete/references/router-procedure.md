@@ -1,73 +1,76 @@
-# Safe Delete procedure
+# Procedimento do Safe Delete
 
 ## Safe Delete
 
-Delete only exact, owned targets with an explicit recovery contract. This skill also
-applies when an approved cutover supersedes tracked code: the replacement, consumer
-rewire, and deletion are one atomic change, never a compatibility or rollback sequence.
+Exclua apenas alvos exatos e possuídos com um contrato de recuperação explícito. Esta skill
+também se aplica quando um cutover aprovado substitui código rastreado: a substituição, a
+reconexão de consumidores e a exclusão são uma única mudança atômica, nunca uma sequência de
+compatibilidade ou rollback.
 
-### Atomic source cutover
+### Cutover atômico de fonte
 
-1. Resolve the superseded owner, replacement owner, every producer and consumer, tests,
-   fixtures, config, generated surfaces, documentation, and semantic term.
-2. Rewire every consumer and delete the superseded path in the same cutover
-   (`rules/law.md` item 6). Git keeps history, not rollback authority: nothing is
-   archived, quarantined, copied or dual-read.
-3. Delete tests and artifacts that exist only for the old contract; rewrite tests for
-   surviving behavior.
-4. Prove zero residue, public runtime behavior, causal failure propagation, and native
-   gates before the cutover can land.
+1. Resolva o dono substituído, o dono substituto, cada produtor e consumidor, testes,
+   fixtures, config, superfícies geradas, documentação e termo semântico.
+2. Reconecte cada consumidor e exclua o caminho substituído no mesmo cutover
+   (`rules/law.md` item 6). O Git mantém histórico, não autoridade de rollback: nada é
+   arquivado, quarentenado, copiado ou lido em duplicidade.
+3. Exclua testes e artefatos que existem apenas para o contrato antigo; reescreva testes
+   para o comportamento sobrevivente.
+4. Prove resíduo zero, comportamento público do runtime, propagação causal de falha e gates
+   nativos antes que o cutover possa fazer landing.
 
-### Artifact and data retirement
+### Aposentadoria de artefatos e dados
 
-1. Resolve every literal target and classify it as declared generated output, tool-owned
-   transient data, governed data, or unknown/concurrent work.
-2. Inspect references, repository status, open handles or locks, special file types, and
-   the canonical owner before mutation.
-3. Preserve unknown, dirty, locked, live, database, symlink, and special-file content in
-   place. Escalate the exact blocker; never infer ownership by name.
-4. Remove generated output only through its declared cleanup primitive. A nonzero exit,
-   timeout, signal, or incomplete cleanup propagates as the causal failure and leaves
-   every later target untouched.
-5. For approved untracked material that requires recovery, move the exact target
-   atomically to the repository's declared same-filesystem quarantine or trash. If none
-   exists, stop for an approved destination.
-6. Verify the intended target is absent from the active surface, preserved items remain
-   intact, the repository diff is scoped, and native gates are green.
+1. Resolva cada alvo literal e classifique-o como saída gerada declarada, dado transitório de
+   propriedade da ferramenta, dado governado ou trabalho desconhecido/concorrente.
+2. Inspecione referências, status do repositório, handles ou locks abertos, tipos de arquivo
+   especiais e o dono canônico antes da mutação.
+3. Preserve no lugar conteúdo desconhecido, sujo, bloqueado, vivo, de banco de dados, symlink
+   e de arquivo especial. Escale o bloqueio exato; nunca infira propriedade pelo nome.
+4. Remova saída gerada apenas através de sua primitiva de limpeza declarada. Uma saída
+   diferente de zero, timeout, sinal ou limpeza incompleta propaga como a falha causal e
+   deixa cada alvo posterior intocado.
+5. Para material não rastreado aprovado que exige recuperação, mova o alvo exato atomicamente
+   para a quarentena ou lixeira declarada no mesmo sistema de arquivos do repositório. Se
+   nenhuma existir, pare para um destino aprovado.
+6. Verifique que o alvo pretendido está ausente da superfície ativa, os itens preservados
+   permanecem intactos, o diff do repositório está delimitado e os gates nativos estão
+   verdes.
 
-### Massive-object and quarantine adjudication
+### Adjudicação de objetos massivos e quarentena
 
-Before any effect on a large or recursively populated target, acquire its declared
-exclusive ownership or serialization primitive and write a physical manifest on the
-approved destination filesystem. Record the exact root identity, relative path, file
-type, mode, ownership, size, timestamps, literal symlink target, canonical owner
-classification, repository state, and live process/lock evidence for every included
-entry. Record `.venv` subtrees as excluded regenerable artifacts without walking,
-copying, archiving, or quarantining their contents. A missing entry, unknown owner,
-active process, open lock, database, or special file stops before the first move.
+Antes de qualquer efeito em um alvo grande ou populado recursivamente, adquira sua
+propriedade exclusiva declarada ou primitiva de serialização e escreva um manifest físico no
+sistema de arquivos de destino aprovado. Registre a identidade exata da raiz, caminho
+relativo, tipo de arquivo, modo, propriedade, tamanho, timestamps, alvo literal de symlink,
+classificação de dono canônico, estado do repositório e evidência de processo/lock vivo para
+cada entrada incluída. Registre subárvores `.venv` como artefatos regeneráveis excluídos sem
+percorrer, copiar, arquivar ou colocar seu conteúdo em quarentena. Uma entrada ausente, dono
+desconhecido, processo ativo, lock aberto, banco de dados ou arquivo especial para antes do
+primeiro movimento.
 
-The approved quarantine must be a physical same-filesystem directory with mode `0700`;
-no path component, manifest, or destination may be a symlink. Create and validate the
-complete manifest before mutation. Isolate each approved top-level object from the
-active namespace by exact atomic rename before reclaiming any internal entry. That
-rename is the publication commit point. Only inside the isolated quarantine may
-reclamation unlink an exact recorded symlink without dereferencing its literal target. A
-series of link removals is cleanup, never an atomic batch. Interruption preserves the
-manifest-backed quarantine, leaves the workflow failed, and requires a fresh preflight
-after correcting the cause. Verify the active source is absent, the physical quarantine
-and manifest are complete, and every preserved or excluded object remains untouched.
+A quarentena aprovada deve ser um diretório físico no mesmo sistema de arquivos com modo
+`0700`; nenhum componente de caminho, manifest ou destino pode ser um symlink. Crie e valide
+o manifest completo antes da mutação. Isole cada objeto de nível superior aprovado do
+namespace ativo por rename atômico exato antes de recuperar qualquer entrada interna. Esse
+rename é o ponto de commit da publicação. Apenas dentro da quarentena isolada a recuperação
+pode desvincular um symlink exato registrado sem desreferenciar seu alvo literal. Uma série
+de remoções de link é limpeza, nunca um lote atômico. A interrupção preserva a quarentena
+respaldada por manifest, deixa o fluxo de trabalho como falho e exige um novo preflight após
+corrigir a causa. Verifique que a fonte ativa está ausente, a quarentena física e o manifest
+estão completos e cada objeto preservado ou excluído permanece intocado.
 
-### Rules
+### Regras
 
-- Never use recursive broad deletion, unresolved variables or globs, `git clean`,
-  destructive reset, global stash, or force deletion.
-- Never stage backups, workspaces, repositories, databases, or reports in `/tmp`.
-- Never create `.bak`/`.bkp` siblings that leave old and new implementations active.
-- Never use a symlink, projected tree, virtual environment, or cross-filesystem copy as
-  quarantine.
-- Never use artifact-retirement caution to retain superseded tracked code after an
-  approved cutover; atomic rewiring and deletion are the safe operation.
-- Never retry a failed deletion, substitute another command, or continue with a partial
-  target set.
-- Report what moved or was removed, its recovery location or irreversibility, and the
-  exact validation evidence.
+- Nunca use exclusão ampla recursiva, variáveis ou globs não resolvidos, `git clean`, reset
+  destrutivo, stash global ou exclusão forçada.
+- Nunca prepare backups, workspaces, repositórios, bancos de dados ou relatórios em `/tmp`.
+- Nunca crie irmãos `.bak`/`.bkp` que deixem implementações antigas e novas ativas.
+- Nunca use symlink, árvore projetada, ambiente virtual ou cópia entre sistemas de arquivos
+  como quarentena.
+- Nunca use a cautela de aposentadoria de artefatos para reter código rastreado substituído
+  após um cutover aprovado; reconexão atômica e exclusão são a operação segura.
+- Nunca repita uma exclusão com falha, substitua outro comando ou continue com um conjunto
+  parcial de alvos.
+- Relate o que foi movido ou removido, seu local de recuperação ou irreversibilidade, e a
+  evidência exata de validação.

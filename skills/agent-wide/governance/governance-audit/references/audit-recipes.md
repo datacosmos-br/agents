@@ -1,64 +1,68 @@
-# Governance audit recipes
+# Receitas de auditoria de governança
 
-These recipes classify supplied governance evidence without mutating its owner.
+Estas receitas classificam a evidência de governança fornecida sem mutar seu dono.
 
-## Runtime preflight
+## Preflight de runtime
 
-Determine the declared tracker, documentation authority, projection owner, and runtime
-state before inspection. When the tracker is suspended or unavailable, use only supplied
-static snapshots and repository files. Do not invoke a tracker, select an endpoint, or
-substitute another database.
+Determine o tracker declarado, a autoridade de documentação, o dono da projeção e o
+estado do runtime antes da inspeção. Quando o tracker estiver suspenso ou indisponível,
+use apenas snapshots estáticos fornecidos e arquivos do repositório. Não invoque um
+tracker, não selecione um endpoint nem substitua por outro banco de dados.
 
-After explicit runtime restoration, read the then-current canonical help before
-selecting any read-only command. Historical flags, endpoints, and command examples are
-not reusable authority. A missing inspection surface is the first blocker.
+Após a restauração explícita do runtime, leia a ajuda canônica vigente antes de
+selecionar qualquer comando somente leitura. Flags, endpoints e exemplos de comando
+históricos não são autoridade reutilizável. Uma superfície de inspeção ausente é o
+primeiro bloqueio.
 
-## Tracker-state checks
+## Verificações de estado do tracker
 
-- status conflicts: work marked in progress while an open dependency blocks it;
-- stale blocks: blocked work whose declared blocker is no longer open;
-- ownerless or workerless in-progress work;
-- open epics without a material description;
-- claim concentration and priority inflation;
-- overlapping epics and drain candidates.
+- conflitos de status: trabalho marcado em andamento enquanto uma dependência aberta o
+  bloqueia;
+- bloqueios obsoletos: trabalho bloqueado cujo bloqueador declarado não está mais aberto;
+- trabalho em andamento sem dono ou sem worker;
+- epics abertos sem descrição material;
+- concentração de claims e inflação de prioridade;
+- epics sobrepostos e candidatos a drain.
 
-Timestamps alone do not prove staleness. Inspect content, declared dependencies, live
-ownership, and current runtime evidence.
+Timestamps sozinhos não provam obsolescência. Inspecione conteúdo, dependências
+declaradas, propriedade viva e evidência atual do runtime.
 
-## Content and projection checks
+## Verificações de conteúdo e projeção
 
-- resolve every cited file and tracker identifier through its canonical owner;
-- identify closed ancestors still presented as live context;
-- compare canonical source bytes with declared physical projections;
-- treat dual writable paths or source/projection divergence as blocking;
-- preserve projections during audit and recommend correction at the source owner.
+- resolva cada arquivo citado e identificador de tracker através de seu dono canônico;
+- identifique ancestrais fechados ainda apresentados como contexto vivo;
+- compare os bytes da fonte canônica com as projeções físicas declaradas;
+- trate caminhos graváveis duplos ou divergência entre fonte e projeção como bloqueantes;
+- preserve as projeções durante a auditoria e recomende correção no dono da fonte.
 
-## External and historical corpus checks
+## Verificações de corpus externo e histórico
 
-- inspect relevant routers and every referenced script, asset, manifest, generated
-  marker, provenance, license, and current consumer;
-- derive outcome, trigger, non-trigger, inputs, effects, failure contract, scope, and
-  proof independently of the historical filename or type;
-- compare those semantics with current rules, skills, commands, typed runtime, and
-  provider adapters;
-- classify each behavior as already owned, owner extension, distinct required
-  capability, or rejected residue;
-- reject copied projections, foreign updaters/runtimes, private paths, aliases,
-  fallback, retry, normalized failure, and behavior without a current consumer.
+- inspecione os routers relevantes e cada script, asset, manifest, marcador gerado,
+  proveniência, licença e consumidor atual referenciado;
+- derive resultado, gatilho, não gatilho, entradas, efeitos, contrato de falha, escopo e
+  prova independentemente do nome de arquivo ou tipo histórico;
+- compare essas semânticas com as regras, skills, comandos, runtime tipado e adaptadores
+  de provedor atuais;
+- classifique cada comportamento como já possuído, extensão de dono, capacidade distinta
+  exigida ou resíduo rejeitado;
+- rejeite projeções copiadas, updaters/runtimes estrangeiros, caminhos privados, aliases,
+  fallback, retry, falha normalizada e comportamento sem consumidor atual.
 
-The supplied corpus remains unchanged. An unreadable resource, missing license for
-content that would be copied, executable effect that cannot be attributed, or unresolved
-current owner is a P1 and stops that unit. Original synthesis of general behavior may
-continue only when its evidence and ownership are complete.
+O corpus fornecido permanece inalterado. Um recurso ilegível, licença ausente para
+conteúdo que seria copiado, efeito executável que não pode ser atribuído ou dono atual não
+resolvido é um P1 e para essa unidade. A síntese original de comportamento geral pode
+continuar apenas quando sua evidência e propriedade estiverem completas.
 
-## Severity and report
+## Severidade e relatório
 
-- **P0**: dual mutating orchestrators, ownerless in-flight work, or two writable truths;
-- **P1**: stale blocks, missing epic contract, claim concentration, zombie work, or
-  canonical-link rot;
-- **P2**: priority inflation, note archaeology, dead references, or non-authoritative
-  prose drift.
+- **P0**: orquestradores mutantes duplos, trabalho em voo sem dono ou duas verdades
+  graváveis;
+- **P1**: bloqueios obsoletos, contrato de epic ausente, concentração de claims, trabalho
+  zumbi ou podridão de link canônico;
+- **P2**: inflação de prioridade, arqueologia de notas, referências mortas ou deriva de
+  prosa não autoritativa.
 
-Report: check | finding | evidence | owner-correct action | severity. Evidence must
-identify its source or read-only command and decisive result. Stop at the first causal
-inspection defect; do not aggregate later checks after it fails.
+Relatório: verificação | achado | evidência | ação correta do dono | severidade. A evidência
+deve identificar sua fonte ou comando somente leitura e o resultado decisivo. Pare no
+primeiro defeito causal de inspeção; não agregue verificações posteriores depois que ele
+falhar.

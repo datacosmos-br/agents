@@ -1,108 +1,109 @@
-# Complete phase-cycle procedure
+# Procedimento completo do ciclo de fase
 
-## Critical transition prohibition
+## Proibição de transição crítica
 
-Never switch to another task, advance the plan cursor, hand off as complete, or declare
-a phase DONE before its entire approved cycle finishes (`rules/law.md` item 10). Tests,
-a commit, a push, an open PR, green CI, or elapsed effort are intermediate evidence,
-never phase closure.
+Nunca troque para outra tarefa, avance o cursor do plano, faça handoff como completo ou
+declare uma fase DONE antes que todo o ciclo aprovado termine (`rules/law.md` item 10).
+Testes, um commit, um push, um PR aberto, CI verde ou esforço decorrido são evidência
+intermediária, nunca fechamento de fase.
 
-Do not split the forbidden claim into “implementation complete” plus “phase not done”,
-or use “resolved”, “delivered”, “ready”, or an equivalent success label for the same
-incomplete scope. Report only the precise evidenced milestone and the next required
-action while any closure row remains open.
+Não divida a alegação proibida em "implementação completa" mais "fase não concluída", nem
+use "resolvido", "entregue", "pronto" ou rótulo equivalente para o mesmo escopo
+incompleto. Reporte só o marco preciso evidenciado e a próxima ação exigida enquanto
+qualquer linha de fechamento permanecer aberta.
 
-Premature transition can ship behavior never exercised through the real public surface,
-strand branches and worktrees, omit concurrent changes, hide failed checks, leave
-tracker state open, and make later phases depend on code that is not present on the
-integration branch. Treat one confirmed skip as a critical, delivery-blocking defect.
+Transição prematura pode entregar comportamento nunca exercitado pela superfície pública
+real, abandonar branches e worktrees, omitir mudanças concorrentes, esconder checks
+falhos, deixar estado de tracker aberto e fazer fases posteriores dependerem de código
+ausente na branch de integração. Trate um skip confirmado como defeito crítico que
+bloqueia a entrega.
 
-## Freeze the phase contract
+## Congele o contrato da fase
 
-At entry, identify the bounded value unit, canonical owner, authorized scope, configured
-integration branch, real runtime surface, native gates, projection owners, applicable
-security and external-token gates, PR requirements, tracker owner, and exact exit
-criteria. Record an external-token workflow as `NOT EXECUTED` when its token is absent
-before selection; it is not green evidence and does not block the remaining cycle.
-Direct invocation makes it applicable. If any item is unknown, the phase is blocked
-until it is resolved; never invent a command, branch, tracker, or substitute record.
+Na entrada, identifique a unidade de valor limitada, dono canônico, escopo autorizado,
+branch de integração configurada, superfície de runtime real, gates nativos, donos de
+projeção, gates de segurança e token externo aplicáveis, requisitos de PR, dono do tracker
+e critérios de saída exatos. Registre um workflow de token externo como `NOT EXECUTED`
+quando o token falta antes da seleção; não é evidência verde e não bloqueia o ciclo
+restante. A invocação direta o torna aplicável. Se algum item for desconhecido, a fase
+fica bloqueada até ser resolvida; nunca invente comando, branch, tracker ou registro
+substituto.
 
-Newly discovered work that is required by the exit criteria belongs to the current
-phase. Unrelated work does not silently expand scope. It remains outside the phase
-unless the operator explicitly changes the plan.
+Trabalho recém-descoberto exigido pelos critérios de saída pertence à fase atual. Trabalho
+não relacionado não expande o escopo em silêncio. Fica fora da fase a menos que o operador
+mude o plano explicitamente.
 
-## Mandatory cycle
+## Ciclo obrigatório
 
-Complete these steps in order, repeating invalidated evidence after every edit:
+Complete estes passos em ordem, repetindo evidência invalidada após cada edição:
 
-1. Research canonical code, configuration, documentation, runtime, and current
-   repository state. Reproduce the defect or establish the requested baseline.
-2. Correct the root cause at the owner. Rewire every consumer and remove obsolete
-   fallback, compatibility, generated, test, fixture, and documentation paths.
-3. Exercise the changed behavior through its real public runtime surface on the working
-   branch. A mock, import-only smoke test, or static check is insufficient.
-4. Fetch the configured integration branch and incorporate its current state through the
-   repository-approved non-destructive merge flow. Resolve concurrent work semantically,
-   then repeat runtime.
-5. Commit the exact phase scope, push normally, and open or update a PR against the
-   configured integration branch. The commit and push hooks and integration CI on the
-   PR head run the repository's complete applicable native unit, integration, static,
-   type, build, shell, security, generation, and projection fixed-point gates
-   (`rules/workflow/canonical-commands.md`); missing
-   tools, warnings, skips inside an invoked workflow, empty reports, and partial scans
-   are red. Resolve every review thread and required check, obtain
-   the required independent approval, and merge through the approved merge strategy. An
-   operator statement that no independent reviewer exists, together with an explicit
-   administrative-merge authorization, replaces that approval row and nothing else. Each
-   red check or actionable review finding starts another owner-correction, publish, and
-   invalidated-gate cycle inside this same phase; it never terminates the phase or
-   authorizes another task.
-6. Update the integration checkout to the merged SHA. Run the real public runtime and
-   closure gates again on that SHA, not on the feature branch artifact.
-7. Prove zero phase residue: no dead or compatibility code, stale projection, unrewired
-   consumer/test, open PR, residual branch/worktree, unexplained warning, or unresolved
-   required finding.
-8. Close the canonical tracker item with the merged SHA and decisive runtime/gate
-   evidence. Only then may the phase state become DONE and the next task begin.
+1. Pesquise código canônico, configuração, documentação, runtime e estado atual do
+   repositório. Reproduza o defeito ou estabeleça a baseline pedida.
+2. Corrija a causa raiz no dono. Religue todo consumidor e remova caminhos obsoletos de
+   fallback, compatibilidade, geração, teste, fixture e documentação.
+3. Exercite o comportamento mudado pela sua superfície de runtime pública real na branch
+   de trabalho. Mock, smoke test só de import ou check estático é insuficiente.
+4. Faça fetch da branch de integração configurada e incorpore seu estado atual pelo fluxo
+   de merge não destrutivo aprovado pelo repositório. Resolva trabalho concorrente
+   semanticamente, depois repita o runtime.
+5. Commite o escopo exato da fase, faça push normal e abra ou atualize um PR contra a
+   branch de integração configurada. Os hooks de commit e push e o CI de integração no
+   head do PR rodam os gates nativos completos aplicáveis do repositório — unidade,
+   integração, estático, tipos, build, shell, segurança, geração e ponto fixo de projeção
+   (`rules/workflow/canonical-commands.md`); ferramentas faltando, warnings, skips dentro
+   de workflow invocado, relatórios vazios e scans parciais são vermelhos. Resolva toda
+   thread de review e check exigido, obtenha a aprovação independente exigida e mescle
+   pela estratégia de merge aprovada. Uma declaração do operador de que não existe revisor
+   independente, junto de autorização explícita de merge administrativo, substitui aquela
+   linha de aprovação e nada mais. Cada check vermelho ou achado acionável de review
+   começa outro ciclo de correção no dono, publicação e gates invalidados dentro desta
+   mesma fase; nunca termina a fase nem autoriza outra tarefa.
+6. Atualize o checkout de integração para o SHA mesclado. Rode o runtime público real e
+   os gates de fechamento de novo nesse SHA, não no artefato da branch de feature.
+7. Prove zero resíduo da fase: sem código morto ou de compatibilidade, projeção obsoleta,
+   consumidor/teste não religado, PR aberto, branch/worktree residual, warning inexplicado
+   ou achado exigido não resolvido.
+8. Feche o item canônico do tracker com o SHA mesclado e evidência decisiva de
+   runtime/gate. Só então o estado da fase pode virar DONE e a próxima tarefa começar.
 
-The same cycle runs between every pair of plan phases and once more at the end of the
-plan: after the last phase, steps 6–8 repeat on the final integration SHA for the whole
-plan scope, and only then is the plan DONE (operator order 2026-11-21).
+O mesmo ciclo roda entre cada par de fases do plano e mais uma vez no fim do plano: após a
+última fase, os passos 6–8 se repetem no SHA de integração final para todo o escopo do
+plano, e só então o plano é DONE (ordem do operador 2026-11-21).
 
-## Runtime requirement
+## Requisito de runtime
 
-Runtime validation is mandatory before general gates, after integration changes, and
-after merge on the integration SHA. It must call the shipped CLI, API, service, daemon,
-or import surface with representative input and verify the material artifact or state
-transition. Authentication, quota, timeout, missing dependency, or unavailable service
-in an invoked workflow remains a loud nonzero failure; never select an alternate runtime
-or declare tests equivalent. An external-token runtime excluded during applicability
-preflight is reported as not executed and supplies no runtime evidence of its own.
+A validação de runtime é obrigatória antes dos gates gerais, após mudanças de integração e
+após o merge no SHA de integração. Deve chamar o CLI, API, serviço, daemon ou superfície
+de import entregue com entrada representativa e verificar o artefato material ou transição
+de estado. Autenticação, cota, timeout, dependência faltando ou serviço indisponível num
+workflow invocado continua falha explícita com exit code diferente de zero; nunca selecione runtime alternativo ou
+declare testes equivalentes. Um runtime de token externo excluído no preflight de
+aplicabilidade é reportado como não executado e não fornece evidência de runtime própria.
 
-## Blocking and suspension
+## Bloqueio e suspensão
 
-An ordinary gate failure is not an external blocker: stop that invocation, fix its root
-cause at the owner, and rerun from the invalidated stage. If an authorized external
-dependency or independent approval remains unavailable only after every technical action
-is exhausted, keep the phase active, report the exact evidence, and request the required
-owner/operator action. The operator may resolve that request by authorizing an
-administrative merge; record the approval as operator-authorized and continue with every
-other gate intact. Do not switch tasks unless the operator explicitly pauses or reorders
-the phase.
+Uma falha comum de gate não é bloqueio externo: pare aquela invocação, corrija a causa
+raiz no dono e reexecute a partir do estágio invalidado. Se uma dependência externa
+autorizada ou aprovação independente continuar indisponível só após esgotar toda ação
+técnica, mantenha a fase ativa, reporte a evidência exata e peça a ação do dono/operador
+exigida. O operador pode resolver esse pedido autorizando um merge administrativo;
+registre a aprovação como autorizada pelo operador e continue com todo outro gate
+intacto. Não troque de tarefa a menos que o operador pause ou reordene a fase
+explicitamente.
 
-When the canonical tracker is explicitly suspended, do not invoke it or create an
-alternate database, tracker, or ledger. Preserve evidence only in separately authorized
-Git, PR, review, check, and CI surfaces. Even if Git, PR, CI, and post-merge runtime are
-green, tracker closure is unresolved and the phase is not DONE.
+Quando o tracker canônico está explicitamente suspenso, não o invoque nem crie banco,
+tracker ou ledger alternativo. Preserve evidência só em superfícies Git, PR, review, check
+e CI separadamente autorizadas. Mesmo que Git, PR, CI e runtime pós-merge estejam verdes,
+o fechamento do tracker está não resolvido e a fase não é DONE.
 
-Parallel agents may inspect or implement independent parts of the current phase, but
-they do not advance the phase cursor. Their changes and evidence must be adopted,
-integrated, and revalidated by the owner before closure.
+Agentes paralelos podem inspecionar ou implementar partes independentes da fase atual, mas
+não avançam o cursor da fase. Suas mudanças e evidência devem ser adotadas, integradas e
+revalidadas pelo dono antes do fechamento.
 
-## Completion statement
+## Declaração de conclusão
 
-The final phase report lists the integration SHA, real-runtime commands before and after
-merge, every applicable native gate and exit code, every excluded external-token
-workflow as `NOT EXECUTED`, PR approval/merge evidence, residue checks, and tracker
-closure. Any missing row must say `OPEN` or `BLOCKED`; never use `DONE`, “complete,” or
-an equivalent success claim.
+O relatório final da fase lista o SHA de integração, comandos de runtime real antes e
+depois do merge, todo gate nativo aplicável e exit code, todo workflow de token externo
+excluído como `NOT EXECUTED`, evidência de aprovação/merge do PR, checagens de resíduo e
+fechamento do tracker. Qualquer linha faltante deve dizer `OPEN` ou `BLOCKED`; nunca use
+`DONE`, "completo" ou alegação equivalente de sucesso.

@@ -1,128 +1,128 @@
-## Summarization Approaches
+## Abordagens de sumarização
 
-Choose the approach that matches the content type:
+Escolha a abordagem que corresponde ao tipo de conteúdo:
 
-### Executive Summary
+### Resumo executivo
 
-For business documents, reports, proposals, and strategy decks.
+Para documentos de negócio, relatórios, propostas e decks de estratégia.
 
-**Structure:**
+**Estrutura:**
 
-1. **Bottom line first**: Lead with the key decision, recommendation, or conclusion
-2. **Critical metrics**: Include the 2-4 numbers that matter most (revenue, timeline,
-   cost, impact)
-3. **Key findings**: 3-5 bullet points covering what was discovered or decided
-4. **Risks and concerns**: What could go wrong, what's uncertain
-5. **Next steps**: Who does what by when
+1. **Conclusão primeiro**: comece pela decisão, recomendação ou conclusão principal
+2. **Métricas críticas**: inclua os 2-4 números que mais importam (receita, prazo,
+   custo, impacto)
+3. **Achados principais**: 3-5 pontos cobrindo o que foi descoberto ou decidido
+4. **Riscos e preocupações**: o que pode dar errado, o que é incerto
+5. **Próximos passos**: quem faz o quê até quando
 
-**Example pattern:**
+**Padrão de exemplo:**
 
 ```text
-**Recommendation:** [One sentence with the core decision]
+**Recomendação:** [Uma frase com a decisão central]
 
-**Key metrics:** [2-4 data points]
+**Métricas-chave:** [2-4 pontos de dados]
 
-**Findings:**
-- [Most important finding]
-- [Second most important]
-- [Third]
+**Achados:**
+- [Achado mais importante]
+- [Segundo mais importante]
+- [Terceiro]
 
-**Risks:** [1-2 key risks]
+**Riscos:** [1-2 riscos principais]
 
-**Next steps:** [Action items with owners and deadlines]
+**Próximos passos:** [Ações com donos e prazos]
 ```
 
-**Guidelines for executive summaries:**
+**Diretrizes para resumos executivos:**
 
-- Use business language, not technical jargon
-- Every sentence should help the reader make a decision
-- If you can't state the bottom line in one sentence, the source material may be unclear
-  — flag this
-- Include specific numbers, not vague qualifiers ("revenue grew 23%" not "revenue grew
-  significantly")
+- Use linguagem de negócio, não jargão técnico
+- Toda frase deve ajudar o leitor a tomar uma decisão
+- Se você não consegue declarar a conclusão em uma frase, o material de origem pode estar pouco claro
+  — sinalize isso
+- Inclua números específicos, não qualificadores vagos ("a receita cresceu 23%", não "a receita cresceu
+  significativamente")
 
-### Technical Summary
+### Resumo técnico
 
-For technical documents, architecture docs, RFCs, code reviews, and documentation.
+Para documentos técnicos, documentos de arquitetura, RFCs, revisões de código e documentação.
 
-**Structure:**
+**Estrutura:**
 
-1. **Purpose**: What problem does this solve? Why does it exist?
-2. **Approach**: How does it work at a high level?
-3. **Key decisions**: What technical choices were made and why?
-4. **Dependencies**: What does this rely on? What relies on it?
-5. **Trade-offs**: What was gained and what was sacrificed?
-6. **Limitations**: Known issues, constraints, or gaps
-7. **Open questions**: Unresolved decisions or areas needing further work
+1. **Propósito**: Que problema isso resolve? Por que existe?
+2. **Abordagem**: Como funciona em alto nível?
+3. **Decisões principais**: Quais escolhas técnicas foram feitas e por quê?
+4. **Dependências**: Do que isso depende? O que depende disso?
+5. **Trade-offs**: O que foi ganho e o que foi sacrificado?
+6. **Limitações**: Problemas conhecidos, restrições ou lacunas
+7. **Perguntas abertas**: Decisões não resolvidas ou áreas que precisam de mais trabalho
 
-**Guidelines for technical summaries:**
+**Diretrizes para resumos técnicos:**
 
-- Preserve technical precision — don't simplify terms that have specific meanings
-- Include architecture decisions and their rationale
-- Note API contracts, data formats, and integration points
-- Mention performance characteristics if discussed in the source
-- Flag breaking changes or migration requirements
+- Preserve a precisão técnica — não simplifique termos que têm significados específicos
+- Inclua decisões de arquitetura e sua justificativa
+- Anote contratos de API, formatos de dados e pontos de integração
+- Mencione características de desempenho se discutidas na fonte
+- Sinalize mudanças que quebram compatibilidade ou requisitos de migração
 
-### Research/Academic Summary
+### Resumo de pesquisa/acadêmico
 
-For research papers, studies, whitepapers, and analytical reports.
+Para papers de pesquisa, estudos, whitepapers e relatórios analíticos.
 
-**Structure:**
+**Estrutura:**
 
-1. **Research question**: What was being investigated?
-2. **Methodology**: How was the study conducted? (brief)
-3. **Key findings**: The 3-5 most important results
-4. **Significance**: Why do these findings matter?
-5. **Limitations**: What the study doesn't cover or can't prove
-6. **Implications**: What should change based on these findings?
+1. **Pergunta de pesquisa**: O que estava sendo investigado?
+2. **Metodologia**: Como o estudo foi conduzido? (breve)
+3. **Achados principais**: Os 3-5 resultados mais importantes
+4. **Importância**: Por que esses achados importam?
+5. **Limitações**: O que o estudo não cobre ou não consegue provar
+6. **Implicações**: O que deve mudar com base nesses achados?
 
-**Guidelines for research summaries:**
+**Diretrizes para resumos de pesquisa:**
 
-- Distinguish between correlation and causation
-- Include sample sizes and confidence levels when available
-- Note if results are statistically significant vs practically significant
-- Preserve nuance — don't overstate findings
-- Flag if the methodology has notable limitations
+- Distinga correlação de causalidade
+- Inclua tamanhos de amostra e níveis de confiança quando disponíveis
+- Anote se os resultados são estatisticamente significativos vs. praticamente significativos
+- Preserve a nuance — não exagere os achados
+- Sinalize se a metodologia tem limitações notáveis
 
-### Conversation/Meeting Summary
+### Resumo de conversa/reunião
 
-For meeting notes, chat logs, email threads, and discussions.
+Para notas de reunião, logs de chat, threads de e-mail e discussões.
 
-**Structure:**
+**Estrutura:**
 
-1. **Decisions made**: What was agreed upon (be specific)
-2. **Action items**: Who is doing what by when
-3. **Key discussion points**: The main topics debated
-4. **Disagreements**: Where people differed and how it was resolved (or wasn't)
-5. **Open questions**: What still needs to be decided
-6. **Parking lot**: Topics raised but deferred
+1. **Decisões tomadas**: O que foi acordado (seja específico)
+2. **Itens de ação**: Quem está fazendo o quê até quando
+3. **Pontos principais de discussão**: Os tópicos centrais debatidos
+4. **Divergências**: Onde as pessoas diferiram e como foi resolvido (ou não)
+5. **Perguntas abertas**: O que ainda precisa ser decidido
+6. **Estacionamento**: Tópicos levantados mas adiados
 
-**Guidelines for conversation summaries:**
+**Diretrizes para resumos de conversa:**
 
-- Attribute decisions and action items to specific people
-- Capture the "why" behind decisions, not just the "what"
-- Note when consensus was reached vs when a decision was imposed
-- Include deadlines and commitments
-- Flag anything that seemed unresolved or contentious
+- Atribua decisões e itens de ação a pessoas específicas
+- Capture o "porquê" por trás das decisões, não apenas o "o quê"
+- Anote quando o consenso foi alcançado vs. quando uma decisão foi imposta
+- Inclua prazos e compromissos
+- Sinalize qualquer coisa que pareceu não resolvida ou controversa
 
-### Code/Changelog Summary
+### Resumo de código/changelog
 
-For code diffs, pull requests, release notes, and changelogs.
+Para diffs de código, pull requests, notas de versão e changelogs.
 
-**Structure:**
+**Estrutura:**
 
-1. **What changed**: High-level description of the changes
-2. **Why**: The motivation (bug fix, feature, refactor, performance)
-3. **Impact**: What users/developers will notice
-4. **Breaking changes**: Anything that requires migration or adaptation
-5. **Notable details**: Interesting implementation choices or caveats
+1. **O que mudou**: Descrição em alto nível das mudanças
+2. **Por quê**: A motivação (correção de bug, funcionalidade, refatoração, desempenho)
+3. **Impacto**: O que usuários/desenvolvedores vão notar
+4. **Mudanças que quebram compatibilidade**: Qualquer coisa que exija migração ou adaptação
+5. **Detalhes notáveis**: Escolhas de implementação interessantes ou ressalvas
 
-**Guidelines for code summaries:**
+**Diretrizes para resumos de código:**
 
-- Lead with user-facing impact, not implementation details
-- Group related changes together
-- Distinguish between bug fixes, features, and internal changes
-- Highlight breaking changes prominently
-- Note if tests were added or updated
+- Comece pelo impacto para o usuário, não por detalhes de implementação
+- Agrupe mudanças relacionadas
+- Distinga entre correções de bug, funcionalidades e mudanças internas
+- Destaque mudanças que quebram compatibilidade com proeminência
+- Anote se testes foram adicionados ou atualizados
 
-## Core Principles
+## Princípios centrais

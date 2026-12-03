@@ -1,54 +1,54 @@
-# Evidence-based competitive analysis
+# Análise competitiva baseada em evidências
 
-## Frame the decision
+## Enquadre a decisão
 
-Resolve the audience, decision, market boundary, time horizon, client or product
-positioning brief, and admissible sources. The brief names the target customer,
-alternatives, differentiated value, proof, and any strategic tension that the analysis
-must test. If it is required but absent, use `brand-discovery` or stop; do not scope
-competitors through a generic lens.
+Resolva a audiência, a decisão, o limite de mercado, o horizonte temporal, o briefing de
+posicionamento do cliente ou produto, e as fontes admissíveis. O briefing nomeia o cliente-alvo,
+as alternativas, o valor diferenciado, a prova e qualquer tensão estratégica que a análise
+deve testar. Se ele for exigido mas estiver ausente, use `brand-discovery` ou pare; não delimite
+concorrentes por uma lente genérica.
 
-## Scope the set
+## Delimite o conjunto
 
-Build candidates from the market boundary and classify them by decision role:
+Construa candidatos a partir do limite de mercado e classifique-os por papel na decisão:
 
-- direct alternatives contest the same customer and outcome;
-- adjacent alternatives solve the job through another category or model;
-- reference competitors demonstrate a capability, position, or scale relevant to the
-  decision without being direct substitutes.
+- alternativas diretas disputam o mesmo cliente e o mesmo resultado;
+- alternativas adjacentes resolvem o trabalho por outra categoria ou modelo;
+- concorrentes de referência demonstram uma capacidade, posição ou escala relevante para a
+  decisão sem serem substitutos diretos.
 
-For each candidate record why it belongs, current source evidence, geography,
-customer/offer overlap, and the consequence of including it. Prune candidates that
-cannot change the decision. Do not use a fixed quota as evidence of completeness.
+Para cada candidato, registre por que ele pertence, a evidência atual de fonte, a geografia, a
+sobreposição de cliente/oferta e a consequência de incluí-lo. Remova os candidatos que
+não podem mudar a decisão. Não use uma cota fixa como evidência de completude.
 
-## Build a comparable benchmark
+## Construa um benchmark comparável
 
-Derive dimensions from the decision and positioning brief rather than importing a fixed
-scorecard. Define an observable rubric before evaluating competitors. For every
-dimension capture the value or score, calibration anchor, one-line reason, source,
-source date, and whether the claim is independently proven or self-asserted.
+Derive dimensões a partir da decisão e do briefing de posicionamento, em vez de importar um
+scorecard fixo. Defina uma rubrica observável antes de avaliar os concorrentes. Para cada
+dimensão, capture o valor ou score, a âncora de calibração, a razão em uma linha, a fonte,
+a data da fonte e se a afirmação é provada de forma independente ou autoafirmada.
 
-Keep strategic axes separate when their asymmetry is the insight. Do not create a
-blended total that hides tradeoffs. Recalibrate the complete set side by side so the
-same evidence earns the same result.
+Mantenha os eixos estratégicos separados quando a assimetria entre eles é o insight. Não crie um
+total combinado que esconda trade-offs. Recalibre o conjunto completo lado a lado para que a
+mesma evidência receba o mesmo resultado.
 
-Control for self-reporting, reviewer affinity, visibility/survivorship, recency,
-geography, company scale, and incomparable missing data. Missing evidence stays missing;
-it is not a neutral or average score.
+Controle autorrelato, afinidade de avaliador, visibilidade/sobrevivência, recência,
+geografia, escala da empresa e dados ausentes incomparáveis. Evidência ausente permanece ausente;
+ela não é um score neutro ou médio.
 
-## Synthesize the decision
+## Sintetize a decisão
 
-Use profile cards as the evidence unit, then assemble:
+Use fichas de perfil como unidade de evidência e então monte:
 
-1. answer-first executive summary;
-2. category and tier framing;
-3. positioning map or other visual only when it clarifies the decision;
-4. competitor-by-dimension matrix without a false composite;
-5. instructive deep dives selected for learning or threat, not rank;
-6. supported whitespace, threats, and counterevidence;
-7. prioritized recommendations tied to the original decision;
-8. methodology, rubrics, sources, uncertainty, and asserted-versus-proven notes.
+1. sumário executivo que responde primeiro;
+2. enquadramento de categoria e nível;
+3. mapa de posicionamento ou outro visual apenas quando esclarecer a decisão;
+4. matriz de concorrentes por dimensão sem um composto falso;
+5. mergulhos instrutivos selecionados para aprendizado ou ameaça, não por ranking;
+6. espaço em branco sustentado, ameaças e contraevidência;
+7. recomendações priorizadas vinculadas à decisão original;
+8. metodologia, rubricas, fontes, incerteza e notas de afirmado versus provado.
 
-The report must answer who matters, how they compete, what evidence supports the claimed
-difference, and which action follows. If the evidence cannot answer one of those
-questions, report the gap instead of manufacturing a recommendation.
+O relatório deve responder quem importa, como eles competem, que evidência sustenta a diferença
+alegada e qual ação se segue. Se a evidência não puder responder a uma dessas
+perguntas, relate a lacuna em vez de fabricar uma recomendação.

@@ -1,76 +1,79 @@
-# Release closeout procedure
+# Procedimento de fechamento de release
 
 ## Preflight
 
-Resolve the increment scope, integration branch, merged SHA, public runtime surface,
-applicable native gates, generated owners, review and landing state, tracker mode, and
-every touched producer and consumer before changing closure state. Classify
-external-token workflows before invocation. If a token is absent, record the workflow as
-`NOT EXECUTED`; it supplies no green evidence but does not block the remaining closure
-contract. That exclusion never applies to an independently observed alert or finding:
-every actionable item remains open until its owner is corrected and the available
-authoritative evidence is clean.
+Resolva o escopo do incremento, a branch de integração, o SHA mergeado, a superfície
+pública do runtime, os gates nativos aplicáveis, os donos gerados, o estado de review e
+landing, o modo do tracker e cada produtor e consumidor tocado antes de alterar o estado
+de fechamento. Classifique fluxos de trabalho com token externo antes da invocação. Se um
+token estiver ausente, registre o fluxo como `NOT EXECUTED`; ele não fornece evidência
+verde, mas não bloqueia o contrato de fechamento restante. Essa exclusão nunca se aplica a
+um alerta ou achado observado independentemente: todo item acionável permanece aberto até
+que seu dono seja corrigido e a evidência autoritativa disponível esteja limpa.
 
-Missing, stale, conflicting, or inaccessible evidence stops at the first causal defect.
-Do not run a substitute command, infer a tracker endpoint, accept a warning or skip,
-repeat a failed gate, or narrow the closure claim.
+Evidência ausente, obsoleta, conflitante ou inacessível para no primeiro defeito causal.
+Não execute um comando substituto, não infira um endpoint de tracker, não aceite um aviso
+ou skip, não repita um gate que falhou nem estreite a alegação de fechamento.
 
-When the canonical tracker runtime is explicitly suspended, create no alternate
-database, tracker, or ledger. Preserve evidence only in separately authorized Git, PR,
-review, check, and CI surfaces; the tracker item remains unresolved and the increment is
-not done.
+Quando o runtime canônico do tracker estiver explicitamente suspenso, não crie banco de
+dados, tracker ou ledger alternativo. Preserve evidência apenas em superfícies Git, PR,
+review, check e CI autorizadas separadamente; o item do tracker permanece não resolvido e o
+incremento não está concluído.
 
-## Required evidence
+## Evidência exigida
 
-All evidence must describe the same merged integration SHA:
+Toda evidência deve descrever o mesmo SHA de integração mergeado:
 
-1. the repository-owned applicable native gates, with command, working directory, exit
-   code, decisive output, and covered scope, plus each excluded external-token workflow
-   recorded as `NOT EXECUTED`;
-2. material use through the shipped public runtime surface;
-3. deployment or reconciliation of the shipped runtime from the same merged integration
-   SHA when the repository owns that runtime;
-4. completed independent review and merged change record;
-5. canonical tracker closure when its runtime is available;
-6. removal of the increment's lane workspace after landing;
-7. net line change for a replacement, or an explicit additive-capability classification
-   when nothing was superseded.
+1. os gates nativos aplicáveis de propriedade do repositório, com comando, diretório de
+   trabalho, código de saída, saída decisiva e escopo coberto, mais cada fluxo com token
+   externo excluído registrado como `NOT EXECUTED`;
+2. uso material através da superfície pública do runtime entregue;
+3. implantação ou reconciliação do runtime entregue a partir do mesmo SHA de integração
+   mergeado quando o repositório é dono desse runtime;
+4. review independente concluída e registro de mudança mergeado;
+5. fechamento do tracker canônico quando seu runtime estiver disponível;
+6. remoção do workspace da lane do incremento após o landing;
+7. variação líquida de linhas para uma substituição, ou uma classificação explícita de
+   capacidade aditiva quando nada foi substituído.
 
-Record each acceptance criterion on its Bead: native command, working directory, exit
-code, decisive output and receipt, linked to the exact reviewed and merged SHA. After the
-merge, repeat the acceptance through the published runtime's public entry point and
-record the deployment and runtime receipts on that same Bead.
+Registre cada critério de aceitação em seu bead: comando nativo, diretório de trabalho,
+código de saída, saída decisiva e recibo, vinculados ao SHA exato revisado e mergeado. Após
+o merge, repita a aceitação através do ponto de entrada público do runtime publicado e
+registre os recibos de implantação e runtime no mesmo bead.
 
-Do not treat local or branch-only green, an open review, a pushed commit, or an unmerged
-artifact as integration evidence.
+Não trate verde local ou apenas de branch, uma review aberta, um commit enviado ou um
+artefato não mergeado como evidência de integração.
 
-Do not label the implementation complete, delivered, resolved, or ready while any
-required CI, approval, merge, post-merge, residue, or tracker row is open. Such a split
-claim is partial closure even when the report separately says the phase remains open.
+Não rotule a implementação como completa, entregue, resolvida ou pronta enquanto qualquer
+CI, aprovação, merge, pós-merge, resíduo ou linha de tracker exigido estiver aberto. Tal
+alegação dividida é fechamento parcial mesmo quando o relatório diz separadamente que a
+fase permanece aberta.
 
-## Zero-residue audit
+## Auditoria de resíduo zero
 
-Require every row to be empty:
+Exija que cada linha esteja vazia:
 
-- dead code and obsolete generated artifacts;
-- compatibility shims, aliases, wrappers, fallbacks, or dual readers;
-- consumers and tests still using the superseded contract;
-- deferred cleanup notes, follow-up deletion tasks, or partial publications;
-- independently observed security alerts or findings, even when a separate token-gated
-  scanner is `NOT EXECUTED`;
-- open increment workspace, review, or tracker item.
+- código morto e artefatos gerados obsoletos;
+- shims de compatibilidade, aliases, wrappers, fallbacks ou leitores duplos;
+- consumidores e testes ainda usando o contrato substituído;
+- notas de limpeza adiadas, tarefas de exclusão de acompanhamento ou publicações parciais;
+- alertas ou achados de segurança observados independentemente, mesmo quando um scanner
+  separado protegido por token estiver `NOT EXECUTED`;
+- workspace, review ou item de tracker do incremento abertos.
 
-Inspect structurally where available and review every match. A valid remaining consumer,
-nonzero gate, incomplete publication, or open row keeps the whole increment active.
-Correct every actionable row and repeat its invalidated proof; never carry it forward as
-a warning, blocker report, or next-phase task.
+Inspecione estruturalmente onde disponível e revise cada correspondência. Um consumidor
+remanescente válido, gate diferente de zero, publicação incompleta ou linha aberta mantém
+todo o incremento ativo. Corrija cada linha acionável e repita sua prova invalidada; nunca
+a carregue adiante como aviso, relatório de bloqueio ou tarefa da próxima fase.
 
-## Atomic closure
+## Fechamento atômico
 
-Publish the closure record and change canonical closure state only after all required
-evidence and zero-residue checks succeed. If any final write or owner operation fails,
-preserve its raw causal chain and leave the increment open.
+Publique o registro de fechamento e altere o estado canônico de fechamento apenas depois
+que toda a evidência exigida e as verificações de resíduo zero forem bem-sucedidas. Se
+qualquer escrita final ou operação de dono falhar, preserve sua cadeia causal bruta e
+deixe o incremento aberto.
 
-The exit record contains the merged SHA, exact evidence, zero-residue results, net line
-change, review and tracker state, workspace removal, and any blocker. Never claim phase
-completion from commit, push, review, or green CI alone.
+O registro de saída contém o SHA mergeado, a evidência exata, os resultados de resíduo
+zero, a variação líquida de linhas, o estado de review e tracker, a remoção do workspace e
+qualquer bloqueio. Nunca afirme conclusão de fase apenas a partir de commit, push, review
+ou CI verde.

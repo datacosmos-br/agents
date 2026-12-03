@@ -1,107 +1,107 @@
-# Frontend Slides procedure
+# Procedimento do Frontend Slides
 
 ## Frontend Slides
 
-Create zero-dependency, animation-rich HTML presentations that run entirely in the
-browser.
+Crie apresentações HTML sem dependências e ricas em animação que rodam inteiramente no
+navegador.
 
-Inspired by the visual exploration approach showcased in work by
+Inspirado pela abordagem de exploração visual apresentada no trabalho de
 [zarazhangrui](https://github.com/zarazhangrui).
 
-### When to Activate
+### Quando Ativar
 
-- Creating a talk deck, pitch deck, workshop deck, or internal presentation
-- Converting `.ppt` or `.pptx` slides into an HTML presentation
-- Improving an existing HTML presentation's layout, motion, or typography
-- Exploring presentation styles with a user who does not know their design preference
-  yet
+- Criar um deck de palestra, pitch deck, deck de workshop ou apresentação interna
+- Converter slides `.ppt` ou `.pptx` em uma apresentação HTML
+- Melhorar o layout, o movimento ou a tipografia de uma apresentação HTML existente
+- Explorar estilos de apresentação com um usuário que ainda não sabe sua preferência de
+  design
 
-### Non-Negotiables
+### Inegociáveis
 
-1. **Zero dependencies**: produce one self-contained HTML file with inline CSS and JS
-   unless the user explicitly contracts a complete multi-file artifact.
-2. **Viewport fit is mandatory**: every slide must fit inside one viewport with no
-   internal scrolling.
-3. **Show, don't tell**: use visual previews instead of abstract style questionnaires.
-4. **Distinctive design**: avoid generic purple-gradient, Inter-on-white,
-   template-looking decks.
-5. **Production quality**: keep code commented, accessible, responsive, and performant.
+1. **Zero dependências**: produza um único arquivo HTML autocontido com CSS e JS inline,
+   a menos que o usuário contrate explicitamente um artefato completo de múltiplos arquivos.
+2. **O ajuste ao viewport é obrigatório**: cada slide deve caber dentro de um viewport sem
+   rolagem interna.
+3. **Mostre, não conte**: use previews visuais em vez de questionários abstratos de estilo.
+4. **Design distintivo**: evite decks genéricos com gradiente roxo, Inter sobre branco e
+   aparência de template.
+5. **Qualidade de produção**: mantenha o código comentado, acessível, responsivo e performático.
 
-Before generating any file, validate content, output destination, artifact mode, assets,
-style selection, viewport matrix, and required validation tools. Then read
-`STYLE_PRESETS.md` for the canonical presentation contract.
+Antes de gerar qualquer arquivo, valide o conteúdo, o destino de saída, o modo do artefato, os assets,
+a seleção de estilo, a matriz de viewport e as ferramentas de validação necessárias. Em seguida, leia
+`STYLE_PRESETS.md` para o contrato canônico de apresentação.
 
 ### Workflow
 
-#### 1. Detect Mode
+#### 1. Detectar o Modo
 
-Choose one path:
+Escolha um caminho:
 
-- **New presentation**: user has a topic, notes, or full draft
-- **PPT conversion**: user has `.ppt` or `.pptx`
-- **Enhancement**: user already has HTML slides and wants improvements
+- **Nova apresentação**: o usuário tem um tópico, notas ou um rascunho completo
+- **Conversão de PPT**: o usuário tem `.ppt` ou `.pptx`
+- **Aprimoramento**: o usuário já tem slides HTML e quer melhorias
 
-#### 2. Discover Content
+#### 2. Descobrir o Conteúdo
 
-Ask only the minimum needed:
+Pergunte apenas o mínimo necessário:
 
-- purpose: pitch, teaching, conference talk, internal update
-- length: short (5-10), medium (10-20), long (20+)
-- content state: finished copy, rough notes, topic only
+- propósito: pitch, ensino, palestra em conferência, atualização interna
+- duração: curta (5-10), média (10-20), longa (20+)
+- estado do conteúdo: texto final, notas rascunhadas, apenas o tópico
 
-If the user has content, ask them to paste it before styling.
+Se o usuário tiver conteúdo, peça que ele cole antes da estilização.
 
-#### 3. Discover Style
+#### 3. Descobrir o Estilo
 
-If the user already selected the desired preset, record that selection during preflight
-and generate no preview artifact.
+Se o usuário já selecionou o preset desejado, registre essa seleção durante o preflight
+e não gere nenhum artefato de preview.
 
-Otherwise:
+Caso contrário:
 
-1. Ask what feeling the deck should create: impressed, energized, focused, inspired.
-2. Generate **3 single-slide preview files** in `.design/slide-previews/`.
-3. Each preview must be self-contained, show typography/color/motion clearly, and stay
-   under roughly 100 lines of slide content.
-4. Ask the user which preview to keep or what elements to mix.
+1. Pergunte qual sensação o deck deve criar: impressionado, energizado, focado, inspirado.
+2. Gere **3 arquivos de preview de slide único** em `.design/slide-previews/`.
+3. Cada preview deve ser autocontido, mostrar tipografia/cor/movimento claramente e ficar
+   abaixo de aproximadamente 100 linhas de conteúdo de slide.
+4. Pergunte ao usuário qual preview manter ou quais elementos misturar.
 
-Use the preset guide in `STYLE_PRESETS.md` when mapping mood to style.
+Use o guia de presets em `STYLE_PRESETS.md` ao mapear clima para estilo.
 
-#### 4. Build the Presentation
+#### 4. Construir a Apresentação
 
-Output either:
+Produza uma das opções:
 
 - `presentation.html`
 - `[presentation-name].html`
 
-Use an `assets/` folder only when the deck contains extracted or user-supplied images.
+Use uma pasta `assets/` apenas quando o deck contiver imagens extraídas ou fornecidas pelo usuário.
 
-Required structure:
+Estrutura obrigatória:
 
-- semantic slide sections
-- a viewport-safe CSS base from `references/BASE_CSS.md`
-- CSS custom properties for theme values
-- a presentation controller class for keyboard, wheel, and touch navigation
-- Intersection Observer for reveal animations
-- reduced-motion support
+- seções semânticas de slide
+- uma base CSS segura para viewport de `references/BASE_CSS.md`
+- propriedades customizadas de CSS para valores de tema
+- uma classe de controlador de apresentação para navegação por teclado, roda do mouse e toque
+- Intersection Observer para animações de revelação
+- suporte a movimento reduzido
 
-#### 5. Enforce Viewport Fit
+#### 5. Impor o Ajuste ao Viewport
 
-Treat this as a hard gate.
+Trate isto como um gate rígido.
 
-Rules:
+Regras:
 
-- every `.slide` must use `height: 100vh; height: 100dvh; overflow: hidden;`
-- all type and spacing must scale with `clamp()`
-- when content does not fit, split into multiple slides
-- never solve overflow by shrinking text below readable sizes
-- never allow scrollbars inside a slide
+- todo `.slide` deve usar `height: 100vh; height: 100dvh; overflow: hidden;`
+- toda tipografia e espaçamento devem escalar com `clamp()`
+- quando o conteúdo não couber, divida em vários slides
+- nunca resolva o overflow encolhendo o texto abaixo de tamanhos legíveis
+- nunca permita barras de rolagem dentro de um slide
 
-Use the density limits in `STYLE_PRESETS.md` and the mandatory CSS block in
+Use os limites de densidade em `STYLE_PRESETS.md` e o bloco de CSS obrigatório em
 `references/BASE_CSS.md`.
 
-#### 6. Validate
+#### 6. Validar
 
-Check the finished deck at these sizes:
+Verifique o deck finalizado nestes tamanhos:
 
 - 1920x1080
 - 1280x720
@@ -109,98 +109,98 @@ Check the finished deck at these sizes:
 - 375x667
 - 667x375
 
-If browser automation is available, use it to verify no slide overflows and that
-keyboard navigation works.
+Se a automação de navegador estiver disponível, use-a para verificar que nenhum slide
+transborda e que a navegação por teclado funciona.
 
-#### 7. Deliver
+#### 7. Entregar
 
-Before handoff:
+Antes do handoff:
 
-- remove every attributable preview unless the user explicitly selected it as a
-  deliverable; cleanup completes before success
-- open the deck only when the user explicitly requested it and the selected platform
-  opener passed preflight
-- summarize file path, preset used, slide count, and easy theme customization points
+- remova todo preview atribuível, a menos que o usuário o tenha selecionado explicitamente como
+  entregável; a limpeza é concluída antes do sucesso
+- abra o deck apenas quando o usuário pediu explicitamente e o abridor da plataforma
+  selecionada passou no preflight
+- resuma o caminho do arquivo, o preset usado, a contagem de slides e os pontos fáceis de customização do tema
 
-When opening was explicitly requested, use the preflight-selected OS owner:
+Quando a abertura foi pedida explicitamente, use o dono do SO selecionado no preflight:
 
 - macOS: `open file.html`
 - Linux: `xdg-open file.html`
 - Windows: `start "" file.html`
 
-### PPT / PPTX Conversion
+### Conversão de PPT / PPTX
 
-For PowerPoint conversion:
+Para conversão de PowerPoint:
 
-1. Prefer `python3` with `python-pptx` to extract text, images, and notes.
-2. If `python-pptx` is unavailable, stop with the missing dependency. A later invocation
-   may proceed only after the user establishes a new approved contract.
-3. Preserve slide order, speaker notes, and extracted assets.
-4. After extraction, run the same style-selection workflow as a new presentation.
+1. Prefira `python3` com `python-pptx` para extrair texto, imagens e notas.
+2. Se `python-pptx` não estiver disponível, pare com a dependência ausente. Uma invocação posterior
+   pode prosseguir apenas depois que o usuário estabelecer um novo contrato aprovado.
+3. Preserve a ordem dos slides, as notas do apresentador e os assets extraídos.
+4. Após a extração, execute o mesmo workflow de seleção de estilo de uma nova apresentação.
 
-Keep conversion cross-platform. Do not rely on macOS-only tools when Python can do the
-job.
+Mantenha a conversão multiplataforma. Não dependa de ferramentas exclusivas de macOS quando o Python pode fazer o
+trabalho.
 
-### Implementation Requirements
+### Requisitos de Implementação
 
 #### HTML / CSS
 
-- Use inline CSS and JS unless the user explicitly wants a multi-file project.
-- Fonts must be embedded or otherwise included in the validated self-contained artifact;
-  do not introduce an undeclared runtime network dependency.
-- Prefer atmospheric backgrounds, strong type hierarchy, and a clear visual direction.
-- Use abstract shapes, gradients, grids, noise, and geometry rather than illustrations.
+- Use CSS e JS inline, a menos que o usuário queira explicitamente um projeto de múltiplos arquivos.
+- As fontes devem ser embutidas ou incluídas de outra forma no artefato autocontido validado;
+  não introduza uma dependência de rede em runtime não declarada.
+- Prefira fundos atmosféricos, hierarquia tipográfica forte e uma direção visual clara.
+- Use formas abstratas, gradientes, grades, ruído e geometria em vez de ilustrações.
 
 #### JavaScript
 
-Include:
+Inclua:
 
-- keyboard navigation
-- touch / swipe navigation
-- mouse wheel navigation
-- progress indicator or slide index
-- reveal-on-enter animation triggers
+- navegação por teclado
+- navegação por toque / swipe
+- navegação pela roda do mouse
+- indicador de progresso ou índice de slide
+- gatilhos de animação de revelação ao entrar
 
-#### Accessibility
+#### Acessibilidade
 
-- use semantic structure (`main`, `section`, `nav`)
-- keep contrast readable
-- support keyboard-only navigation
-- respect `prefers-reduced-motion`
+- use estrutura semântica (`main`, `section`, `nav`)
+- mantenha o contraste legível
+- suporte navegação somente por teclado
+- respeite `prefers-reduced-motion`
 
-### Content Density Limits
+### Limites de Densidade de Conteúdo
 
-Use these maxima unless the user explicitly asks for denser slides and readability still
-holds:
+Use estes máximos, a menos que o usuário peça explicitamente slides mais densos e a legibilidade ainda
+se mantenha:
 
-| Slide type   | Limit                                         |
-| ------------ | --------------------------------------------- |
-| Title        | 1 heading + 1 subtitle + optional tagline     |
-| Content      | 1 heading + 4-6 bullets or 2 short paragraphs |
-| Feature grid | 6 cards max                                   |
-| Code         | 8-10 lines max                                |
-| Quote        | 1 quote + attribution                         |
-| Image        | 1 image constrained by viewport               |
+| Tipo de slide | Limite                                        |
+| ------------- | --------------------------------------------- |
+| Título        | 1 heading + 1 subtítulo + tagline opcional    |
+| Conteúdo      | 1 heading + 4-6 bullets ou 2 parágrafos curtos |
+| Grade de recursos | no máximo 6 cards                         |
+| Código        | no máximo 8-10 linhas                         |
+| Citação       | 1 citação + atribuição                        |
+| Imagem        | 1 imagem limitada pelo viewport               |
 
-### Anti-Patterns
+### Antipadrões
 
-- generic startup gradients with no visual identity
-- system-font decks unless intentionally editorial
-- long bullet walls
-- code blocks that need scrolling
-- fixed-height content boxes that break on short screens
-- invalid negated CSS functions like `-clamp(...)`
+- gradientes genéricos de startup sem identidade visual
+- decks com fontes de sistema, a menos que intencionalmente editoriais
+- longas paredes de bullets
+- blocos de código que precisam de rolagem
+- caixas de conteúdo com altura fixa que quebram em telas baixas
+- funções CSS negadas inválidas como `-clamp(...)`
 
-### Related Skills
+### Skills Relacionadas
 
-- `react-patterns` for component and interaction patterns around the deck
-- `playwright-e2e` if you need automated browser verification for the final deck
+- `react-patterns` para padrões de componente e interação em torno do deck
+- `playwright-e2e` se você precisar de verificação automatizada de navegador para o deck final
 
-### Deliverable Checklist
+### Checklist de Entregável
 
-- presentation runs from a local file in a browser
-- every slide fits the viewport without scrolling
-- style is distinctive and intentional
-- animation is meaningful, not noisy
-- reduced motion is respected
-- file paths and customization points are explained at handoff
+- a apresentação roda a partir de um arquivo local no navegador
+- cada slide cabe no viewport sem rolagem
+- o estilo é distintivo e intencional
+- a animação é significativa, não ruidosa
+- o movimento reduzido é respeitado
+- caminhos de arquivo e pontos de customização são explicados no handoff

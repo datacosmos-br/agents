@@ -1,39 +1,40 @@
-# Context Canary
+# Canário de contexto
 
-A tiny repeated signal that reveals instruction drift, compaction loss, or context rot
-early — before a real constraint is silently violated.
+Um sinal minúsculo repetido que revela cedo drift de instrução, perda por compactação ou
+podridão de contexto — antes que uma restrição real seja violada em silêncio.
 
-## Install
+## Instalação
 
-State the task contract once, then make this the first line of every response:
+Declare o contrato da tarefa uma vez, depois faça desta a primeira linha de toda resposta:
 
 ```text
-**<name> · t<N> · ctx ok|ctx aging|ctx thin**
+**<nome> · t<N> · ctx ok|ctx aging|ctx thin**
 ```
 
-- Use the operator's name (ask if unknown). Increment `t<N>` each response.
-- `ctx ok`: task anchored. `ctx aging`: long session, re-check facts. `ctx thin`:
-  reconstructing from summaries/partial memory.
-- Unsure of the count → emit `t?` and declare the canary tripped.
+- Use o nome do operador (pergunte se desconhecido). Incremente `t<N>` a cada resposta.
+- `ctx ok`: tarefa ancorada. `ctx aging`: sessão longa, recheque fatos. `ctx thin`:
+  reconstruindo de resumos/memória parcial.
+- Inseguro da contagem → emita `t?` e declare o canário disparado.
 
-## Trip protocol
+## Protocolo de disparo
 
-A trip = a missing/malformed line, a counter reset/skip/repeat, or self-declared loss of
-the contract.
+Um disparo = linha faltante/malformada, contador resetado/pulado/repetido, ou perda
+autodeclarada do contrato.
 
-- **Any miss, counter discontinuity, or declared loss:**
-  1. Stop trusting drift-prone chat state.
-  2. Validate the checkpoint owner and complete content. When the selected canonical
-     tracker is available, publish one durable checkpoint atomically (goal, decisions,
-     files, verified evidence, next step). While it is explicitly suspended, publish no
-     substitute tracker or ledger and re-anchor from the approved plan, canonical files,
-     and authorized Git/PR/CI evidence.
-  3. Re-read project instructions + the checkpoint before continuing.
-  4. Re-verify recent facts against canonical files and the declared tracker surface
-     before acting on them.
+- **Qualquer falta, descontinuidade de contador ou perda declarada:**
+  1. Pare de confiar no estado de chat propenso a drift.
+  2. Valide o dono do checkpoint e o conteúdo completo. Quando o tracker canônico
+     selecionado estiver disponível, publique um checkpoint durável atomicamente (objetivo,
+     decisões, arquivos, evidência verificada, próximo passo). Enquanto estiver
+     explicitamente suspenso, não publique tracker ou ledger substituto e reancore no plano
+     aprovado, arquivos canônicos e evidência Git/PR/CI autorizada.
+  3. Releia as instruções do projeto + o checkpoint antes de continuar.
+  4. Revalide fatos recentes contra arquivos canônicos e a superfície de tracker declarada
+     antes de agir sobre eles.
 
-## Critical rules
+## Regras críticas
 
-- The canary never replaces evidence — it prompts re-grounding, not guessing.
-- Missing identity, counter, checkpoint owner, or evidence blocks further work; ask the
-  operator rather than fabricate state or continue with partial memory.
+- O canário nunca substitui evidência — ele pede reancoragem, não adivinhação.
+- Identidade, contador, dono do checkpoint ou evidência faltando bloqueiam trabalho
+  posterior; pergunte ao operador em vez de fabricar estado ou continuar com memória
+  parcial.

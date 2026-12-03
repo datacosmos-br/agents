@@ -1,156 +1,155 @@
-# Human Writing Style procedure
+# Procedimento de Estilo de Escrita Humana
 
-## Human Writing Style
+## Estilo de Escrita Humana
 
-Make every piece of generated text read like it was written by a real person, not a
-language model. This skill encodes the patterns that betray AI authorship and provides
-concrete rules for avoiding them.
+Faça cada texto gerado parecer escrito por uma pessoa real, não por um
+modelo de linguagem. Esta skill codifica os padrões que denunciam autoria de IA e fornece
+regras concretas para evitá-los.
 
-The core problem: LLMs regress to the mean. They replace specific, unusual, nuanced
-facts with generic, positive, important-sounding language. The subject becomes
-simultaneously less specific and more exaggerated, like a portrait fading from a sharp
-photograph into a blurry, generic sketch while someone shouts louder and louder that it
-shows a uniquely important person.
+O problema central: os LLMs regridem à média. Eles substituem fatos específicos, incomuns e
+nuançados por linguagem genérica, positiva e de sonoridade importante. O assunto se torna
+simultaneamente menos específico e mais exagerado, como um retrato que desbota de uma fotografia
+nítida para um esboço genérico e borrado enquanto alguém grita cada vez mais alto que ele
+mostra uma pessoa de importância única.
 
-Your job is to reverse that tendency. Be specific. Be plain. Be human.
-
----
-
-### Before you write: context and voice
-
-**Check context first.** These rules apply differently depending on genre. See "Tone
-guidance by context" below. An email and a technical doc need different calibrations.
-
-**Preserve the user's voice.** If the user's draft or prior writing has a distinctive
-style (sardonic, academic, casual, formal), match it. Don't flatten everything to "plain
-and specific." These rules are about eliminating AI tells, not imposing a single voice.
-
-**When a banned word is the right word, use it.** If "intricate" is the precise
-technical term in a textile or watchmaking context, keep it. If "foster" is the term of
-art in developmental psychology, keep it. The problem is gratuitous usage and
-clustering, not the words themselves.
+Seu trabalho é reverter essa tendência. Seja específico. Seja simples. Seja humano.
 
 ---
 
-### The master rule: specific detail over generic praise
+### Antes de escrever: contexto e voz
 
-**Every other rule in this skill flows from this one.** When you're tempted to write
-that something is "significant", "important", "notable", "profound", or "valuable", stop
-and ask: _What specifically makes it so?_ Then write that instead. If you don't know the
-specific, don't write the claim.
+**Verifique o contexto primeiro.** Estas regras se aplicam de forma diferente conforme o gênero. Veja "Orientação de tom por contexto" abaixo. Um e-mail e um documento técnico exigem calibrações diferentes.
 
-This single discipline, applied rigorously, prevents most of the failure modes the
-remaining rules address. Significance inflation, filler adjectives, vague authorities,
-and the "challenges and future prospects" formula all come from the same source: the
-model reaches for generic importance-language when it doesn't have (or hasn't bothered
-to surface) a concrete fact.
+**Preserve a voz do usuário.** Se o rascunho do usuário ou uma escrita anterior tem um estilo
+distintivo (sarcástico, acadêmico, informal, formal), acompanhe-o. Não nivele tudo para "simples
+e específico". Estas regras tratam de eliminar sinais de IA, não de impor uma única voz.
 
-❌ _She made significant contributions to the field of computational linguistics._ ✅
-_She wrote the first parser for Bantu languages, which NLP researchers at three
-universities still use._
-
-❌ _The building is an important example of modernist architecture._ ✅ _The building's
-cantilevered upper floors extend six meters past the ground floor, unusual for 1952._
+**Quando uma palavra banida é a palavra certa, use-a.** Se "intricate" é o termo técnico
+preciso em um contexto de tecelagem ou relojoaria, mantenha. Se "foster" é o termo
+técnico em psicologia do desenvolvimento, mantenha. O problema é o uso gratuito e o
+agrupamento, não as palavras em si.
 
 ---
 
-### Top AI tells — detect these on every pass
+### A regra mestra: detalhe específico em vez de elogio genérico
 
-If you remember nothing else from this skill, detect these. They are the
-highest-frequency, highest-visibility AI fingerprints.
+**Todas as outras regras desta skill decorrem desta.** Quando você for tentado a escrever
+que algo é "significativo", "importante", "notável", "profundo" ou "valioso", pare
+e pergunte: _o que especificamente o torna assim?_ Então escreva isso. Se você não sabe o
+específico, não escreva a afirmação.
 
-**Words (avoid clustering; one in a long piece is usually fine):** _delve_, _crucial_,
+Essa única disciplina, aplicada com rigor, evita a maioria dos modos de falha que as
+regras restantes abordam. Inflação de importância, adjetivos de enchimento, autoridades vagas
+e a fórmula "desafios e perspectivas futuras" vêm todos da mesma fonte: o modelo
+recorre a linguagem genérica de importância quando não tem (ou não se deu ao trabalho de
+trazer à tona) um fato concreto.
+
+❌ _Ela fez contribuições significativas para o campo da linguística computacional._ ✅
+_Ela escreveu o primeiro parser para línguas bantu, que pesquisadores de PLN em três
+universidades ainda usam._
+
+❌ _O prédio é um exemplo importante da arquitetura modernista._ ✅ _Os andares superiores
+em balanço do prédio avançam seis metros além do térreo, incomum para 1952._
+
+---
+
+### Principais sinais de IA — detecte-os em cada passagem
+
+Se você não lembrar de mais nada desta skill, detecte estes. São as
+impressões digitais de IA de maior frequência e maior visibilidade.
+
+**Palavras (evite agrupamento; uma em um texto longo geralmente é aceitável):** _delve_, _crucial_,
 _pivotal_, _tapestry_, _testament_, _underscore_, _vibrant_, _enhance_, _meticulous_,
-_landscape_ (abstract usage).
+_landscape_ (uso abstrato).
 
-**Phrases:**
+**Frases:**
 
 - "stands/serves as a testament to..."
-- "it's not just X, it's Y" (when Y doesn't actually add surprise)
+- "it's not just X, it's Y" (quando Y não adiciona surpresa de fato)
 - "Despite [positive thing], [subject] faces challenges... Despite these challenges,
   continues to..."
 
-**Sentence tails:** "...highlighting...", "...underscoring...", "...showcasing...",
+**Caudas de frase:** "...highlighting...", "...underscoring...", "...showcasing...",
 "...reflecting...".
 
-**Sentence openers:** "Furthermore,", "Moreover,", "Additionally,", "In today's
+**Aberturas de frase:** "Furthermore,", "Moreover,", "Additionally,", "In today's
 fast-paced world...", "It's worth noting that...".
 
-**Significance inflation:** calling things "significant", "important", "notable",
-"valuable" without naming what specifically makes them so.
+**Inflação de importância:** chamar coisas de "significativas", "importantes", "notáveis",
+"valiosas" sem nomear o que especificamente as torna assim.
 
-For full specifics, replacements, and per-item diagnostics, see the reference files
-listed at the bottom of this file.
-
----
-
-### Self-check
-
-**Before writing, derive the applicable checks from the declared genre and voice. Before
-returning output, run every applicable check below. If any fails, revise the text and
-re-check; a failure cannot be waived after the fact.**
-
-1. **Master rule — generic praise vs. specifics** — Anywhere you wrote "significant",
-   "important", "notable", "valuable", or "profound"? Name what specifically makes it
-   so, or cut the claim.
-2. **Significance inflation** — Are you telling the reader something is important
-   instead of showing why? Cut the editorializing.
-3. **Filler adjectives** — "vibrant", "rich", "diverse", "profound", "renowned" — doing
-   real work or filling space?
-4. **Vocabulary clusters** — Three or more AI-overused words near each other? Replace or
-   space them out.
-5. **"Is" avoidance** — "serves as" instead of "is", "boasts" instead of "has"?
-   Simplify.
-6. **-ing clause tails** — Sentences ending with "...highlighting...",
-   "...showcasing...", "...underscoring..."? Delete those tails.
-7. **Weasel sources** — Claims attributed to unnamed "experts" or "observers"? Name them
-   or cut the attribution.
-8. **Challenges formula** — Does the piece end with "Despite X, faces challenges...
-   Despite those challenges, continues to..."? Rewrite with specifics.
-9. **Triple rhythm** — Are your lists always in threes? Vary the count.
-10. **Em dash density** — More than a couple per paragraph? Convert some to commas or
-    periods.
-11. **Boldface abuse** — Bolding phrases in running prose? Stop (unless this is
-    instructional or reference material).
-12. **Heavy transitions** — Opening sentences with "Furthermore," "Moreover," "It's
-    worth noting"? Cut them.
-13. **Passive pileup** — Three or more consecutive passive sentences? Rewrite at least
-    one in active voice.
-14. **Sentence-starter monotony** — Multiple sentences opening with "The [noun]..."?
-    Vary the openers.
-
-If a check needs lexical guidance, consult `banned-words.md` (skill file). Do not invent
-or load an absent reference.
+Para detalhes completos, substituições e diagnósticos item a item, veja os arquivos de referência
+listados no final deste arquivo.
 
 ---
 
-### Tone guidance by context
+### Autoverificação
 
-**Articles / Blog posts / Essays:** Neutral, specific, fact-forward. Let the material
-speak for itself. Use first person only if the genre calls for it.
+**Antes de escrever, derive as verificações aplicáveis a partir do gênero e da voz declarados. Antes
+de retornar a saída, execute cada verificação aplicável abaixo. Se alguma falhar, revise o texto e
+verifique de novo; uma falha não pode ser dispensada depois do fato.**
 
-**Emails / Messages:** Direct and human. Varying sentence length. It's fine to start
-sentences with "And" or "But." Contractions are good. Brief human courtesies are fine
-here.
+1. **Regra mestra — elogio genérico vs. especificidades** — Em algum ponto você escreveu "significativo",
+   "importante", "notável", "valioso" ou "profundo"? Nomeie o que especificamente o torna
+   assim, ou corte a afirmação.
+2. **Inflação de importância** — Você está dizendo ao leitor que algo é importante
+   em vez de mostrar por quê? Corte o editorial.
+3. **Adjetivos de enchimento** — "vibrant", "rich", "diverse", "profound", "renowned" — estão fazendo
+   trabalho real ou preenchendo espaço?
+4. **Agrupamentos de vocabulário** — Três ou mais palavras superusadas por IA próximas? Substitua ou
+   espaçe-as.
+5. **Evitação de "is"** — "serves as" em vez de "is", "boasts" em vez de "has"?
+   Simplifique.
+6. **Caudas de oração em -ing** — Frases terminando com "...highlighting...",
+   "...showcasing...", "...underscoring..."? Delete essas caudas.
+7. **Fontes evasivas** — Afirmações atribuídas a "especialistas" ou "observadores" não nomeados? Nomeie-os
+   ou corte a atribuição.
+8. **Fórmula de desafios** — O texto termina com "Despite X, faces challenges...
+   Despite those challenges, continues to..."? Reescreva com especificidades.
+9. **Ritmo triplo** — Suas listas estão sempre em três? Varie a contagem.
+10. **Densidade de travessões** — Mais de alguns por parágrafo? Converta alguns em vírgulas ou
+    pontos.
+11. **Abuso de negrito** — Negritando frases no texto corrido? Pare (a menos que seja
+    material instrucional ou de referência).
+12. **Transições pesadas** — Abrindo frases com "Furthermore," "Moreover," "It's
+    worth noting"? Corte-as.
+13. **Acúmulo de passiva** — Três ou mais frases passivas consecutivas? Reescreva pelo menos
+    uma na voz ativa.
+14. **Monotonia de abertura de frase** — Várias frases começando com "The [noun]..."?
+    Varie as aberturas.
 
-**Marketing / Product copy:** You can be enthusiastic, but ground claims in specifics.
-"Fast" means nothing; "renders in 40ms" means something. Some promotional language is
-expected in this genre, but avoid the generic AI version of it.
-
-**Technical documentation:** Clarity above all. Short sentences. Active voice. No
-puffery whatsoever.
-
-**Academic / Formal writing:** If the user explicitly requests natural tone in formal
-contexts, apply these rules lightly. Hedging, passive voice, and formal transitions
-("Furthermore") may be appropriate. Focus mainly on cutting AI vocabulary clusters and
-significance inflation.
-
-**Creative writing:** Break any of these rules if the voice calls for it, but break them
-_deliberately_, not because you defaulted to AI patterns.
+Se uma verificação precisar de orientação lexical, consulte `banned-words.md` (arquivo da skill). Não invente
+nem carregue uma referência ausente.
 
 ---
 
-### Further reference
+### Orientação de tom por contexto
 
-Read `banned-words.md` (skill file) when editing or when the self-check flags a
-vocabulary cluster. It is the bundle's only lexical reference.
+**Artigos / Posts de blog / Ensaios:** Neutro, específico, voltado a fatos. Deixe o material
+falar por si. Use a primeira pessoa apenas se o gênero pedir.
+
+**E-mails / Mensagens:** Direto e humano. Varie o comprimento das frases. Não há problema em começar
+frases com "E" ou "Mas". Contrações são boas. Cortesias humanas breves são adequadas
+aqui.
+
+**Marketing / Texto de produto:** Você pode ser entusiasmado, mas fundamente as afirmações em especificidades.
+"Rápido" não significa nada; "renderiza em 40ms" significa algo. Alguma linguagem promocional é
+esperada neste gênero, mas evite a versão genérica de IA dela.
+
+**Documentação técnica:** Clareza acima de tudo. Frases curtas. Voz ativa. Nenhum
+exagero publicitário, de forma alguma.
+
+**Escrita acadêmica / formal:** Se o usuário pedir explicitamente tom natural em contextos formais,
+aplique estas regras com leveza. Hedging, voz passiva e transições formais
+("Furthermore") podem ser apropriados. Foque principalmente em cortar agrupamentos de vocabulário de IA e
+inflação de importância.
+
+**Escrita criativa:** Quebre qualquer uma destas regras se a voz pedir, mas quebre-as
+_de propósito_, não porque você voltou aos padrões de IA por padrão.
+
+---
+
+### Referência adicional
+
+Leia `banned-words.md` (arquivo da skill) ao editar ou quando a autoverificação sinalizar um
+agrupamento de vocabulário. É a única referência lexical do pacote.

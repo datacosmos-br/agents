@@ -1,128 +1,128 @@
-# Investor Materials procedure
+# Procedimento de Materiais para Investidores
 
-## Investor Materials
+## Materiais para Investidores
 
-Build investor-facing materials that are consistent, credible, and easy to defend.
+Construa materiais voltados a investidores que sejam consistentes, críveis e fáceis de defender.
 
-### When to Activate
+### Quando ativar
 
-- creating or revising a pitch deck
-- writing an investor memo or one-pager
-- building a financial model, milestone plan, or use-of-funds table
-- answering accelerator or incubator application questions
-- aligning multiple fundraising docs around one source of truth
+- criar ou revisar um pitch deck
+- escrever um memorando para investidor ou one-pager
+- construir um modelo financeiro, plano de marcos ou tabela de uso de recursos
+- responder a perguntas de candidatura de aceleradora ou incubadora
+- alinhar vários documentos de captação em torno de uma única fonte de verdade
 
-### Golden Rule
+### Regra de ouro
 
-All investor materials must agree with each other.
+Todos os materiais para investidores devem concordar entre si.
 
-Create or confirm a single source of truth before writing:
+Crie ou confirme uma única fonte de verdade antes de escrever:
 
-- traction metrics
-- pricing and revenue assumptions
-- raise size and instrument
-- use of funds
-- team bios and titles
-- milestones and timelines
+- métricas de tração
+- premissas de precificação e receita
+- tamanho da captação e instrumento
+- uso dos recursos
+- bios e cargos do time
+- marcos e prazos
 
-If conflicting numbers appear, stop and resolve them before drafting.
+Se números conflitantes aparecerem, pare e resolva-os antes de redigir.
 
-### Core Workflow
+### Workflow central
 
-1. inventory the canonical facts
-2. identify missing assumptions
-3. validate the complete fact set, destination, asset type, arithmetic, and publication
-   contract before drafting
-4. draft the complete asset with explicit logic
-5. cross-check every number against the source of truth and publish atomically
+1. inventarie os fatos canônicos
+2. identifique premissas ausentes
+3. valide o conjunto completo de fatos, o destino, o tipo de ativo, a aritmética e o contrato de
+   publicação antes de redigir
+4. redija o ativo completo com lógica explícita
+5. faça o cross-check de cada número contra a fonte de verdade e publique atomicamente
 
-### Asset Guidance
+### Orientação por ativo
 
 #### Pitch Deck
 
-Recommended flow:
+Fluxo recomendado:
 
-1. company + wedge
-2. problem
-3. solution
-4. product / demo
-5. market
-6. business model
-7. traction
-8. team
-9. competition / differentiation
-10. ask
-11. use of funds / milestones
-12. appendix
+1. empresa + wedge
+2. problema
+3. solução
+4. produto / demo
+5. mercado
+6. modelo de negócio
+7. tração
+8. time
+9. concorrência / diferenciação
+10. pedido
+11. uso dos recursos / marcos
+12. apêndice
 
-If the user wants a web-native deck, pair this skill with `frontend-slides`.
+Se o usuário quiser um deck nativo da web, combine esta skill com `frontend-slides`.
 
-#### One-Pager / Memo
+#### One-Pager / Memorando
 
-- state what the company does in one clean sentence
-- show why now
-- include traction and proof points early
-- make the ask precise
-- keep claims easy to verify
+- diga o que a empresa faz em uma frase limpa
+- mostre por que agora
+- inclua tração e pontos de prova desde cedo
+- torne o pedido preciso
+- mantenha as afirmações fáceis de verificar
 
-#### Financial Model
+#### Modelo financeiro
 
-Include:
+Inclua:
 
-- explicit assumptions
-- bear / base / bull cases only when the approved fact model defines them
-- clean layer-by-layer revenue logic
-- milestone-linked spending
-- sensitivity analysis where the decision hinges on assumptions
+- premissas explícitas
+- cenários bear / base / bull apenas quando o modelo de fatos aprovado os define
+- lógica de receita limpa, camada por camada
+- gastos vinculados a marcos
+- análise de sensibilidade onde a decisão depende de premissas
 
-#### Accelerator Applications
+#### Candidaturas a aceleradoras
 
-- answer the exact question asked
-- prioritize traction, insight, and team advantage
-- avoid puffery
-- keep internal metrics consistent with the deck and model
+- responda exatamente à pergunta feita
+- priorize tração, insight e vantagem do time
+- evite exagero publicitário
+- mantenha métricas internas consistentes com o deck e o modelo
 
-#### Executive Budget and Board Proposals
+#### Orçamento executivo e propostas de conselho
 
-- realized figures come from the primary system with a stated cut-off; the forecast
-  covers only the open period and never overlaps realized days
-- label the revenue basis (invoiced, cash, accrual); never mix bases in one ratio or
-  result
-- show any cost-to-revenue index with taxes alongside and its break-even point
-- resale or pass-through business enters by net commission or margin, never gross
-  price, and is not organic growth; a commission rate without evidence is a
-  highlighted assumption with a sensitivity
-- owner or partner pay splits are a management view, never an accounting
-  reclassification
-- keep scenarios and sensitivities separate; each scenario states its activation
-  condition; unsigned business is "announced", not "contracted"
-- close two bridges to zero: prior period to each scenario, and prior version to
-  current version
-- give growth percentages only across comparable scopes; otherwise the absolute
-  delta with its caveat
-- profit is not cash: show monthly cash, the minimum balance and the required cover
-- deck: answer first; each title is a conclusion its exhibit supports;
-  decision-changing caveats stay on the slide
-- the generator is the only writable authority; outputs are never hand-edited
-- deliver one folder with an index; superseded versions go to a history folder
+- números realizados vêm do sistema primário com um corte declarado; a previsão
+  cobre apenas o período aberto e nunca se sobrepõe a dias realizados
+- rotule a base de receita (faturada, caixa, competência); nunca misture bases em um único índice ou
+  resultado
+- mostre qualquer índice de custo sobre receita com impostos ao lado e seu ponto de equilíbrio
+- negócio de revenda ou repasse entra por comissão líquida ou margem, nunca por preço
+  bruto, e não é crescimento orgânico; uma taxa de comissão sem evidência é uma
+  premissa destacada com uma sensibilidade
+- divisões de pagamento entre donos ou sócios são uma visão de gestão, nunca uma
+  reclassificação contábil
+- mantenha cenários e sensibilidades separados; cada cenário declara sua condição
+  de ativação; negócio não assinado é "anunciado", não "contratado"
+- feche duas pontes até zero: período anterior para cada cenário, e versão anterior para
+  versão atual
+- dê percentuais de crescimento apenas entre escopos comparáveis; caso contrário, o delta
+  absoluto com sua ressalva
+- lucro não é caixa: mostre o caixa mensal, o saldo mínimo e a cobertura necessária
+- deck: responda primeiro; cada título é uma conclusão que seu elemento visual sustenta;
+  ressalvas que mudam a decisão ficam no slide
+- o gerador é a única autoridade gravável; saídas nunca são editadas à mão
+- entregue uma pasta com um índice; versões substituídas vão para uma pasta de histórico
 
-### Red Flags to Avoid
+### Sinais de alerta a evitar
 
-- unverifiable claims
-- fuzzy market sizing without assumptions
-- inconsistent team roles or titles
-- revenue math that does not sum cleanly
-- inflated certainty where assumptions are fragile
+- afirmações não verificáveis
+- dimensionamento de mercado difuso sem premissas
+- papéis ou cargos de time inconsistentes
+- matemática de receita que não soma de forma limpa
+- certeza inflada onde as premissas são frágeis
 
-### Quality Gate
+### Gate de qualidade
 
-Before delivering:
+Antes de entregar:
 
-- every number matches the current source of truth
-- use of funds and revenue layers sum correctly
-- assumptions are visible, not buried
-- the story is clear without hype language
-- the final asset is defensible in a partner meeting
-- budget and board assets: every number is read from the model, none typed; every
-  slide is rendered and inspected; the recalculated model has zero error cells and
-  zero-residual checks; two generator runs are identical
+- cada número corresponde à fonte de verdade atual
+- uso dos recursos e camadas de receita somam corretamente
+- premissas estão visíveis, não enterradas
+- a história é clara sem linguagem de hype
+- o ativo final é defensável em uma reunião de sócios
+- ativos de orçamento e conselho: cada número é lido do modelo, nenhum digitado; cada
+  slide é renderizado e inspecionado; o modelo recalculado tem zero células de erro e
+  verificações de resíduo zero; duas execuções do gerador são idênticas

@@ -1,137 +1,137 @@
-# Content Engine — Procedure
+# Content Engine — Procedimento
 
-Build platform-native content without flattening the author's real voice into platform
-slop.
+Construa conteúdo nativo de plataforma sem achatar a voz real do autor em slop de
+plataforma.
 
-## When to Activate
+## Quando ativar
 
-- writing X posts or threads
-- drafting LinkedIn posts or launch updates
-- scripting short-form video or YouTube explainers
-- repurposing articles, podcasts, demos, docs, or internal notes into public content
-- building a launch sequence or ongoing content system around a product, insight, or
-  narrative
+- escrever posts ou threads no X
+- rascunhar posts de LinkedIn ou atualizações de lançamento
+- roteirizar vídeo curto ou explainers de YouTube
+- reaproveitar artigos, podcasts, demos, docs ou notas internas em conteúdo público
+- construir uma sequência de lançamento ou sistema contínuo de conteúdo em torno de um produto,
+  insight ou narrativa
 
-## Non-Negotiables
+## Inegociáveis
 
-1. Start from source material, not generic post formulas.
-2. Adapt the format for the platform, not the persona.
-3. One post should carry one actual claim.
-4. Specificity beats adjectives.
-5. No engagement bait unless the user explicitly asks for it.
+1. Comece do material de origem, não de fórmulas genéricas de post.
+2. Adapte o formato para a plataforma, não a persona.
+3. Um post deve carregar uma afirmação real.
+4. Especificidade vence adjetivos.
+5. Sem isca de engajamento, a menos que o usuário peça explicitamente.
 
-## Source-First Workflow
+## Workflow com fontes primeiro
 
-Before drafting, validate the complete source set, requested destinations, audience,
-claims, and any required voice evidence. A missing required input blocks the campaign;
-do not draft a reduced substitute. Sources may include:
+Antes de rascunhar, valide o conjunto completo de fontes, os destinos solicitados, o público,
+as afirmações e qualquer evidência de voz exigida. Uma entrada obrigatória ausente bloqueia a
+campanha; não rascunhe um substituto reduzido. As fontes podem incluir:
 
-- published articles
-- notes or internal memos
-- product demos
-- docs or changelogs
-- transcripts
+- artigos publicados
+- notas ou memos internos
+- demos de produto
+- docs ou changelogs
+- transcrições
 - screenshots
-- prior posts from the same author
+- posts anteriores do mesmo autor
 
-If the user wants a specific voice, build a voice profile from real examples before
-writing. Use `brand-voice` as the canonical workflow when voice consistency matters
-across more than one output.
+Se o usuário quiser uma voz específica, construa um perfil de voz a partir de exemplos reais
+antes de escrever. Use `brand-voice` como o workflow canônico quando a consistência de voz
+importar em mais de uma saída.
 
-## Voice Handling
+## Tratamento de voz
 
-`brand-voice` is the canonical voice layer.
+`brand-voice` é a camada canônica de voz.
 
-Run it first when:
+Execute-a primeiro quando:
 
-- there are multiple downstream outputs
-- the user explicitly cares about writing style
-- the content is launch, outreach, or reputation-sensitive
+- houver múltiplas saídas downstream
+- o usuário se importar explicitamente com o estilo de escrita
+- o conteúdo for de lançamento, outreach ou sensível a reputação
 
-Reuse the resulting `VOICE PROFILE` here instead of rebuilding a second voice model. For
-any named product or author voice, treat `brand-voice` as the source of truth and feed
-it the best live or source-derived material available. If the selected voice workflow
-fails, preserve that failure and stop instead of writing in a generic replacement voice.
+Reutilize o `VOICE PROFILE` resultante aqui em vez de reconstruir um segundo modelo de voz. Para
+qualquer voz nomeada de produto ou autor, trate `brand-voice` como a fonte da verdade e alimente-a
+com o melhor material vivo ou derivado de fontes disponível. Se o workflow de voz selecionado
+falhar, preserve essa falha e pare em vez de escrever em uma voz genérica de substituição.
 
-## Hard Bans
+## Proibições rígidas
 
-Delete and rewrite any of these:
+Exclua e reescreva qualquer um destes:
 
 - "In today's rapidly evolving landscape"
 - "game-changer", "revolutionary", "cutting-edge"
-- "here's why this matters" unless it is followed immediately by something concrete
-- ending with a LinkedIn-style question just to farm replies
-- forced casualness on LinkedIn
-- fake engagement padding that was not present in the source material
+- "here's why this matters" a menos que seja seguido imediatamente por algo concreto
+- terminar com uma pergunta estilo LinkedIn só para farmar respostas
+- informalidade forçada no LinkedIn
+- enchimento falso de engajamento que não estava no material de origem
 
-## Platform Adaptation Rules
+## Regras de adaptação por plataforma
 
 ### X
 
-- open with the strongest claim, artifact, or tension
-- keep the compression if the source voice is compressed
-- if writing a thread, each post must advance the argument
-- do not pad with context the audience does not need
+- abra com a afirmação, artefato ou tensão mais forte
+- mantenha a compressão se a voz de origem for comprimida
+- se escrever uma thread, cada post deve avançar o argumento
+- não encha com contexto que o público não precisa
 
 ### LinkedIn
 
-- expand only enough for people outside the immediate niche to follow
-- do not turn it into a fake lesson post unless the source material actually is
-  reflective
-- no corporate inspiration cadence
-- no praise-stacking, no "journey" filler
+- expanda só o suficiente para pessoas fora do nicho imediato acompanharem
+- não transforme em post de lição falso, a menos que o material de origem seja de fato
+  reflexivo
+- sem cadência de inspiração corporativa
+- sem empilhamento de elogios, sem enchimento de "jornada"
 
-### Short Video
+### Vídeo curto
 
-- script around the visual sequence and proof points
-- first seconds should show the result, problem, or punch
-- do not write narration that sounds better on paper than on screen
+- roteirize em torno da sequência visual e dos pontos de prova
+- os primeiros segundos devem mostrar o resultado, o problema ou o soco
+- não escreva narração que soe melhor no papel do que na tela
 
 ### YouTube
 
-- show the result or tension early
-- organize by argument or progression, not filler sections
-- use chaptering only when it helps clarity
+- mostre o resultado ou a tensão cedo
+- organize por argumento ou progressão, não por seções de enchimento
+- use capítulos só quando ajudarem na clareza
 
 ### Newsletter
 
-- open with the point, conflict, or artifact
-- do not spend the first paragraph warming up
-- every section needs to add something new
+- abra com o ponto, o conflito ou o artefato
+- não gaste o primeiro parágrafo aquecendo
+- toda seção precisa acrescentar algo novo
 
-## Repurposing Flow
+## Fluxo de reaproveitamento
 
-1. Pick the anchor asset.
-2. Extract 3 to 7 atomic claims or scenes.
-3. Rank them by sharpness, novelty, and proof.
-4. Assign one strong idea per output.
-5. Adapt structure for each platform.
-6. Strip platform-shaped filler.
-7. Run the quality gate.
+1. Escolha o ativo âncora.
+2. Extraia de 3 a 7 afirmações ou cenas atômicas.
+3. Ordene-as por nitidez, novidade e prova.
+4. Atribua uma ideia forte por saída.
+5. Adapte a estrutura para cada plataforma.
+6. Remova o enchimento com formato de plataforma.
+7. Rode o gate de qualidade.
 
-## Deliverables
+## Entregáveis
 
-When asked for a campaign, return:
+Quando solicitado a campanha, retorne:
 
-- a short voice profile if voice matching matters
-- the core angle
-- platform-native drafts
-- posting order only if it helps execution
-- confirmed non-blocking constraints; a required gap prevents drafting
+- um perfil de voz curto se a correspondência de voz importar
+- o ângulo central
+- rascunhos nativos de plataforma
+- ordem de postagem só se ajudar a execução
+- restrições não bloqueantes confirmadas; uma lacuna obrigatória impede o rascunho
 
-## Quality Gate
+## Gate de qualidade
 
-Before delivering:
+Antes de entregar:
 
-- every draft sounds like the intended author, not the platform stereotype
-- every draft contains a real claim, proof point, or concrete observation
-- no generic hype language remains
-- no fake engagement bait remains
-- no duplicated copy across platforms unless requested
-- any CTA is earned and user-approved
+- todo rascunho soa como o autor pretendido, não o estereótipo da plataforma
+- todo rascunho contém uma afirmação real, ponto de prova ou observação concreta
+- nenhuma linguagem genérica de hype permanece
+- nenhuma isca de engajamento falsa permanece
+- nenhuma copy duplicada entre plataformas, a menos que solicitado
+- qualquer CTA é conquistado e aprovado pelo usuário
 
-## Related Skills
+## Skills relacionadas
 
-- `brand-voice` for source-derived voice profiles
-- `crosspost` for platform-specific distribution
-- `x-api` for sourcing recent posts and publishing approved X output
+- `brand-voice` para perfis de voz derivados de fontes
+- `crosspost` para distribuição específica de plataforma
+- `x-api` para obter posts recentes e publicar saída aprovada no X
