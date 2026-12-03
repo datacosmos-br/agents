@@ -64,7 +64,10 @@ def published_sha() -> str | None:
     if direct_url_text is None:
         return None
     directory_info = json.loads(direct_url_text).get("dir_info")
-    if not isinstance(directory_info, dict) or directory_info.get("editable") is not True:
+    if (
+        not isinstance(directory_info, dict)
+        or directory_info.get("editable") is not True
+    ):
         return None
     result = subprocess.run(
         ["git", "-C", str(source_root()), "rev-parse", "HEAD"],
