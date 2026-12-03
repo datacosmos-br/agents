@@ -19,8 +19,10 @@ plugin, selector, cache mode, or raw command.
   ignores, and test-only values.
 - Keep mutable state ownership explicit, functions cohesive, imports free of
   network/process/persistent effects, and resources under context managers.
-- Let the first exception and traceback escape unchanged. Catch only for cleanup or
-  rollback, attach secondary failure, and re-raise the original.
+- Handle each error at the boundary that understands it: expected conditions return a
+  typed result with their reason; a real failure keeps its original cause up to the CLI
+  boundary, which prints a clear message, error code and non-zero exit (traceback only
+  in verbose mode or logs). Never swallow a failure; never print a raw traceback.
 - Pass subprocess arguments as a sequence and propagate nonzero, timeout, and signal
   unchanged.
 - Edit a schema/generator owner rather than its projection. Rewire consumers and remove

@@ -39,7 +39,8 @@ ifeq ($(MAKELEVEL),0)
 $(PUBLIC_VERBS): _bounded
 .PHONY: _bounded
 _bounded:
-	+@timeout --signal=TERM --kill-after=2s 118s $(MAKE) --no-print-directory $(or $(MAKECMDGOALS),help)
+	+@timeout --signal=TERM --kill-after=2s 118s $(MAKE) --no-print-directory $(or $(MAKECMDGOALS),help) \
+		|| { rc=$$?; [ $$rc -ne 124 ] || echo "ERRO make $(or $(MAKECMDGOALS),help): excedeu o limite de 118 s" >&2; exit $$rc; }
 else
 
 define BANNER
