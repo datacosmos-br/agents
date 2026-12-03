@@ -16,7 +16,7 @@ Audit a lane against this checklist and return a verdict of LAND, FIX FIRST, or
 BLOCKED, with evidence for every item:
 
 1. **Gate evidence** — every gate of the battery ran isolated with its exit code
-   captured: `make check check`, `make check`, `make check`, `make test`,
+   captured: `make check`, `make test`,
    `make rust WHAT=test`. An exit code pasted without the matching log line
    (`test result:` / the assertion) is unproven. A zero-execution test result
    ("collected 0 items", "no tests ran") is a failure, never a pass.

@@ -53,25 +53,42 @@ def source_root() -> Path:
 
 
 def published_sha() -> str | None:
-    """Return the source checkout git HEAD SHA when available.
+    """Return the source checkout git HEAD SHA of an editable install.
 
-    For an editable / development install this is the published revision
-    consumers bind acceptance to. A release wheel has no git checkout and
-    returns ``None``.
+    An install without PEP 610 ``direct_url.json``, or whose record names an
+    archive or VCS source, is not editable and returns ``None``. Unreadable or
+    malformed metadata and every failure of an editable install escape with
+    their cause.
     """
 
-    try:
-        root = source_root()
-        result = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "HEAD"],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError):
+    record = next(
+        (
+            entry
+            for entry in distribution(_PACKAGE).files or ()
+            if entry.name == "direct_url.json" and entry.parent.suffix == ".dist-info"
+        ),
+        None,
+    )
+    if record is None:
         return None
-    sha = result.stdout.strip()
-    return sha or None
+    direct_url = json.loads(Path(record.locate()).read_text(encoding="utf-8"))
+    if "dir_info" not in direct_url:
+        return None
+    directory_info = direct_url["dir_info"]
+    if not isinstance(directory_info, dict):
+        raise TypeError("PEP 610 dir_info must be an object")
+    editable = directory_info.get("editable", False)
+    if not isinstance(editable, bool):
+        raise TypeError("PEP 610 dir_info.editable must be a boolean")
+    if not editable:
+        return None
+    result = subprocess.run(
+        ["git", "-C", str(source_root()), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
 
 
 __all__ = ("published_sha", "source_root", "version")

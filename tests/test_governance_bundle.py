@@ -21,6 +21,7 @@ from agents_governance import (
     GovernanceBundle,
     __version__,
     catalog_resources,
+    published_sha,
     render_capsule,
 )
 from agents_governance.delivery import DeliveryContract
@@ -505,3 +506,18 @@ def test_agent_approval_lineage_is_complete(
     for agent in governance_bundle.agents:
         namespaces = {tag.split(":", 1)[0] for tag in agent.tags}
         assert {"decision", "effective"} <= namespaces
+
+
+def test_editable_install_publishes_the_checkout_head(
+    governance_bundle: GovernanceBundle,
+) -> None:
+    """An editable install binds acceptance to the source checkout HEAD."""
+    root = Path(__file__).resolve().parents[1]
+    head = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    assert published_sha() == head
+    assert governance_bundle.published_sha == head
