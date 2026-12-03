@@ -20,7 +20,6 @@ from .skill_evals import (
 from .skill_metadata import InterfaceMetadata, SkillMetadata, ToolDependency
 
 __version__ = _distribution_version()
-__published_sha__ = published_sha()
 
 __all__ = (
     "BUNDLE_SCHEMA_VERSION",
@@ -46,7 +45,6 @@ __all__ = (
     "SkillMetadata",
     "SkillRecord",
     "ToolDependency",
-    "__published_sha__",
     "__version__",
     "catalog_resources",
     "published_sha",

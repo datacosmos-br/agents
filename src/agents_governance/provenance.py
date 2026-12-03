@@ -53,25 +53,26 @@ def source_root() -> Path:
 
 
 def published_sha() -> str | None:
-    """Return the source checkout git HEAD SHA when available.
+    """Return the source checkout git HEAD SHA of an editable install.
 
-    For an editable / development install this is the published revision
-    consumers bind acceptance to. A release wheel has no git checkout and
-    returns ``None``.
+    A release wheel records no editable ``direct_url.json`` and returns
+    ``None``. For an editable install every failure (unreadable metadata,
+    missing source, git error) escapes with its cause.
     """
 
-    try:
-        root = source_root()
-        result = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "HEAD"],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError):
+    direct_url_text = distribution(_PACKAGE).read_text("direct_url.json")
+    if direct_url_text is None:
         return None
-    sha = result.stdout.strip()
-    return sha or None
+    directory_info = json.loads(direct_url_text).get("dir_info")
+    if not isinstance(directory_info, dict) or directory_info.get("editable") is not True:
+        return None
+    result = subprocess.run(
+        ["git", "-C", str(source_root()), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
 
 
 __all__ = ("published_sha", "source_root", "version")
