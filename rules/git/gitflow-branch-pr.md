@@ -12,16 +12,17 @@ regras de lane do projeto pedirem. Um PR tem uma raiz Git e carrega um passo de 
 completo. Quando o operador autoriza agregação, combine branches locais relacionadas num
 passo completo, um PR e um CI de integração no head exato por repositório. Trabalho
 inacabado vai apenas para uma ref de preservação autorizada. Uma base movida entra por
-`git merge --no-ff`; o ator de integração declarado pelo projeto aterrissa uma lane no
-seu head verde exato, no método que sua classe de branch declara, uma vez que os checks
-declarados passam e as conversas de review estão resolvidas, nunca com `--no-verify` ou
-`[skip ci]`; um merge administrativo é ato do próprio operador, nunca de um agente. A
-revisão mesclada é revalidada ([lei](../law.md) 10). Trabalho local, em qualquer
-repositório ou subprojeto, é descartado só quando cada contribuição real nele está na
-forge numa ref de preservação autorizada referenciada por um item do tracker; um patch
-ou cópia local não é preservação. Seu dono, ou o ator que o operador autorizou a
-adotá-lo, então apaga uma lane, local e remota, uma vez que uma base recém-buscada
-mostre que ela não tem nada único. Uma lane aterrissada é aposentada do mesmo jeito no
+merge `--no-ff` pela regra `ai-hub wip` de [comandos
+canônicos](../workflow/canonical-commands.md); o ator de integração declarado pelo
+projeto aterrissa uma lane no seu head verde exato, no método que sua classe de branch
+declara, uma vez que os checks declarados passam e as conversas de review estão
+resolvidas, nunca com `--no-verify` ou `[skip ci]`; um merge administrativo é ato do
+próprio operador, nunca de um agente. A revisão mesclada é revalidada ([lei](../law.md)
+10). Trabalho local, em qualquer repositório ou subprojeto, é descartado só quando cada
+contribuição real nele está na forge numa ref de preservação autorizada referenciada
+por um item do tracker; um patch ou cópia local não é preservação. Seu dono, ou o ator
+que o operador autorizou a adotá-lo, então apaga uma lane, local e remota, uma vez
+que uma base recém-buscada mostre que ela não tem nada único. Uma lane aterrissada é aposentada do mesmo jeito no
 mesmo ciclo; um checkout primário ou compartilhado e uma branch de integração nunca são
 aposentados. Preservação e aposentadoria rodam pela ferramenta de runtime do operador,
 que um projeto consumidor nunca integra nem documenta como uso (tracker

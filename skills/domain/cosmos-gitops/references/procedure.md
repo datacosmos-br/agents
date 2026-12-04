@@ -38,8 +38,10 @@ alternate contexts, and credential fallback are forbidden.
 ## Prove the staged artifact
 
 Run native lint, schema, policy, render, values, integration, and security gates for the
-exact staged revision. the project's declared fast-lint verb between edits; the commit hook is the single `make check` (proof only when nothing is left unstaged); render that staged revision once through the declared verb, run every native gate on
-it, and commit only after the whole cycle is green. Inspect
+exact staged revision. Render that staged revision once through the declared verb and run
+the narrow native gates the change touches; commit when they and the runtime proof are
+green, and the commit hook closes the cycle. Validation follows
+`rules/workflow/make-check-uma-vez.md`. Inspect
 resource identity, namespace, ownership, selectors, immutable fields, sync waves, RBAC,
 security context, resources, persistence, disruption behavior, and secret references
 with the real declared consumer.

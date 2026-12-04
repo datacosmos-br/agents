@@ -31,8 +31,8 @@ stop before mutation; never guess or synchronize them.
 
 ## Proof
 
-Run the real consumer with valid and removed/invalid input. the project's declared fast-lint verb between edits; the commit
-hook is the single `make check`. Run affected native
+Run the real consumer with valid and removed/invalid input. Validation follows
+`rules/workflow/make-check-uma-vez.md`. Run affected native
 gates and search for every removed writer, key, literal, and construction path. Report
 owner evidence, projection roles, consumers rewired, fixed point, first failure, zero
 effects, and zero residue.
