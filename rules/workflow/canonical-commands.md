@@ -68,6 +68,11 @@ separadas. Negação de hook ou classificador é respondida na forma da mensagem
 cru; verbo recusado é reparado no dono. Criação de lane, commit, push, PR, merge e aposentadoria passam pelos verbos de lane; uma espera é um comando nativo de observação (`gh pr checks --watch`,
 `gh run watch`), nunca loop de shell
 (`operator-order-2026-11-21-no-forbidden-command-forms`).
+Para `git`, `gh` e `bd` vale a regra especial do operador de 04/12/2026, em toda sessão,
+plano e projeto: primeiro ache o subverbo de `ai-hub wip` que substitui o comando no ciclo e
+use-o. Se nenhum subverbo cobre o passo, ou se ele falha, mande mensagem à sessão dona do
+ai-hub com o comando, o erro e a lacuna, e só então rode o comando direto para não parar o
+ciclo (`operator-order-2026-12-04-wip-first-git-gh-bd`).
 Ferramentas declaradas (`python`, `uv`, `pytest`, etc.) rodam pelo verbo do projeto;
 capacidade faltando estende esse dono. `make setup` é o único verbo que publica (registro de ferramentas do host
 incluído) e `make upg` o único que muda versão
