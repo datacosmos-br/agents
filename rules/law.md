@@ -9,10 +9,10 @@ capsule_summary: |
   editar; o agente decide e registra. 2 Caminho mais simples: código é custo;
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
-  vez na fronteira. 6 Apague a causa; exterminado fica exterminado. 7 Leis são
-  dados checáveis. 8 Trate o erro; falha real aborta; hooks vinculam. 9 Prove no ponto de
-  entrada real. 10 Done é o escopo inteiro mesclado na ponta após review e CI verde, vivo em
-  runtime; um bloqueio é removido na causa.
+  vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
+  7 Leis são dados checáveis. 8 Trate o erro; falha real aborta; hooks vinculam.
+  9 Prove no ponto de entrada real. 10 Done é o escopo inteiro mesclado na ponta
+  após review e CI verde, vivo em runtime; um bloqueio é removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -57,12 +57,13 @@ resto prossegue.
 5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra; dentro,
    passe valores tipados e confie no modelo compartilhado. O gate de check declarado pelo
    repositório roda uma vez por fatia, no fecho.
-6. **Corrija apagando.** Remova a causa do defeito, nunca adicione uma camada. Apague
-   código sem consumidor (Git é a recuperação); uma mudança religa seus consumidores e
-   remove código obsoleto, fallbacks e compatibilidade de uma vez. Uma exclusão
-   pura pousa sobre base vermelha. Nunca reverta antes de entender por que a mudança
-   foi feita; o que um dono exterminou fica exterminado
-   (`operator-ruling-2026-11-22-corrigir-ou-exterminar`).
+6. **Corrija apagando.** Toda implementação, ajuste e correção vai no dono da decisão;
+   o que fica fora dele é gambiarra, corrigida à frente no dono, mesmo fora da tarefa.
+   Remova a causa, nunca adicione uma camada. Apague código sem consumidor (Git é a
+   recuperação); uma mudança religa seus consumidores e remove código obsoleto,
+   fallbacks e compatibilidade de uma vez. Uma exclusão pura pousa sobre base
+   vermelha. Nunca reverta; o que um dono exterminou fica exterminado
+   (`operator-order-2026-12-04-fix-at-responsible-owner`).
 7. **Leis são dados.** Uma lei checável é uma regra autoral para sua ferramenta, com sua
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
