@@ -133,7 +133,7 @@ check `Run Evaluations` now names the real job, `Runtime-first governance valida
 ## Consequences
 
 - Every session leaves a typed record and telemetry; every week the loop proposes edits
-  with evidence, and every promoted finding is proven or reverted by measurement rather
+  with evidence, and every promoted finding is proven or corrected forward by measurement rather
   than opinion.
 - This distribution stays read-only; AI Hub grows one verb family and all knobs live in
   its `config/learning.yaml`. The bundle's guarantee keys are the only coupling between
