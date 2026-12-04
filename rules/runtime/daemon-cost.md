@@ -11,8 +11,8 @@ metadata:
 
 # Daemons are cheap, bounded and share their work
 
-Operator order of 2026-12-04: the AI Hub daemons must never weigh on the
-desktop. Applies to every daemon, supervisor, watcher, hook and spawner.
+AI Hub daemons must never weigh on the desktop (`ag-6fih`). This applies to
+every daemon, supervisor, watcher, hook and spawner.
 
 ## Prohibited practices
 
@@ -31,9 +31,10 @@ desktop. Applies to every daemon, supervisor, watcher, hook and spawner.
   facts, CRG graph, model inventory) have one owner that computes them once,
   persists them with an input fingerprint (mtime, HEAD, revision) and serves
   every daemon, hook and session from that record.
-- A consumer reads the record; it recomputes only when the fingerprint changed
-  or the TTL expired. Two daemons computing the same fact is a defect at the
-  owner, removed there (law 6).
+- A consumer only reads the record. When the fingerprint changed or the TTL
+  expired, the consumer asks the owner to refresh and awaits that result; it
+  never recomputes the fact itself. Two daemons computing the same fact is a
+  defect at the owner, removed there (law 6).
 - Concurrent requests for the same fact wait on the one in flight (single
   flight); they never start a second run.
 
