@@ -9,7 +9,7 @@ capsule_summary: |
   editar; o agente decide e registra. 2 Caminho mais simples: código é custo;
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
-  vez na fronteira. 6 Apague a causa; exterminado fica exterminado. 7 Leis são
+  vez na fronteira. 6 Apague a causa; nunca reverta; exterminado fica exterminado. 7 Leis são
   dados checáveis. 8 Trate o erro; falha real aborta; hooks vinculam. 9 Prove no ponto de
   entrada real. 10 Done é o escopo inteiro mesclado na ponta após review e CI verde, vivo em
   runtime; um bloqueio é removido na causa.
@@ -60,9 +60,8 @@ resto prossegue.
 6. **Corrija apagando.** Remova a causa do defeito, nunca adicione uma camada. Apague
    código sem consumidor (Git é a recuperação); uma mudança religa seus consumidores e
    remove código obsoleto, fallbacks e compatibilidade de uma vez. Uma exclusão
-   pura pousa sobre base vermelha. Nunca reverta antes de entender por que a mudança
-   foi feita; o que um dono exterminou fica exterminado
-   (`operator-ruling-2026-11-22-corrigir-ou-exterminar`).
+   pura pousa sobre base vermelha. Nunca reverta; o que um dono exterminou fica
+   exterminado (`operator-ruling-2026-11-22-corrigir-ou-exterminar`).
 7. **Leis são dados.** Uma lei checável é uma regra autoral para sua ferramenta, com sua
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas

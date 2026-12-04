@@ -5,7 +5,8 @@
       "architecture/change-admission",
       "law",
       "runtime/required-environment",
-      "workflow/make-check-uma-vez"
+      "workflow/make-check-uma-vez",
+      "workflow/revisao-independente"
     ],
     "skills": [
       "caveman",
@@ -214,6 +215,9 @@
     "immediate-removal": [
       "rule:law",
       "skill:safe-delete"
+    ],
+    "independent-review": [
+      "rule:workflow/revisao-independente"
     ],
     "instruction-design-evidence": [
       "document:docs/research/agent-instruction-design.md"
