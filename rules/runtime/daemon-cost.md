@@ -1,0 +1,33 @@
+# Daemons are cheap, bounded and share their work
+
+Operator order of 2026-12-04: the AI Hub daemons must never weigh on the
+desktop. Applies to every daemon, supervisor, watcher, hook and spawner.
+
+## Prohibited practices
+
+- Walking `$HOME` or every worktree on a timer. Wide scans run only on an
+  explicit operator verb; cycles read declared roots and the persisted inventory.
+- Fixed short polls (< 5 s) without exponential backoff and a deadline.
+- One subprocess (`git`, `uv`, `gh`, `bd`, `make`, `crg`) per repository per
+  tick when the answer did not change; unbounded pools (`cpu_count`, `len(items)`).
+- A cycle that redoes the whole job when its inputs are unchanged.
+- A unit without `nice`, `cpu_weight`, `io_weight`, `cpu_quota` and memory
+  limits; background units also take `io_scheduling_class: idle` and E-cores.
+
+## Shared work, computed once
+
+- Results that many consumers read (workspace inventory, `git` identity, forge
+  facts, CRG graph, model inventory) have one owner that computes them once,
+  persists them with an input fingerprint (mtime, HEAD, revision) and serves
+  every daemon, hook and session from that record.
+- A consumer reads the record; it recomputes only when the fingerprint changed
+  or the TTL expired. Two daemons computing the same fact is a defect at the
+  owner, removed there (law 6).
+- Concurrent requests for the same fact wait on the one in flight (single
+  flight); they never start a second run.
+
+## Enforcement
+
+Review rejects a unit without the resource keys above and a new loop, scan or
+fan-out that does not name its cadence, cap and cache owner. A unit found
+without them is a defect fixed at `config/services.yaml`.
