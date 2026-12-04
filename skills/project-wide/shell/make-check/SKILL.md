@@ -22,6 +22,11 @@ verbs, deadlines, profiling, locks and test selection.
   - agents (non-FLEXT): hook = `make check`; CI = `make setup` + `make check` + `make test`.
   - FLEXT projects: hook and CI = `make setup` + `make check` + `make tests` (same rows).
   - Local convergence and coverage are defined by each project's accepted gate contract.
+- O hook de commit já é o `make check` da fatia (operador, 04/12/2026,
+  `operator-order-2026-12-04-hook-is-the-check`). todo commit dispara o hook;
+  rodar `make check` à mão antes de salvar, commitar ou `wip check` antes do save é checagem
+  duplicada e proibida. Entre edições use `make lints`; falha do hook se corrige na causa e
+  salva de novo.
 - Record each run's command, directory, exit and decisive output for its scope.
   Compare native timing receipts for the same workload and verify behavior and coverage.
 

@@ -23,7 +23,7 @@ make mod
 
 # 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): the only gate,
 #    then the runtime proof, then the test verb last.
-make check
+make lints   # between edits; the commit hook (ai-hub wip save) is the single make check
 make tests
 
 # 3. Graph evidence (agent-side tool only; operate per the crg skill:

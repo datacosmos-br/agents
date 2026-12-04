@@ -31,8 +31,8 @@ stop before mutation; never guess or synchronize them.
 
 ## Proof
 
-Run the real consumer with valid and removed/invalid input. Run one `make check` at slice
-close (it converges the generator; `make lints` between edits). Run affected native
+Run the real consumer with valid and removed/invalid input. `make lints` between edits; the commit
+hook is the single `make check`. Run affected native
 gates and search for every removed writer, key, literal, and construction path. Report
 owner evidence, projection roles, consumers rewired, fixed point, first failure, zero
 effects, and zero residue.
