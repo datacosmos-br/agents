@@ -21,9 +21,9 @@ export UV_PROJECT_ENVIRONMENT=$PWD/.venv VIRTUAL_ENV=$PWD/.venv
 #    rules, fixed point). New or widened rules: codemod skill.
 make mod
 
-# 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): the only gate,
-#    then the runtime proof, then the test verb last.
-make lints   # between edits; the commit hook (ai-hub wip save) is the single make check
+# 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): runtime proof, then
+#    the test verb; the commit hook (ai-hub wip save) is the single make check, at the commit.
+make lint    # between edits
 make tests
 
 # 3. Graph evidence (agent-side tool only; operate per the crg skill:

@@ -4,7 +4,8 @@
     "rules": [
       "architecture/change-admission",
       "law",
-      "runtime/required-environment"
+      "runtime/required-environment",
+      "workflow/make-check-uma-vez"
     ],
     "skills": [
       "caveman",

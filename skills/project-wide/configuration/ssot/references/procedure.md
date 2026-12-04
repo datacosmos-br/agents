@@ -31,7 +31,7 @@ stop before mutation; never guess or synchronize them.
 
 ## Proof
 
-Run the real consumer with valid and removed/invalid input. `make lints` between edits; the commit
+Run the real consumer with valid and removed/invalid input. the project's declared fast-lint verb between edits; the commit
 hook is the single `make check`. Run affected native
 gates and search for every removed writer, key, literal, and construction path. Report
 owner evidence, projection roles, consumers rewired, fixed point, first failure, zero
