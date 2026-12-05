@@ -36,19 +36,20 @@ Run these in order:
 
 ```bash
 make audit
-make check
+make lint
 make build
 ```
 
 ## Resolution Workflow
 
 ```text
-1. make check   -> Parse error message and error code
+1. make build   -> Parse error message and error code
 2. Read affected file   -> Understand ownership and lifetime context
 3. Apply minimal fix    -> Only what's needed
-4. make check   -> Verify fix and warnings
+4. make lint    -> Verify fix and warnings (the project's fast verb)
 5. make build   -> Verify the artifact
-6. make test    -> Ensure nothing broke
+6. make test    -> Narrow tests of the change
+7. commit       -> The hook runs `make check` once
 ```
 
 ## Common Fix Patterns
@@ -97,7 +98,7 @@ let item = vec.swap_remove(index); // Takes ownership
 
 ```bash
 make audit
-make check
+make build
 ```
 
 ## Edition and MSRV Issues
@@ -120,7 +121,9 @@ grep "rust-version" Cargo.toml
 - **Never** add `#[allow(unused)]` without explicit approval
 - **Never** use `unsafe` to work around borrow checker errors
 - **Never** add `.unwrap()` to silence type errors — propagate with `?`
-- **Always** run `make check` after every fix attempt
+- **Always** verify each fix with the project's fast verb (`make lints`/`make lint`) or
+  `make build`; `make check` runs once, in the commit hook
+  ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 - Prefer the simplest fix that preserves the original intent
 

@@ -1,84 +1,99 @@
 ---
 description: Todo vermelho é do agente; ponta de integração, verbos nativos, feche o ciclo DONE em runtime
+capsule_summary: |
+  Sem agradar: relate o medido, sem otimismo nem pessimismo; o agente é dono inteiro do
+  resultado (`operator-order-2026-12-05-report-reality`). Uma frente por vez até mesclada
+  e provada; use e melhore as automações no dono, nunca bypass; uma bead, lane, branch e
+  PR; artefato superado sai após provada a contenção
+  (`operator-order-2026-12-05-serial-use-automation`). Docs, beads e planos ficam atuais,
+  únicos e alinhados antes de tocar código
+  (`operator-order-2026-12-05-docs-beads-plans-first`). Antes de pedir autorização, leia
+  decisão, regras, leis e docs; nada muda sem o operador; a definição mais nova revoga as
+  antigas; nada é presumido (`operator-order-2026-12-05-check-decisions-before-asking`).
+  Código passa pelo autor e por um revisor independente de contexto novo; nada com achado
+  aberto é gravado (`operator-order-2026-12-05-author-plus-one-reviewer`).
+  DeprecationWarning de interface ou padrão novo dura no máximo uma semana após pousar;
+  todo aviso achado é corrigido na hora, em todo uso de interface e aplicação de padrão;
+  sem exceção, salvo documentada e autorizada pelo operador
+  (`operator-order-2026-12-05-deprecation-transition`).
 metadata:
-  aihub.tags: '["decision:ADR-0040","effective:2026-11-24","route:both"]'
+  aihub.tags: '["decision:ADR-0040","effective:2026-12-05","route:both"]'
 ---
 
 # Doutrina de entrega do agente
 
-Ordens do operador de 2026-11-23, 2026-11-24 e 2026-11-25, para toda sessão, projeto e agente.
+Ordens do operador para toda sessão, projeto e agente.
 
-1. **Todo vermelho é seu.** Um verbo `make`, hook, check de CI ou gate falhando é defeito
-   na mudança que você fez; não existe isenção "pré-existente". Repare no seu dono antes
-   de escrever de novo: um commit cujo hook `make check` falha não é gravado. Lock
-   dessincronizado ou gate vermelho de outro ator numa árvore compartilhada é corrigido à
-   frente (re-sync, merge `--no-ff` da branch dele (item 4), reparar o arquivo que falha),
-   nunca motivo para parar antes do DONE. O ambiente e o upstream nunca são suspeitos
-   ([lei 13](../law.md)).
-2. **Verbos nativos rodam o trabalho.** Os verbos Make e CLI declarados pelo projeto são
-   donos dos seus passos. Nunca pule um, nunca adicione um segundo caminho ao lado dele,
-   nunca `--no-verify`, e nunca mude regra de projeto ou adicione verbo make sem decisão
-   do operador.
-3. **Nenhuma superfície de agente é tocada à mão.** Configuração de agente, hooks,
-   entradas MCP, skills e política são publicadas pelo AI Hub a partir das suas
-   declarações; edição manual ou comando manual de agente é defeito: mude a declaração e
-   rode o verbo.
-4. **Adote, nunca duplique.** Trabalho de outro agente é adotado com merge `--no-ff` da
-   branch dele, pelo subverbo `ai-hub wip` ou direto conforme
-   [comandos canônicos](canonical-commands.md). Nunca o resete, stashe, rebase, descarte
-   ou force-push, e nunca abra uma segunda lane para o mesmo trabalho.
-5. **Um dono por valor, arquivo e superfície.** Leia e repare no dono; uma cópia é
-   defeito. Um fix de definição propaga atomicamente a todo usuário, nunca por código de
-   compatibilidade.
+1. **Todo vermelho é seu** ([leis 10 e 13](../law.md)): sem isenção "pré-existente";
+   repare no dono antes de escrever de novo, inclusive lock ou gate de outro ator numa
+   árvore compartilhada (re-sync, merge `--no-ff` da branch dele, reparo).
+2. **Verbos nativos rodam o trabalho** ([lei 3](../law.md)): nunca pule, duplique ou use
+   `--no-verify`; regra de projeto ou verbo make novo só por decisão do operador.
+3. **Superfície de agente nunca à mão**: o AI Hub a publica das declarações; mude a
+   declaração e rode o verbo.
+4. **Adote, nunca duplique**: merge `--no-ff` da branch do outro agente
+   ([comandos canônicos](canonical-commands.md), [lei 11](../law.md)), sem segunda lane.
+5. **Um dono por valor, arquivo e superfície** ([leis 2 e 6](../law.md)); fix de
+   definição propaga atomicamente, sem compatibilidade.
+6. **Sem agradar.** O relato não agrada nem é otimista ou pessimista; o agente é dono
+   inteiro do resultado, com fato e evidência pela [lei 1](../law.md)
+   (`operator-order-2026-12-05-report-reality`).
+7. **Uma frente por vez, pelas nossas automações.** A sessão leva uma bead até mesclada e
+   provada antes de outra; segundo plano e subagentes servem a ela.
+   Automação que já faz a função é usada e melhorada no dono (item 2), nunca refeita ao
+   lado. Uma bead, lane, branch e PR: o mesmo assunto entra no PR aberto e lane superada
+   sai pela [regra de gitflow](../git/gitflow-branch-pr.md). Artefato superado sai após
+   provada a contenção; bypass e erro silenciado são defeito
+   ([leis 2, 4, 6, 8 e 10](../law.md)) (`operator-order-2026-12-05-serial-use-automation`).
+8. **Docs, beads e planos primeiro.** Antes do código, doc, Bead e plano da mudança estão
+   atuais e registrados, sem texto desatualizado, divergente, duplicado, desalinhado ou em
+   idioma e discurso errados; plano, relatório ou objeto abandonado ou alheio ao
+   repositório é removido ([leis 1 e 12](../law.md))
+   (`operator-order-2026-12-05-docs-beads-plans-first`).
+9. **Cheque a decisão antes de perguntar.** Leia a decisão tomada, regras, leis e docs
+   antes de pedir autorização; nenhum muda sem o operador
+   ([admissão de mudança](../architecture/change-admission.md)). A definição mais nova
+   revoga as anteriores assim que pedida; nada é presumido
+   (`operator-order-2026-12-05-check-decisions-before-asking`).
+10. **Transição de depreciação.** Interface ou padrão novo admite `DeprecationWarning` por
+    no máximo uma semana após pousar; todo aviso achado é corrigido na hora, em todo uso
+    de interface e aplicação de padrão; exceção só documentada e autorizada pelo operador
+    (`operator-order-2026-12-05-deprecation-transition`).
 
 ## O ciclo de entrega
 
-Estrito e ordenado; nenhuma skill, ADR, instrução de projeto ou memória pode contradizê-lo.
+Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 
-1. **Fetch e merge.** Trabalhe numa branch cortada da ponta de integração. Busque a
-   branch de integração e mescle-a sem fast-forward na lane, pelo subverbo `ai-hub wip`
-   ou direto conforme [comandos canônicos](canonical-commands.md), antes de qualquer
-   trabalho e de novo antes de terminar, e de novo após cada passo concluído para a lane
-   nunca ficar atrás; a branch de integração recebe a lane só pelo PR do passo 6. A
-   branch de integração só recebe merges: uma lane, uma branch, um PR, e coordene antes de tocar
-   outra lane.
-2. **Prepare a lane.** `make setup` provisiona a lane. `make upg` é o único escritor de
-   versões e locks e sempre resolve a ponta integrada mais nova; nunca edite
-   `uv.lock`/`mise.lock` à mão — em conflito de lock tome o lado da integração e deixe
-   `make upg` re-resolver. `make mod` roda só quando uma reescrita estrutural é ordenada.
-3. **`make check` é o gate único e roda no hook de commit do passo 6**
-   ([make-check-uma-vez](make-check-uma-vez.md)). ADR-0042, FLEXT ADR-038: fora do CI
-   ele primeiro converge gen → fix → fmt até um ponto fixo (no máximo cinco passadas),
-   depois roda os gates somente-leitura; no CI (`GITHUB_ACTIONS`) ele não converge nada e falha em
-   qualquer byte que mudaria. `gen`, `fix`, `fmt`, `lock` e `ci` não são verbos públicos.
-   As linhas de hook e CI são as declaradas pelo contrato de gates do repositório
-   ([comandos canônicos](canonical-commands.md)). `check-full` roda só por ordem do
-   operador; nenhuma forma full roda em PR ou CI. FLEXT: `make check` converge
-   localmente, `make lints` é o verbo rápido entre edições, `make tests-full` é a limpeza
-   e baseline fria do Testmon da qual `make tests` seleciona incrementalmente. Repos
-   próprios não-FLEXT: `make check`, `make lint` e `make test`. Forks mantêm os gates do
-   upstream.
-4. **Valide o runtime.** Quando a fatia entrega runtime ou artefatos, `make build` e prove
-   o comportamento no seu ponto de entrada real, também pelos logs de outras sessões. Um teste
-   lento ou de integração vermelho numa lane é esperado onde a lane difere da ponta de
-   integração; o CI o deseleciona — nunca enfraqueça o teste ou o lock para ficar verde.
+1. **Fetch e merge.** A lane sai da ponta de integração e a mescla sem fast-forward pelo
+   `ai-hub wip` ([comandos canônicos](canonical-commands.md)) antes do trabalho, após cada
+   passo e antes de terminar; a integração recebe a lane só pelo PR do passo 7. Coordene
+   antes de tocar outra lane.
+2. **Prepare a lane.** `make setup` provisiona; versões e locks seguem os
+   [comandos canônicos](canonical-commands.md); nunca edite `uv.lock`/`mise.lock` à mão. `make mod` só sob reescrita
+   estrutural ordenada.
+3. **`make check` é o gate único, no hook do passo 7**
+   ([make-check-uma-vez](make-check-uma-vez.md), ADR-0042); `lock` não é verbo
+   público; formas full só pela ordem dos [comandos canônicos](canonical-commands.md),
+   nunca em PR ou CI.
+4. **Valide o runtime** ([lei 9](../law.md)): com runtime ou artefato, `make build` e
+   prova no ponto de entrada real, também pelos logs de outras sessões. Teste lento ou de
+   integração vermelho onde a lane difere da ponta é esperado e o CI o deseleciona; nunca
+   enfraqueça teste ou lock.
 5. **Gate à mão** segue [make-check-uma-vez](make-check-uma-vez.md).
-6. **Commit, push, PR, merge.** Commite quando os testes estreitos da mudança e a prova
-   de runtime estão verdes; o hook de commit fecha o ciclo. Commite com paths explícitos
-   de um arquivo de mensagem, faça push, abra um PR no head exato, passe o CI de integração
-   exigido, mescle na branch de integração. Uma nova mudança reabre o ciclo em
+6. **Autor e um revisor independente, sempre.** Antes do commit, um revisor de contexto
+   novo recebe só Bead ou spec, diff, docs e ADRs, nunca o raciocínio do autor, e confere
+   o entregue contra eles (item 8). Todo comentário de PR, mesmo resolvido, é reavaliado
+   e o que vale é corrigido. Nada com aviso, erro, achado aberto ou implementação
+   incompleta é gravado
+   (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
+   `operator-order-2026-12-04-two-independent-reviews`).
+7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes, commite por
+   paths explícitos e arquivo de mensagem; o hook de commit segue
+   [make-check-uma-vez](make-check-uma-vez.md). Push, PR no head exato, CI de integração verde, merge. Nova mudança reabre em
    `make setup`.
-7. **Deploy por último**, do release publicado da revisão integrada, e prove o
-   comportamento de novo no seu ponto de entrada real.
-8. **Done** segue a [lei 10](../law.md): a funcionalidade acordada mesclada na ponta de
-   integração, CI verde e provada em runtime; docs e ADRs atualizados e a Bead fechada com
-   a evidência. DONE é obrigatório e nada desculpa parar antes: um bloqueio é removido na
-   sua causa raiz (fix-forward dentro da regra 4), nunca motivo para permanecer em
-   andamento; só o que apenas o operador pode conceder pausa o turno.
+8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
+   entrada real.
+9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
+   evidência.
 
-**Saturação do host é defeito do agente**: código ineficiente ou validação além do que a
-mudança toca. **A fila do gate.** Um verbo que se admite no gate do host espera na sua
-fila FIFO e a sessão espera com ele; burlar, furar, cancelar ou ampliar é proibido. Carga
-do host segura só as formas full (`check-full`, `tests-full`, `mod-full`), que são
-diagnóstico e nunca gate de PR ou CI; todo outro verbo roda em qualquer carga, e a
-ausência deles nunca bloqueia CI.
+Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.

@@ -34,19 +34,20 @@ Run these in order:
 
 ```bash
 make audit
-make check
+make lint
 make build
 ```
 
 ## Resolution Workflow
 
 ```text
-1. make check -> Parse the causal diagnostic
+1. make build -> Parse the causal diagnostic
 2. Read affected file -> Understand context
 3. Apply minimal fix  -> Only what's needed
-4. make check -> Verify fix and warnings
+4. make lint  -> Verify fix and warnings (the project's fast verb)
 5. make build -> Verify the artifact
-6. make test  -> Ensure nothing broke
+6. make test  -> Narrow tests of the change
+7. commit     -> The hook runs `make check` once
 ```
 
 ## Common Fix Patterns
@@ -79,6 +80,9 @@ go clean -modcache && go mod download # Fix checksum issues
 - **Never** add `//nolint` without explicit approval
 - **Never** change function signatures unless necessary
 - **Always** run `go mod tidy` after adding/removing imports
+- Between edits use the project's fast verb (`make lints`/`make lint`) or `make build`;
+  `make check` runs once, in the commit hook
+  ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 
 ## Stop Conditions

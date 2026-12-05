@@ -37,10 +37,11 @@ alternate contexts, and credential fallback are forbidden.
 
 ## Prove the staged artifact
 
-Run native lint, schema, policy, render, values, integration, and security gates for the
-exact staged revision. Render that staged revision once through the declared verb and run
-the narrow native gates the change touches; commit when they and the runtime proof are
-green, and the commit hook closes the cycle. Validation follows
+Between edits, render the exact staged revision once through the declared verb and run
+only the narrow native gates and tests the change touches (lint, schema, policy, render,
+values). Commit when they and the runtime proof are green: the commit hook runs
+`make check` once, and CI runs the rest (integration, security, the suite). The
+commit is proven only if `git status` is unchanged after the hook, per
 `rules/workflow/make-check-uma-vez.md`. Inspect
 resource identity, namespace, ownership, selectors, immutable fields, sync waves, RBAC,
 security context, resources, persistence, disruption behavior, and secret references

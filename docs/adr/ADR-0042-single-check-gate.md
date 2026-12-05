@@ -20,7 +20,9 @@ This repository adopts FLEXT ADR-037 (flext-infra #2791):
   (at most five passes, failing loudly otherwise), then runs the read-only gates. In CI
   (`GITHUB_ACTIONS=true`, so `CI := Y`) it converges nothing and is verify-only.
 - `make upg` stays the only lock writer.
-- In this repository the commit hook runs `make check`. CI runs `make setup`, `make check` and `make test`. FLEXT projects (FLEXT ADR-038) run `make setup`, `make check` and `make tests` (same rows). Other projects follow their own accepted gate contract.
+- The hook and CI rows per project are stated once in
+  `rules/workflow/make-check-uma-vez.md`; only an external fork follows its upstream's
+  gate contract.
 
 ## Consequences
 
@@ -31,5 +33,4 @@ repositories are stale and are corrected at their owner. Forks keep their upstre
 
 The commit hook's `make check` is the single run of the slice in our projects
 (`operator-order-2026-12-04-hook-is-the-check`); no manual `make check` precedes it. Only
-an external fork follows its upstream's gate contract. The hook runs check; CI runs
-setup, check and tests.
+an external fork follows its upstream's gate contract.

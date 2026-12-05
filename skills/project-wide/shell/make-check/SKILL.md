@@ -18,9 +18,7 @@ verbs, deadlines, profiling, locks and test selection.
 - Follow the project's declared hook and CI rows and the delivery cycle in
   `rules/workflow/agent-delivery-doctrine.md`. Use `make setup` to install the
   committed locks and `make upg` to update them.
-- Context contract (ADR-0042 agents; FLEXT ADR-038):
-  - agents (non-FLEXT): hook = `make check`; CI = `make setup` + `make check` + `make test`.
-  - FLEXT projects: hook = `make check`; CI = `make setup` + `make check` + `make tests`.
+- Hook and CI rows: see `rules/workflow/make-check-uma-vez.md` (sole owner).
 - Validation follows `rules/workflow/make-check-uma-vez.md`
   (`operator-order-2026-12-04-hook-is-the-check`).
 - Record each run's command, directory, exit and decisive output for its scope.

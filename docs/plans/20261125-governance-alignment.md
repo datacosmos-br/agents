@@ -14,7 +14,8 @@ Canonical text: [delivery doctrine](../../rules/workflow/agent-delivery-doctrine
 | agents | own verbs (`gen fix fmt check test ci`) unchanged; rules aligned in this change | — |
 | Trackers | `bd` from flext/ai-hub resolves to the agents store | ai-hub tracker connections |
 
-Done in agents: single cycle source, adoption by `cherry-pick -x`, duplicated rules linked,
+Done in agents: single cycle source, adoption by `--no-ff` merge of the other agent's
+branch (ADR-0040 amendment 2026-12-04), duplicated rules linked,
 ADR-0040 amended, ADR-0038 count, superseded ADR tags, tool-surface rule, OpenMoat runbook.
 
 Reconciled 2026-11-25 to the operator handoff (FLEXT #2791, ai-hub #1858): one

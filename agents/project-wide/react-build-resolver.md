@@ -52,9 +52,12 @@ files through ad hoc shell commands.
 
 ```bash
 make runtime
-make check
+make lint
 make build
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Resolution Workflow
 

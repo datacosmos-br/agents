@@ -26,8 +26,9 @@ operational observability.
 3. Identify whether the change touches data extraction, labeling, feature generation,
    training, evaluation, artifact packaging, inference, monitoring, or deployment.
 4. Read the root Makefile, prove the public runtime with `make runtime`, then use only
-   its selector-free `make check`, `make test`, and `make test-full` verbs for
-   applicable validation.
+   its selector-free fast verb (`make lints`/`make lint`) and narrow `make test` for
+   applicable validation; `make check` runs once, in the commit hook, and the full suite
+   only by explicit order ([check once](../../rules/workflow/make-check-uma-vez.md)).
 5. Look for an Iteration Compact or equivalent design note that explains who cares, the
    decision being changed, metric goals, mistake budget, assumptions, and next
    experiment.
@@ -175,7 +176,7 @@ Use what exists in the project. Do not install new packages without approval.
 ```bash
 make audit
 make runtime
-make check
+make lint
 make test
 ```
 

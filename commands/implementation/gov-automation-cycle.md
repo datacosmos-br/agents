@@ -22,10 +22,14 @@ export UV_PROJECT_ENVIRONMENT=$PWD/.venv VIRTUAL_ENV=$PWD/.venv
 make mod
 
 # 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): fast lint between
-#    edits, runtime proof, then only the narrow tests of the change. make check runs in
-#    the step 4 commit hook; CI runs check and the suite
-#    (rules/workflow/make-check-uma-vez.md).
-make lints    # between edits
+#    edits, runtime proof, then only the narrow tests of the change: `make tests` in
+#    FLEXT and ai-hub (Testmon incremental, no manual file selector), `make test` in
+#    agents. Never a manual full suite (`make tests-full`; `make test-full` in agents)
+#    or a second `make check`; the step 4 hook runs check
+#    (rules/workflow/make-check-uma-vez.md owns the rows).
+make lints    # between edits (agents: make lint)
+# (runtime proof of the changed behavior at its real entry point goes here)
+make tests    # narrow tests of the change, after the runtime proof (agents: make test)
 
 # 3. Graph evidence (agent-side tool only; operate per the crg skill:
 #    freshness gate first, lane graph, verified verbs)

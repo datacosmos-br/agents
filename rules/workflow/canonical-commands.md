@@ -10,20 +10,20 @@ Toda operação usa seu verbo nativo declarado ([lei](../law.md)). Gates cobrem 
 testes, exemplos e scripts. Setup instala os locks commitados offline; upg muda pins.
 Prepare paths explícitos, commite de arquivo de mensagem, integre a ponta movida por merge
 sem fast-forward, faça push e abra o PR com corpo de arquivo, cada passo pela regra
-`ai-hub wip` abaixo. O hook de commit roda `make check`; o commit grava só o índice, então
-leia `git status` antes e depois de commitar. O CI de integração exigido passa no head
+`ai-hub wip` abaixo. O commit grava só o índice, então leia `git status` antes e depois
+de commitar. O CI de integração exigido passa no head
 exato do PR antes do merge revisado. Cada fase do plano, e o fim do plano, termina com
 seu PR mesclado na branch de integração antes da próxima fase; faltar o PR de integração
 é falha grave (`operator-order-2026-11-21-integration-pr-every-phase`). O ciclo ordenado
 pertence à [doutrina de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega) e a
-execução única do check a [make-check-uma-vez](make-check-uma-vez.md). Check full,
+execução única do check, com as linhas de hook e CI, a
+[make-check-uma-vez](make-check-uma-vez.md). Check full,
 testes full e `make mod` exigem ordem explícita do operador ou do plano; não existe
 `make ci`. Nos nossos repositórios `make setup` deixa o checkout utilizável e nunca
-atualiza: todo lock, pin e versão muda só no `make upg`. O hook roda `make check`; o CI
-roda `make setup`, `make check` e `make test` (FLEXT ADR-038: `make tests`) e verifica o
-candidato commitado. Um projeto adiciona seus verbos e ações pre/post dos verbos comuns
-no `custom.mk`, com valores das suas sobrescritas de config. Um fork externo mantém
-verbos e hooks do upstream
+atualiza: todo lock, pin e versão muda só no `make upg`; lock em conflito no merge
+fica com a integração e roda `make upg`. Um projeto adiciona seus verbos e ações
+pre/post dos verbos comuns no `custom.mk`, com valores das suas sobrescritas de config.
+Um fork externo mantém verbos e hooks do upstream
 (`operator-order-2026-11-26-setup-usable-upg-only-updates`,
 `operator-decision-2026-11-26-full-verbs-on-request-precommit-equals-ci`). Escopo autoriza
 publicação e prova em runtime. Repare hooks, CI e achados de integração vermelhos no dono
@@ -33,7 +33,8 @@ Jobs pesados passam pela admissão do host em prioridade idle
 (`operator-order-2026-11-21-long-runs-in-background`); carga do host, recusa de admissão,
 fila e cota de API esgotada nunca param uma fatia: o agente continua e corrige a causa
 medida no dono, coordenando com as outras sessões, sem enfraquecer regras FLEXT nem mudar
-o que lint, CI e verbos make checam (`operator-decision-2026-11-22-aggregate-prs-own-load`).
+o que lint, CI e verbos make checam
+(`operator-decision-2026-11-22-aggregate-prs-own-load`).
 Recusa ou verbo lento é defeito de custo: perfile e pouse otimização com os mesmos achados
 e contrato Make, anunciada às sessões donas. Repositório sem `.beads/` não tem
 lane do AI Hub; sua lane é um worktree da base declarada, aberto pela regra `ai-hub wip`
@@ -44,8 +45,10 @@ abaixo. Verbo longo de terminal de agente roda destacado no worktree
 `gates.pr_budget_minutes` (`config/governance.json`). Todo comando roda sob o deadline de
 120 s de `operator-order-2026-10-24-make-always-with-timeout` a menos que o projeto declare
 mais apertado, e timeout é falha corrigida na causa. Verbos de teste: o incremental roda
-Testmon no banco persistente, substituído só pela migração de schema; o full roda sem ele e
-sozinho declara o tempo da suíte. Execução vazia é cache hit com integridade checada.
+Testmon no banco persistente, substituído só pela migração de schema; no FLEXT o full
+`make tests-full` limpa e grava a baseline fria do Testmon da qual o incremental
+seleciona, e sozinho declara o tempo da suíte. No agents, `make test-full` roda a suíte
+inteira sem Testmon e não grava baseline. Execução vazia é cache hit com integridade checada.
 Testes automatizados usam estado privado gravável sem acesso à config viva,
 credenciais, sockets de runtime ou controle de serviço. O ponto de entrada de teste falha se não
 estabelecer isolamento. Aceitação de runtime usa candidato separado e publica evidência.
@@ -84,9 +87,9 @@ worktree/branch.
 
 Uma lane pousa pelo [ciclo de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega); os
 hooks nunca esperam na fila full e o CI de integração decide o merge. Trabalho de outra
-lane é adotado, nunca esperado: sua branch é mesclada com `--no-ff` pela regra `ai-hub wip`
-acima. Trabalho longo, fila e CI rodam em segundo plano ou subagente enquanto trabalho
-independente avança, e seu fim acorda a sessão. Fatias relacionadas
+lane é adotado, nunca esperado: sua branch é mesclada com `--no-ff` pela regra
+`ai-hub wip` acima. Trabalho longo, fila e CI rodam em segundo plano ou subagente
+enquanto a mesma frente avança, e seu fim acorda a sessão. Fatias relacionadas
 podem ser integradas numa lane, validadas juntas e pousar como um PR com um CI verde, cada
 Bead registrando sua evidência (`operator-decision-2026-11-22-aggregate-prs-own-load`).
 Teste, warning ou achado vermelho na ponta é corrigido no mesmo ciclo por quem o encontra;

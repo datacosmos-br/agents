@@ -1,6 +1,8 @@
 # ADR-0040 - Agent delivery doctrine
 
-**Status:** Accepted (Decision 5 and Consequence 1 superseded by [the delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
+**Status:** Accepted (Decision 5 and Consequence 1 superseded by
+[the delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega);
+amended 2026-12-04 and 2026-12-05) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
 session, in every project
 
 ## Authority
@@ -86,3 +88,20 @@ Adopting another agent's work is a `--no-ff` merge of that agent's branch, throu
 (`operator-order-2026-12-04-wip-first-git-gh-bd`), not a cherry-pick. The check runs in
 the commit hook, after the runtime proof and the tests. These statements supersede the
 cherry-pick adoption and check-before-runtime wording above.
+
+## Amendment 2026-12-05
+
+Host saturation is the agent's defect: inefficient code or validation beyond what the
+change touches. A verb admitted to the host gate waits in its FIFO queue and the session
+waits with it; bypassing, jumping, cancelling or widening the queue is forbidden. Host
+load holds only the full forms (`check-full`, `tests-full`, `mod-full`), which are
+diagnostics and never a PR or CI gate; every other verb runs under any load, and the
+absence of the full forms never blocks CI. The rule links here instead of restating it.
+
+Operator keys of 2026-12-05 recorded by this amendment:
+
+- `operator-order-2026-12-05-report-reality`: report measured reality, no pleasing; the agent owns the result.
+- `operator-order-2026-12-05-serial-use-automation`: one front at a time; use and improve existing automation; one bead, lane, branch and PR.
+- `operator-order-2026-12-05-author-plus-one-reviewer`: author plus one independent reviewer; replaces the two-reviewer order of 2026-12-04.
+- `operator-order-2026-12-05-deprecation-transition`: deprecation warnings last at most one week; every warning is fixed at once.
+- `operator-order-2026-12-05-docs-beads-plans-first` and `operator-order-2026-12-05-check-decisions-before-asking`: docs, beads and plans current before code; read decisions, rules and laws before asking.

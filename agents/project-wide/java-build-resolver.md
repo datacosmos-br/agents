@@ -50,7 +50,7 @@ Run these in order:
 
 ```bash
 make audit
-make check
+make lint
 make test
 make build
 ```
@@ -117,16 +117,16 @@ make build
 
 ```bash
 # Check dependency tree for conflicts
-make check
+make lint
 
 # Force update snapshots and re-download
 make build
 
 # Analyse dependency conflicts
-make check
+make lint
 
 # Check effective POM (resolved inheritance)
-make check
+make lint
 
 # Debug annotation processors
 make build
@@ -135,7 +135,7 @@ make build
 make build
 
 # Check Java version in use
-make check
+make lint
 java -version
 ```
 
@@ -143,7 +143,7 @@ java -version
 
 ```bash
 # Check dependency tree for conflicts
-make check
+make lint
 
 # Force refresh dependencies
 make build
@@ -155,10 +155,10 @@ make build
 make build
 
 # Check dependency insight
-make check
+make lint
 
 # Check Java toolchain
-make check
+make lint
 ```
 
 ## [SPRING] Spring Boot Specific Commands
@@ -174,7 +174,7 @@ make test
 grep -A5 "annotationProcessorPaths\|annotationProcessor" pom.xml build.gradle
 
 # Check Spring Boot version alignment
-make check
+make lint
 ```
 
 ## [QUARKUS] Quarkus Specific Commands
@@ -186,16 +186,16 @@ make check
 make build
 
 # Run in dev mode to surface runtime errors
-make check
+make lint
 
 # List installed extensions
 make build
 
 # Add a missing extension
-make check
+make lint
 
 # Check Quarkus BOM version alignment
-make check
+make lint
 
 # Verify native build prerequisites (GraalVM)
 make build
@@ -211,16 +211,16 @@ make build
 make build
 
 # Run in dev mode to surface runtime errors
-make check
+make lint
 
 # List installed extensions
-make check
+make lint
 
 # Add a missing extension
-make check
+make lint
 
 # Check Quarkus dependency alignment
-make check
+make lint
 
 # Verify native build prerequisites (GraalVM)
 make test
@@ -242,7 +242,9 @@ grep -rn "@RegisterForReflection" src/main/java --include="*.java"
 - **Surgical fixes only** — don't refactor, just fix the error
 - **Never** suppress warnings with `@SuppressWarnings` without explicit approval
 - **Never** change method signatures unless necessary
-- **Always** run the build after each fix to verify
+- **Always** run the build after each fix to verify; between edits the project's fast
+  verb is `make lints`/`make lint`, and `make check` runs once, in the commit hook
+  ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 - Prefer adding missing imports over changing logic
 - **[QUARKUS]**: Prefer `quarkus ext add` over manually editing `pom.xml` for extensions
