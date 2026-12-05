@@ -18,7 +18,8 @@ capsule_summary: |
   (`operator-order-2026-12-05-deprecation-transition`).
   Gate que nunca fica verde não bloqueia a operação que repara o seu risco; corrija a
   ordem no dono do gate e mantenha a falha vermelha e rastreada
-  (`operator-order-2026-12-05-no-gate-deadlock`). Ajuste de doc vai no workspace da rig,
+  (`operator-order-2026-12-05-no-gate-deadlock`). Todo ajuste de doc, até o que descreve
+  código de lane aberta, vai no workspace da rig,
   sobre a ponta atualizada, gravado logo como hotfix; a ponta volta a cada lane por merge
   `--no-ff`; código segue worktree-first (`operator-order-2026-12-05-docs-hotfix-on-rig-tip`).
 metadata:
