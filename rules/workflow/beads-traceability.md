@@ -20,6 +20,12 @@ issues abertas, nunca uma entrada. Todo item não-terminal carrega `aihub_projec
 projeto dono; criação sem ele é defeito no criador e bloqueia a publicação do TODO no
 maintain, que não infere atribuição.
 
+Funcionalidade nova tem um worktree e uma bead de épico com o plano completo; cada fase
+é uma bead filha com ciclo completo, PR na ponta de integração, merge e bead fechada,
+antes de outra bead começar (`operator-order-2026-12-05-feature-epic-phase-cycle`).
+Bugfix usa worktree dedicado e ciclo curto; hotfix usa o ciclo acelerado na ponta
+([doutrina](agent-delivery-doctrine.md)).
+
 Para os projetos do Marlon, OpenViking é a memória primária. No início de sessão,
 retomada e revisão de plano, recupere a preferência global e o checkpoint do projeto.
 Forks seguem o workflow e CI do upstream. Para nossos projetos FLEXT, aplique o SOP e

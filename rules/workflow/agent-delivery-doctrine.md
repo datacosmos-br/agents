@@ -16,12 +16,15 @@ capsule_summary: |
   todo aviso achado é corrigido na hora, em todo uso de interface e aplicação de padrão;
   sem exceção, salvo documentada e autorizada pelo operador
   (`operator-order-2026-12-05-deprecation-transition`).
-  Gate que nunca fica verde não bloqueia a operação que repara o seu risco; corrija a
-  ordem no dono do gate e mantenha a falha vermelha e rastreada
+  Gate que nunca fica verde não bloqueia o reparo do seu risco; corrija no dono, falha
+  segue vermelha e rastreada
   (`operator-order-2026-12-05-no-gate-deadlock`). Todo ajuste de doc, até o que descreve
   código de lane aberta, vai no workspace da rig,
   sobre a ponta atualizada, gravado logo como hotfix; a ponta volta a cada lane por merge
   `--no-ff`; código segue worktree-first (`operator-order-2026-12-05-docs-hotfix-on-rig-tip`).
+  Hotfix: urgente, ciclo acelerado, na ponta, doc ou fix crítico, bead;
+  bugfix: worktree dedicado, ciclo curto
+  (`operator-order-2026-12-05-hotfix-vs-bugfix`).
 metadata:
   aihub.tags: '["decision:ADR-0040","effective:2026-12-05","route:both"]'
 ---
