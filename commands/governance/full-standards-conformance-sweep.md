@@ -44,7 +44,7 @@ sweep sequence, not another copy of those obligations.
 6. Review and land through `rules/git/gitflow-branch-pr.md` without rewriting shared
    history (`rules/law.md` item 11), rerun the gates on the merged revision and retain
    source, PR head, integration and installed-artifact evidence separately (done is
-   defined in the [delivery doctrine](../../rules/workflow/agent-delivery-doctrine.md#the-delivery-cycle)).
+   defined in the [delivery doctrine](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)).
    Continue the next unit from the newly verified state; never infer fleet stability
    from a sampled repository.
 

@@ -66,8 +66,9 @@ over-strict rule.
 hermetic deps (`env -u VIRTUAL_ENV -u UV_PROJECT_ENVIRONMENT`), pinned lock + cooldown,
 structural rewrites through `make mod` to a verified fixed point (never direct ast-grep
 or an engine module), then the
-[delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#the-delivery-cycle)
-(runtime proof, `make tests`; the commit-hook `make check` runs at the commit), scoped
+[delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)
+(runtime proof and the narrow tests of the change; the commit hook runs `make check`
+and CI runs `make check` and the suite, per `rules/workflow/make-check-uma-vez.md`), scoped
 commit → **PR** (no develop bypass), merge, gates on merged SHA.
 
 ## G5 — runtime truth before any completion claim

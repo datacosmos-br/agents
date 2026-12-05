@@ -1,8 +1,8 @@
 ---
 name: gov-automation-cycle
 description:
-  Run a FLEXT program slice through the canonical mod→check→runtime→tests→crg-evidence→landing
-  cycle.
+  Run a FLEXT program slice through the canonical
+  mod→runtime→narrow tests→crg-evidence→commit (hook check)→landing cycle.
 metadata:
   aihub.tags: '["decision:ADR-0020","effective:2026-09-11","route:project"]'
 ---
@@ -21,10 +21,15 @@ export UV_PROJECT_ENVIRONMENT=$PWD/.venv VIRTUAL_ENV=$PWD/.venv
 #    rules, fixed point). New or widened rules: codemod skill.
 make mod
 
-# 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): runtime proof, then
-#    the test verb; the commit hook (ai-hub wip save) is the single make check, at the commit.
-make lint    # between edits
-make tests
+# 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): fast lint between
+#    edits, runtime proof, then only the narrow tests of the change: `make tests` in
+#    FLEXT and ai-hub (Testmon incremental, no manual file selector), `make test` in
+#    agents. Never a manual full suite (`make tests-full`; `make test-full` in agents)
+#    or a second `make check`; the step 4 hook runs check
+#    (rules/workflow/make-check-uma-vez.md owns the rows).
+make lints    # between edits (agents: make lint)
+# (runtime proof of the changed behavior at its real entry point goes here)
+make tests    # narrow tests of the change, after the runtime proof (agents: make test)
 
 # 3. Graph evidence (agent-side tool only; operate per the crg skill:
 #    freshness gate first, lane graph, verified verbs)
@@ -34,8 +39,10 @@ code-review-graph detect-changes --brief --repo "$PWD"        # PR evidence
 code-review-graph dead-code --json --repo "$PWD"              # R2 residue candidates
 code-review-graph impact --repo "$PWD"                        # blast radius
 
-# 4. Scoped commit (hook gates) → merge --no-ff of the integration tip → push →
-#    PR → green CI merge → graph refresh on the tip (crg runbook).
+# 4. Through the `ai-hub wip` subverbs (else per the wip rule of
+#    rules/workflow/canonical-commands.md): scoped commit (its hook runs make check) →
+#    merge --no-ff of the integration tip → push → PR → green CI merge → graph refresh
+#    on the tip (crg runbook).
 ```
 
 Graph operation, limits, and the manual runbook: `~/.agents/skills/tool/crg/SKILL.md`.

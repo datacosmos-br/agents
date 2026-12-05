@@ -105,8 +105,8 @@ bd orphans --json
 - **Status-delta audit**: after every batch, diff the pre-cycle CSV against a fresh
   `bd list --all --flat --limit 0 --json` snapshot. Classify each status change as
   external lane activity (`updated_at` + owner) or an effect of this cycle; record the
-  former, revert the latter. No unclassified drift — this is the proof you touched only
-  what you planned.
+  former, correct the latter forward at its owner. No unclassified drift — this is the
+  proof you touched only what you planned.
 
 ### 9. Validate (mandatory after each batch)
 

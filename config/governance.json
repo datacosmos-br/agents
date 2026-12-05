@@ -5,6 +5,7 @@
       "architecture/change-admission",
       "law",
       "runtime/required-environment",
+      "workflow/agent-delivery-doctrine",
       "workflow/make-check-uma-vez"
     ],
     "skills": [

@@ -81,7 +81,8 @@ evidence-producing and stays within the project Make dispatcher.
   acceptance evidence. Bulk formatting converges inside `make check`. A raw
   `ast-grep scan` invocation is a research probe only — mutations go through the Make
   owner.
-- Convergence to a fixed point happens in local `make check`; in CI `make check` only
+- Convergence to a fixed point happens in the commit hook's `make check`, never in a
+  manual run; in CI `make check` only
   verifies the committed bytes (no convergence). Never rerun it to prove that. A run that emits unstable diffs is a defect at the generator,
   never a projection to hand-fix.
 - Language-level ast-grep rules (agent-law contract, hardcoded-value bands, boundary
@@ -94,8 +95,9 @@ evidence-producing and stays within the project Make dispatcher.
 - For exact definition/reference sites during consumer rewiring, use `$crg query` with a
   fresh index; grep stays reserved for literal evidence that CRG cannot answer.
 - Pilot rollout for fleet-wide changes: converge one non-core member to full green
-  (`make check`'s generation fixed point, then the full
-  test within the test budget), then propagate waves across
+  (`make check`'s generation fixed point, then the narrow incremental
+  tests per `rules/workflow/make-check-uma-vez.md`; the full suite only by explicit
+  operator order), then propagate waves across
   remaining members with the same gates per wave. Fleet changes land on the declared
   integration branch only.
 - Graph-backed claims about code state pass the `$crg` freshness gate first; a graph

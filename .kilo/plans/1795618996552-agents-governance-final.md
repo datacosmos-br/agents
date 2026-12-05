@@ -207,7 +207,7 @@ falsely claim the FLEXT cycle. This contradiction must be resolved (task F1 belo
 
 [ADR-0042](../../docs/adr/ADR-0042-single-check-gate.md) resolves the gate choice that
 was still open in the 2026-11-26 handoff and supersedes ADR-0041. The
-[delivery doctrine](../../rules/workflow/agent-delivery-doctrine.md#the-delivery-cycle),
+[delivery doctrine](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega),
 [canonical commands](../../rules/workflow/canonical-commands.md), root
 [Makefile](../../Makefile) and [validation guide](../../VALIDATE_ON_CHANGE.md) own
 execution. This repository's native incremental test verb is `make test`.
