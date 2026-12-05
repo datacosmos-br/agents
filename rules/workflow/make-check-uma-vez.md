@@ -1,9 +1,11 @@
 ---
 description: Hook de commit é a execução única de make check; check à mão é duplicação
 capsule_summary: |
-  O hook de commit roda `make check`, e essa é a execução única da fatia. `make check`,
-  `ai-hub wip check` e a suíte completa à mão antes do commit são checagem duplicada e
-  proibida: o hook roda o check e o CI roda check e suíte. Entre edições: o verbo rápido
+  O hook de commit roda `make check`. Ciclo global: termine o trabalho, deixe `make lints`
+  verde, rode `make check` para convergir as projeções e corrija o resto sem desfazer a
+  geração (`operator-order-2026-12-05-lints-then-check-projection`). Repetir check como
+  prova e a suíte completa à mão antes do commit seguem proibidos; `ai-hub wip check`
+  roda o lint e lê o PR, nunca `make check`. Entre edições: o verbo rápido
   de lint declarado (`make lints` FLEXT e ai-hub, `make lint` repo agents) e só os testes
   estreitos da mudança (`make tests` FLEXT e ai-hub, `make test` repo agents). O hook
   prova o commit só se `git status` não muda depois dele; o que ele convergiu vai ao
@@ -21,8 +23,11 @@ Delta do [ciclo de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega)
 todo commit, inclusive o de `ai-hub wip save`, roda o check, e essa é a execução única
 da fatia.
 
-`make check` ou `ai-hub wip check` à mão antes do commit são sempre checagem
-duplicada e proibida. A suíte completa à mão (`make tests-full`; `make test-full` no
+Ordem de 05/12 (`operator-order-2026-12-05-lints-then-check-projection`), em toda
+sessão, projeto e agente: com o trabalho terminado e `make lints` verde, `make check`
+roda para convergir as projeções; o que sobrar se corrige sem desfazer a geração.
+Fora desse ciclo, `make check` repetido como prova é duplicado e proibido.
+`ai-hub wip check` roda o lint declarado e lê o PR, nunca `make check`. A suíte completa à mão (`make tests-full`; `make test-full` no
 agents) antes do commit também é, salvo a ordem explícita de
 [comandos canônicos](canonical-commands.md).
 
