@@ -4,7 +4,10 @@ capsule_summary: |
   Nenhum daemon pesa no desktop: sem varredura de HOME ou worktrees em ciclo,
   sem poll curto sem backoff, sem trabalho refeito quando nada mudou, toda unit
   com teto de CPU, IO e memória. Fatos compartilhados têm um dono que calcula
-  uma vez e todos leem o registro.
+  uma vez e todos leem o registro. Toda execução de agente, sessão ou subagente roda com
+  teto de 2 vCPU e 8 GB (`systemd-run --user --scope -p CPUQuota=200% -p MemoryMax=8G`)
+  e paralelismo nunca acima de 4; mais só pedindo ao operador com o motivo
+  (`operator-order-2026-12-05-load-cap`).
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-04","route:both"]'
 ---
