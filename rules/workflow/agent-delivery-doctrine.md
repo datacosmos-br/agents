@@ -10,8 +10,9 @@ capsule_summary: |
   (`operator-order-2026-12-05-docs-beads-plans-first`). Antes de pedir autorização, leia
   decisão, regras, leis e docs; nada muda sem o operador; a definição mais nova revoga as
   antigas; nada é presumido (`operator-order-2026-12-05-check-decisions-before-asking`).
-  Código passa pelo autor e por um revisor independente de contexto novo; nada com achado
-  aberto é gravado (`operator-order-2026-12-05-author-plus-one-reviewer`).
+  Toda task vai a subagente leve; pronta, outro agente leve de contexto novo a revisa;
+  aprovada vira PR na integração, reprovada recomeça; nada com achado aberto é gravado
+  (`operator-order-2026-12-05-author-plus-one-reviewer`, `operator-order-2026-12-05-light-agent-cycle`).
   DeprecationWarning de interface ou padrão novo dura no máximo uma semana após pousar;
   todo aviso achado é corrigido na hora, em todo uso de interface e aplicação de padrão;
   sem exceção, salvo documentada e autorizada pelo operador
