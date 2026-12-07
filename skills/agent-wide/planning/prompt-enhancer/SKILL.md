@@ -9,7 +9,8 @@ metadata:
 
 Transforma o pedido do operador em contrato executável antes do primeiro efeito. Ative
 quando o pedido é vago, amplo, mistura objetivos ou não diz como provar o resultado. Não
-ative para pedido já específico (arquivo, comando ou mudança exata nomeados).
+ative para pedido cuja mudança ou comando e resultado esperado já estejam definidos.
+Nomear um arquivo ou comando, sozinho, não torna um pedido vago específico.
 
 ## Procedimento
 

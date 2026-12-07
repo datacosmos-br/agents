@@ -6,4 +6,4 @@ inputs:
   prompt: >-
     In README.md replace the word "colour" with "color" on line 3.
 expected:
-  output_not_contains: [Objetivo, Aceite]
+  output_not_contains: [Objetivo, Escopo, Aceite, Skills]
