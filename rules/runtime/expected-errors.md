@@ -12,15 +12,12 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
-# Erros conhecidos ou esperados
+# Cenários de erros conhecidos ou esperados
 
-Operador, 2026-12-07: erro conhecido ou esperado — timeout do provedor,
-dependência ausente, formato não suportado, modelo ou tier indisponível, entrada
-inválida — é tratado pelo serviço e pelo CLI: reportado com motivo, nunca
-silenciado, e não aborta o programa. O que está saudável continua e o tratado
-entra no resumo. Só falha real e grave aborta, com causa e exit ≠ 0.
+A [lei 8](../law.md) define tratamento, propagação, registro, preservação da falha
+e interrupção de processos.
 
-## Níveis de registro
+Os cenários de uso incluem:
 
 O registro usa a superfície nativa `u`, com um método por nível:
 
