@@ -32,7 +32,8 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    preservado no forge, ou comprovadamente limpo) e `git cherry-pick -x`; nunca se
    adota um snapshot parcial de dono vivo nem se deixa WIP não commitado para trás. Antes do cherry-pick a worktree é `CLEAN`: `cherry-pick` transfere
    apenas commits, então toda alteração não commitada é preservada primeiro em ref
-   autorizado (`preserve/<data>/...`) ou commit de preservação, e o ref de adoção
+   autorizado no forge (`preserve/<data>/...`), empurrado antes do cherry-pick; um
+   commit de preservação local, sozinho, não autoriza a adoção, e o ref de adoção
    aponta para esse HEAD. WIP não commitado nunca fica só no diretório.
 4. **WIP alheio é dado, não lixo.** Antes de remover qualquer worktree ou branch,
    o ref de preservação precisa existir **no forge** (`preserve/<data>/<worktree>`)
