@@ -59,15 +59,8 @@ Identifique quaisquer instruções que entrem em conflito entre si.
 - Preferências de ferramenta incompatíveis
 - Padrões mutuamente exclusivos
 
-**Para cada contradição encontrada:**
-
-```markdown
-## Contradição encontrada
-
-**Instrução A:** [citação] **Instrução B:** [citação]
-
-**Pergunta:** Qual deve ter precedência, ou ambas devem ser condicionais?
-```
+Para cada contradição, registre as duas instruções e a pergunta de precedência no
+[modelo de contradição](references/modelos-e-exemplos.md#contradição-encontrada).
 
 Peça ao usuário para resolver antes de prosseguir.
 
@@ -127,74 +120,10 @@ Organize as instruções restantes em categorias lógicas.
 
 ### Fase 4: Criar a Estrutura de Arquivos
 
-**Estrutura de saída:**
-
-```text
-project-root/
-├── CLAUDE.md (or AGENTS.md)     # Raiz mínima com links
-└── .claude/                      # Or docs/agent-instructions/
-    ├── typescript.md
-    ├── testing.md
-    ├── code-style.md
-    ├── git-workflow.md
-    └── architecture.md
-```
-
-**Template do arquivo raiz:**
-
-```markdown
-# Nome do projeto
-
-Descrição do projeto em uma frase.
-
-## Referência rápida
-
-- **Package Manager:** pnpm
-- **Build:** `pnpm build`
-- **Test:** `pnpm test`
-- **Typecheck:** `pnpm typecheck`
-
-## Instruções detalhadas
-
-Para diretrizes específicas, veja:
-
-- [TypeScript Conventions](.claude/typescript.md)
-- [Testing Guidelines](.claude/testing.md)
-- [Code Style](.claude/code-style.md)
-- [Git Workflow](.claude/git-workflow.md)
-- [Architecture Patterns](.claude/architecture.md)
-```
-
-**Template de cada arquivo vinculado:**
-
-```markdown
-# Diretrizes de {Tópico}
-
-## Visão geral
-
-Contexto breve de quando estas diretrizes se aplicam.
-
-## Regras
-
-### Categoria de regra 1
-
-- Specific, actionable instruction
-- Another specific instruction
-
-### Categoria de regra 2
-
-- Instrução específica e acionável
-
-## Exemplos
-
-### Bom
-
-\`\`\`typescript // Exemplo do padrão correto \`\`\`
-
-### Evite
-
-\`\`\`typescript // Exemplo do que não fazer \`\`\`
-```
+Crie a raiz mínima e os arquivos vinculados conforme a
+[estrutura de saída](references/modelos-e-exemplos.md#estrutura-de-saída).
+Ao escrever cada parte, use o [modelo de raiz](references/modelos-e-exemplos.md#arquivo-raiz)
+e o [modelo de arquivo vinculado](references/modelos-e-exemplos.md#arquivo-vinculado).
 
 ---
 
@@ -212,18 +141,8 @@ Identifique instruções que devem ser removidas por completo.
 | Comportamento padrão | "Use nomes de variáveis descritivos"    | Prática padrão      |
 | Desatualizado        | Referencia APIs obsoletas               | Não se aplica mais  |
 
-**Formato de saída:**
-
-```markdown
-## Sinalizado para exclusão
-
-| Instrução                         | Motivo                              |
-| --------------------------------- | ----------------------------------- |
-| "Escreva código limpo e mantenível" | Vago demais para ser acionável     |
-| "Use TypeScript"                  | Redundante - o projeto já é TS      |
-| "Não commite segredos"            | O agente já sabe disso              |
-| "Siga as boas práticas"           | Sem sentido sem especificidade      |
-```
+Registre instrução e motivo no
+[modelo de sinalização para exclusão](references/modelos-e-exemplos.md#sinalizado-para-exclusão).
 
 ---
 
@@ -256,49 +175,9 @@ Identifique instruções que devem ser removidas por completo.
 
 ## Exemplos
 
-### Antes (Raiz Inflada)
-
-```markdown
-# CLAUDE.md
-
-Este é um projeto React.
-
-## Estilo de código
-
-- Use 2 espaços
-- Use ponto e vírgula
-- Prefira const a let
-- Use arrow functions ... (mais 200 linhas)
-
-## Testes
-
-- Use Jest
-- Cobertura > 80% ... (mais 100 linhas)
-
-## TypeScript
-
-- Habilite strict mode ... (mais 150 linhas)
-```
-
-### Depois (Divulgação Progressiva)
-
-```markdown
-# CLAUDE.md
-
-Dashboard React para visualização de analytics em tempo real.
-
-## Comandos
-
-- `pnpm dev` - Inicia o servidor de desenvolvimento
-- `pnpm test` - Roda testes com cobertura
-- `pnpm build` - Build de produção
-
-## Diretrizes
-
-- [Estilo de código](.claude/code-style.md)
-- [Testes](.claude/testing.md)
-- [TypeScript](.claude/typescript.md)
-```
+Compare a [raiz inflada](references/modelos-e-exemplos.md#antes-raiz-inflada) com o
+[resultado da divulgação progressiva](references/modelos-e-exemplos.md#depois-divulgação-progressiva)
+ao decidir o que permanece na raiz.
 
 ---
 

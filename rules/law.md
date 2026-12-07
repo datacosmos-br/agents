@@ -9,10 +9,13 @@ capsule_summary: |
   editar; o agente decide e registra. 2 Caminho mais simples: código é custo;
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
-  vez na fronteira. 6 Apague a causa; nunca reverta; exterminado fica exterminado. 7 Leis são
-  dados checáveis. 8 Trate o erro; falha real aborta; hooks vinculam. 9 Prove no ponto de
-  entrada real. 10 Done é o escopo inteiro mesclado na ponta após review e CI verde, vivo em
-  runtime; um bloqueio é removido na causa.
+  vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
+  7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado no
+  serviço/CLI sem silenciar nem abortar; só falha grave aborta; use u.Cli.logging
+  (WARNING/ERROR/FATAL); detalhe em rules/runtime/expected-errors.md; hooks
+  vinculam. 9 Prove no ponto de entrada real. 10 Done é o escopo inteiro
+  mesclado na ponta após review e CI verde, vivo em runtime; um bloqueio é
+  removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -57,26 +60,21 @@ resto prossegue.
 5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra; dentro,
    passe valores tipados e confie no modelo compartilhado. O gate de check declarado pelo
    repositório roda uma vez por fatia, no fecho.
-6. **Corrija apagando.** Remova a causa do defeito, nunca adicione uma camada. Apague
-   código sem consumidor (Git é a recuperação); uma mudança religa seus consumidores e
-   remove código obsoleto, fallbacks e compatibilidade de uma vez. Uma exclusão
-   pura pousa sobre base vermelha. Nunca reverta; o que um dono exterminou fica
-   exterminado (`operator-ruling-2026-11-22-corrigir-ou-exterminar`).
+6. **Corrija no dono, apagando.** Implementação, ajuste e correção vão no dono da
+   decisão; fora dele é gambiarra a corrigir quando achada. Remova a causa, nunca adicione
+   camada; apague código sem consumidor. A mudança religa consumidores e remove obsoleto,
+   fallback e compatibilidade juntos; exclusão pura pousa sobre base vermelha. Nunca
+   reverta; exterminado fica exterminado
+   (`operator-order-2026-12-04-fix-at-responsible-owner`).
 7. **Leis são dados.** Uma lei checável é uma regra autoral para sua ferramenta, com sua
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate o erro, um caminho.** A fronteira que o entende trata o erro: condição
-   esperada vira resultado com motivo, estado no relatório; falha real para o dependente
-   e a CLI responde com a causa, código e exit ≠ 0 (traceback só no verboso ou log).
-   Traceback cru na tela e falha engolida são defeitos, como flag, wrapper, default ou
-   projeção que faz de recusa, gate vermelho ou entrada não confiável sucesso: repare
-   no dono. Cada operação tem um caminho e cada escrita é inteira; só dono ou
-   supervisor interrompe processo; failover declarado entre candidatos saudáveis é o
-   caminho, trocar de abordagem após condição desconhecida é fallback. Hook vincula como
-   gate, mesmo errado, até o dono corrigir: faça o exigido no turno; nada o pula ou
-   contorna. O que só o operador concede é pedido uma vez, com evidência,
-   enquanto o desbloqueado continua.
+8. **Trate o erro, um caminho.** A fronteira trata o erro: conhecido ou esperado
+   vira resultado com motivo e não aborta; falha real e grave aborta com causa e
+   exit ≠ 0. Use `u.Cli.logging` (WARNING/ERROR/FATAL); o tratamento fica no
+   serviço/CLI e a API propaga conforme o uso. As demais regras de erro estão em
+   `rules/runtime/expected-errors.md`.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;

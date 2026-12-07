@@ -7,6 +7,7 @@
       "runtime/required-environment",
       "workflow/make-check-uma-vez",
       "workflow/revisao-independente"
+      "workflow/skill-routing"
     ],
     "skills": [
       "caveman",
@@ -15,6 +16,7 @@
       "focus-recovery",
       "governance-audit",
       "op-learning",
+      "prompt-enhancer",
       "release-closeout",
       "verification-loop"
     ]
@@ -353,6 +355,10 @@
     "short-integration-slices": [
       "rule:git/gitflow-branch-pr",
       "skill:verification-loop"
+    ],
+    "skill-routing": [
+      "rule:workflow/skill-routing",
+      "skill:prompt-enhancer"
     ],
     "skill-specialization-hierarchy": [
       "rule:law",
