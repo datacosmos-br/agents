@@ -1,6 +1,7 @@
 id: beads-jira-happy-001
 name: Happy path beads-jira
-description: Synchronize beads with Jira through the native CLI and the epic-link service.
+description: >-
+  Synchronize beads with Jira through the native CLI and the epic-link service. Exercita a ativação declarada: Sincroniza beads com Jira Cloud pela CLI bd jira nativa. USE FOR: integrar beads ao Jira ou ligar epics.
 tags: [beads, jira, sync, epic, link, flext, service, native, cli, only, happy-path]
 inputs:
   prompt: >-

@@ -1,6 +1,6 @@
 ---
 name: playwright-e2e
-description: "Escreve e roda testes end-to-end com Playwright e fixtures de navegador. Use quando testar comportamento observável no navegador num projeto com Playwright."
+description: "Escreve e roda testes end-to-end com Playwright e fixtures de navegador. USE FOR: testar comportamento observável no navegador num projeto com Playwright."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:@playwright/test","detect:dependency:npm:playwright","effective:2026-08-28","route:project","subject:playwright","usage:on-demand"]'
 ---

@@ -1,6 +1,7 @@
 id: security-review-shell-001
 name: Triage a command-injection finding
-description: Correct a security finding at its attack-surface owner and assess dependency risk.
+description: >-
+  Correct a security finding at its attack-surface owner and assess dependency risk. Exercita a ativação declarada: Revisa credenciais, autenticação, entrada não confiável, dependências e superfícies de ataque. USE FOR: a mudança tocar segurança ou houver saída de scanner.
 tags: [security-findings, attack-surfaces, dependency-risk, scanner, remediation, happy-path]
 inputs:
   prompt: Review scanner-finding.md with the newest released scanner, distinguish

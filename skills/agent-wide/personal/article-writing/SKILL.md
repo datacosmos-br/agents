@@ -1,6 +1,6 @@
 ---
 name: article-writing
-description: "Escreve artigos técnicos longos com ponto de vista e fontes sintetizadas, sem texto genérico. Use quando pedirem artigo, post longo, ensaio ou guia narrativo."
+description: "Escreve artigos técnicos longos com ponto de vista e fontes sintetizadas, sem texto genérico. USE FOR: pedirem artigo, post longo, ensaio ou guia narrativo."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

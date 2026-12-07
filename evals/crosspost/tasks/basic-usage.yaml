@@ -1,6 +1,7 @@
 id: crosspost-happy-path-001
 name: Adapt a release note for three platforms
-description: Preserve one technical voice through message adaptation for cross-platform posting.
+description: >-
+  Preserve one technical voice through message adaptation for cross-platform posting. Exercita a ativação declarada: Adapta e distribui uma mensagem para várias plataformas sem repetir o mesmo post. USE FOR: publicar o mesmo conteúdo em mais de uma rede ou canal.
 tags: [crosspost, cross-platform-posting, message-adaptation, content-distribution, linkedin, threads, bluesky, happy-path, postagem, multiplataforma, adaptação, mensagem, distribuição, conteúdo]
 inputs:
   prompt: |

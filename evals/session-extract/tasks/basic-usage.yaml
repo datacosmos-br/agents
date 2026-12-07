@@ -1,6 +1,7 @@
 id: session-extract-claude-001
 name: Extract a Claude session for handoff
-description: Validate Claude session extraction with complete private evidence and conversation flow through the configured source association.
+description: >-
+  Validate Claude session extraction with complete private evidence and conversation flow through the configured source association. Exercita a ativação declarada: Extrai e inspeciona sessões de agentes a partir dos registros do provedor. USE FOR: pedirem extração, inspeção ou reconciliação de uma sessão.
 tags: [claude, session, extract, jsonl, handoff, happy-path]
 inputs:
   prompt: >-

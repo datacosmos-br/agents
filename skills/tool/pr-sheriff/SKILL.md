@@ -1,6 +1,6 @@
 ---
 name: pr-sheriff
-description: "Tria e aterrissa pull requests: reviews, checks e merge. Use quando pedirem triagem ou landing de PRs num repositório selecionado."
+description: "Tria e aterrissa pull requests: reviews, checks e merge. USE FOR: pedirem triagem ou landing de PRs num repositório selecionado."
 allowed-tools: Bash(ai-hub *), Bash(gh *), Bash(git *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:pr-sheriff","effective:2026-08-29","route:agent","subject:github","usage:on-demand"]'

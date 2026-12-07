@@ -1,6 +1,7 @@
 id: opencode-handoff-happy-001
 name: Reconstruct a noisy OpenCode export before Codex continuation
-description: Recover the real cursor and pause at the operator's approval boundary.
+description: >-
+  Recover the real cursor and pause at the operator's approval boundary. Exercita a ativação declarada: Exporta e reconstrói uma sessão OpenCode para o Codex inspecionar ou continuar. USE FOR: identificar uma sessão OpenCode e pedir handoff, replanejamento ou continuação.
 tags: [opencode, session, export, cursor, reconstruction, codex, handoff, happy-path, exportação, sessão, reconstrução]
 inputs:
   prompt: >-

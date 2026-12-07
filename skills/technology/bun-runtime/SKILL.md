@@ -1,6 +1,6 @@
 ---
 name: bun-runtime
-description: "Trabalha com o runtime e a tooling do Bun. Use quando marcadores do projeto ou uma migração aprovada selecionarem Bun."
+description: "Trabalha com o runtime e a tooling do Bun. USE FOR: marcadores do projeto ou uma migração aprovada selecionarem Bun."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:bun.lock","detect:marker:bun.lockb","effective:2026-08-28","route:project","subject:bun","usage:on-demand"]'
 ---

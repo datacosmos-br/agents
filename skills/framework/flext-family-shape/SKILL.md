@@ -1,6 +1,6 @@
 ---
 name: flext-family-shape
-description: "Migra famílias de declarações FLEXT seguindo a lei e o ADR-014 do branch. Use quando reorganizar uma família c/t/p/m/u ou religar consumidores semânticos."
+description: "Migra famílias de declarações FLEXT seguindo a lei e o ADR-014 do branch. USE FOR: reorganizar uma família c/t/p/m/u ou religar consumidores semânticos."
 license: canonical flext law
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-11-03","route:project","subject:flext","usage:on-demand"]'

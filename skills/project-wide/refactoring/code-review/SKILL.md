@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Revisa um diff concreto com evidência: correção, regressões e riscos. Use quando pedirem revisão de diff, patch, mudança staged ou intervalo de commits."
+description: "Revisa um diff concreto com evidência: correção, regressões e riscos. USE FOR: pedirem revisão de diff, patch, mudança staged ou intervalo de commits."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:code-review-expert","usage:on-demand"]'
 ---

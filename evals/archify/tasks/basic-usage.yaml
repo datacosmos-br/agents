@@ -1,6 +1,7 @@
 id: archify-happy-path-001
 name: Service dataflow view from a private repository
-description: Exercise architecture diagrams, codebase maps, sequence dataflow, explainers, and interactive html through one pinned, validated view.
+description: >-
+  Exercise architecture diagrams, codebase maps, sequence dataflow, explainers, and interactive html through one pinned, validated view. Exercita a ativação declarada: Gera diagramas de arquitetura, mapas de código e views interativas a partir de IR validada. USE FOR: precisar visualizar arquitetura, sequência ou fluxo de dados.
 tags: [archify, architecture, diagrams, codebase-maps, sequence, dataflow, explainers, interactive-html, happy-path]
 inputs:
   prompt: |

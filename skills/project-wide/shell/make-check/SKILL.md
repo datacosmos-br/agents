@@ -1,6 +1,6 @@
 ---
 name: make-check
-description: "Seleciona e roda a validação nativa do repositório pelos verbos do Make raiz. Use quando precisar validar uma mudança."
+description: "Seleciona e roda a validação nativa do repositório pelos verbos do Make raiz. USE FOR: precisar validar uma mudança."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

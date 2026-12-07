@@ -1,6 +1,7 @@
 id: gc-city-happy-001
 name: Start an initialized city supervisor
-description: Preview and start one stopped city before proving supervisor state.
+description: >-
+  Preview and start one stopped city before proving supervisor state. Exercita a ativação declarada: Opera o ciclo de vida de uma city do Gas City: init, start, stop e status do supervisor. USE FOR: criar, iniciar, parar ou inspecionar uma city.
 tags: [gas-city, gc-city, happy-path]
 inputs:
   prompt: >-

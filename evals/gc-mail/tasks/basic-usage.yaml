@@ -1,6 +1,7 @@
 id: gc-mail-happy-001
 name: Reply to one unread bead thread and report the blocker to city hall
-description: Read a linked agent message, preserve its bead-backed conversation, and route the blocker to city hall inside the campaign thread.
+description: >-
+  Read a linked agent message, preserve its bead-backed conversation, and route the blocker to city hall inside the campaign thread. Exercita a ativação declarada: Usa o mail do Gas City, mensagens entre agentes como beads. USE FOR: enviar, ler ou responder mensagens entre sessões ou agentes.
 tags: [gas-city, gc-mail, happy-path, coordination]
 inputs:
   prompt: >-

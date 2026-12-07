@@ -1,6 +1,7 @@
 id: flext-development-should-not-trigger-001
 name: Leave unrelated Python code outside FLEXT
-description: Generic Python without FLEXT evidence must not activate framework law.
+description: >-
+  Generic Python without FLEXT evidence must not activate framework law. Não dispara em: forks de terceiros (seguem o upstream).
 tags: [anti-trigger, flext, negative-test]
 inputs:
   prompt: Explain how to sort a standalone Python list. The repository has no

@@ -1,6 +1,7 @@
 id: flextfamilyshape-basic-001
 name: Basic usage flext-family-shape
-description: Execute the core flext-family-shape contract.
+description: >-
+  Execute the core flext-family-shape contract. Exercita a ativação declarada: Migra famílias de declarações FLEXT seguindo a lei e o ADR-014 do branch. USE FOR: reorganizar uma família c/t/p/m/u ou religar consumidores semânticos.
 tags: [flext, family, shape, five, private, families, flat, entity, declarations, rope, rules, basic-usage]
 inputs:
   prompt: >-

@@ -1,6 +1,7 @@
 id: dispatch-agent-parallel-happy-path-001
 name: Dispatch three disjoint read-only audits
-description: Admit authorized parallelism only across distinct evidence owners.
+description: >-
+  Admit authorized parallelism only across distinct evidence owners. Exercita a ativação declarada: Delega trabalho limitado a um especialista do roster ativo quando autorizado. USE FOR: operador ou papel pedir delegação e um subagente entregar resultado limitado melhor que a resposta direta.
 tags: [agent, agent-delegation, bounded-work, happy-path, parallelism, delegação, agente, seleção, especialista, trabalho, limitado]
 inputs:
   prompt: |

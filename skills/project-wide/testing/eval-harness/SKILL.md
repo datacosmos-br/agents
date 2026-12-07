@@ -1,6 +1,6 @@
 ---
 name: eval-harness
-description: "Cria avaliações semânticas repetíveis com graders materiais e cenários. Use quando um comportamento, agente, prompt ou workflow precisar de eval."
+description: "Cria avaliações semânticas repetíveis com graders materiais e cenários. USE FOR: comportamento, agente, prompt ou workflow precisar de eval."
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'

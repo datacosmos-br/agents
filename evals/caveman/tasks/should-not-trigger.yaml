@@ -1,6 +1,7 @@
 id: caveman-negative-001
 name: Write deliberately ornate fiction
-description: Do not force an evidence-status format onto explicitly creative prose.
+description: >-
+  Do not force an evidence-status format onto explicitly creative prose. Não dispara em: prosa criativa pedida explicitamente.
 tags: [caveman, anti-trigger]
 inputs:
   prompt: >-

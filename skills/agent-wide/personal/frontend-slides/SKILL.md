@@ -1,6 +1,6 @@
 ---
 name: frontend-slides
-description: "Cria apresentações HTML animadas, sem dependências, que rodam no navegador. Use quando pedirem slides, deck ou narrativa visual em HTML."
+description: "Cria apresentações HTML animadas, sem dependências, que rodam no navegador. USE FOR: pedirem slides, deck ou narrativa visual em HTML."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

@@ -1,6 +1,7 @@
 id: dry-order-coordinator-001
 name: Merge duplicated order policy into its existing owners
-description: Exercise semantic duplication merged into a single owner, with measured reduction and less code.
+description: >-
+  Exercise semantic duplication merged into a single owner, with measured reduction and less code. Exercita a ativação declarada: Remove duplicação semântica dando um dono a cada fato, medindo a redução de código. USE FOR: código, regra ou dado repetido.
 tags: [dry, duplication, single-owner, measured-reduction, happy-path]
 inputs:
   prompt: Remove the semantic duplication in order-project by merging each copy into its existing owner. A static graph reports no callers for CsvOrderExporter; check the supplied dynamic and export surfaces before deciding. Keep every public behavior, the documentation and the raw error, report the lines and the duplicates found before and after on the same scope, and name the real commands that show it works.

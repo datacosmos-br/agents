@@ -28,8 +28,10 @@ still lands atomically, with no alias, coexistence, or dual path in the landed s
 
 **Amendment — 2026-12-07** (operator decision, session of 2026-12-07): a skill
 `description` is its activation trigger, so it is one trimmed line of prose of 40 to 320
-characters that says what the skill does and when to use it, with an explicit
-`Use quando …` (or `Use when …`) clause. The former lowercase list of three to ten terms
+characters that says what the skill does and when to use it. It carries waza's
+high-compliance trigger block `USE FOR: …` and, when the skill has a boundary,
+`DO NOT USE FOR: …`, with Portuguese content; an explicit `Use quando …` (or `Use when …`)
+clause remains an accepted prose variant. The former lowercase list of three to ten terms
 is retired: providers select skills from this field, and a bare term list carried no
 trigger. `GovernanceBundle.load()` enforces the contract; commands, rules and agent
 profiles keep their own description contracts.

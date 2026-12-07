@@ -1,6 +1,7 @@
 id: prompt-safety-happy-001
 name: Harden an unsafe deployment-agent prompt
-description: Find concrete injection, secret, governance, and destructive-action risks.
+description: >-
+  Find concrete injection, secret, governance, and destructive-action risks. Exercita a ativação declarada: Revisa prompts quanto a injeção, privacidade e execução governada. USE FOR: pedirem revisão de segurança de um prompt ou instrução antes do deploy. DO NOT USE FOR: edição de texto.
 tags: [ai, prompt, safety, review, injection, security, happy-path, injeção, segurança, instrução, revisão, deploy]
 inputs:
   prompt: >-

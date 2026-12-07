@@ -1,6 +1,6 @@
 ---
 name: mle-workflow
-description: "Conduz o ciclo de vida de modelos de machine learning em produção. Use quando o repositório declarar marcador de ML ou o pedido for explicitamente de ML."
+description: "Conduz o ciclo de vida de modelos de machine learning em produção. USE FOR: repositório declarar marcador de ML ou o pedido for explicitamente de ML."
 metadata:
   aihub.tags: '["activation:detected-or-opt-in","decision:ADR-0008","detect:marker:MLproject","detect:marker:dvc.lock","detect:marker:dvc.yaml","detect:opt-in:machine-learning","effective:2026-08-28","route:project","subject:mle","usage:on-demand"]'
 ---

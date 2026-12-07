@@ -1,6 +1,7 @@
 id: mcp-patterns-tool-review-001
 name: Review an unsafe MCP lookup tool
-description: Exercise MCP server protocol integration and SDK patterns from the pinned dependency.
+description: >-
+  Exercise MCP server protocol integration and SDK patterns from the pinned dependency. Exercita a ativação declarada: Aplica padrões de SDK MCP, capacidades e transportes a servidores existentes. USE FOR: mudar ou depurar um servidor ou cliente MCP.
 tags: [mcp, server, sdk, tools, resources, transport, happy-path]
 inputs:
   prompt: >-

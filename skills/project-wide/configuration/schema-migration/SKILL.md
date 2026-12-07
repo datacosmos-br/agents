@@ -1,6 +1,6 @@
 ---
 name: schema-migration
-description: "Migra schemas de configuração com cutover e religação de todos os consumidores. Use quando mudar schema, loader, validador ou representação serializada de config."
+description: "Migra schemas de configuração com cutover e religação de todos os consumidores. USE FOR: mudar schema, loader, validador ou representação serializada de config."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:config-schema-migration","usage:router"]'
 ---

@@ -1,6 +1,7 @@
 id: architecture-flow-001
 name: Document an evidenced generation flow
-description: Derive ownership, boundaries, and data flow from a maintained topology fixture.
+description: >-
+  Derive ownership, boundaries, and data flow from a maintained topology fixture. Exercita a ativação declarada: Documenta estrutura, ownership, fluxo de dados e decisões de arquitetura com evidência. USE FOR: escrever ADR ou documentação de arquitetura do sistema.
 tags: [architecture, documentation, diagrams, boundaries, data-flow, decisions, happy-path]
 inputs:
   prompt: Review system.yaml and outline a concise current-architecture note. Name component ownership, trace the generate-document flow, link rather than copy the message-schema owner, and describe the smallest useful diagram with evidence for every edge.

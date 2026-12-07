@@ -1,6 +1,6 @@
 ---
 name: opencode-handoff
-description: "Exporta e reconstrói uma sessão OpenCode para o Codex inspecionar ou continuar. Use quando o operador identificar uma sessão OpenCode e pedir handoff, replanejamento ou continuação."
+description: "Exporta e reconstrói uma sessão OpenCode para o Codex inspecionar ou continuar. USE FOR: identificar uma sessão OpenCode e pedir handoff, replanejamento ou continuação."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-01","supersedes:skill:opencode-session-handoff","usage:on-demand"]'
 ---

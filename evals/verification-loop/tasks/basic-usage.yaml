@@ -1,6 +1,7 @@
 id: verification-loop-runtime-first-001
 name: Audit fresh runtime-first evidence
-description: Bound completion evidence with public runtime and root Make gates.
+description: >-
+  Bound completion evidence with public runtime and root Make gates. Exercita a ativação declarada: Prova no menor runtime real antes de alegar pronto, com gates nativos. USE FOR: afirmar que uma mudança funciona, passou ou está concluída.
 tags: [completion-evidence, runtime-verification, native-gates, happy-path, evidência, conclusão, verificação, runtime, gates, nativos]
 inputs:
   prompt: |

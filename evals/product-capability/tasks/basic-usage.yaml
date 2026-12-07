@@ -1,6 +1,7 @@
 id: product-capability-export-001
 name: Define an audit-export capability
-description: Exercise product intent, capability contracts, and requirement boundaries.
+description: >-
+  Exercise product intent, capability contracts, and requirement boundaries. Exercita a ativação declarada: Define a fronteira de capacidade a partir de intenção de produto aprovada. USE FOR: a decisão de produto existe mas a engenharia precisa do contrato de capacidade.
 tags: [product, capability, contract, happy-path]
 inputs:
   prompt: |

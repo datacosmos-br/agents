@@ -1,6 +1,7 @@
 id: workspace-toolchain-project-binary-001
 name: Install a project-only binary through its owner
-description: Route a project-scoped tool to the managed-artifact owner and prove generated output.
+description: >-
+  Route a project-scoped tool to the managed-artifact owner and prove generated output. Exercita a ativação declarada: Decide onde cada binário, pin de ferramenta e PATH pertence no workspace. USE FOR: precisar instalar ou fixar uma ferramenta ou decidir seu dono.
 tags: [toolchain, project, owner, generator, happy-path]
 inputs:
   prompt: |

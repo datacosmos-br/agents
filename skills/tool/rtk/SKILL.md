@@ -1,6 +1,6 @@
 ---
 name: rtk
-description: "Usa o rtk para economizar tokens filtrando saída de comandos. Use quando configurar ou depurar o roteamento de comandos pelo rtk."
+description: "Usa o rtk para economizar tokens filtrando saída de comandos. USE FOR: configurar ou depurar o roteamento de comandos pelo rtk."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0016","detect:opt-in:rtk","effective:2026-09-16","route:agent","subject:mcp","usage:on-demand"]'
 ---

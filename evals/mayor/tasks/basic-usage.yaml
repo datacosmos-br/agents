@@ -1,6 +1,7 @@
 id: mayor-happy-001
 name: Happy path mayor
-description: Shape one approved objective into beads and launch its formula.
+description: >-
+  Shape one approved objective into beads and launch its formula. Exercita a ativação declarada: Coordena como mayor do Gas City: entrevista requisitos, escreve plano e cria beads, sem implementar. USE FOR: planejar trabalho para um rig e transformá-lo em beads e formulas.
 tags: [gas-city, mayor, happy-path]
 inputs:
   prompt: >-

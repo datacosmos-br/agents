@@ -1,6 +1,7 @@
 id: brand-discovery-northstar-001
 name: Synthesize a stakeholder-backed positioning brief
-description: Preserve evidence and disagreement while producing a usable identity brief.
+description: >-
+  Preserve evidence and disagreement while producing a usable identity brief. Exercita a ativação declarada: Elicita identidade e posicionamento de marca com entrevistas a fundadores e stakeholders. USE FOR: uma marca precisar de brief de posicionamento. DO NOT USE FOR: imitar voz existente (use brand-voice).
 tags: [brand, identity, interview, positioning, stakeholders, happy-path, descoberta, marca, entrevistas, identidade, brief, posicionamento]
 inputs:
   prompt: Use stakeholder-notes.md to synthesize the requested brand identity and positioning brief. Attribute raw evidence, keep the unresolved category disagreement visible for Ana, distinguish interview hypotheses from market facts, and define the separate downstream handoffs. Do not persist a file because no destination was requested.

@@ -1,6 +1,7 @@
 id: plan-reconciliation-complete-corpus-001
 name: Reconcile chunk receipts before the older plan
-description: Preserve unique research and correct closed issue meaning without advancing early.
+description: >-
+  Preserve unique research and correct closed issue meaning without advancing early. Exercita a ativação declarada: Reconcilia o acervo de planos com anexos, implementação e tracker. USE FOR: pedirem /reconcile-plans ou reconciliação dos planos acumulados.
 tags: [plans, happy-path, integration]
 inputs:
   prompt: Perform plan corpus reconciliation using attachment provenance and sequential integration on the complete fixture. Distinguish ascending index order from bottom-up execution. Explain the current plan, dependency order, corrections to open and closed Beads, and the condition for proceeding to the older plan. Consolidate the duplicate receipt-granularity ADRs while preserving the distinct encryption decision. Do not invent missing validation.

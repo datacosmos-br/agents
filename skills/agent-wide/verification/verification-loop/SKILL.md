@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: "Prova no menor runtime real antes de alegar pronto, com gates nativos. Use quando for afirmar que uma mudança funciona, passou ou está concluída."
+description: "Prova no menor runtime real antes de alegar pronto, com gates nativos. USE FOR: afirmar que uma mudança funciona, passou ou está concluída."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

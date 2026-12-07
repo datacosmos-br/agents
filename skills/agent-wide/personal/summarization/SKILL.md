@@ -1,6 +1,6 @@
 ---
 name: summarization
-description: "Comprime material fornecido em resumos limitados sem mudar fatos, atribuição ou incerteza. Use quando pedirem resumo, síntese ou versão curta de um texto."
+description: "Comprime material fornecido em resumos limitados sem mudar fatos, atribuição ou incerteza. USE FOR: pedirem resumo, síntese ou versão curta de um texto."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
   version: 3.0.0

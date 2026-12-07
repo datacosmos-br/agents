@@ -1,6 +1,6 @@
 ---
 name: dry
-description: "Remove duplicação semântica dando um dono a cada fato, medindo a redução de código. Use quando houver código, regra ou dado repetido."
+description: "Remove duplicação semântica dando um dono a cada fato, medindo a redução de código. USE FOR: código, regra ou dado repetido."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

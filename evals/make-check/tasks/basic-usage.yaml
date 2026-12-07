@@ -1,6 +1,7 @@
 id: make-check-root-gates-001
 name: Select selector-free root validation verbs
-description: Use the root Make owner for runtime-first project validation.
+description: >-
+  Use the root Make owner for runtime-first project validation. Exercita a ativação declarada: Seleciona e roda a validação nativa do repositório pelos verbos do Make raiz. USE FOR: precisar validar uma mudança.
 tags: [make, native-gates, project-validation, command-ownership, happy-path]
 inputs:
   prompt: The project has no provisioned environment. CI confirmed a failing

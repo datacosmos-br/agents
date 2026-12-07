@@ -1,6 +1,6 @@
 ---
 name: dep-injection
-description: "Usa injeção de dependência com ports tipados e composition roots explícitos. Use quando criar ou ligar dependências entre componentes."
+description: "Usa injeção de dependência com ports tipados e composition roots explícitos. USE FOR: criar ou ligar dependências entre componentes."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:dependency-injection","usage:router"]'

@@ -64,9 +64,9 @@ checksum = "sha256:9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c71
 url = "https://dl.google.com/go/go1.26.11.linux-amd64.tar.gz"
 
 [[tools."go:github.com/microsoft/waza/cmd/waza"]]
-version = "0.38.8"
+version = "0.42.2"
 backend = "go:github.com/microsoft/waza/cmd/waza"
-specifiers = ["0.38.8"]
+specifiers = ["0.42.2"]
 
 [[tools.node]]
 version = "24.23.0"

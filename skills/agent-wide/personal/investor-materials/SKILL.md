@@ -1,6 +1,6 @@
 ---
 name: investor-materials
-description: "Constrói decks, memos e propostas para investidores ou conselho, consistentes e defensáveis. Use quando preparar material de captação ou narrativa de capital."
+description: "Constrói decks, memos e propostas para investidores ou conselho, consistentes e defensáveis. USE FOR: preparar material de captação ou narrativa de capital."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

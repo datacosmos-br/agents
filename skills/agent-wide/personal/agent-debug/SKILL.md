@@ -1,6 +1,6 @@
 ---
 name: agent-debug
-description: "Diagnostica execuções de agente que falham, entram em loop ou derivam da tarefa. Use quando um agente repetir ferramentas, gastar tokens sem progresso ou perder a sessão."
+description: "Diagnostica execuções de agente que falham, entram em loop ou derivam da tarefa. USE FOR: agente repetir ferramentas, gastar tokens sem progresso ou perder a sessão."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:agent-introspection-debugging","usage:on-demand"]'
 ---

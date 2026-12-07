@@ -1,6 +1,6 @@
 ---
 name: agents-refactor
-description: "Refatora AGENTS.md, CLAUDE.md e similares inflados com divulgação progressiva e sem contradições. Use quando um arquivo de instrução de agente estiver grande, duplicado ou contraditório."
+description: "Refatora AGENTS.md, CLAUDE.md e similares inflados com divulgação progressiva e sem contradições. USE FOR: arquivo de instrução de agente estiver grande, duplicado ou contraditório."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

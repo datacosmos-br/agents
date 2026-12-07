@@ -1,6 +1,7 @@
 id: runtime-skew-triage-version-proof-001
 name: Prove both skew sides
-description: Publisher and installed versions must both be measured, never guessed; includes systemd runtime proof and CAS race diagnosis.
+description: >-
+  Publisher and installed versions must both be measured, never guessed; includes systemd runtime proof and CAS race diagnosis. Exercita a ativação declarada: Triagem de skew entre daemon publicador e binário de longa duração no systemd. USE FOR: a publicação falhar após redeploy, upgrade ou restart, com 4xx/5xx, conflito CAS ou serviço ativo mas morto.
 tags: [runtime, version-skew, triage, systemd, runtime-proof, cas-race, diagnosis, happy-path, triagem, skew, prova, corrida, cas]
 inputs:
   prompt: |-

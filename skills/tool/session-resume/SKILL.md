@@ -1,6 +1,6 @@
 ---
 name: session-resume
-description: "Detecta a origem de uma sessão alheia e retoma o passo inacabado. Use quando pedirem para inspecionar e continuar outra sessão."
+description: "Detecta a origem de uma sessão alheia e retoma o passo inacabado. USE FOR: pedirem para inspecionar e continuar outra sessão."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:claude","detect:opt-in:opencode","detect:opt-in:poolside","detect:opt-in:zcode","effective:2026-09-06","route:agent","subject:agents","usage:router"]'
 ---

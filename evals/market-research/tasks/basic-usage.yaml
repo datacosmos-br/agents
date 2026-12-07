@@ -1,6 +1,7 @@
 id: market-research-entry-decision-001
 name: Assess a warehouse-software niche
-description: Turn competitor research and commercial evidence into a bounded market analysis.
+description: >-
+  Turn competitor research and commercial evidence into a bounded market analysis. Exercita a ativação declarada: Pesquisa mercado e concorrentes com evidência comercial que apoia decisões. USE FOR: precisar de análise de mercado, dimensionamento ou benchmark de concorrentes.
 tags: [market-analysis, competitor-research, commercial-evidence, sizing, diligence, happy-path, análise, mercado, pesquisa, concorrentes, evidência, comercial]
 inputs:
   prompt: Use market-evidence.yaml for market analysis and a bounded competitive

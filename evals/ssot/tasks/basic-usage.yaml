@@ -1,6 +1,7 @@
 id: ssot-delivery-policy-cutover-001
 name: Converge delivery timeout policy on one authority
-description: Exercise single authority, projection convergence, and ownership mapping.
+description: >-
+  Exercise single authority, projection convergence, and ownership mapping. Exercita a ativação declarada: Garante uma única autoridade gravável por fato, com o resto como projeção derivada. USE FOR: duas fontes para o mesmo valor, schema ou contrato.
 tags: [ssot, authority, ownership, projections, drift, convergence, happy-path]
 inputs:
   prompt: Make the declared delivery-policy config the only writable authority in policy-project. Delete every competing default, default-on-error path and copied mutable value, keep the explicit unknown-channel failure, and name the real CLI run, the second generation that changes nothing, and the native gate that prove it.

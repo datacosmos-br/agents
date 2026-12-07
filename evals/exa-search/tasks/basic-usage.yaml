@@ -1,6 +1,7 @@
 id: exa-search-happy-path-001
 name: Find current primary sources for Rust cancellation
-description: Use advanced filters and crawl a decisive technical source.
+description: >-
+  Use advanced filters and crawl a decisive technical source. Exercita a ativação declarada: Pesquisa web, código, empresas ou pessoas com o Exa. USE FOR: pedirem busca explicitamente pelo Exa.
 tags: [exa, search, web, research, crawling, filters, happy-path]
 inputs:
   prompt: |

@@ -1,6 +1,6 @@
 ---
 name: anti-hardcode
-description: "Move valores de operador, ambiente ou deploy para seu dono tipado de configuração. Use quando encontrar endpoint, credencial, caminho, timeout ou modelo embutido no código."
+description: "Move valores de operador, ambiente ou deploy para seu dono tipado de configuração. USE FOR: encontrar endpoint, credencial, caminho, timeout ou modelo embutido no código."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'

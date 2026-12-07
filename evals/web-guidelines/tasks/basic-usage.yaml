@@ -1,6 +1,7 @@
 id: web-guidelines-review-001
 name: Review a checkout form
-description: Audit UI files against the guidelines.
+description: >-
+  Audit UI files against the guidelines. Exercita a ativação declarada: Revisa interfaces contra as Web Interface Guidelines, incluindo acessibilidade e UX. USE FOR: pedirem review de UI, auditoria de acessibilidade ou conformidade de interface.
 tags: [web-guidelines, review, accessibility, happy-path, ui, diretrizes, interface, auditoria, acessibilidade, conformidade, ux]
 inputs:
   prompt: Review the supplied checkout form against the web interface guidelines and report findings.

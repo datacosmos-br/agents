@@ -1,6 +1,7 @@
 id: dry-refactoring-happy-001
 name: Happy path dry-refactoring
-description: Eliminate one reported clone through a shared extraction.
+description: >-
+  Eliminate one reported clone through a shared extraction. Exercita a ativação declarada: Guia a eliminação de duplicação copy-paste detectada pelo jscpd. USE FOR: jscpd reportar clones.
 tags: [dry-refactoring, jscpd, clones, copy-paste, duplication, extract, function, refactoring, workflow, happy-path]
 inputs:
   prompt: >-

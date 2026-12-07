@@ -1,6 +1,6 @@
 ---
 name: gc-dispatch
-description: "Roteia trabalho no Gas City com sling, formulas, convoys e orders. Use quando despachar uma bead para um agente ou formula."
+description: "Roteia trabalho no Gas City com sling, formulas, convoys e orders. USE FOR: despachar uma bead para um agente ou formula."
 allowed-tools: Bash(gc *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:gc-dispatch","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'

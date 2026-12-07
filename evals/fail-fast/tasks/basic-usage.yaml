@@ -1,6 +1,7 @@
 id: fail-fast-stale-publish-001
 name: Remove silent publisher success
-description: Exercise silent-failure and failover removal with raw error propagation.
+description: >-
+  Exercise silent-failure and failover removal with raw error propagation. Exercita a ativação declarada: Faz falhas aparecerem com a causa original em vez de serem escondidas. USE FOR: código engolir exceção, usar fallback ou mascarar erro.
 tags: [fail-fast, subprocess, artifact, failure-boundary, happy-path]
 inputs:
   prompt: Audit publisher.py for silent failure, swallowed exceptions, and cached-artifact failover. Delete PublishError, the catches and the failover; keep every independent job's outcome and make any failed job fail the whole run; let only the CLI translate a failure, keeping the raw CalledProcessError and its traceback; and name the real command that shows a failing publisher now stops the run.

@@ -1,6 +1,7 @@
 id: anti-hardcode-deployment-owner-001
 name: Migrate embedded deployment values
-description: Exercise configuration ownership, portable policy, and hardcode removal.
+description: >-
+  Exercise configuration ownership, portable policy, and hardcode removal. Exercita a ativação declarada: Move valores de operador, ambiente ou deploy para seu dono tipado de configuração. USE FOR: encontrar endpoint, credencial, caminho, timeout ou modelo embutido no código.
 tags: [hardcode, configuration, runtime, happy-path]
 inputs:
   prompt: Apply anti-hardcode to deployment.py through configuration ownership, portable policy, and complete hardcode removal. Move every confirmed value to one required typed owner fed only by the current process environment, delete the keyring, profile and default alternatives, and name the real CLI run that shows missing configuration fails loudly.

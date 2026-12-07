@@ -1,6 +1,7 @@
 id: deploy-lifecycle-active-001
 name: Deploy an associated internal service
-description: Exercise project association, development lifecycle, immutable release, and runtime deployment.
+description: >-
+  Exercise project association, development lifecycle, immutable release, and runtime deployment. Exercita a ativação declarada: Liga projeto, commit integrado, release imutável e deploy de runtime antes de efeitos. USE FOR: construir, liberar ou implantar um projeto num alvo de runtime.
 tags: [deployment, happy-path, internal]
 inputs:
   prompt: Deploy an associated internal service from its integrated commit through immutable build, digest verification, staging, native acceptance, atomic activation, and installed runtime proof.

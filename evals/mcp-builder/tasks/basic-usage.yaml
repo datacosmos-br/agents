@@ -1,6 +1,7 @@
 id: mcp-builder-python-001
 name: Scaffold a python MCP server
-description: Build a FastMCP server with typed tools.
+description: >-
+  Build a FastMCP server with typed tools. Exercita a ativação declarada: Guia a construção de servidores MCP com FastMCP, ferramentas tipadas e transporte. USE FOR: criar um servidor MCP novo.
 tags: [mcp, fastmcp, scaffolding, happy-path]
 inputs:
   prompt: Scaffold an MCP server in Python exposing two typed tools for weather lookup using fastmcp.

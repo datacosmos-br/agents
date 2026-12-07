@@ -1,6 +1,7 @@
 id: wip-beads-happy-001
 name: Happy path wip-beads
-description: Run batch bead governance in CSV-driven modes with limits.
+description: >-
+  Run batch bead governance in CSV-driven modes with limits. Exercita a ativação declarada: Governa WIP de beads em lote por CSV: classificar, alinhar e aplicar. USE FOR: precisar revisar ou atualizar muitas beads de uma vez.
 tags: [beads, batch, governance, csv, collect, classify, align, unblock, title, deferred, apply, happy-path]
 inputs:
   prompt: >-

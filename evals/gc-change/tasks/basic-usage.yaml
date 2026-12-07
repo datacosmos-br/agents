@@ -1,6 +1,7 @@
 id: gc-change-happy-path-001
 name: Explain a declared suspended change lifecycle
-description: Map dispatch, observation, Git landing, and closure to their owners.
+description: >-
+  Map dispatch, observation, Git landing, and closure to their owners. Exercita a ativação declarada: Conduz o ciclo de mudança e a orquestração de runtime no Gas City. USE FOR: bead pedir mudança gerenciada pelo Gas City.
 tags: [gascity, change, formula, run, git, landing, happy-path]
 inputs:
   prompt: |

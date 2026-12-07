@@ -1,6 +1,7 @@
 id: typescript-boundary-001
 name: Validate an external payload
-description: Exercise TypeScript project development and toolchain detection at an async boundary.
+description: >-
+  Exercise TypeScript project development and toolchain detection at an async boundary. Exercita a ativação declarada: Desenvolve pacotes e aplicações TypeScript, sem regras de framework. USE FOR: mudar código TypeScript.
 tags: [typescript, typing, modules, async, testing, tooling, happy-path]
 inputs:
   prompt: Review sample.ts and tsconfig.json as a detected TypeScript project. Identify the unchecked external-data path, provide the smallest unknown-to-domain validation boundary without choosing a library, preserve the async module/compiler owners, and name the success and raw malformed-payload failure tests that prove it, without catch/retry/fallback.

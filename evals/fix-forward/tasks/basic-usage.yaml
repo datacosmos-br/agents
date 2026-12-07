@@ -1,6 +1,7 @@
 id: fix-forward-adoption-001
 name: Adopt compatible parallel work
-description: Preserve and integrate compatible changes from another lane.
+description: >-
+  Preserve and integrate compatible changes from another lane. Exercita a ativação declarada: Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado.
 tags: [concurrent-work, integration-adoption, fix-forward, happy-path, trabalho, concorrente, adoção, integração, coordenação, anti, rollback]
 inputs:
   prompt: >-

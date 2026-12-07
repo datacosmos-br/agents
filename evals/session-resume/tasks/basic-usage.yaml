@@ -1,6 +1,7 @@
 id: session-resume-happy-001
 name: Detect source and resume from an extracted handoff
-description: Route by the declared provider and continue from the first unfinished step.
+description: >-
+  Route by the declared provider and continue from the first unfinished step. Exercita a ativação declarada: Detecta a origem de uma sessão alheia e retoma o passo inacabado. USE FOR: pedirem para inspecionar e continuar outra sessão.
 tags: [session, resume, poolside, claude, opencode, handoff, happy-path]
 inputs:
   prompt: >-

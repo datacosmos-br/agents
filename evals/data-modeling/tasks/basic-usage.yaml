@@ -1,6 +1,7 @@
 id: data-composition-001
 name: Compose repeated CRM models
-description: Exercise data models through model composition and field ownership, with each field declared once at its owner, fewer models, and a mirror that follows the hierarchy.
+description: >-
+  Exercise data models through model composition and field ownership, with each field declared once at its owner, fewer models, and a mirror that follows the hierarchy. Exercita a ativação declarada: Compõe modelos por herança e composição, com cada campo declarado uma vez no dono. USE FOR: criar ou mudar modelos de dados e seus campos.
 tags: [data-models, model-composition, field-ownership, inheritance, happy-path]
 inputs:
   prompt: In crm-project, compose the models so each field is declared once at the model that owns it, with one model per domain. Merge the repeated shapes, delete the duplicate domain model and rewire its consumer, keep validation where it is, keep the generated protocols in step with the models, and name the real commands that show the consumers read and write the same data and that the generated surface is stable.

@@ -1,6 +1,7 @@
 id: flext-gates-as-products-registry-001
 name: Derive a gate from its current registry
-description: Apply the declared gate contract without reviving a retired budget namespace.
+description: >-
+  Apply the declared gate contract without reviving a retired budget namespace. Exercita a ativação declarada: Trata gates FLEXT como produtos definidos pelo registro e configuração tipada. USE FOR: criar, mudar ou depurar um gate da tooling FLEXT.
 tags: [flext, gates-as-products, registry, atomic-primitives, happy-path]
 inputs:
   prompt: |-

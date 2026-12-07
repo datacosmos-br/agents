@@ -1,6 +1,6 @@
 ---
 name: pydantic-development
-description: "Modela com Pydantic v2: validação, serialização e contratos de facade FLEXT. Use quando o projeto declarar pydantic ou pydantic-settings e a tarefa tocar modelos."
+description: "Modela com Pydantic v2: validação, serialização e contratos de facade FLEXT. USE FOR: projeto declarar pydantic ou pydantic-settings e a tarefa tocar modelos."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0039","detect:dependency:python:pydantic","detect:dependency:python:pydantic-settings","detect:marker:pyproject.toml","effective:2026-09-08","extends:py-dev","route:project","subject:python","usage:router"]'
 ---

@@ -1,6 +1,7 @@
 id: json-validate-basic-001
 name: Validate against a draft-07 schema
-description: Validate data and report errors.
+description: >-
+  Validate data and report errors. Exercita a ativação declarada: Valida payloads JSON contra JSON Schema com z-schema e relata violações. USE FOR: precisar validar JSON contra um schema.
 tags: [json, schema, validation, happy-path]
 inputs:
   prompt: Validate the supplied payload against the draft-07 schema and report every violation with its code.

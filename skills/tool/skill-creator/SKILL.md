@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: "Cria uma skill canônica com frontmatter, suíte de eval e orçamentos. Use quando criar uma skill nova para o catálogo."
+description: "Cria uma skill canônica com frontmatter, suíte de eval e orçamentos. USE FOR: criar uma skill nova para o catálogo."
 license: Apache-2.0
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:skill-creator","effective:2026-09-07","extends:skill-governance","route:agent","subject:agents","usage:on-demand"]'

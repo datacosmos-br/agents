@@ -1,6 +1,7 @@
 id: lane-landing-cycle-happy-001
 name: Plan the explicitly isolated cycle with truthful receipt boundaries
-description: Respect selected isolation without claiming unexecuted integration.
+description: >-
+  Respect selected isolation without claiming unexecuted integration. Exercita a ativação declarada: Executa o ciclo mecânico de uma unidade de trabalho: worktree, PR, CI, merge e aposentadoria da lane. USE FOR: levar uma lane do início ao landing.
 tags: [beads, git, github, workflow, happy-path]
 inputs:
   prompt: >-

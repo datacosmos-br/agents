@@ -1,6 +1,6 @@
 ---
 name: deploy-lifecycle
-description: "Liga projeto, commit integrado, release imutável e deploy de runtime antes de efeitos. Use quando construir, liberar ou implantar um projeto num alvo de runtime."
+description: "Liga projeto, commit integrado, release imutável e deploy de runtime antes de efeitos. USE FOR: construir, liberar ou implantar um projeto num alvo de runtime."
 license: MIT
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:internal","detect:selected-tag:third-party-fork","effective:2026-09-04","route:project","subject:deployment","supersedes:skill:deployment-lifecycle","usage:router"]'

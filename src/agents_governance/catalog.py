@@ -52,7 +52,9 @@ _BUDGET_FIELDS = frozenset(
     {"router_tokens", "frozen_tokens", "on_demand_tokens", "max_lines"}
 )
 _DESCRIPTION_LIMITS = (40, 320)
-_DESCRIPTION_TRIGGER = re.compile(r"\bUse (?:quando|antes|em|no|when|before)\b")
+_DESCRIPTION_TRIGGER = re.compile(
+    r"(?:\bUSE FOR:|\bUse (?:quando|antes|em|no|when|before)\b)", re.IGNORECASE
+)
 
 
 class SkillCategory(StrEnum):
@@ -215,7 +217,7 @@ class Catalog:
         if _DESCRIPTION_TRIGGER.search(value) is None:
             raise ValueError(
                 f"{path}: description must state what the skill does and"
-                ' when to use it ("Use quando ...")'
+                ' when to use it ("USE FOR: ..." or "Use quando ...")'
             )
 
     @staticmethod

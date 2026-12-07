@@ -1,6 +1,6 @@
 ---
 name: anti-phase-skip
-description: "Impede fechar uma fase sem o ciclo completo: runtime, gates, merge e prova pós-merge. Use quando for declarar fase, slice ou tarefa como DONE ou avançar para a próxima."
+description: "Impede fechar uma fase sem o ciclo completo: runtime, gates, merge e prova pós-merge. USE FOR: declarar fase, slice ou tarefa como DONE ou avançar para a próxima."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'

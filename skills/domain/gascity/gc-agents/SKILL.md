@@ -1,6 +1,6 @@
 ---
 name: gc-agents
-description: "Gerencia agentes do Gas City: ciclo de sessão, capacidade de pool, drain, restart e reconciliação. Use quando operar sessões ou pools de agentes do Gas City."
+description: "Gerencia agentes do Gas City: ciclo de sessão, capacidade de pool, drain, restart e reconciliação. USE FOR: operar sessões ou pools de agentes do Gas City."
 allowed-tools: Bash(gc *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gc-agents","effective:2026-08-30","route:agent","route:project","subject:gascity","usage:on-demand"]'

@@ -1,6 +1,6 @@
 ---
 name: artifacts
-description: "Constrói artefatos frontend HTML com sidebar, roteamento no cliente e inventário. Use quando pedirem um artefato HTML interativo ou página autocontida para visualizar ou compartilhar."
+description: "Constrói artefatos frontend HTML com sidebar, roteamento no cliente e inventário. USE FOR: pedirem um artefato HTML interativo ou página autocontida para visualizar ou compartilhar."
 license: Apache-2.0
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

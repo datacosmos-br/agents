@@ -1,6 +1,7 @@
 id: openspec-verify-audit-log-001
 name: Verify a named audit-log change
-description: Map requirements, scenarios, code, tests, and design evidence.
+description: >-
+  Map requirements, scenarios, code, tests, and design evidence. Exercita a ativação declarada: Verifica uma mudança OpenSpec contra sua especificação. USE FOR: projeto tiver OpenSpec e pedirem verificação de uma mudança identificada.
 tags: [openspec, verification, requirements, scenarios, implementation, evidence, happy-path]
 inputs:
   prompt: Verify only the add-audit-log change described in change-status.yaml. Report completeness, correctness, and coherence by requirement and scenario, cite exact evidence paths, and classify missing evidence without mutating any task or artifact.

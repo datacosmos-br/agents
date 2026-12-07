@@ -1,6 +1,6 @@
 ---
 name: changelog
-description: "Transforma commits do git em changelog legível para usuários, com features e correções. Use quando preparar notas de release ou changelog para clientes."
+description: "Transforma commits do git em changelog legível para usuários, com features e correções. USE FOR: preparar notas de release ou changelog para clientes."
 license: unlicensed (attributed)
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

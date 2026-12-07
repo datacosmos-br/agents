@@ -1,6 +1,6 @@
 ---
 name: web-guidelines
-description: "Revisa interfaces contra as Web Interface Guidelines, incluindo acessibilidade e UX. Use quando pedirem review de UI, auditoria de acessibilidade ou conformidade de interface."
+description: "Revisa interfaces contra as Web Interface Guidelines, incluindo acessibilidade e UX. USE FOR: pedirem review de UI, auditoria de acessibilidade ou conformidade de interface."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

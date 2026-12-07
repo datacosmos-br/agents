@@ -1,6 +1,6 @@
 ---
 name: beads
-description: "Opera o tracker Beads selecionado para trabalho durável. Use quando o projeto ou o operador selecionar uma rota Beads e o pedido envolver o tracker."
+description: "Opera o tracker Beads selecionado para trabalho durável. USE FOR: projeto ou operador selecionar uma rota Beads e o pedido envolver o tracker."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:beads","effective:2026-11-03","route:agent","subject:beads","supersedes:skill:beads-orchestrator","supersedes:skill:beads-reval","supersedes:skill:beads-worker","usage:router"]'
 ---

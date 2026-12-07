@@ -1,6 +1,7 @@
 id: brand-voice-happy-001
 name: Build a reusable operator voice profile
-description: Extract observable voice behavior from five recent original samples.
+description: >-
+  Extract observable voice behavior from five recent original samples. Exercita a ativação declarada: Deriva um perfil de voz durável de material real e o reaplica na escrita. USE FOR: texto precisar soar como uma marca ou autor específico a partir do corpus deles.
 tags: [brand, voice, style, writing, corpus-analysis, happy-path, voz, marca, análise, corpus, consistência, escrita]
 inputs:
   prompt: >-

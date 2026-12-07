@@ -1,6 +1,6 @@
 ---
 name: conformance-sweep-loop
-description: "Repara violações por classe em ondas dentro do escopo autorizado, declaração primeiro. Use quando uma varredura de conformidade, bump de dependência ou mapa de reparo cobrir muitos arquivos."
+description: "Repara violações por classe em ondas dentro do escopo autorizado, declaração primeiro. USE FOR: varredura de conformidade, bump de dependência ou mapa de reparo cobrir muitos arquivos."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-10-01","usage:on-demand"]'

@@ -1,6 +1,7 @@
 id: webapp-test-flow-001
 name: Test a login flow
-description: Automate a web flow end to end.
+description: >-
+  Automate a web flow end to end. Exercita a ativação declarada: Testa uma webapp local no navegador: login, erros de console e fluxos. USE FOR: validar uma aplicação web local de ponta a ponta.
 tags: [webapp-test, playwright, flows, happy-path]
 inputs:
   prompt: Test the login and logout flow of the local webapp with playwright, capturing console errors.

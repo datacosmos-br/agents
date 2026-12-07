@@ -1,6 +1,6 @@
 ---
 name: content-engine
-description: "Produz conteúdo nativo por plataforma preservando a voz do autor. Use quando planejar campanha, sistema de conteúdo ou adaptar uma peça para vários canais."
+description: "Produz conteúdo nativo por plataforma preservando a voz do autor. USE FOR: planejar campanha, sistema de conteúdo ou adaptar uma peça para vários canais."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

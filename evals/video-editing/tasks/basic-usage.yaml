@@ -1,6 +1,7 @@
 id: video-editing-demo-001
 name: Build one deterministic finished demo cut
-description: Exercise video editing through footage assembly into one finished cut.
+description: >-
+  Exercise video editing through footage assembly into one finished cut. Exercita a ativação declarada: Corta, monta e entrega edições a partir de footage existente. USE FOR: trabalhar com vídeo gravado. DO NOT USE FOR: gerar vídeo só por prompt.
 tags: [video-editing, footage-assembly, finished-cuts, happy-path, edição, vídeo, montagem, footage, cortes, finais]
 inputs:
   prompt: >-

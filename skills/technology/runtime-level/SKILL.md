@@ -1,6 +1,6 @@
 ---
 name: runtime-level
-description: "Alinha todo o tooling ao piso de runtime e usa recursos modernos da linguagem. Use quando um projeto interno mudar versão mínima ou typing preciso."
+description: "Alinha todo o tooling ao piso de runtime e usa recursos modernos da linguagem. USE FOR: projeto interno mudar versão mínima ou typing preciso."
 license: MIT
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:internal","effective:2026-09-04","route:project","subject:language","supersedes:skill:runtime-language-level","usage:router"]'

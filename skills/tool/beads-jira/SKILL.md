@@ -1,6 +1,6 @@
 ---
 name: beads-jira
-description: "Sincroniza beads com Jira Cloud pela CLI bd jira nativa. Use quando integrar beads ao Jira ou ligar epics."
+description: "Sincroniza beads com Jira Cloud pela CLI bd jira nativa. USE FOR: integrar beads ao Jira ou ligar epics."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-09-02","route:agent","subject:beads","subject:flext","supersedes:skill:beads-jira-integration","usage:router"]'
 ---

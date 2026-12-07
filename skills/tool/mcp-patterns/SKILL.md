@@ -1,6 +1,6 @@
 ---
 name: mcp-patterns
-description: "Aplica padrões de SDK MCP, capacidades e transportes a servidores existentes. Use quando mudar ou depurar um servidor ou cliente MCP."
+description: "Aplica padrões de SDK MCP, capacidades e transportes a servidores existentes. USE FOR: mudar ou depurar um servidor ou cliente MCP."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:@modelcontextprotocol/sdk","detect:dependency:python:mcp","effective:2026-08-28","route:project","subject:mcp","supersedes:skill:mcp-server-patterns","usage:on-demand"]'
 ---

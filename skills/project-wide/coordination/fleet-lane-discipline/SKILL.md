@@ -1,6 +1,6 @@
 ---
 name: fleet-lane-discipline
-description: "Coordena lanes entre superprojeto e submódulos com landing fix-forward. Use quando trabalhar em submódulos de um superprojeto ou recuperar uma lane."
+description: "Coordena lanes entre superprojeto e submódulos com landing fix-forward. USE FOR: trabalhar em submódulos de um superprojeto ou recuperar uma lane."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","usage:router"]'
   version: 1.0.0

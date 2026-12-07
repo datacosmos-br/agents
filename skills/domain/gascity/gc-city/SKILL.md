@@ -1,6 +1,6 @@
 ---
 name: gc-city
-description: "Opera o ciclo de vida de uma city do Gas City: init, start, stop e status do supervisor. Use quando criar, iniciar, parar ou inspecionar uma city."
+description: "Opera o ciclo de vida de uma city do Gas City: init, start, stop e status do supervisor. USE FOR: criar, iniciar, parar ou inspecionar uma city."
 allowed-tools: Bash(gc *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:gc-city","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'

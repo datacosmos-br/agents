@@ -1,6 +1,6 @@
 ---
 name: openspec-verify
-description: "Verifica uma mudança OpenSpec contra sua especificação. Use quando o projeto tiver OpenSpec e pedirem verificação de uma mudança identificada."
+description: "Verifica uma mudança OpenSpec contra sua especificação. USE FOR: projeto tiver OpenSpec e pedirem verificação de uma mudança identificada."
 license: MIT
 compatibility: Requires openspec CLI.
 metadata:

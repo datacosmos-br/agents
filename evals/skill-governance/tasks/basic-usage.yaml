@@ -1,6 +1,7 @@
 id: skill-governance-schema-diff-001
 name: Design one missing schema-diff skill
-description: Exercise skill authoring, bundle governance, and semantic evaluation.
+description: >-
+  Exercise skill authoring, bundle governance, and semantic evaluation. Exercita a ativação declarada: Governa criação, mudança, classificação, avaliação e remoção de bundles de skill do catálogo. USE FOR: criar, editar, renomear, avaliar ou apagar uma skill ou sua suíte de evals.
 tags: [skill-authoring, bundle-governance, semantic-evaluation, happy-path, autoria, skill, governança, bundle, avaliação, semântica]
 inputs:
   prompt: Use capability-inventory.md to adjudicate the supplied historical

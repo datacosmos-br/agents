@@ -1,6 +1,6 @@
 ---
 name: yagni
-description: "Remove código, opções e abstrações sem consumidor atual. Use quando algo existir só por precaução ou repetir o default do dono."
+description: "Remove código, opções e abstrações sem consumidor atual. USE FOR: algo existir só por precaução ou repetir o default do dono."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:extermination-mode","usage:router"]'

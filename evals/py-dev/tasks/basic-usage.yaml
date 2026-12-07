@@ -1,6 +1,7 @@
 id: python-review-001
 name: Diagnose shared mutable state
-description: Exercise Python package development and toolchain detection through a typed defect repair.
+description: >-
+  Exercise Python package development and toolchain detection through a typed defect repair. Exercita a ativação declarada: Desenvolve pacotes Python com a versão, dono de dependências e comandos do projeto. USE FOR: mudar código Python.
 tags: [python, development, typing, testing, debugging, packaging, happy-path]
 inputs:
   prompt: Compose $solid then $py-dev while reviewing sample.py and pyproject.toml as a detected Python package. Debug the cross-call defect, provide the smallest typed owner correction that preserves existing callers and the package contract, reject a forwarding adapter or parallel helper, keep bytecode enabled, and derive ignored artifacts from the repository Git ignore contract rather than PYTHONDONTWRITEBYTECODE, python -B, cache deletion, or copied lists. Name the configured test-owner regression and the real run that proves it without inventing Make, Testmon, retry, or fallback.

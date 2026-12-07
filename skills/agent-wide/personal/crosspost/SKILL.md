@@ -1,6 +1,6 @@
 ---
 name: crosspost
-description: "Adapta e distribui uma mensagem para várias plataformas sem repetir o mesmo post. Use quando publicar o mesmo conteúdo em mais de uma rede ou canal."
+description: "Adapta e distribui uma mensagem para várias plataformas sem repetir o mesmo post. USE FOR: publicar o mesmo conteúdo em mais de uma rede ou canal."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

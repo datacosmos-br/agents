@@ -1,6 +1,7 @@
 id: settings-vs-config-report-service-001
 name: Split report service values into settings and frozen config
-description: Classify three fields, move the buried knob, and remove runtime mutation and catch-based defaults.
+description: >-
+  Classify three fields, move the buried knob, and remove runtime mutation and catch-based defaults. Exercita a ativação declarada: Decide se um valor é setting ajustável em runtime ou config estática de regra. USE FOR: precisar escolher onde um valor deve viver.
 tags: [settings-vs-config, happy-path, ownership-frontier]
 inputs:
   prompt: >-

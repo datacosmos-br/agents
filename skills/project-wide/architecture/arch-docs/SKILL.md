@@ -1,6 +1,6 @@
 ---
 name: arch-docs
-description: "Documenta estrutura, ownership, fluxo de dados e decisões de arquitetura com evidência. Use quando escrever ADR ou documentação de arquitetura do sistema."
+description: "Documenta estrutura, ownership, fluxo de dados e decisões de arquitetura com evidência. USE FOR: escrever ADR ou documentação de arquitetura do sistema."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:architecture-documentation","usage:on-demand"]'
 ---

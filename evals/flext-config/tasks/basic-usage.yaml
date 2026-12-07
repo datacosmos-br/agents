@@ -1,6 +1,7 @@
 id: flext-config-happy-path-001
 name: Route one knob to its settings or config owner
-description: Exercise external-input versus governed-rule ownership and facade consumption.
+description: >-
+  Exercise external-input versus governed-rule ownership and facade consumption. Exercita a ativação declarada: Decide onde um valor vive no FLEXT: FlextSettings (ambiente) ou FlextConfig (YAML). USE FOR: tocar settings, config/*.yaml, placeholders de expansão ou o singleton de config.
 tags: [flext, settings, config, happy-path]
 inputs:
   prompt: |

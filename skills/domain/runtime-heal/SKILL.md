@@ -1,6 +1,6 @@
 ---
 name: runtime-heal
-description: "Recupera um serviço de runtime até prontidão provada, corrigindo o dono da falha. Use quando um serviço falhar, não subir ou a release instalada não estiver servindo."
+description: "Recupera um serviço de runtime até prontidão provada, corrigindo o dono da falha. USE FOR: serviço falhar, não subir ou a release instalada não estiver servindo."
 license: MIT
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0030","detect:opt-in:runtime-heal","effective:2026-10-28","route:project","subject:deployment","usage:on-demand"]'

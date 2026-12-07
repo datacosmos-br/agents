@@ -1,6 +1,7 @@
 id: search-first-pagination-owner-001
 name: Reuse the canonical pagination owner
-description: Exercise the decision order, native tools, owner reuse, and the smallest new code before changing code.
+description: >-
+  Exercise the decision order, native tools, owner reuse, and the smallest new code before changing code. Exercita a ativação declarada: Busca primeiro ferramenta nativa, dono existente e código reutilizável antes de escrever novo. USE FOR: antes de mudar código ou configuração.
 tags: [search, decision-order, reuse, dependencies, happy-path]
 inputs:
   prompt: |

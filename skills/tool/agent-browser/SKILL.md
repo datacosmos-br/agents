@@ -1,6 +1,6 @@
 ---
 name: agent-browser
-description: "Automatiza navegador para interagir com páginas web. Use quando a tarefa exigir interação real no navegador ou um artefato produzido por ele."
+description: "Automatiza navegador para interagir com páginas web. USE FOR: exigir interação real no navegador ou um artefato produzido por ele."
 allowed-tools: Bash(agent-browser:*)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:agent-browser","effective:2026-08-28","route:agent","subject:agent-browser","usage:on-demand"]'

@@ -1,6 +1,6 @@
 ---
 name: upstream-forks
-description: "Mantém o delta de um fork de terceiros no estilo e nos contratos do upstream. Use quando mudar um fork gerenciado cujo dono upstream é externo."
+description: "Mantém o delta de um fork de terceiros no estilo e nos contratos do upstream. USE FOR: mudar um fork gerenciado cujo dono upstream é externo."
 license: MIT
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:third-party-fork","effective:2026-09-04","route:project","subject:upstream","supersedes:skill:upstream-fork-maintenance","usage:router"]'

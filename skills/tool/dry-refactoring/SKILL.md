@@ -1,6 +1,6 @@
 ---
 name: dry-refactoring
-description: "Guia a eliminação de duplicação copy-paste detectada pelo jscpd. Use quando o jscpd reportar clones."
+description: "Guia a eliminação de duplicação copy-paste detectada pelo jscpd. USE FOR: jscpd reportar clones."
 allowed-tools: "Bash(make duplication)"
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:dry-refactoring","effective:2026-09-03","route:agent","route:project","subject:dry","usage:on-demand"]'

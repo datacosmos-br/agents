@@ -1,6 +1,6 @@
 ---
 name: dispatch-agent
-description: "Delega trabalho limitado a um especialista do roster ativo quando autorizado. Use quando o operador ou o papel pedir delegação e um subagente entregar resultado limitado melhor que a resposta direta."
+description: "Delega trabalho limitado a um especialista do roster ativo quando autorizado. USE FOR: operador ou papel pedir delegação e um subagente entregar resultado limitado melhor que a resposta direta."
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:on-demand"]'
 ---

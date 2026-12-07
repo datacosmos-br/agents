@@ -1,6 +1,7 @@
 id: bun-runtime-happy-001
 name: Derive a reproducible Bun workflow
-description: Exercise Bun runtime, JavaScript tooling, and project detection through one declared owner.
+description: >-
+  Exercise Bun runtime, JavaScript tooling, and project detection through one declared owner. Exercita a ativação declarada: Trabalha com o runtime e a tooling do Bun. USE FOR: marcadores do projeto ou uma migração aprovada selecionarem Bun.
 tags: [bun, runtime, packages, testing, bundling, node, happy-path]
 inputs:
   prompt: >-

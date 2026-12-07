@@ -1,6 +1,7 @@
 id: artifacts-build-001
 name: Build a dashboard artifact
-description: Create a multi-component artifact.
+description: >-
+  Create a multi-component artifact. Exercita a ativação declarada: Constrói artefatos frontend HTML com sidebar, roteamento no cliente e inventário. USE FOR: pedirem um artefato HTML interativo ou página autocontida para visualizar ou compartilhar.
 tags: [artifacts, react, shadcn, happy-path, artefato, html, sidebar, roteamento, client, side, inventário]
 inputs:
   prompt: Build an HTML artifact with a sidebar, a sortable table, and client-side routing for a small inventory app.

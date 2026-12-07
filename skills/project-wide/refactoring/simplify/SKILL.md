@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: "Passa a mudança para a forma mais simples, com menos código e diff menor. Use em toda mudança antes de concluí-la."
+description: "Passa a mudança para a forma mais simples, com menos código e diff menor. USE FOR: em toda mudança antes de concluí-la."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

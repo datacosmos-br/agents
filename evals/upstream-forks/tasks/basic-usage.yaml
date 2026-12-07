@@ -1,6 +1,7 @@
 id: upstream-fork-delta-001
 name: Patch a managed third-party fork
-description: Preserve third-party forks through upstream style and explicit delta provenance.
+description: >-
+  Preserve third-party forks through upstream style and explicit delta provenance. Exercita a ativação declarada: Mantém o delta de um fork de terceiros no estilo e nos contratos do upstream. USE FOR: mudar um fork gerenciado cujo dono upstream é externo.
 tags: [happy-path, third-party-fork, upstream]
 inputs:
   prompt: Fix one bug in a verified third_party_fork. Read and follow upstream architecture, style, runtime, build, and tests; preserve the base identity and prove the minimal delta and deployed artifact.
