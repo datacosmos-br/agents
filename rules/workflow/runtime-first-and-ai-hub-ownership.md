@@ -29,7 +29,12 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
 - Uma sessão, uma lane: trabalho concorrente roda só no worktree da sua lane; o checkout
   primário fica para o sweep e a integração, nunca para edição concorrente. Declare
   worktree, branch e Bead da lane ativa no canal de coordenação e mantenha o bead claimado
-  com commit e push em dia. Lane sem atividade por 60 min é preservada no GitHub
-  (`refs/wip/checkpoint/sweep/<repo>-<sha>`) e aposentada pelo `ai-hub wip sweep`; lane
-  ativa, index conflitado ou PR aguardando decisão nunca é retirado sem adjudicação do
-  operador.
+  com commit e push em dia. Lane só é aposentada após preservar cada contribuição
+  em ref autorizada da forge vinculada à Bead, obter autorização do dono ou adotante e
+  fazer fetch recente provando que nada é único. "Sem atividade" é o instante mais
+  recente entre atualização do bead, commit ou push da branch, atualização de PR e
+  modificação de arquivo na worktree; lane com edição ativa ou trabalho não commitado
+  nunca é tratada como ociosa. O limiar é
+  `coordination.abandonment_threshold_minutes` em `config/governance.json`, nunca um
+  valor fixo neste texto. Lane ativa, index conflitado ou PR aguardando decisão nunca é
+  retirada sem adjudicação do operador.
