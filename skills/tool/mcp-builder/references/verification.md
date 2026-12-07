@@ -53,8 +53,8 @@ To verify implementation quality, load the appropriate checklist from the
 language-specific guide:
 
 - Python: see "Quality Checklist" in
-  [🐍 Python Guide](../reference/python_mcp_server-part1.md)
+  [🐍 Python Guide](../reference/python_mcp_server-part5.md)
 - Node/TypeScript: see "Quality Checklist" in
-  [⚡ TypeScript Guide](../reference/node_mcp_server-part1.md)
+  [⚡ TypeScript Guide](../reference/node_mcp_server-part5.md)
 
 ---
