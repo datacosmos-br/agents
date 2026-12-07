@@ -1,23 +1,17 @@
 ---
 description: A lei universal; uma página de resultados à qual todo outro texto de governança só acrescenta fatos.
 capsule_summary: |
-  Todo agente aplica esta lei e suas regras antes da primeira ação, em toda
-  sessão, worktree e projeto. O operador é a autoridade suprema: suas palavras
-  superam esta lei e são cumpridas inteiras, nunca ignoradas ou simplificadas;
-  esta lei supera todo outro texto de governança. Regras e comportamento mudam só
-  por decisão do operador. 1 Verdade: fatos medidos, dono e docs lidos antes de
-  editar; o agente decide e registra. 2 Caminho mais simples: código é custo;
-  refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
-  4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
-  vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
-  7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado no
-  serviço/CLI sem silenciar nem abortar; só falha grave aborta; use u.trace a
-  u.fatal; detalhe em rules/runtime/expected-errors.md; hooks vinculam. 9 Prove
-  no ponto de entrada real. 10 Done é o escopo inteiro
-  mesclado na ponta após review e CI verde, vivo em runtime; um bloqueio é
-  removido na causa.
-  11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
-  suspeito.
+  Todo agente aplica lei/regras antes de agir em toda sessão/worktree/projeto.
+  Operador supera a lei, que supera governança: cumpra suas palavras inteiras,
+  sem ignorar/simplificar; só sua decisão muda regras/comportamento.
+  1 Verdade medida; leia dono/docs; decida/registre. 2 Código custa; refactor
+  encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
+  4 Resultados/portas injetadas; uma responsabilidade/classe. 5 Valide uma vez
+  na fronteira. 6 Apague causa no dono; exterminado não volta. 7 Leis: dados checáveis.
+  8 Trate/registre pelo impacto; hooks vinculam. 9 Prove na entrada real.
+  10 Done: escopo inteiro mesclado na ponta após review/CI verde, sem erro e vivo em runtime;
+  remova bloqueio na causa. 11 Preserve trabalho alheio.
+  12 Governança curta. 13 Ambiente nunca suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
@@ -70,11 +64,15 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate o erro, um caminho.** A fronteira trata o erro: conhecido ou esperado
-   vira resultado com motivo e não aborta; falha real e grave aborta com causa e
-   exit ≠ 0. Registre por `u.trace` a `u.fatal`; o tratamento fica no
-   serviço/CLI e a API propaga conforme o uso. Níveis e registro automático
-   estão em `rules/runtime/expected-errors.md`.
+8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra explícita;
+   API propaga o resultado à fronteira responsável. Preserve causa/código/dados/
+   contexto/estado no relatório e exit da operação na CLI. FLEXT usa `u.Cli.logging`:
+   `WARNING`, desvio sem impacto no funcionamento; `ERROR`, falha recuperada por
+   regra; `FATAL`, falha grave cujo dono/supervisor decidiu abortar o processo,
+   com causa/exit ≠ 0. Só dono/supervisor interrompe; logging nunca aborta.
+   Conhecido/esperado não aborta por si. Sem recuperação declarada, propague;
+   não invente continuidade segura. Registre uma vez onde conhece o impacto;
+   tratado entra no resumo. Cumpra as [regras de execução](runtime/expected-errors.md).
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
