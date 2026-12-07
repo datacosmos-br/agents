@@ -1,10 +1,13 @@
 ---
-description: Erros conhecidos ou esperados são tratados no serviço/CLI, sem silenciar e sem abortar
+description: Erros conhecidos ou esperados são tratados no serviço/CLI, sem silenciar e sem abortar; o registro usa os níveis de u.Cli.logging
 capsule_summary: |
   Erro conhecido ou esperado é reportado com motivo e não aborta o programa; só
-  falha real e grave aborta. u.Cli.logging é o dono do registro: WARNING é aviso
-  sem impacto, ERROR é falha recuperada por regras, FATAL aborta o processo. O
-  tratamento fica no serviço/CLI; a API propaga conforme o uso.
+  falha real e grave aborta. u.Cli.logging é o dono do registro: TRACE é DEBUG
+  com pilha, DEBUG detalha entradas e diagnóstico, INFO registra chamadas
+  normais, WARNING é aviso sem impacto, ERROR é falha recuperada por regras e
+  FATAL aborta o processo. Componentes globais de diagnóstico registram
+  automaticamente. O tratamento fica no serviço/CLI; a API propaga conforme o
+  uso.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -21,9 +24,18 @@ entra no resumo. Só falha real e grave aborta, com causa e exit ≠ 0.
 
 `u.Cli.logging` é o dono do registro:
 
+- **TRACE** — DEBUG com a pilha de chamadas (trace stack); use em entradas de
+  handler e no diagnóstico profundo. Se houver exceção, o traceback acompanha o
+  registro em todos os níveis.
+- **DEBUG** — detalhe de diagnóstico; toda entrada de handler registra as
+  informações importantes para diagnosticar a chamada.
+- **INFO** — chamadas normais e informativas.
 - **WARNING** — mero aviso de algo errado sem impacto no funcionamento.
 - **ERROR** — falha recuperada pelas regras.
 - **FATAL** — ação que aborta o processo.
+
+Componentes globais de apoio a diagnóstico registram automaticamente em DEBUG e
+TRACE; o chamador não repete o registro que o componente já emite.
 
 ## Regras gerais de erro
 
