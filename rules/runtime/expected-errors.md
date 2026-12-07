@@ -10,7 +10,9 @@ metadata:
 # Cenários de erros conhecidos ou esperados
 
 A [lei 8](../law.md) rege tratamento, propagação, diagnóstico, registro, severidade
-e interrupção. Estes cenários ilustram o contexto de uso; não predefinem gravidade:
+e interrupção. O registro usa `u.trace`, `u.debug`, `u.info`, `u.warning`, `u.error`
+e `u.fatal`; `u.Cli.logging` não é o dono. Os cenários abaixo ilustram o contexto de
+uso; não predefinem gravidade:
 
 - Timeout do provedor.
 - Dependência ausente.
