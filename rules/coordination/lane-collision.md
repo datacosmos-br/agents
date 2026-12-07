@@ -9,7 +9,7 @@ capsule_summary: |
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados.
 metadata:
-  aihub.tags: '["decision:operator-2026-12-07","effective:2026-12-07","route:both"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
 # Colisão entre sessões
