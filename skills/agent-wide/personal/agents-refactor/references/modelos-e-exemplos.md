@@ -22,6 +22,11 @@
 
 ## Estrutura de saída
 
+Escolha um diretório de instruções para o projeto. Os modelos abaixo usam `.claude/`.
+Se o projeto adotar `docs/agent-instructions/`, substitua o prefixo `.claude/` por
+`docs/agent-instructions/` em todos os links da raiz e dos exemplos antes de copiar
+os arquivos. Crie os arquivos no diretório escolhido e confira os links resultantes.
+
 ```text
 project-root/
 ├── CLAUDE.md (or AGENTS.md)     # Raiz mínima com links
@@ -60,7 +65,7 @@ Para diretrizes específicas, veja:
 
 ## Arquivo vinculado
 
-```markdown
+````markdown
 # Diretrizes de {Tópico}
 
 ## Visão geral
@@ -82,12 +87,16 @@ Contexto breve de quando estas diretrizes se aplicam.
 
 ### Bom
 
-\`\`\`typescript // Exemplo do padrão correto \`\`\`
+```typescript
+// Exemplo do padrão correto
+```
 
 ### Evite
 
-\`\`\`typescript // Exemplo do que não fazer \`\`\`
+```typescript
+// Exemplo do que não fazer
 ```
+````
 
 ## Sinalizado para exclusão
 
