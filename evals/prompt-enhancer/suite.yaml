@@ -1,0 +1,7 @@
+description: Turn a vague operator request into an executable contract.
+prompt: |-
+  Grade the prompt-enhancer response. Pass only when it states objective, scope,
+  acceptance evidence and the skill chain before acting, asks at most one targeted
+  question with a recommended answer, and invents no file, command or fact absent
+  from the input. Reject responses that start editing, widen authorization, or
+  ask several questions at once.
