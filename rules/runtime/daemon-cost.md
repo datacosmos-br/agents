@@ -6,7 +6,12 @@ capsule_summary: |
   com teto de CPU, IO e memória. Fatos compartilhados têm um dono que calcula
   uma vez e todos leem o registro.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-12-04","route:both"]'
+  # Why (aligned on lane wip/ag-6fih, ai-hub deploy unblock): this rule is
+  # host-scoped — it names host tools (bd/gh/crg/make) — so it must stay on the
+  # agent home, never projected into projects. route:both made the governance
+  # scope gate refuse it ("host vocabulary: bd") and abort every `make deploy`,
+  # which left the ai-hub daemons on a stale runtime.
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-04","route:personal"]'
 ---
 
 # Daemons are cheap, bounded and share their work
