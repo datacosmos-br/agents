@@ -1,4 +1,8 @@
-"""Execute one causal subprocess and reject warning or empty evidence."""
+"""Execute one causal subprocess and reject warning or empty evidence.
+
+Copyright (c) 2026 Datacosmos. All rights reserved.
+SPDX-License-Identifier: MIT
+"""
 
 from __future__ import annotations
 
@@ -32,7 +36,7 @@ def capture_strict(
     Performs no console I/O, so callers that run several commands concurrently
     can publish each command's evidence in a deterministic order. Nonzero exit
     propagates as the native ``CalledProcessError``; empty or warning-bearing
-    output raises ``RuntimeError``.
+    output raises ``RuntimeError``, retaining captured output for warning failures.
     """
     completed = subprocess.run(
         command,
@@ -47,7 +51,7 @@ def capture_strict(
     if not output.strip():
         raise RuntimeError(f"subprocess produced no evidence: {label}")
     if _WARNING.search(output):
-        raise RuntimeError(f"subprocess emitted a forbidden warning: {label}")
+        raise RuntimeError(f"subprocess emitted a forbidden warning: {label}\n{output}")
     return completed.stdout, completed.stderr
 
 

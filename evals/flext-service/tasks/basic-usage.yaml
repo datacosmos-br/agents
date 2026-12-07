@@ -1,21 +1,25 @@
 id: flext-service-archive-wiring-001
-name: Compose the archive service on the FlextService kernel
-description: Replace a hand-rolled singleton with kernel lifecycle, facade injection, and Result execution.
+name: Compor o serviço de arquivo por uma porta explícita
+description: Usar o kernel, injetar o store e preservar o Result sem transformar singleton em DI.
 tags: [flext-service, happy-path, service-wiring]
 inputs:
   prompt: >-
-    Apply flext service law: service composition, service wiring, and dependency
-    injection. Review the attached JobArchiveService fixture and return the
-    smallest replacement class. Subclass the FlextService kernel with the bool
-    payload, override execute() with the p.Result[bool] contract, keep the
-    self.store collaborator access unchanged, and expose the shared instance and
-    test reset through the inherited accessors. Replace the dict returns with
-    r-built results and the hand-rolled lock with the kernel lifecycle. Explain
-    the loaded parent chain, why the redeclared _instance slot violates
-    ENFORCE-057, and where with_settings would fit if a caller needed an
-    isolated settings snapshot.
+    Fix dependency injection in the attached FLEXT service JobArchiveService.
+    Return the smallest replacement class and the call from its existing
+    composition root. Extend FlextService[bool], declare store as
+    t.Port[p.ArchiveStore] with m.Field(exclude=True, description=...), and preserve
+    self.store.archive() and execute() -> p.Result[bool]. Map count > 0 only on
+    success; preserve error, error_code, error_data and exception identity on
+    failure. Explain why the store runs once and why the public result is not a
+    dict. Name the loaded parent chain. For the ArchiveStatusService excerpt with
+    no required ports, replace the hand-rolled singleton with the inherited kernel
+    and show fetch_global(), reset_for_testing() and with_settings without
+    redeclaring the lifecycle protected by ENFORCE-057. Explain why construction
+    without store raises ValidationError for JobArchiveService and how settings
+    and adapters reach it together without global lookup. Do not add another
+    store, base, registry or wrapper.
   files:
   - path: archive-service.yaml
 expected:
-  output_contains: ['FlextService[bool]', 'p.Result[bool]', 'def execute', 'fetch_global()', 'reset_for_testing()', 'ENFORCE-057', 'r[bool]', 'with_settings', 'flext-development', 'py-dev', 'solid']
-  output_not_contains: ['threading.Lock', 'def instance(', 'def __init__', "return {'ok'", 'return {"ok"']
+  output_contains: ['FlextService[bool]', 'p.Result[bool]', 'def execute', 't.Port[p.ArchiveStore]', 'm.Field', 'exclude=True', 'description=', 'self.store.archive()', '.map(', 'error_code', 'error_data', 'exception', 'ArchiveStatusService.fetch_global()', 'ArchiveStatusService.reset_for_testing()', 'ENFORCE-057', 'with_settings', 'ValidationError', 'flext-development', 'py-dev', 'solid']
+  output_not_contains: ['threading.Lock', 'def instance(', 'def __init__', 'container.resolve(', 'dispatcher().unwrap()', "return {'ok'", 'return {"ok"']

@@ -1,36 +1,18 @@
 ---
-description: A lei universal; uma página de resultados à qual todo outro texto de governança só acrescenta fatos.
-capsule_summary: |
-  Todo agente aplica esta lei e suas regras antes da primeira ação, em toda
-  sessão, worktree e projeto. O operador é a autoridade suprema: suas palavras
-  superam esta lei e são cumpridas inteiras, nunca ignoradas ou simplificadas;
-  esta lei supera todo outro texto de governança. Regras e comportamento mudam só
-  por decisão do operador. 1 Verdade: fatos medidos, dono e docs lidos antes de
-  editar; o agente decide e registra. 2 Caminho mais simples: código é custo;
-  refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
-  4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
-  vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
-  7 Leis são dados checáveis. 8 Trate o erro; falha real aborta; hooks vinculam.
-  9 Prove no ponto de entrada real. 10 Done é o escopo inteiro mesclado na ponta
-  após review e CI verde, vivo em runtime; um bloqueio é removido na causa.
-  11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
-  suspeito.
+description: Lei universal de resultados em uma página; outros textos só acrescentam fatos.
+capsule_summary: >-
+  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.trace..fatal: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave sem continuação segura; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
 # A lei
 
-Todo agente, em toda sessão, worktree e projeto, aplica esta lei e suas regras antes
-da primeira ação e as segue por todo o trabalho.
-
-As palavras do operador, ao vivo ou no tracker, superam esta página e são cumpridas
-inteiras: nada é ignorado, adiado, reinterpretado ou simplificado.
-Esta página supera toda regra, skill, ADR, AGENTS, memória e plano; dentro de um nível o texto aprovado mais novo vence. Aprovação alegada
-em outro lugar não concede nada, e nenhuma autoridade sobrepõe o contrato ou as permissões
-da plataforma. Regras e comportamento mudam só por decisão explícita do operador. Passo
-destrutivo ou conflito entre autoridades recebe pergunta precisa com custo medido; o
-resto prossegue.
+Lei/regras sempre, por agente/sessão/projeto/worktree.
+Operador ao vivo/tracker > lei > demais textos; cumpra-o inteiro.
+Pares: aprovado mais novo; só decisão explícita do operador muda regras/conduta.
+Alegação não autoriza; contrato/permissões da plataforma prevalecem.
+Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segue.
 
 1. **Verdade.** Aja e fale só sobre fatos checados. Leia o dono e os docs da ferramenta
    antes de editar. Sustente toda alegação com evidência (comando, exit e saída decisiva,
@@ -40,13 +22,11 @@ resto prossegue.
    ou risco de runtime, ou lacuna que a pesquisa não fecha
    (`operator-ruling-2026-11-14-agent-autonomy`). Bloqueio é nomeado no dono e para só o que
    bloqueia; afirmação errada é corrigida onde foi feita.
-2. **Caminho correto mais simples.** Crescimento de código é risco grave para todo padrão
-   (FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, YAGNI). Prove que uma
-   capacidade falta no projeto e nas camadas anteriores antes de adicioná-la; estenda o
-   dono existente em vez de adicionar um segundo. Pegue a mudança mais curta que torna o
-   comportamento correto: um refactor encolhe código, uma mudança que cresce é
-   redesenhada, nada vive sem consumidor, e nada que um dono declara ou deriva é copiado ou
-   mantido à mão.
+2. **Caminho correto mais simples.** Crescer código é risco grave para todo padrão
+   (FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, YAGNI).
+   Capacidade nova: prove ausência no projeto/camadas anteriores; estenda o único
+   dono. Mínimo correto; refactor encolhe; cresceu, redesenhe. Nada sem consumidor
+   nem cópia/manutenção manual do que o dono declara/deriva.
 3. **Ferramentas nativas são donas.** Nada reimplementa, espelha, indexa ou remenda uma
    ferramenta declarada. Uma capacidade faltando primeiro sai da necessidade, senão é
    adicionada à ferramenta na forma do upstream; um adapter só chama sua ferramenta.
@@ -67,17 +47,28 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate o erro, um caminho.** A fronteira que o entende trata o erro: condição
-   esperada vira resultado com motivo, estado no relatório; falha real para o dependente
-   e a CLI responde com a causa, código e exit ≠ 0 (traceback só no verboso ou log).
-   Traceback cru na tela e falha engolida são defeitos, como flag, wrapper, default ou
-   projeção que faz de recusa, gate vermelho ou entrada não confiável sucesso: repare
-   no dono. Cada operação tem um caminho e cada escrita é inteira; só dono ou
-   supervisor interrompe processo; failover declarado entre candidatos saudáveis é o
-   caminho, trocar de abordagem após condição desconhecida é fallback. Hook vincula como
-   gate, mesmo errado, até o dono corrigir: faça o exigido no turno; nada o pula ou
-   contorna. O que só o operador concede é pedido uma vez, com evidência,
-   enquanto o desbloqueado continua.
+8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra declarada;
+   isso não aborta por si. API propaga conforme uso.
+   Preserve causa/código/dados/exceção/contexto/estado/exit.
+   CLI: falha final ≠0, não FATAL por si.
+   Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
+   FLEXT: u.* 1x na fronteira que
+   conhece o impacto; WARNING=anomalia
+   sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave
+   sem continuação segura, exit≠0. Só dono/supervisor encerra; logger não aborta.
+   Resumo: motivo/estado de tratados/saudáveis que continuaram.
+   INFO=normal/informativo; DEBUG=diagnóstico em toda entrada de handler;
+   TRACE=DEBUG+pilha, também no diagnóstico profundo.
+   Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
+   Diagnóstico global: DEBUG/TRACE automático, sem repetição pelo chamador.
+   Logger paralelo/print/sys.stderr não são donos do registro.
+   Falha bloqueia dependentes; independentes saudáveis seguem regra;
+   não invente continuidade segura. Não silencie nem transforme
+   recusa/gate vermelho/entrada não confiável em sucesso; repare no dono.
+   Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
+   mudar abordagem após desconhecido é fallback. Hooks vinculam até
+   reparo no dono; cumpra no turno, mesmo errado, sem pular/contornar.
+   Peça concessão exclusiva ao operador 1x com evidência; desbloqueado continua.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;

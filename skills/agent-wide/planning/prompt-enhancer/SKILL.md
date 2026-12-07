@@ -1,0 +1,32 @@
+---
+name: prompt-enhancer
+description: "pedido vago, refinamento de prompt, critério de aceite, escopo"
+metadata:
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-07","usage:on-demand"]'
+---
+
+# Prompt enhancer
+
+Transforma o pedido do operador em contrato executável antes do primeiro efeito. Ative
+quando o pedido é vago, amplo, mistura objetivos ou não diz como provar o resultado. Não
+ative para pedido cuja mudança ou comando e resultado esperado já estejam definidos.
+Nomear um arquivo ou comando, sozinho, não torna um pedido vago específico.
+
+## Procedimento
+
+1. Leia o pedido literal e o contexto já carregado (regras, Bead, plano, repositórios).
+   Nunca invente fato ausente.
+2. Escreva o contrato em quatro linhas:
+   - **Objetivo:** o resultado observável, em uma frase.
+   - **Escopo:** repositórios, donos e superfícies tocados; o que fica fora.
+   - **Aceite:** o comando ou comportamento em runtime que prova o resultado.
+   - **Skills:** a cadeia de processo da rule `workflow/skill-routing`.
+3. Se uma lacuna muda o que será feito, faça uma pergunta direcionada com a resposta
+   recomendada primeiro. Se não muda, assuma o padrão seguro e declare a suposição.
+4. Execute contra o contrato; ao fechar, reporte em `caveman` cada linha de aceite com
+   evidência.
+
+## Limites
+
+Refina forma e escopo; nunca amplia autorização, troca a intenção do operador ou
+suaviza a lei. O texto original do operador continua sendo a autoridade.

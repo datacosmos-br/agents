@@ -29,17 +29,17 @@ Um fork externo mantém verbos e hooks do upstream
 publicação e prova em runtime. Repare hooks, CI e achados de integração vermelhos no dono
 e siga a [lei 8–10](../law.md)
 (`operator-decision-2026-11-21-hooks-and-ci-own-gates`).
-Jobs pesados passam pela admissão do host em prioridade idle
-(`operator-order-2026-11-21-long-runs-in-background`); carga do host, recusa de admissão,
-fila e cota de API esgotada nunca param uma fatia: o agente continua e corrige a causa
-medida no dono, coordenando com as outras sessões, sem enfraquecer regras FLEXT nem mudar
-o que lint, CI e verbos make checam
-(`operator-decision-2026-11-22-aggregate-prs-own-load`).
-Recusa ou verbo lento é defeito de custo: perfile e pouse otimização com os mesmos achados
-e contrato Make, anunciada às sessões donas. Repositório sem `.beads/` não tem
-lane do AI Hub; sua lane é um worktree da base declarada, aberto pela regra `ai-hub wip`
-abaixo. Verbo longo de terminal de agente roda destacado no worktree
-(`setsid nohup make <verbo>`, saída em `<worktree>/nohup.out`) e é aguardado por um
+Trabalho longo, fila e CI rodam em background ou subagente enquanto trabalho
+independente avança. Jobs pesados passam pela admissão do
+host em prioridade idle (`operator-order-2026-11-21-long-runs-in-background`); carga do
+host, recusa de admissão, fila e cota de API esgotada nunca param uma fatia: o agente
+continua e corrige a causa medida no dono, coordenando com as outras sessões, sem
+enfraquecer regras FLEXT nem mudar o que lint, CI e verbos make checam
+(`operator-decision-2026-11-22-aggregate-prs-own-load`). Recusa ou verbo lento é defeito de
+custo: perfile e pouse otimização com os mesmos achados e contrato Make, anunciada às
+sessões donas. Repositório sem `.beads/` não tem
+lane do projeto; sua lane é `git worktree add` da base declarada. Verbo longo de terminal de agente roda destacado no worktree (`setsid nohup make <verbo>`, saída em
+`<worktree>/nohup.out`) e é aguardado por um
 `tail --pid=<pid> -n 0 -f <worktree>/nohup.out` em background, nunca loop de shell
 (`operator-order-2026-11-22-long-verbs-detached`). Um gate de pull request cabe em
 `gates.pr_budget_minutes` (`config/governance.json`). Todo comando roda sob o deadline de
@@ -66,13 +66,10 @@ redirecionamentos, `cd`, `env -C` ou `-C` de ferramenta (`git -C`, `go -C`, `mak
 comando de lane roda no worktree ou pelo verbo de lane, com direnv e rtk automatizando;
 `operator-order-2026-11-21-worktree-cwd-only`), ou fallback `||`, e nunca burla hook. Shell
 aninhado (`sh -c`, `bash -c`) não é comando simples; stage, commit e push são chamadas
-separadas. Negação de hook ou classificador é respondida na forma da mensagem e dos docs
-do dono, nunca por retry reescrito ou fallback cru; verbo recusado é reparado no dono. Uma
-espera é um comando nativo de observação de checks ou run, nunca loop de shell
-(`operator-order-2026-11-21-no-forbidden-command-forms`). Em toda sessão, plano e projeto,
-todo passo `git`, `gh` ou `bd` do ciclo usa o subverbo `ai-hub wip` que o substitui e
-funciona; sem subverbo, ou se ele falhar, mande mensagem à sessão do ai-hub com comando,
-saída e esperado e use o comando direto (`operator-order-2026-12-04-wip-first-git-gh-bd`).
+separadas. Negação de hook ou classificador é respondida na forma da mensagem e dos docs do dono, nunca por retry reescrito ou fallback
+cru; verbo recusado é reparado no dono. `git`/`gh`/beads via o verbo de lane; sem subverbo, avise o dono e use direto; uma espera é um comando nativo de observação (`gh pr checks --watch`,
+`gh run watch`), nunca loop de shell
+(`operator-order-2026-11-21-no-forbidden-command-forms`).
 Ferramentas declaradas (`python`, `uv`, `pytest`, etc.) rodam pelo verbo do projeto;
 capacidade faltando estende esse dono. `make setup` é o único verbo que publica (registro de ferramentas do host
 incluído) e `make upg` o único que muda versão
