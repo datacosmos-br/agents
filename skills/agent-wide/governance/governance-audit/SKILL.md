@@ -1,6 +1,6 @@
 ---
 name: governance-audit
-description: "drift de governança, conflitos de autoridade, instruções obsoletas"
+description: "Detecta e documenta drift entre instruções, docs, tracker e runtime, recomendando ao dono. USE FOR: conflito de autoridade, instrução obsoleta ou suspeita de drift de governança."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

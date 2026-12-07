@@ -1,6 +1,6 @@
 ---
 name: jvm-dev
-description: "java, kotlin, jvm development"
+description: "Desenvolve Java e Kotlin com Gradle ou Maven. USE FOR: mudar código ou build JVM."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:build.gradle","detect:marker:build.gradle.kts","detect:marker:gradlew","detect:marker:pom.xml","detect:marker:settings.gradle","detect:marker:settings.gradle.kts","effective:2026-08-29","route:project","subject:jvm","supersedes:skill:jvm-development","usage:router"]'
 ---

@@ -1,6 +1,6 @@
 ---
 name: tdd-workflow
-description: "runtime-first behavior, observable contracts, regression validation"
+description: "Prova comportamento observável no runtime real e depois fixa regressão. USE FOR: implementar ou corrigir comportamento observável."
 metadata:
   aihub.tags: '["decision:ADR-0031","effective:2026-10-23","usage:on-demand"]'
 ---

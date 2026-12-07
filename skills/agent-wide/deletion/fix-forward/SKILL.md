@@ -1,6 +1,6 @@
 ---
 name: fix-forward
-description: "trabalho concorrente, adoção de integração, coordenação anti-rollback"
+description: "Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---
@@ -26,6 +26,8 @@ sobreposição comum, divergência, gate falho ou trabalho de merge exigido como
 grave.
 
 Alinhe uma lane integrando a branch de integração declarada com `git merge --no-ff`.
-Rebase, force-push, substituição por cherry-pick e reescrita de branch são proibidos para
+Adotar o trabalho de outra lane é obrigatório e nunca duplica: tome os commits dela com
+`git cherry-pick -x` (regra de entrega, item 4). Só rebase, force-push e reescrita ou
+substituição de branch (replay que reescreve o histórico compartilhado) são proibidos para
 trabalho compartilhado (`rules/law.md` item 11); destroem o histórico de merge que prova
 qual estado de integração foi validado.

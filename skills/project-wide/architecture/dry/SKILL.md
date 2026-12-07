@@ -1,6 +1,6 @@
 ---
 name: dry
-description: "semantic duplication, single owner, measured reduction, less code"
+description: "Remove duplicação semântica dando um dono a cada fato, medindo a redução de código. USE FOR: código, regra ou dado repetido."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

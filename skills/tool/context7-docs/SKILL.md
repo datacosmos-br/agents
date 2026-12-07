@@ -1,6 +1,6 @@
 ---
 name: context7-docs
-description: "context7, library documentation, versioned references"
+description: "Busca documentação versionada de bibliotecas pelo Context7. USE FOR: precisar de documentação atual de biblioteca, framework ou API externa."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:context7","detect:selected-tag:documentation","effective:2026-08-29","route:project","subject:context7","supersedes:skill:context7-documentation","usage:on-demand"]'
 ---

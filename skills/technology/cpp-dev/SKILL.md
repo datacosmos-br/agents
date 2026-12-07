@@ -1,6 +1,6 @@
 ---
 name: cpp-dev
-description: "c++, build systems, modern development"
+description: "Desenvolve C e C++ modernos com seus sistemas de build. USE FOR: mudar fonte, headers, build, ABI ou testes nativos C/C++."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:CMakeLists.txt","detect:marker:compile_commands.json","detect:marker:conanfile.py","detect:marker:conanfile.txt","detect:marker:meson.build","detect:marker:vcpkg.json","effective:2026-08-29","route:project","subject:cpp","supersedes:skill:cpp-development","usage:router"]'
 ---

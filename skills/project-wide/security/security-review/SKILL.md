@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: "security findings, attack surfaces, dependency risk"
+description: "Revisa credenciais, autenticação, entrada não confiável, dependências e superfícies de ataque. USE FOR: a mudança tocar segurança ou houver saída de scanner."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

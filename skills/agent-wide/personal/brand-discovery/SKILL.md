@@ -1,6 +1,6 @@
 ---
 name: brand-discovery
-description: "descoberta de marca, entrevistas de identidade, brief de posicionamento"
+description: "Elicita identidade e posicionamento de marca com entrevistas a fundadores e stakeholders. USE FOR: uma marca precisar de brief de posicionamento. DO NOT USE FOR: imitar voz existente (use brand-voice)."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

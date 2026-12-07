@@ -1,6 +1,6 @@
 ---
 name: safe-delete
-description: "exclusão segura, extermínio atômico, aposentadoria de artefato, evidência de recuperação"
+description: "Apaga só alvos exatos e com dono, em cutover atômico com contrato de recuperação. USE FOR: remover código, arquivos, artefatos ou caminhos substituídos, ou aposentar uma lane."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-10-01","usage:on-demand"]'

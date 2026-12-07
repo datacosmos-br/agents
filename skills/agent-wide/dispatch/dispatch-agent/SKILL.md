@@ -1,6 +1,6 @@
 ---
 name: dispatch-agent
-description: "delegação de agente, seleção de especialista, trabalho limitado"
+description: "Delega trabalho limitado a um especialista do roster ativo quando autorizado. USE FOR: operador ou papel pedir delegação e um subagente entregar resultado limitado melhor que a resposta direta. DO NOT USE FOR: resposta direta e limitada, slots livres ou ordem antiga de fan-out."
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:on-demand"]'
 ---

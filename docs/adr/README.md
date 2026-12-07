@@ -2,7 +2,7 @@
 
 | ADR        | Date       | Status   | Decision                                                                                                                                              |
 | ---------- | ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ADR-0001` | 2026-08-27 | Amended by ADR-0038 | Skills, commands, agents, and rules retain distinct semantic types. |
+| `ADR-0001` | 2026-08-27 | Amended by ADR-0038; amended 2026-12-07 | Skills, commands, agents, and rules retain distinct semantic types; a skill description states what it does and when to use it. |
 | `ADR-0002` | 2026-08-27 | Accepted | Recursive skill paths own identity and primary group; validated tags own orthogonal semantics.                                                        |
 | `ADR-0006` | 2026-08-28 | Amended by ADR-0038 | Historical governance is reduced to current behavior and then removed, never archived. |
 | `ADR-0007` | 2026-08-30 | Amended by ADR-0038 | A selected running tracker is verified against registered, Git, measured, and integrated reality. |
@@ -41,4 +41,4 @@
 | `ADR-0040` | 2026-11-23 | Accepted; Decision 5 and Consequence 1 superseded by the delivery cycle | Every red is the agent's; the integration tip is the only base; native verbs run the work; AI Hub publishes agent surfaces; the delivery cycle runs `make check` before runtime validation; other work is adopted by commit; and the environment, host toolchain and upstream library are never guilty — a proven environment failure stops the work and is reported. |
 | `ADR-0041` | 2026-11-26 | Superseded by ADR-0042 | Gate contract: actual `make ci` gate (hook/CI) vs aspirational `make check` cycle; `CHECK_PHASE` removed; pre-#2791 repo retains `gen`/`fix`/`fmt`/`ci` as public verbs. |
 | `ADR-0042` | 2026-11-27 | Accepted | `make check` is the single gate: outside CI it converges gen → fix → fmt, in CI it is verify-only; `gen`, `fix`, `fmt` and `ci` are not public verbs; the hook and CI run `make check`. |
-| `ADR-0043` | 2026-12-07 | Accepted | Erros conhecidos ou esperados são tratados no serviço ou CLI dono, sem silenciamento e sem abortar o programa; a emissão usa o sink da CLI (`u.Cli.logging`: `u.Cli.warning`, `u.Cli.error` e `u.Cli.error` com detalhe antes do aborto FATAL), e só a falha grave aborta; a API apenas propaga o resultado tipado. |
+| `ADR-0043` | 2026-12-07 | Accepted | Erros conhecidos ou esperados são tratados no serviço/CLI dono com severidade declarada via `u.trace|debug|info|warning|error|fatal` (TRACE=DEBUG+stack, DEBUG na entrada, INFO normal, WARNING sem impacto, ERROR recuperado, FATAL aborta); a API propaga a falha conforme seu contrato de uso, e só a falha grave aborta. |

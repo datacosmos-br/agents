@@ -1,6 +1,6 @@
 ---
 name: op-learning
-description: "correções do operador, substituição de texto, reconciliação de governança"
+description: "Registra uma correção do operador no dono certo, no escopo declarado e sem generalizar. USE FOR: o operador corrigir um comportamento ou substituir um texto de governança."
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:operator-correction-learning","usage:router"]'
 ---

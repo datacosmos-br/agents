@@ -1,7 +1,6 @@
 ---
 name: cosmos-gitops
-description:
-  "cosmos gitops, helm delivery, argocd reconciliation, environment promotion"
+description: "Opera charts Cosmos, Argo CD, reconciliação GitOps, segredos e promoção de ambiente. USE FOR: projeto declarar cosmos-gitops e a tarefa tocar esses artefatos ou seus gitlinks. DO NOT USE FOR: deploy genérico ou tratar autorização do repositório como permissão para mutar cluster."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:cosmos-gitops","effective:2026-08-29","route:project","subject:argocd","subject:cosmos-gitops","subject:helm","usage:router"]'
 ---

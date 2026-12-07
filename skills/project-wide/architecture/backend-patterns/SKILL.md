@@ -1,6 +1,6 @@
 ---
 name: backend-patterns
-description: "backend architecture, service boundaries, persistence patterns"
+description: "Orienta fronteiras de backend: ciclo de request, persistência, transações, mensageria e cache. USE FOR: mudar uma fronteira arquitetural de backend. DO NOT USE FOR: correção local de implementação sem decisão arquitetural."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
