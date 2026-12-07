@@ -1,5 +1,7 @@
 """Observable contract tests for the public semantic bundle facade."""
 
+# Copyright 2026 Datacosmos. SPDX-License-Identifier: MIT
+
 from __future__ import annotations
 
 import hashlib
@@ -459,6 +461,76 @@ def test_command_category_outside_the_declared_taxonomy_is_rejected(
     source.rename(target)
 
     with pytest.raises(ValueError, match="command category is undeclared or unused"):
+        GovernanceBundle.load(governance_source_fixture)
+
+
+@pytest.mark.parametrize(
+    ("artifact", "field", "value", "message"),
+    [
+        ("command", "name", "Not-A-Slug", "command name"),
+        ("command", "name", 123, "command name"),
+        ("command", "description", False, "command description"),
+        ("command", "argument-hint", [], "argument-hint"),
+        ("command", "argument-hint", None, "argument-hint"),
+        ("command", "description", "Two. Sentences.", "command description"),
+        ("command", "description", "Unterminated", "command description"),
+        ("command", "description", " ", "command description"),
+        ("command", "description", "x" * 160 + ".", "command description"),
+        ("command", "argument-hint", " ", "argument-hint"),
+        ("command", "argument-hint", "first\nsecond", "argument-hint"),
+        ("command", "body", " ", "command body"),
+        ("command", "body", "Apply $ARGUMENTS.", "argument-hint"),
+        ("rule", "description", " first ", "description"),
+        ("rule", "description", "first\nsecond", "description"),
+        ("rule", "globs", [], "globs"),
+        ("rule", "globs", ["src/**", "src/**"], "scopes must be unique"),
+        ("rule", "globs", "../outside/**", "repository-local"),
+        ("rule", "globs", "/outside/**", "repository-local"),
+    ]
+    + [
+        (artifact, "tags", tags, message)
+        for artifact in ("command", "rule")
+        for tags, message in (
+            (list[str](), "route"),
+            (["route:agent", "route:agent"], "(route|unique)"),
+            (["route:project"], "sorted"),
+            (["route:unknown"], "(route|CommandRoute)"),
+            (["route:project", "subject:python"], "tags"),
+        )
+    ],
+)
+def test_command_and_rule_invariants_are_enforced_by_public_loading(
+    governance_bundle: GovernanceBundle,
+    governance_source_fixture: Path,
+    artifact: str,
+    field: str,
+    value: str | int | list[str] | None,
+    message: str,
+) -> None:
+    record = (
+        governance_bundle.commands[0]
+        if artifact == "command"
+        else next(rule for rule in governance_bundle.rules if rule.tags)
+    )
+    path = governance_source_fixture / record.path.relative_to(governance_bundle.root)
+    metadata, body = parse_frontmatter(path)
+    if field == "body":
+        assert isinstance(value, str)
+        metadata.pop("argument-hint", None)
+        body = value
+    elif field == "tags":
+        assert isinstance(value, list)
+        tags = sorted(
+            [tag for tag in record.tags if not tag.startswith("route:")] + value
+        )
+        if message == "sorted":
+            tags.reverse()
+        metadata["metadata"] = {"aihub.tags": json.dumps(tags)}
+    else:
+        metadata[field] = value
+    path.write_text(f"---\n{json.dumps(metadata)}\n---\n{body}", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=message):
         GovernanceBundle.load(governance_source_fixture)
 
 

@@ -6,7 +6,7 @@ metadata:
 
 # Doutrina de entrega do agente
 
-Ordens do operador de 2026-11-23, 2026-11-24 e 2026-11-25, para toda sessão, projeto e agente.
+Ordens do operador, para toda sessão, projeto e agente.
 
 1. **Todo vermelho é seu.** Um verbo `make`, hook, check de CI ou gate falhando é defeito
    na mudança que você fez; não existe isenção "pré-existente". Repare no seu dono antes
@@ -36,7 +36,7 @@ Estrito e ordenado; nenhuma skill, ADR, instrução de projeto ou memória pode 
 1. **Fetch e merge.** Trabalhe numa branch cortada da ponta de integração. `git fetch` a
    branch de integração e `git merge --no-ff` nela para a lane antes de qualquer trabalho
    e de novo antes de terminar, e de novo após cada passo concluído para a lane nunca
-   ficar atrás; a branch de integração recebe a lane só pelo PR do passo 6. A branch de
+   ficar atrás; a branch de integração recebe a lane só pelo PR do passo 7. A branch de
    integração só recebe merges: uma lane, uma branch, um PR, e coordene antes de tocar
    outra lane.
 2. **Prepare a lane.** `make setup` provisiona a lane. `make upg` é o único escritor de
@@ -64,17 +64,25 @@ Estrito e ordenado; nenhuma skill, ADR, instrução de projeto ou memória pode 
    integração; o CI o deseleciona — nunca enfraqueça o teste ou o lock para ficar verde.
 5. **Não rode à mão** um gate "por via das dúvidas": `make check`, o hook e o CI são esse
    gate.
-6. **Commit, push, PR, merge.** Commite só após o ciclo verde, com paths explícitos de um
+6. **Dupla validação independente, sempre.** Todo código é validado por dois agentes
+   além do autor, cada um com review independente e rigoroso, antes do commit. O
+   revisor recebe a spec e o diff, nunca o raciocínio do autor, e ele mesmo lê a Bead,
+   a documentação e os ADRs para conferir o entregue contra eles; por isso Bead, docs e
+   ADRs são alinhados antes da implementação. Todo comentário de PR, inclusive os
+   resolvidos, é reavaliado; o que ainda vale é corrigido no dono ([lei 6](../law.md)).
+   Nada com aviso, erro, achado de review aberto ou implementação incompleta é gravado
+   (`operator-order-2026-12-04-two-independent-reviews`).
+7. **Commit, push, PR, merge.** Commite só após o ciclo verde, com paths explícitos de um
    arquivo de mensagem, faça push, abra um PR no head exato, passe o CI de integração
    exigido, mescle na branch de integração. Uma nova mudança reabre o ciclo em
    `make setup`.
-7. **Deploy por último**, do release publicado da revisão integrada, e prove o
+8. **Deploy por último**, do release publicado da revisão integrada, e prove o
    comportamento de novo no seu ponto de entrada real.
-8. **Done** segue a [lei 10](../law.md): a funcionalidade acordada mesclada na ponta de
+9. **Done** segue a [lei 10](../law.md): a funcionalidade acordada mesclada na ponta de
    integração, CI verde e provada em runtime; docs e ADRs atualizados e a Bead fechada com
    a evidência. DONE é obrigatório e nada desculpa parar antes: um bloqueio é removido na
-   sua causa raiz (fix-forward dentro da regra 4), nunca motivo para permanecer em
-   andamento; só o que apenas o operador pode conceder pausa o turno.
+   sua causa raiz (fix-forward dentro da [lei 11](../law.md)), nunca motivo para
+   permanecer em andamento; só o que apenas o operador pode conceder pausa o turno.
 
 **Saturação do host é defeito do agente**: código ineficiente ou validação além do que a
 mudança toca. **A fila do gate.** Um verbo que se admite no gate do host espera na sua
