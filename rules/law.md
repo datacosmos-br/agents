@@ -1,7 +1,7 @@
 ---
 description: Lei universal de resultados em uma página; outros textos só acrescentam fatos.
 capsule_summary: >-
-  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT: use u.trace a u.fatal; WARNING=anomalia sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave; detalhe em rules/runtime/expected-errors.md; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
+  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.trace..fatal: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave sem continuação segura; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -52,12 +52,13 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    Preserve causa/código/dados/exceção/contexto/estado/exit.
    CLI: falha final ≠0, não FATAL por si.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
-   FLEXT: use u.trace/debug/info/warning/error/fatal 1x na fronteira que conhece
-   o impacto; WARNING=anomalia sem impacto; ERROR=falha recuperada por regra;
-   FATAL=aborto por falha grave sem continuação segura, exit≠0. Só
-   dono/supervisor encerra; logger não aborta. Níveis e cenários em
-   rules/runtime/expected-errors.md.
+   FLEXT: u.* 1x na fronteira que
+   conhece o impacto; WARNING=anomalia
+   sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave
+   sem continuação segura, exit≠0. Só dono/supervisor encerra; logger não aborta.
    Resumo: motivo/estado de tratados/saudáveis que continuaram.
+   INFO=normal/informativo; DEBUG=diagnóstico em toda entrada de handler;
+   TRACE=DEBUG+pilha, também no diagnóstico profundo.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
    Diagnóstico global: DEBUG/TRACE automático, sem repetição pelo chamador.
    Logger paralelo/print/sys.stderr não são donos do registro.
