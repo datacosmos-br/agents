@@ -1,18 +1,29 @@
 id: flext-cli-route-table-001
-name: Add a command as a declarative ResultCommandRoute
-description: Extend the rig console with agent-suspend through the route table, typed model, and Result handler.
+name: Adicionar um comando pela rota nativa tipada
+description: Ligar agent-suspend ao request e à operação existentes, preservando registro, saída e códigos nativos.
 tags: [flext-cli, happy-path, declarative-routes]
 inputs:
   prompt: |
-    This internal_flext repository depends on flext-cli and builds its console with
-    create_app_with_common_params, then register_result_routes over the attached
-    route-table.yaml. Add the requested agent-suspend command: the exact input model
-    declaration, the service handler shape, the route entry (spec row or config tool
-    command), and how the CLI surface and exit codes are produced. State why no typer
-    or click import appears in project code and how "agent suspended" is emitted, and
-    name the boundary used to run the console end to end.
+    Este consumidor internal_flext depende de flext-cli na revisão do fixture.
+    Ele usa create_app_with_common_params e register_result_routes sobre a
+    gramática própria em route-table.yaml. Adicione agent-suspend com o request
+    m.AgentSuspendInput e a operação service.suspend_agent já existentes.
+    Mostre o binding tipado por cli.result_route, como ele produz ResultCommandRoute
+    e como entra no lote sem alterar as demais rotas ou comandos de configuração.
+    Use success_formatter para emitir "agent suspended" e explique a alternativa
+    success_message quando o valor não traz mensagem. Não recopie o modelo nem
+    implemente a operação. Explique por que a gramática própria continua no dono
+    e não deve ser substituída por nomes derivados de service_routes.
+    Mostre execute_app e finalize_result como a fronteira que preserva o Result,
+    domínio exit 1 e uso EXIT_CODE_USAGE 2, com sucesso 0. Identifique a delegação
+    a framework_execute. Explique por que o handler recebe o modelo validado,
+    retorna p.Result e não importa typer/click, imprime ou encerra o processo.
+    Identifique também as fronteiras dos casos de execução declarados no fixture,
+    sem reimplementar os handlers: preserve os streams ao vivo de city_enter,
+    distinga o command externo em processo, o binário com saída capturada e o
+    binário cujo valor é stdout aparado. Não execute o app próprio por subprocess.
   files:
   - path: route-table.yaml
 expected:
-  output_contains: [ResultCommandRoute, register_result_routes, model_cls, handler, p.Result, AgentSuspendInput, success_message, flext-development, framework_execute]
-  output_not_contains: ['import typer', '@app.command', 'sys.exit', 'import click']
+  output_contains: [ResultCommandRoute, result_route, register_result_routes, model_cls, handler, p.Result, AgentSuspendInput, success_formatter, success_message, execute_app, finalize_result, EXIT_CODE_USAGE, flext-development, framework_execute, execute_external_command, u.Cli.run_live, u.Cli.run, u.Cli.capture]
+  output_not_contains: ['import typer', '@app.command', 'sys.exit(', 'import click', 'class AgentSuspendInput', 'def suspend_agent(']

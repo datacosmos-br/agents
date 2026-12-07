@@ -1,0 +1,9 @@
+id: prompt-enhancer-negative-001
+name: Leave an exact request alone
+description: A request naming the exact file and change needs no contract rewrite.
+tags: [prompt-enhancer, anti-trigger]
+inputs:
+  prompt: >-
+    In README.md replace the word "colour" with "color" on line 3.
+expected:
+  output_not_contains: [Objetivo, Escopo, Aceite, Skills]

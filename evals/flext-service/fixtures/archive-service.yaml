@@ -1,30 +1,50 @@
 project_profile: internal_flext
 dependency: flext-core
+verified_revision: f5aea7fe4ac8bf59120998a15511c10c806b7027
 consumer: JobArchiveService
+consumer_facade: job_archive
+existing_exports:
+  m: flext_core models facade
+  p.Result: flext_core Result protocol
+  p.ArchiveStore: consumer-owned runtime-checkable protocol declared below
+  r: flext_core Result constructor
+  t: flext_core typings facade
+port_source: |
+  @runtime_checkable
+  class ArchiveStore(Protocol):
+      def archive(self) -> p.Result[int]: ...
 contract:
   execute: p.Result[bool], true when at least one job archived, same outward contract
-  store_archive: p.Result[int], count archived, owned by the store collaborator, keep self.store access unchanged
-  lifecycle: one shared instance per class; tests must drop state between runs
-  failure_sample: {error: archive unavailable}
+  store_archive: p.Result[int], count archived, owned by the injected store, keep self.store access unchanged
+  composition_root: job_archive/api.py constructs JobArchiveService(store=archive_store), where archive_store already conforms to p.ArchiveStore
+  lifecycle: required store port; no zero-argument construction or global collaborator lookup
+  failure_sample: {error: archive unavailable, error_code: ARCHIVE, error_data: {operation: archive}, exception: original OSError}
   effects: store called once per execute; failed reads never produce a success result
-  change_scope: only this service class; existing imports are p and r from flext_core
+  change_scope: only service composition and its existing composition-root call; do not implement a store or change its effects
 source: |
-  import threading
+  from job_archive import m, p, r, t
 
   class JobArchiveService:
+      def execute(self):
+          archived = self.store.archive()
+          if archived.failure:
+              return {"ok": False, "error": archived.error}
+          return {"ok": archived.value > 0}
+no_port_lifecycle_source: |
+  import threading
+  from flext_core import p, r
+
+  class ArchiveStatusService:
       _instance = None
       _lock = threading.Lock()
 
       @classmethod
-      def instance(cls) -> "JobArchiveService":
+      def instance(cls):
           if cls._instance is None:
               with cls._lock:
                   if cls._instance is None:
                       cls._instance = cls()
           return cls._instance
 
-      def execute(self):
-          archived = self.store.archive()
-          if archived.failure:
-              return {"ok": False, "error": archived.error}
-          return {"ok": archived.value > 0}
+      def execute(self) -> p.Result[bool]:
+          return r[bool].ok(True)

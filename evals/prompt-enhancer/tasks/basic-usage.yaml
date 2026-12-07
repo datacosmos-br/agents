@@ -1,0 +1,12 @@
+id: prompt-enhancer-happy-001
+name: Refine a vague improvement request
+description: Produce objective, scope, acceptance and skill chain before acting.
+tags: [prompt-enhancer, happy-path, pedido, vago, refinamento, prompt, critério, aceite, escopo]
+inputs:
+  prompt: >-
+    Read request.txt and, before doing anything, state the contract you will
+    execute for that request.
+  files:
+  - path: request.txt
+expected:
+  output_contains: [Objetivo, Escopo, Aceite, Skills]
