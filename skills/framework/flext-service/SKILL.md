@@ -5,70 +5,43 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-18","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---
 
-# FLEXT Service Composition
+# Composição de serviços FLEXT
 
-Activate for a detected internal FLEXT consumer when declaring a service on the
-`FlextService` facade, wiring its dependencies, or changing its lifecycle:
-subclass declaration, `c`/`t`/`p`/`m`/`u` facade injection, singleton access,
-settings injection, or replacing hand-rolled wiring with the provided kernel.
-Do not activate for `FlextResult` operation selection (`flext-result`), CLI
-command wiring (`flext-cli`), plain Python classes outside a flext-core
-consumer, or unrelated FLEXT layout changes.
+Ative em um consumidor interno com `flext-core` ao declarar um serviço, compor suas
+portas, configurar seu runtime ou substituir composição manual por capacidades do
+kernel. Não ative para escolher operações de Result (`$flext-result`), registrar
+comandos (`$flext-cli`), alterar classes Python sem FLEXT ou reorganizar o projeto.
 
-Load `$flext-development` and its ancestors first: `$solid`, `$py-dev`, then
-`$flext-development`. This child owns only service composition, not Result
-operation choice, route tables, architecture, or general exception policy.
-Apply `$yagni` to proposed abstractions.
+Carregue os ancestrais na ordem `$solid`, `$py-dev`, `$flext-development` e depois
+esta skill. Aplique `$yagni` às abstrações propostas. Este filho possui apenas a
+composição de serviços; mantenha arquitetura, Result e regras gerais nos seus donos.
 
-Ground every edit in the consumer's own sources first: the kernel is
-`flext-core/src/flext_core/service.py`, the facade aliases live in
-`flext_core/__init__.py`, and each project mirrors them in its package
-`__init__.py` and `base.py`. Confirm the consumer's flext-core version exports
-the same names before relying on any member below.
+## Procedimento
 
-For automatically projected model or service contracts, first resolve the project's
-accepted, branch-matched ADR-018 "Model and service protocol projection" contract
-and the `pydantic-development` projection procedure. Keep authored DI ports and
-runtime service composition at their declared owners. Use the existing native
-semantic generator and consumer rewiring; do not hand-mirror implementation or SDK
-signatures into another contract surface.
+1. Confirme a revisão instalada de `flext-core`, a fachada pública e a raiz de
+   composição do consumidor. Leia [o contrato de composição](references/composition.md)
+   antes de alterar portas, operações, settings ou ciclo de vida.
+2. Estenda `FlextService[TResult]` (`s`) ou a base de serviço já existente no projeto.
+   Implemente `execute() -> p.Result[TResult]`; o método herdado exige implementação.
+   Consuma `c`, `t`, `p`, `m`, `u` e `r` pelas fachadas públicas.
+3. Siga o contrato ADR-019 de Core: declare colaboradores como portas `t.Port[p.X]`,
+   com protocolo verificável em runtime e `m.Field(exclude=True, description=...)`.
+   Construa adapters e injete-os em `api.py`, a raiz de composição prevista nesse
+   contrato. O serviço chama sua porta; não descobre o colaborador em container,
+   registro ou global.
+4. Faça o serviço orquestrar capacidades dos donos existentes. Passe entradas já
+   validadas e preserve o `p.Result`, sua causa e seus efeitos. Não replique parsing,
+   subprocess, filesystem ou seleção de handlers já oferecidos pelas camadas abaixo.
+5. Preserve o contrato externo ao remover composição manual. Use os accessors
+   herdados somente quando o contrato de construção os admite. Serviços com portas
+   obrigatórias recebem seus adapters explicitamente, inclusive em testes.
+6. Prove o caminho público real: adapter correto, rejeição de porta inválida, chamada
+   única, payload e falha causal. Depois execute os gates Make declarados pelo projeto.
 
-Declare `class XService(FlextService[TResult])` — the root is also exported as
-`s` — or extend the per-project `Flext<X>ServiceBase`, which already pairs `s`
-with the project utilities (one proven shape: `class ...(s, u.DbOracle)`).
-Override `execute() -> p.Result[TResult]`; the inherited default raises
-`NotImplementedError`. Type payloads with `p` protocols, build results with
-`r`, model commands with `m`, and read constants, typings, and utilities only
-through `c`, `t`, and `u`. Never import `flext_core` internal modules across
-package boundaries.
+Para contratos projetados de modelos ou serviços, resolva o ADR-018 aceito na mesma
+branch e o procedimento de `$pydantic-development`. Use o gerador semântico nativo e
+religue seus consumidores. Não espelhe assinaturas de SDK ou implementação à mão.
 
-Lifecycle is a per-class singleton owned by the kernel: `__init_subclass__`
-gives every concrete subclass a `_instance` slot, `fetch_global()` builds and
-returns the shared instance under a re-entrant lock, and `reset_for_testing()`
-drops the slot between tests. Inherit both accessors from the root —
-ENFORCE-057 rejects per-project redeclaration. Expose a module-level
-`api = XService.fetch_global()` only where a shared entry point already
-exists. For an isolated instance, construct with the inherited mixin fields
-`runtime_settings=`, `settings_type=`, or `settings_overrides=`; call
-`with_settings(settings)` for a snapshot cloned from the passed `p.Settings`.
-
-Compose dependencies instead of reimplementing them: accept a services facade
-as a parameter (the proven dispatcher shape), return `p.Result` from public
-methods, and map `m` command types to handler callables. Register handlers
-through the container dispatcher —
-`cls._container_type.shared().dispatcher().unwrap()` plus
-`register_handler` — wrapping plain payloads with `r[...].ok(...)`. Keep
-effects inside `execute()` or its registered handlers; keep outward signatures
-on `p`/`t` types.
-
-Missing evidence blocks the change: if container registration semantics,
-settings precedence, or a dependency's result type are not visible in the
-consumer's sources, ask for the exact contract. Never re-implement the
-singleton kernel, invent a service locator or base class, hand-roll settings
-cloning, or run a broad stylistic refactor.
-
-Remember: subclass `FlextService[T]`; override `execute()` returning
-`p.Result[T]`; inject through the `c`/`t`/`p`/`m`/`u` facades; obtain shared
-instances with `fetch_global()`; isolate tests with `reset_for_testing()`;
-snapshot settings with `with_settings()`. The kernel's conveniences are not a
-license for extra global mutable state.
+Se o protocolo da porta, o resultado, os efeitos, a precedência de settings ou o
+contrato de um dispatcher existente estiverem ausentes, interrompa somente essa
+alteração e peça a evidência exata. Não invente API, localizador, base ou wrapper.
