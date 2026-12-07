@@ -24,5 +24,17 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
 - Use sempre o FLEXT mais novo da branch de integração.
 - Alinhe com toda outra sessão antes e durante o trabalho pelo canal de coordenação
   declarado (o canal de mail entre sessões; a Bead dona quando indisponível),
-  compartilhando o commit e a branch exatos para qualquer lado adotar por merge `--no-ff`
-  em vez de duplicar. Um defeito do OpenMoat é levantado com a sessão do OpenMoat ali.
+  compartilhando o commit e a branch exatos para qualquer lado fazer cherry-pick em vez de
+  duplicar. Um defeito do OpenMoat é levantado com a sessão do OpenMoat ali.
+- Uma sessão, uma lane: trabalho concorrente roda só no worktree da sua lane; o checkout
+  primário fica para o sweep e a integração, nunca para edição concorrente. Declare
+  worktree, branch e Bead da lane ativa no canal de coordenação e mantenha o bead claimado
+  com commit e push em dia. Lane só é aposentada após preservar cada contribuição
+  em ref autorizada da forge vinculada à Bead, obter autorização do dono ou adotante e
+  fazer fetch recente provando que nada é único. "Sem atividade" é o instante mais
+  recente entre atualização do bead, commit ou push da branch, atualização de PR e
+  modificação de arquivo na worktree; lane com edição ativa ou trabalho não commitado
+  nunca é tratada como ociosa. O limiar é
+  `coordination.abandonment_threshold_minutes` em `config/governance.json`, nunca um
+  valor fixo neste texto. Lane ativa, index conflitado ou PR aguardando decisão nunca é
+  retirada sem adjudicação do operador.
