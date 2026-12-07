@@ -10,11 +10,12 @@ capsule_summary: |
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
   vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
-  7 Leis são dados checáveis. 8 Serviço/CLI trata e reporta; API propaga Result,
-  causa, código e metadados; conhecido/esperado sem gravidade não aborta; só falha real e grave
-  aborta; u.Cli.logging registra WARNING/ERROR/FATAL; hooks vinculam.
-  9 Prove no ponto de entrada real. 10 Done é o escopo inteiro mesclado na ponta
-  após review e CI verde, vivo em runtime; um bloqueio é removido na causa.
+  7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado no
+  serviço/CLI sem silenciar nem abortar; só falha grave aborta; use u.trace a
+  u.fatal; detalhe em rules/runtime/expected-errors.md; hooks vinculam. 9 Prove
+  no ponto de entrada real. 10 Done é o escopo inteiro
+  mesclado na ponta após review e CI verde, vivo em runtime; um bloqueio é
+  removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -69,18 +70,11 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate o erro, um caminho.** Serviço ou CLI trata e reporta motivo e estado no
-   relatório; API propaga `Result`, causa, código e metadados conforme o uso.
-   Erro conhecido ou esperado sem gravidade não aborta; o saudável continua. `u.Cli.logging` registra:
-   WARNING, aviso sem impacto; ERROR, falha recuperada pelas regras; FATAL, ação
-   que aborta o processo, só por falha real e grave, com causa e exit ≠ 0.
-   Traceback só no verboso/log; nunca silencie nem converta recusa, gate vermelho
-   ou entrada não confiável em sucesso por flag, wrapper, default ou projeção.
-   Repare no dono. Uma operação, um caminho; escrita inteira; só dono/supervisor
-   interrompe processo. Failover declarado entre candidatos saudáveis é o caminho;
-   mudar de abordagem após condição desconhecida é fallback. Hook vincula até o
-   dono corrigir, mesmo errado: cumpra-o no turno, sem pular/contornar. Peça uma vez
-   o que só o operador concede, com evidência; o desbloqueado continua.
+8. **Trate o erro, um caminho.** A fronteira trata o erro: conhecido ou esperado
+   vira resultado com motivo e não aborta; falha real e grave aborta com causa e
+   exit ≠ 0. Registre por `u.trace` a `u.fatal`; o tratamento fica no
+   serviço/CLI e a API propaga conforme o uso. Níveis e registro automático
+   estão em `rules/runtime/expected-errors.md`.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
