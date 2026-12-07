@@ -9,8 +9,8 @@ capsule_summary: |
   4 Resultados/portas injetadas; uma responsabilidade/classe. 5 Valide uma vez
   na fronteira. 6 Apague causa no dono; exterminado não volta. 7 Leis: dados checáveis.
   8 Trate/registre pelo impacto; hooks vinculam. 9 Prove na entrada real.
-  10 Done: escopo inteiro mesclado na ponta após review/CI verde, vivo em runtime;
-  remova bloqueio na causa. 11 Nunca destrua trabalho alheio.
+  10 Done: escopo inteiro mesclado na ponta após review/CI verde, sem erro e vivo em runtime;
+  remova bloqueio na causa. 11 Preserve trabalho alheio.
   12 Governança curta. 13 Ambiente nunca suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'

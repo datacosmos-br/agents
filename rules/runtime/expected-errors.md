@@ -18,7 +18,7 @@ A [lei 8](../law.md) rege tratamento, propagação, registro, severidade e inter
 - DEBUG registra informações importantes para diagnóstico em toda entrada de handler.
 - INFO registra chamadas normais e informativas.
 
-Com exceção, preserve a causa e o traceback originais no registro em qualquer nível;
+Se houver exceção, preserve a causa e o traceback originais no registro em qualquer nível;
 sem traceback cru na tela fora do verboso ou log. Componentes globais de diagnóstico
 registram automaticamente em DEBUG/TRACE; o chamador não repete esse registro.
 Logger paralelo, `print` ou escrita direta em `sys.stderr` não são donos do registro.
