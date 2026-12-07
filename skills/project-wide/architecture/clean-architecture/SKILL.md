@@ -1,6 +1,6 @@
 ---
 name: clean-architecture
-description: "clean architecture, inward dependencies, ports adapters"
+description: "Mantém dependências apontando para dentro, com ports e adapters. Use quando uma mudança atravessar camadas ou criar dependência entre domínio e infraestrutura."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

@@ -1,6 +1,6 @@
 ---
 name: ponytail
-description: "modo ponytail, menor solução, stdlib, pulado"
+description: "Força a menor solução possível, preferindo stdlib e pulando o supérfluo. Use quando o operador pedir modo ponytail ou a solução mínima viável."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","extends:yagni","usage:on-demand"]'

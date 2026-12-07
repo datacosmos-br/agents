@@ -1,7 +1,6 @@
 ---
 name: flext-config
-description:
-  "flext settings, flext config, frozen config singleton, env expansion, config repoint"
+description: "Decide onde um valor vive no FLEXT: FlextSettings (ambiente) ou FlextConfig (YAML). Use quando tocar settings, config/*.yaml, placeholders de expansão ou o singleton de config."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","subject:python","usage:on-demand"]'
 ---

@@ -1,6 +1,6 @@
 ---
 name: flext-gates-as-products
-description: "flext gate products, current registry, native primitives, configuration ownership"
+description: "Trata gates FLEXT como produtos definidos pelo registro e configuração tipada. Use quando criar, mudar ou depurar um gate da tooling FLEXT."
 license: canonical flext law
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0015","detect:dependency:python:flext-infra","detect:selected-tag:flext","effective:2026-10-20","route:project","subject:flext","usage:on-demand"]'

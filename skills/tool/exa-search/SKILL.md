@@ -1,6 +1,6 @@
 ---
 name: exa-search
-description: "exa search, web research, source discovery"
+description: "Pesquisa web, código, empresas ou pessoas com o Exa. Use quando pedirem busca explicitamente pelo Exa."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:exa","effective:2026-08-28","route:agent","subject:exa","usage:on-demand"]'
 ---

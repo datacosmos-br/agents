@@ -1,6 +1,6 @@
 ---
 name: fleet-lane-discipline
-description: "submodule ownership, lane recovery, ci projection, fix-forward landing"
+description: "Coordena lanes entre superprojeto e submódulos com landing fix-forward. Use quando trabalhar em submódulos de um superprojeto ou recuperar uma lane."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","usage:router"]'
   version: 1.0.0

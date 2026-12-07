@@ -1,7 +1,6 @@
 ---
 name: codemod
-description:
-  "ast-grep codemod rules, generalized law, exact matching, rule tests, snapshots, make verbs"
+description: "Escreve regras ast-grep generalizadas, uma por lei, com testes e snapshots. Use quando criar ou mudar regras de codemod aplicadas pelo verbo do repositório."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-infra","detect:marker:sgconfig.yml","effective:2026-11-03","route:project","subject:ast-grep","usage:on-demand"]'
 ---

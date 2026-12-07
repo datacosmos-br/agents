@@ -1,6 +1,6 @@
 ---
 name: prompt-enhancer
-description: "pedido vago, refinamento de prompt, critério de aceite, escopo"
+description: "Transforma um pedido vago em contrato executável: objetivo, escopo, aceite e skills. Use quando o pedido for vago, amplo, misturar objetivos ou não disser como provar o resultado."
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","usage:on-demand"]'
 ---

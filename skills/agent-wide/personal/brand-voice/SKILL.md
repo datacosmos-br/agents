@@ -1,6 +1,6 @@
 ---
 name: brand-voice
-description: "voz da marca, análise de corpus, consistência de escrita"
+description: "Deriva um perfil de voz durável de material real e o reaplica na escrita. Use quando o texto precisar soar como uma marca ou autor específico a partir do corpus deles."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

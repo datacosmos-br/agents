@@ -1,6 +1,6 @@
 ---
 name: fix-forward
-description: "trabalho concorrente, adoção de integração, coordenação anti-rollback"
+description: "Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. Use quando houver WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---

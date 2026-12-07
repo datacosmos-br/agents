@@ -1,6 +1,6 @@
 ---
 name: investor-outreach
-description: "contato com investidores, introduções de captação, escrita de follow-up"
+description: "Escreve contatos, introduções e follow-ups para investidores, curtos e acionáveis. Use quando redigir mensagem de captação a investidor."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

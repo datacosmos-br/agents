@@ -1,6 +1,6 @@
 ---
 name: fail-fast
-description: "silent failure, failover removal, error propagation"
+description: "Faz falhas aparecerem com a causa original em vez de serem escondidas. Use quando o código engolir exceção, usar fallback ou mascarar erro."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

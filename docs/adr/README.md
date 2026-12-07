@@ -2,7 +2,7 @@
 
 | ADR        | Date       | Status   | Decision                                                                                                                                              |
 | ---------- | ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ADR-0001` | 2026-08-27 | Amended by ADR-0038 | Skills, commands, agents, and rules retain distinct semantic types. |
+| `ADR-0001` | 2026-08-27 | Amended by ADR-0038; amended 2026-12-07 | Skills, commands, agents, and rules retain distinct semantic types; a skill description states what it does and when to use it. |
 | `ADR-0002` | 2026-08-27 | Accepted | Recursive skill paths own identity and primary group; validated tags own orthogonal semantics.                                                        |
 | `ADR-0006` | 2026-08-28 | Amended by ADR-0038 | Historical governance is reduced to current behavior and then removed, never archived. |
 | `ADR-0007` | 2026-08-30 | Amended by ADR-0038 | A selected running tracker is verified against registered, Git, measured, and integrated reality. |

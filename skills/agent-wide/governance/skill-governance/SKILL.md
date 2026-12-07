@@ -1,6 +1,6 @@
 ---
 name: skill-governance
-description: "autoria de skill, governança de bundle, avaliação semântica"
+description: "Governa criação, mudança, classificação, avaliação e remoção de bundles de skill do catálogo. Use quando criar, editar, renomear, avaliar ou apagar uma skill ou sua suíte de evals."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'

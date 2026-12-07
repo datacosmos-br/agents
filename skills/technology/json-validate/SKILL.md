@@ -1,6 +1,6 @@
 ---
 name: json-validate
-description: "draft-07 schema, payload, violations, z-schema"
+description: "Valida payloads JSON contra JSON Schema com z-schema e relata violações. Use quando precisar validar JSON contra um schema."
 license: MIT
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:npm:z-schema","effective:2026-09-07","route:project","subject:schema","usage:on-demand"]'

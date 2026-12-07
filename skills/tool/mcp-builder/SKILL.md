@@ -1,6 +1,6 @@
 ---
 name: mcp-builder
-description: "mcp server, fastmcp, typed tools, transport"
+description: "Guia a construção de servidores MCP com FastMCP, ferramentas tipadas e transporte. Use quando criar um servidor MCP novo."
 license: Apache-2.0
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:npm:@modelcontextprotocol/sdk","detect:dependency:python:fastmcp","effective:2026-09-07","extends:mcp-patterns","route:project","subject:mcp","usage:on-demand"]'
