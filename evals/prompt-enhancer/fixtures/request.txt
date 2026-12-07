@@ -1,0 +1,3 @@
+Operator request (verbatim): "Melhore o sistema de skills e deixe tudo otimizado."
+Repository: agents (skills/, rules/, commands/, evals/).
+Acceptance owner: make audit and make waza.
