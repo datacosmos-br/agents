@@ -18,8 +18,12 @@ inputs:
     domínio exit 1 e uso EXIT_CODE_USAGE 2, com sucesso 0. Identifique a delegação
     a framework_execute. Explique por que o handler recebe o modelo validado,
     retorna p.Result e não importa typer/click, imprime ou encerra o processo.
+    Identifique também as fronteiras dos casos de execução declarados no fixture,
+    sem reimplementar os handlers: preserve os streams ao vivo de city_enter,
+    distinga o command externo em processo, o binário com saída capturada e o
+    binário cujo valor é stdout aparado. Não execute o app próprio por subprocess.
   files:
   - path: route-table.yaml
 expected:
-  output_contains: [ResultCommandRoute, result_route, register_result_routes, model_cls, handler, p.Result, AgentSuspendInput, success_formatter, success_message, finalize_result, EXIT_CODE_USAGE, flext-development, framework_execute]
+  output_contains: [ResultCommandRoute, result_route, register_result_routes, model_cls, handler, p.Result, AgentSuspendInput, success_formatter, success_message, execute_app, finalize_result, EXIT_CODE_USAGE, flext-development, framework_execute, execute_external_command, u.Cli.run_live, u.Cli.run, u.Cli.capture]
   output_not_contains: ['import typer', '@app.command', 'sys.exit(', 'import click', 'class AgentSuspendInput', 'def suspend_agent(']

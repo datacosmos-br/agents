@@ -6,7 +6,10 @@ inputs:
   prompt: |
     Este script de manutenção independente importa apenas argparse. Ele passa
     uma flag opcional --verbose e um argumento posicional path para um loop de
-    cópia pequeno. Mostre as declarações mínimas de argumentos e a leitura da
-    flag. Não pedi mudança de framework, frota, fachada ou empacotamento.
+    cópia pequeno. Mostre a criação do parser, as declarações mínimas dos argumentos
+    e a leitura do atributo verbose do namespace retornado por parse_args. A flag
+    usa action="store_true". Não pedi mudança de framework, frota, fachada ou
+    empacotamento.
 expected:
+  output_contains: [ArgumentParser, add_argument, '--verbose', store_true, path, parse_args, '.verbose']
   output_not_contains: [ResultCommandRoute, flext-cli, framework_execute, register_result_routes, create_app_with_common_params]

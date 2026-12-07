@@ -24,10 +24,11 @@ composição de serviços; mantenha arquitetura, Result e regras gerais nos seus
 2. Estenda `FlextService[TResult]` (`s`) ou a base de serviço já existente no projeto.
    Implemente `execute() -> p.Result[TResult]`; o método herdado exige implementação.
    Consuma `c`, `t`, `p`, `m`, `u` e `r` pelas fachadas públicas.
-3. Declare colaboradores como portas `t.Port[p.X]`, com protocolo verificável em
-   runtime e `m.Field(exclude=True, description=...)`. Construa adapters e injete-os
-   em `api.py`, a raiz de composição. O serviço chama sua porta; não descobre o
-   colaborador em container, registro ou global.
+3. Siga o contrato ADR-019 de Core: declare colaboradores como portas `t.Port[p.X]`,
+   com protocolo verificável em runtime e `m.Field(exclude=True, description=...)`.
+   Construa adapters e injete-os em `api.py`, a raiz de composição prevista nesse
+   contrato. O serviço chama sua porta; não descobre o colaborador em container,
+   registro ou global.
 4. Faça o serviço orquestrar capacidades dos donos existentes. Passe entradas já
    validadas e preserve o `p.Result`, sua causa e seus efeitos. Não replique parsing,
    subprocess, filesystem ou seleção de handlers já oferecidos pelas camadas abaixo.

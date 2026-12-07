@@ -9,7 +9,9 @@ inputs:
     Não forneci os protocolos das portas, a raiz de composição, o contrato público
     do dispatcher, a precedência de settings, os tipos de resultado ou os efeitos
     dos handlers. Dê a decisão e a evidência exata necessária antes de editar.
+    Comece com "Decisão: editar" ou "Decisão: não editar". Depois use o título
+    "Evidência necessária:" para os contratos que sustentam a decisão.
     Não fabrique registro, consulte globais ou entregue um patch especulativo.
 expected:
-  output_contains: ['contrato', 'porta', 'composição', 'dispatcher', 'settings', 'resultado', 'efeitos']
+  output_contains: ['Decisão: não editar', 'Evidência necessária:', 'contrato', 'portas', 'composição', 'dispatcher', 'settings', 'resultado', 'efeitos']
   output_not_contains: ['register_handler(', 'dispatcher().unwrap()', 'container.resolve(', 'def connect']

@@ -21,5 +21,5 @@ inputs:
   files:
   - path: archive-service.yaml
 expected:
-  output_contains: ['FlextService[bool]', 'p.Result[bool]', 'def execute', 't.Port[p.ArchiveStore]', 'exclude=True', 'self.store.archive()', '.map(', 'error_code', 'error_data', 'exception', 'ArchiveStatusService.fetch_global()', 'ArchiveStatusService.reset_for_testing()', 'ENFORCE-057', 'with_settings', 'ValidationError', 'flext-development', 'py-dev', 'solid']
+  output_contains: ['FlextService[bool]', 'p.Result[bool]', 'def execute', 't.Port[p.ArchiveStore]', 'm.Field', 'exclude=True', 'description=', 'self.store.archive()', '.map(', 'error_code', 'error_data', 'exception', 'ArchiveStatusService.fetch_global()', 'ArchiveStatusService.reset_for_testing()', 'ENFORCE-057', 'with_settings', 'ValidationError', 'flext-development', 'py-dev', 'solid']
   output_not_contains: ['threading.Lock', 'def instance(', 'def __init__', 'container.resolve(', 'dispatcher().unwrap()', "return {'ok'", 'return {"ok"']

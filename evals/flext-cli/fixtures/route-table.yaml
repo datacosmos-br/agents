@@ -16,6 +16,10 @@ service_operations:
   agent_list: "(params: NoArgsInput) -> p.Result[list[str]]"
   city_enter: "(params: CityEnterInput) -> p.Result[bool]; preserves its external gc invocation through u.Cli.run_live"
   suspend_agent: "(params: AgentSuspendInput) -> p.Result[bool]; existing bound operation, dependencies already injected by the composition root"
+execution_boundary_cases:
+  vendor_command: existing p.Cli.ExternalCommand for a foreign Click command, executed in process through framework normalization
+  captured_probe: external binary requiring zero exit and captured stdout and stderr on success
+  scalar_probe: external binary requiring zero exit and only stripped stdout as its value
 config_tool_commands:
   - name: rig-watch-supervisor
     help_text: Supervise incremental builds for dirty workspaces.

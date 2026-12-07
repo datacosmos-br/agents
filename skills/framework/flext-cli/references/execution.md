@@ -13,8 +13,10 @@ Execute com `cli.execute_app(app, prog_name=..., args=...)` e entregue o Result 
 
 Para um único comando, `run_result_command` já cria, registra, executa e finaliza o
 app. As opções seguem o nome do programa, sem token de subcomando. `args=None` usa
-`sys.argv[1:]`; help explícito prevalece sobre a docstring do modelo; sem
-`success_formatter` não há saída de sucesso. Não construa outro app para repetir isso.
+`sys.argv[1:]`; help explícito prevalece sobre a docstring do modelo. Nesse método,
+`success_formatter=None` liga um formatador vazio e não há saída de sucesso. A seleção
+de mensagem do valor ou `success_message` pertence às
+[rotas declaradas](procedure.md#saída-e-falhas). Não construa outro app para repetir isso.
 
 | Necessidade | Fronteira pública |
 | --- | --- |
@@ -36,8 +38,11 @@ Selecione a API pelo dado que a operação precisa preservar:
 | `u.Cli.run_live` | Streams herdados; não fornece uma captura completa para inspeção posterior. |
 | `u.Cli.capture` | stdout com `strip()`; inadequado para preservar bytes ou espaços exatos. |
 
-`run` usa stderr ou stdout como detalhe textual da falha; não mantém os dois streams
-inteiros nessa falha. Use `run_raw` quando o chamador precisa publicá-los integralmente.
+No pin `02162526c9844ea0ba40f7ad3afd7345c33f17e9`, `run` usa stderr ou stdout como
+detalhe da falha. A
+[revisão `a51fd97b5e1e5f7caf1fd8da4241e6c452de1c33`](https://github.com/flext-sh/flext-cli/blob/a51fd97b5e1e5f7caf1fd8da4241e6c452de1c33/src/flext_cli/_utilities/_runtime/commands.py)
+combina ambos após `strip()`. Use `run_raw` quando o chamador precisa dos streams
+inteiros, separados e sem aparar espaços.
 `run_bytes` mantém bytes quando decodificação é parte do contrato. Uma falha do runtime
 pode ocorrer após iniciar o processo; não trate `Result.failure` como prova de ausência
 de efeitos. Não faça retry automático.
@@ -53,5 +58,5 @@ nas opções, ou `run_in_signal_wave`, quando o contrato exigir esse supervisor.
 Preserve as políticas próprias do consumidor, como reprovar warnings ou saída vazia;
 essas políticas não são garantidas automaticamente por `run`.
 
-Versão documental: 1.0. Data: 2026-12-07.
+Versão documental: 1.1. Data: 2026-12-07.
 Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.

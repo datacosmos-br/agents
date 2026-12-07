@@ -13,13 +13,13 @@ Leia ao mudar portas, descoberta de operações, settings ou ciclo de vida de um
 
 ## Fontes e revisão
 
-Versão documental: 1.0. Data: 2026-12-07.
+Versão documental: 1.1. Data: 2026-12-07.
 Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.
 
 Confira o lock e as fontes da revisão usada pelo consumidor antes de aplicar a receita.
 As APIs abaixo foram verificadas em `flext-sh/flext-core` no commit
-`f5aea7fe4ac8bf59120998a15511c10c806b7027`, fixado por `agents`, e no commit
-`db85f9a209ec9d0306016e8b1403382d58ef579e`, fixado por outro consumidor FLEXT consultado.
+`f5aea7fe4ac8bf59120998a15511c10c806b7027` e na
+[revisão pública `db85f9a209ec9d0306016e8b1403382d58ef579e`](https://github.com/flext-sh/flext-core/blob/db85f9a209ec9d0306016e8b1403382d58ef579e/src/flext_core/service.py).
 O contrato relevante é igual nessas revisões.
 
 | Capacidade pública | Dono verificado |
@@ -37,11 +37,12 @@ Estenda a base existente do projeto quando ela já combina `s` e suas utilidades
 Declare o tipo de resultado na base e implemente `execute() -> p.Result[TResult]`.
 Mantenha cada classe no domínio que possui; não crie uma base para uniformizar nomes.
 
-Declare uma dependência com a forma pública do kernel:
+Declare uma dependência conforme o ADR-019 documentado pelo kernel:
 `colaborador: t.Port[p.X] = m.Field(exclude=True, description=...)`.
 Use o protocolo real de `p` do consumidor, marcado com `@runtime_checkable`.
-Não invente `p.X` se o contrato ainda não existe. A raiz `api.py` constrói o adapter e
-passa a instância pelo campo. A porta não entra no JSON Schema.
+Não invente `p.X` se o contrato ainda não existe. Esse contrato define `api.py` como
+raiz de composição: ela constrói o adapter e passa a instância pelo campo. A porta
+não entra no JSON Schema.
 
 O kernel valida a conformidade da porta na construção e na atribuição. Protocolos
 sem verificação em runtime são rejeitados. Aliases, origens genéricas e classes

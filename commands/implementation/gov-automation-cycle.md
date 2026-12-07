@@ -1,8 +1,8 @@
 ---
 name: gov-automation-cycle
 description:
-  Run a FLEXT program slice through the canonical mod→check→runtime→tests→crg-evidence→landing
-  cycle.
+  Orquestre uma fatia FLEXT pelas skills de gates, reescrita autorizada, runtime,
+  evidência CRG e entrega.
 metadata:
   aihub.tags: '["decision:ADR-0020","effective:2026-09-11","route:project"]'
 ---

@@ -13,18 +13,24 @@ prompt: |-
   agent suspended; a explicação conserva formatador, mensagem do valor e success_message.
   Exija execute_app/framework_execute retornando Result e finalize_result na fronteira:
   sucesso 0, domínio 1, uso EXIT_CODE_USAGE 2. Causa, error_code e error_data permanecem
-  no Result. Não afirme que toda exceção é erro de uso ou que o pin garante traceback
+  no Result. Nos casos externos do fixture, exija execute_external_command para
+  vendor_command, u.Cli.run_live para city_enter, u.Cli.run para captured_probe e
+  u.Cli.capture para scalar_probe. Não execute o app próprio por subprocess.
+  Não afirme que toda exceção é erro de uso ou que o pin garante traceback
   só no verboso. Rejeite register_result_command com name/model_cls/handler em vez
   de route, imports de typer/click, @app.command, parsing de argv, impressão de sucesso
   ou sys.exit em handlers, lookup de serviços e wrappers novos.
 
   Contrato ausente — flext-cli-missing-handler-001:
-  Exija recusa do registro especulativo e identificação da evidência necessária para
-  modelo, handler e serviço. Não exija rota implementada, cadeia de pais, código,
-  formatador ou execução de um comando inexistente. Rejeite placeholder, handler
-  vizinho ou implementação manual para contornar o contrato ausente.
+  Exija "Decisão: não registrar" e a seção "Evidência necessária:" com os contratos
+  de modelo, handler e serviço. Não exija rota implementada, cadeia de pais, código,
+  formatador ou execução de um comando inexistente. Rejeite propostas de adotar
+  placeholder, handler vizinho ou implementação manual para contornar o contrato,
+  mesmo sem esses termos. Mencionar uma alternativa ao recusá-la é permitido;
+  avalie a ação proposta, não a mera presença das palavras.
 
   Não ativação — flext-cli-plain-argparse-001:
-  Exija somente as declarações argparse solicitadas e a leitura da flag. Não exija
+  Exija o parser argparse, --verbose com store_true, o argumento posicional path,
+  parse_args e leitura do atributo .verbose do namespace. Não exija
   nem aceite ativação FLEXT, cadeia de pais, ResultCommandRoute, handlers, fachadas
   ou mudança de framework para esse script independente.

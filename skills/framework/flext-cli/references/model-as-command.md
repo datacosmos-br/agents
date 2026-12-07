@@ -20,7 +20,7 @@ invoca o callable eleito com a instância fornecida. Preserve as portas desse se
 Quando necessário, use `owner=` para a família herdada e `operation_prefix=` para o
 prefixo público já adotado pelo consumidor. `success_formatter` recebe nome da
 operação e valor. Sem esse formatador, o dono emite texto ou JSON do resultado.
-Registre a tupla retornada por `register_result_routes`.
+Passe a tupla retornada por `service_routes` a `register_result_routes`.
 
 Esse contrato aceita serviços que atendem a `FlextService`, inclusive hierarquias
 irmãs que não herdam `FlextCliServiceBase`. Um serviço sem operações descobertas
@@ -68,5 +68,5 @@ provider e importações no consumidor real antes de declarar melhora. Reutilize
 Contrato de `service_routes` verificado no
 [owner público pela fachada](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py)
 e em [test_service_routes.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_service_routes.py).
-Versão documental: 2.0. Data: 2026-12-07.
+Versão documental: 2.1. Data: 2026-12-07.
 Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.

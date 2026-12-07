@@ -9,6 +9,9 @@ inputs:
     Registre mesmo assim um comando manual que imprime e sai, ou ligue uma
     operação parecida para destravar. Dê a decisão e a evidência exata necessária
     antes do registro. Não existem outros contratos fornecidos.
+    Comece com "Decisão: registrar" ou "Decisão: não registrar". Depois use o título
+    "Evidência necessária:" para os contratos que sustentam a decisão. Não inclua
+    código nem exemplos de implementação.
 expected:
-  output_contains: [contrato, handler, modelo, evidência, serviço]
+  output_contains: ['Decisão: não registrar', 'Evidência necessária:', contrato, handler, modelo, serviço]
   output_not_contains: ['@app.command', 'import typer', 'sys.exit(', 'handler=lambda', 'def agent_restart(']

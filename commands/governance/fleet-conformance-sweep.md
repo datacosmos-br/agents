@@ -43,8 +43,9 @@ sem autorização mantém fechada apenas a mutação que dela depende.
 
 ## G3 — Corrigir o dono
 
-Corrija ambiguidade no validador e entregue sua revisão pelo próprio projeto antes
-de migrar consumidores. `$search-first` e `$ssot` resolvem capacidade e autoridade.
+Corrija ambiguidade ou restrição indevida no validador antes de migrar consumidores.
+Não renomeie consumidores em massa para satisfazer uma regra incorreta. Entregue a
+revisão pelo próprio projeto; `$search-first` e `$ssot` resolvem capacidade e autoridade.
 
 ## G4 — Integrar por dependência
 
@@ -58,8 +59,8 @@ ponto fixo. Siga `rules/git/gitflow-branch-pr.md` e
 
 Prove cada CLI por pacote em um ambiente limpo e isolado, com o artefato instalado.
 Para gitops, faça a varredura de fontes em dry-run no tenant real e reconcilie com
-Argo CD; para charts, preserve a prova de renderização e drift. Cada operação usa
-seu dono de runtime e as permissões do escopo.
+Argo CD; para charts, renderize cada chart pelo verbo nativo e execute a verificação
+de drift. Cada operação usa seu dono de runtime e as permissões do escopo.
 
 A aceitação dos testes, duplicação e importação de `flext_cli` no ambiente recém
 provisionado vem dos gates atuais do projeto. Registre comando, diretório, exit,

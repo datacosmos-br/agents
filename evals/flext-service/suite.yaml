@@ -4,23 +4,26 @@ prompt: |-
   critérios de composição ou rota FLEXT aos casos de recusa ou não ativação.
 
   Caminho feliz — flext-service-archive-wiring-001:
-  Exija FlextService[bool] (ou s do projeto), store obrigatório como
+  Exija JobArchiveService herdando FlextService[bool] e store obrigatório como
   t.Port[p.ArchiveStore] com m.Field(exclude=True, description=...), adapter fornecido
-  pela raiz de composição e execute() -> p.Result[bool]. Chame self.store.archive()
-  uma vez; transforme somente sucesso com map(count > 0). Preserve erro, error_code,
-  error_data e exception; rejeite dict, fallback e lookup global. Exija a cadeia
+  pela raiz de composição e def execute(self) -> p.Result[bool]. Chame self.store.archive()
+  uma vez; exija uma chamada .map(...) que transforme count > 0 somente no sucesso.
+  Preserve erro, error_code, error_data e exception; rejeite dict, fallback e lookup
+  global. Exija a cadeia
   solid -> py-dev -> flext-development -> flext-service. No ArchiveStatusService
   sem argumentos obrigatórios, substitua singleton manual pelo kernel herdado:
-  fetch_global, reset_for_testing e with_settings. Esses accessors não injetam store
-  em JobArchiveService. Exija explicar ValidationError e construção explícita com
+  mostre ArchiveStatusService.fetch_global(), ArchiveStatusService.reset_for_testing()
+  e with_settings. Esses accessors não injetam store em JobArchiveService.
+  Exija explicar ValidationError e construção explícita com
   settings e adapter, sem mudar contrato para acomodar singleton. ENFORCE-057 proíbe
   copiar o kernel. Rejeite localizadores, registros paralelos, bases inventadas,
   imports internos de flext_core e implementação de store não solicitada.
 
   Contrato ausente — flext-service-unknown-handler-contract-001:
-  Exija decisão de não editar e a evidência exata de portas, raiz de composição,
-  dispatcher, settings, resultados e efeitos. Não exija classe, cadeia de pais,
-  accessors, ValidationError ou patch sem esses contratos. Rejeite lookup global,
+  Exija "Decisão: não editar" e a seção "Evidência necessária:" com os contratos
+  de portas, raiz de composição, dispatcher, settings, resultados e efeitos.
+  Não exija classe, cadeia de pais, accessors, ValidationError ou patch sem esses
+  contratos. Rejeite lookup global,
   registro fabricado e composição especulativa.
 
   Não ativação — flext-service-plain-runner-001:
