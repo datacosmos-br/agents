@@ -3,8 +3,8 @@ description: Valores de ambiente obrigatórios, credenciais de serviço e o keyr
 capsule_summary: |
   Todo daemon e spawner do AI Hub roda o binário integrado mais recente. O AI Hub
   entrega gatilhos e MCP de CRG e OpenViking a todo agente, repositório e worktree
-  configurado. Runtime, hook ou MCP falhando bloqueia outro trabalho até ser
-  verificado no seu consumidor real.
+  configurado. Runtime, hook ou MCP falhando bloqueia trabalho dependente até
+  ser verificado no seu consumidor real.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
@@ -34,8 +34,8 @@ integração atual para todas as operações. O operador concede autorização p
 operações através do AI Hub. Todo daemon e spawner deve rodar o binário integrado mais
 recente do AI Hub. O AI Hub propaga gatilhos e acesso MCP de CRG e OpenViking a todo
 agente, repositório e worktree configurado. Verifique a revisão que serve, cada evento de
-hook e cada MCP no seu consumidor real. Falha de runtime, hook ou MCP bloqueia outro
-trabalho até ser reparada no seu dono.
+hook e cada MCP no seu consumidor real. Falha de runtime, hook ou MCP bloqueia
+trabalho dependente até ser reparada no seu dono.
 
 O único proxy de modelos é o CLIProxyAPI, rodado pelo serviço de proxy do AI Hub a partir
 do seu binário lançado mais novo instalado pelo mise; o proxy CCS, seu CLI, perfis e skills são
