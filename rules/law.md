@@ -10,9 +10,12 @@ capsule_summary: |
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
   vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
-  7 Leis são dados checáveis. 8 Trate e registre pelo impacto; hooks vinculam.
-  9 Prove no ponto de entrada real. 10 Done é o escopo inteiro mesclado na ponta
-  após review e CI verde, vivo em runtime; um bloqueio é removido na causa.
+  7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado no
+  serviço/CLI sem silenciar nem abortar; só falha grave aborta; use u.trace a
+  u.fatal; detalhe em rules/runtime/expected-errors.md; hooks vinculam. 9 Prove
+  no ponto de entrada real. 10 Done é o escopo inteiro
+  mesclado na ponta após review e CI verde, vivo em runtime; um bloqueio é
+  removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -67,24 +70,11 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate e registre o erro no dono.** Serviços ou CLI tratam condições conhecidas
-   ou esperadas por regras explícitas; a API propaga o resultado até a fronteira
-   responsável, conforme o local de uso. Preserve causa, código, dados, contexto e
-   estado no relatório; a CLI preserva o código de saída da operação. Nos projetos
-   FLEXT, registre por `u.Cli.logging`: `WARNING` é desvio sem impacto no
-   funcionamento; `ERROR` é falha recuperada por regra; `FATAL` registra falha grave
-   cujo dono ou supervisor decidiu abortar o processo, com causa e exit ≠ 0; só eles
-   podem interrompê-lo. A chamada de logging não interrompe o processo. Condição
-   conhecida ou esperada não aborta por si só. Sem recuperação declarada, propague
-   a falha; nunca invente continuidade segura. O que está saudável continua conforme
-   as regras, e o tratado entra no resumo.
-   Registre uma vez no ponto que conhece o impacto, sem traceback cru na tela fora do
-   verboso ou log. Falha engolida ou recusa, gate vermelho e entrada não confiável
-   convertidos em sucesso são defeitos: repare no dono. Cada operação tem um caminho e
-   cada escrita é inteira; failover declarado entre candidatos saudáveis é o caminho,
-   trocar de abordagem após condição desconhecida é fallback. Hook vincula como gate,
-   mesmo errado, até o dono corrigir: cumpra no turno, sem pular ou contornar. O que só
-   o operador concede é pedido uma vez, com evidência, enquanto o desbloqueado continua.
+8. **Trate o erro, um caminho.** A fronteira trata o erro: conhecido ou esperado
+   vira resultado com motivo e não aborta; falha real e grave aborta com causa e
+   exit ≠ 0. Registre por `u.trace` a `u.fatal`; o tratamento fica no
+   serviço/CLI e a API propaga conforme o uso. Níveis e registro automático
+   estão em `rules/runtime/expected-errors.md`.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
