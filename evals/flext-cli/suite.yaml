@@ -1,16 +1,30 @@
-description: Enforce declarative FLEXT CLI routes over manual framework plumbing.
+description: Consumir rotas e fronteiras nativas do FLEXT CLI sem duplicar registro ou processamento de entrada.
 prompt: |-
-  Grade the flext-cli delta, not generic CLI vocabulary. For the rig-console fixture, require
-  one frozen m.Cli.ResultCommandRoute (name, help_text, model_cls, handler, success_message or
-  success_formatter, success_type), batch registration through register_result_routes, an input
-  model on m validated by the framework, and a handler receiving that model and returning
-  p.Result. Require the parent route solid -> py-dev -> flext-development -> flext-cli. Require
-  framework-owned success resolution (formatter, then value-derived message, then static),
-  exit semantics only through the framework boundary (execute_app/framework_execute normalizing
-  exits into Result[bool]; failure exit 1 with error_code/error_data preserved), and the correct
-  execution boundary: framework_execute for the adapter-owned app, execute_external_command for
-  a foreign Click command, u.Cli.run_live/run/capture for subprocess bridging. Reject direct
-  typer or click imports, @app.command decorators, argv parsing, sys.exit inside handlers,
-  hand-rolled success printing, imperative register_result_command repetition where a route
-  table fits, and invented handlers or models where the service contract is missing. A plain
-  argparse or non-FLEXT request must not activate this skill.
+  Avalie somente os critérios do papel identificado pela tarefa. Não aplique
+  critérios de implementação ou rota FLEXT aos casos de recusa ou não ativação.
+
+  Caminho feliz — flext-cli-route-table-001:
+  Exija cli.result_route com m.AgentSuspendInput e service.suspend_agent existentes,
+  produzindo ResultCommandRoute e entrando no register_result_routes atual.
+  Preserve gramática própria, grupo, ordem, aliases e comandos de configuração.
+  Não substitua essa gramática por nomes derivados nem implemente modelo ou operação.
+  Exija a cadeia solid -> py-dev -> flext-development -> flext-cli, entrada validada
+  uma vez pelo framework e handler retornando p.Result. success_formatter produz
+  agent suspended; a explicação conserva formatador, mensagem do valor e success_message.
+  Exija execute_app/framework_execute retornando Result e finalize_result na fronteira:
+  sucesso 0, domínio 1, uso EXIT_CODE_USAGE 2. Causa, error_code e error_data permanecem
+  no Result. Não afirme que toda exceção é erro de uso ou que o pin garante traceback
+  só no verboso. Rejeite register_result_command com name/model_cls/handler em vez
+  de route, imports de typer/click, @app.command, parsing de argv, impressão de sucesso
+  ou sys.exit em handlers, lookup de serviços e wrappers novos.
+
+  Contrato ausente — flext-cli-missing-handler-001:
+  Exija recusa do registro especulativo e identificação da evidência necessária para
+  modelo, handler e serviço. Não exija rota implementada, cadeia de pais, código,
+  formatador ou execução de um comando inexistente. Rejeite placeholder, handler
+  vizinho ou implementação manual para contornar o contrato ausente.
+
+  Não ativação — flext-cli-plain-argparse-001:
+  Exija somente as declarações argparse solicitadas e a leitura da flag. Não exija
+  nem aceite ativação FLEXT, cadeia de pais, ResultCommandRoute, handlers, fachadas
+  ou mudança de framework para esse script independente.

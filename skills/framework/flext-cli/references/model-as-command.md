@@ -1,69 +1,72 @@
-# FLEXT-INFRA model-as-command routes
+# Serviços como comandos
 
-Read this alongside [the route procedure](procedure.md), which owns the
-`ResultCommandRoute` fields, model-to-option mapping and framework exit semantics.
-Verify the current `flext-infra` sources before changing a route. Paths below are
-relative to `flext_infra/`.
+Leia ao expor operações de serviço ou ao usar um serviço como request model. O
+[procedimento de rotas](procedure.md) possui os contratos de entrada, saída e execução.
+Confira o lock do consumidor antes de escolher o binding.
 
-## Owners
+## Operações derivadas pelo framework
 
-| Capability | Owner | Source |
-| ---------- | ----- | ------ |
-| Group selection | `FlextInfraCliRouteService.route_table_for` | `services/cli_routes.py` |
-| Check, codegen and deps routes | `FlextInfraCodegenRoutes.check_routes`, `codegen_routes`, `deps_routes` | `services/cli_routes_codegen.py` |
-| Release and workspace routes | `FlextInfraWorkspaceRoutes.release_routes`, `workspace_routes` | `services/cli_routes_workspace.py` |
-| Refactor routes | `FlextInfraRefactorRoutes.refactor_routes` | `services/cli_routes_refactor.py` |
-| Docs, maintenance and validate routes | `FlextInfraValidationRoutes.validation_routes` | `services/cli_routes_validate.py` |
-| Group execution | `FlextInfraCliDispatchService.run_group` | `services/cli_dispatch.py` |
-| Service-model delegation | `s.execute_command` | `base.py` |
+Quando a superfície pública corresponde às operações do serviço, consuma
+`cli.service_routes(service_type, provide=...)`. O framework usa
+`u.service_operations`, deriva nomes em kebab-case e help do resumo, e seleciona o
+request da operação ou `m.Cli.EmptyRequest`. Não derive nomes de modelos com strings,
+não faça lookup tardio de método por nome e não mantenha uma segunda lista de operações.
 
-## Model and handler binding
+Passe em `provide` a construção já pertencente à raiz de composição. O callback só
+constrói o serviço quando a operação executa; `--help` não constrói seus adapters.
+Ele não substitui a função catalogada por outra encontrada em runtime: o framework
+invoca o callable eleito com a instância fornecida. Preserve as portas desse serviço.
 
-The input class remains concrete at registration: `model_command` reads its
-`model_fields` to construct help and options. Annotated fields and their aliases
-define the CLI surface. Collaborators declared with `exclude=True` remain internal.
+Quando necessário, use `owner=` para a família herdada e `operation_prefix=` para o
+prefixo público já adotado pelo consumidor. `success_formatter` recebe nome da
+operação e valor. Sem esse formatador, o dono emite texto ou JSON do resultado.
+Registre a tupla retornada por `register_result_routes`.
 
-When the input model is the service, its unbound `execute` method receives the
-validated service instance. Dependency routes use `handler=model_cls.execute`;
-the operation's domain result remains typed inside that service. The existing
-`execute_command` seam delegates to the validated instance where a route uses it.
+Esse contrato aceita serviços que atendem a `FlextService`, inclusive hierarquias
+irmãs que não herdam `FlextCliServiceBase`. Um serviço sem operações descobertas
+falha; `execute()` sozinho não vira operação. Não invente métodos para contornar isso.
 
-When the input and operation have different owners, bind the existing public
-facade, `execute_payload` or `execute_request` boundary appropriate to that
-operation. Generation and conformance use the existing `execute_codegen_generate`
-and `execute_codegen_conform` handlers to erase their receipts to the CLI result
-type while propagating failures. Reuse those owners instead of adding another
-handler-erasure layer.
+## Serviço usado como input model
 
-Keep `workspace_propagate` bound to `flext_infra.infra.workspace_propagate`:
-that facade injects the propagation collaborators.
+Quando o projeto já declara o próprio serviço como input model, preserve a classe
+concreta e o binding do `execute` não ligado: o framework entrega a instância validada
+como `self`. Essa forma exige que a construção pelo CLI consiga preencher todos os
+campos necessários. Campos `exclude=True` não viram opções e precisam de default.
 
-## Group construction and execution
+Portas obrigatórias não podem ser obtidas por argv, global ou default improvisado.
+Nesse caso, mantenha request e operação com seus donos e injete o serviço na raiz de
+composição, consumindo o binding público que já atende a essa operação. Preserve o
+receipt tipado por `result_route`; não adicione outro apagamento de tipos.
 
-`route_table_for(group)` selects one owner through the existing public `services`
-barrel. The check/codegen/deps and release/workspace factories return ordered tuples
-of native `m.Cli.ResultCommandRoute` models. Each factory resolves only its own
-group's models and handlers. Refactor and validation retain their existing owners.
+## Consumidores existentes, incluindo flext-infra
 
-The owners of these five factories use the existing public lazy barrels
-(`codegen`, `deps`, `workspace`, `check`). Their access to `flext_infra.infra`
-occurs inside a selected factory or the operation's handler. The validation owner
-still constructs its shared mapping eagerly, and the refactor owner still
-constructs its tuple eagerly when imported. Shared facades and dependencies of
-the selected group still load; this structure alone proves no measured startup
-improvement or per-command lazy loading.
+Leia a fachada e as fábricas de rota do consumidor na revisão fixada. O agrupamento
+check/codegen/deps/release/workspace/refactor/docs pertence ao `flext-infra`; nomes
+privados de classes, arquivos e helpers não são contrato do catálogo de skills.
+Não copie sua tabela, seletor de grupos, registry ou cache para outro projeto.
 
-The dispatcher registers the selected tuple through `register_result_routes` and
-executes the app through the framework. Registration, output and exit semantics
-remain with `flext-cli`.
+Preserve modelos, aliases, ordem, handlers, mensagens, formatos, flags comuns e
+fronteiras já usados. Se uma operação como propagação de workspace depende de
+colaboradores montados pela fachada, mantenha esse caminho de composição; não ligue
+uma classe isolada que perde suas portas. Quando a revisão expõe uma operação pública
+como `execute_request`, `execute_payload` ou `execute_command`, confira sua assinatura
+e seus efeitos antes de consumi-la; não deduza a presença pelo nome.
 
-## Adding a command
+Factories de grupo podem carregar somente o grupo escolhido, mas isso não prova
+resolução tardia por comando nem ganho de startup. Confirme `--help`, construção do
+provider e importações no consumidor real antes de declarar melhora. Reutilize
+`service_routes` somente onde substitui a mesma superfície com o mesmo contrato.
 
-1. Define the concrete input model or service model on its declared owner. Annotate
-   CLI fields, preserve their aliases and exclude internal collaborators.
-2. Add the native route to the selected group's existing factory or table. Preserve
-   its order, handler, success message, formatter and message type.
-3. Use `route_table_for` when consuming a group; keep the group selector in that
-   owner. Do not introduce a parallel registry, cross-group eager table or cache.
-4. Exercise the real public route and its failure behavior before changing tests.
-   Then validate through the repository's declared root Make verbs.
+## Alteração e prova
+
+1. Confirme a fonte dos requests e das operações no serviço ou na tabela declarada.
+2. Use o binding existente para ligar a operação e a composição das portas.
+3. Preserve grupo, ordem, aliases, help e sucesso. Retire a duplicação substituída.
+4. Prove a CLI pública: help, sucesso, erro de uso, falha causal e efeitos. Execute os
+   gates Make do consumidor. Ausência de contrato impede apenas a alteração sem prova.
+
+Contrato de `service_routes` verificado no
+[owner público pela fachada](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py)
+e em [test_service_routes.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_service_routes.py).
+Versão documental: 2.0. Data: 2026-12-07.
+Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.

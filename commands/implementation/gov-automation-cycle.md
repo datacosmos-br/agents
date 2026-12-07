@@ -7,44 +7,26 @@ metadata:
   aihub.tags: '["decision:ADR-0020","effective:2026-09-11","route:project"]'
 ---
 
-# FLEXT Program Automation Cycle
+# Ciclo de automação FLEXT
 
-Execute one bead slice end-to-end without ad-hoc tool invocations. Gate contract: the
-`flext-gates-as-products` skill; rule authoring: the `codemod` skill. Placement follows
-`rules/git/gitflow-branch-pr.md`, the environment `rules/storage.md`.
+Execute uma fatia aprovada do tracker. Resolva o projeto e a revisão consumida pelo
+preflight vigente; `$flext-development` identifica a lei FLEXT correspondente.
 
-```bash
-# 0. Authorized-context preflight (actual runtime root, pins fresh)
-export UV_PROJECT_ENVIRONMENT=$PWD/.venv VIRTUAL_ENV=$PWD/.venv
+1. Componha `$flext-gates-as-products` e `$make-check` para selecionar os verbos,
+   ambiente, configuração e gates declarados pelo projeto. Esses donos controlam
+   provisionamento, convergência, testes e o hook de commit.
+2. Quando a fatia autorizar uma reescrita estrutural, invoque `$codemod`. O catálogo
+   empacotado do motor e o overlay do projeto são suas entradas; autoria e aplicação
+   seguem o procedimento da skill e o guia vigente do workspace.
+3. Exercite o comportamento público pelo dono de runtime. Use os gates nativos
+   selecionados no passo 1 e `$verification-loop` para registrar as provas.
+4. Quando a integração CRG estiver selecionada, invoque `$crg` para evidência de
+   mudanças, resíduos e impacto. A skill resolve frescor e gramática; AI Hub mantém
+   a instalação e o coletor. Confirme candidatos de código morto na fonte.
+5. Entregue a fatia por `rules/git/gitflow-branch-pr.md` e
+   `rules/workflow/agent-delivery-doctrine.md`. Registre a revisão integrada e a
+   prova de runtime exigida pelo escopo.
 
-# 1. A full structural rewrite runs only when ordered (ast-grep catalog, text
-#    rules, fixed point). New or widened rules: codemod skill.
-make mod
-
-# 2. The delivery cycle (rules/workflow/agent-delivery-doctrine.md): runtime proof, then
-#    the test verb; the commit hook (ai-hub wip save) is the single make check, at the commit.
-make lint    # between edits
-make tests
-
-# 3. Graph evidence (agent-side tool only; operate per the crg skill:
-#    freshness gate first, lane graph, verified verbs)
-code-review-graph doctor --repo "$PWD"                        # health checklist
-code-review-graph update --brief --repo "$PWD"                # per commit (build if it exits 1)
-code-review-graph detect-changes --brief --repo "$PWD"        # PR evidence
-code-review-graph dead-code --json --repo "$PWD"              # R2 residue candidates
-code-review-graph impact --repo "$PWD"                        # blast radius
-
-# 4. Scoped commit (hook gates) → merge --no-ff of the integration tip → push →
-#    PR → green CI merge → graph refresh on the tip (crg runbook).
-```
-
-Graph operation, limits, and the manual runbook: `~/.agents/skills/tool/crg/SKILL.md`.
-
-Rules that may fire are the engine's packaged catalogs in flext-infra:
-
-- ast-grep rules under `src/flext_infra/config/rules/ast-grep/`;
-- text rules in `src/flext_infra/config/rules/mod/sed.yaml`;
-- each repository's own overlay under `config/rules/`.
-
-The workspace guide `docs/guides/codemod-rules.md` documents the schema and verbs. Never
-hand-invent rule sources or bypass the verbs with raw commands.
+Retorne o dono alterado, consumidores religados, catálogo de regras utilizado,
+comandos com diretório/exit/saída decisiva, evidência CRG quando aplicável e estado
+da integração. A autorização da fatia determina seus efeitos.

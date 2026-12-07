@@ -1,165 +1,126 @@
-# FLEXT CLI declarative route procedure
+# Procedimento de comandos FLEXT CLI
 
-Grounded in the `flext-cli` runtime and its real consumer `ai_hub/cli.py`. Verify
-installed signatures before editing; the facade is the contract.
+Leia antes de mudar registro, execução ou apresentação de comandos. Confirme as
+assinaturas na revisão instalada; a fachada pública é o contrato do consumidor.
 
-## Owners
+## Sumário
 
-| Capability                  | Owner                                                                                                                             | Source (under `flext_cli/`)                   |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Route model                 | `m.Cli.ResultCommandRoute`                                                                                                        | `_models/_base/flextclimodelsbase_part_03.py` |
-| Registration                | `FlextCliCli.register_result_routes` / `register_result_route`                                                                   | `services/_cli/flextclicli_part_05.py`  |
-| Model-to-command            | `FlextCliCli.model_command`                                                                                                       | `services/_cli/flextclicli_part_03.py`  |
-| Private Click/Typer adapter | `u.Cli.framework_*`                                                                                                               | `_utilities/framework.py`                     |
-| Output emission             | `u.Cli.commands_resolve_success_message`, `commands_emit_success_message`, `commands_emit_result_error`                           | `_utilities/commands.py`                      |
-| Subprocess bridging         | `u.Cli.run_raw`, `run`, `run_checked`, `run_live`, `capture`                                                                      | `_utilities/_runtime_commands.py`             |
+- [Fontes e revisão](#fontes-e-revisão)
+- [Escolha do binding](#escolha-do-binding)
+- [Request e rota](#request-e-rota)
+- [Registro e execução](#registro-e-execução)
+- [Saída e falhas](#saída-e-falhas)
+- [Execução e processos externos](execution.md)
+- [Verificação](#verificação)
 
-## Route contract
+## Fontes e revisão
 
-`ResultCommandRoute` is a frozen, `extra="forbid"` Pydantic model — the only data-shaped
-command declaration:
+Versão documental: 2.0. Data: 2026-12-07.
+Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.
 
-- `name` (`t.NonEmptyStr`, kebab-case), `help_text`.
-- `model_cls` — Pydantic input class; `model_command` maps each non-`exclude` field to
-  one keyword-only CLI option (required field → required option, default from the field).
-  An empty strict model (consumer: `NoArgsInput`) yields a zero-argument command.
-- `handler` — takes the validated model, returns `r[...]`; registration re-wraps it
-  through a typed `ResultCommandHandler[M, TResult]` executor.
-- `success_message` (static fallback), `success_formatter` (`Callable[[TResult], str]`),
-  `success_type` (`c.Cli.MessageTypes`, default `SUCCESS`).
+Contrato verificado em `flext-sh/flext-cli` no commit
+`02162526c9844ea0ba40f7ad3afd7345c33f17e9`, fixado por um consumidor FLEXT consultado, e no commit
+`e3243e3f3f2a0f777ce107bf333f2c93426cf1e9`. As APIs de rotas descritas são iguais
+nessas revisões. O nome da branch não substitui o commit resolvido do consumidor.
 
-Input models live on the project's `m` facade (consumer: strict `CityEnterInput`, one
-annotated `agent` field). The framework validates argv into the model before the handler
-runs; handlers never parse argv.
+| Capacidade pública | Evidência do dono na revisão fixada |
+| --- | --- |
+| `cli.result_route`, registro, comando único e finalização | [operações de rotas](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_05.py) |
+| `cli.service_routes` | [rotas derivadas de serviços](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py) |
+| `u.Cli.run_raw`, `run`, `run_checked`, `run_live`, `capture` | [processos externos](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/_utilities/_runtime/commands.py) |
+| Erro de uso e falha de domínio | [test_usage_error_exit_contract.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_usage_error_exit_contract.py) |
 
-## Registration
+Os links identificam implementação e provas do dono, não paths para imports locais.
+Use `cli`, `m`, `p`, `t`, `c`, `r` e `u` pela fachada pública do projeto.
 
-`register_result_routes(app, routes)` loops `register_result_route`, wrapping the
-handler in `route_execute` (failure → `r.from_failure`, success → `r.ok`) and delegating
-to `register_result_command`. Imperative forms are for one genuine one-off; a second
-call with the same keyword shape is a route table waiting to be extracted.
+## Escolha do binding
 
-## Executor and exit semantics
+| Superfície existente | Capacidade a consumir |
+| --- | --- |
+| Operações tipadas de um serviço | `cli.service_routes(service_type, provide=...)`; composição detalhada na referência de serviços. |
+| Comandos declarados pelo consumidor | `m.Cli.ResultCommandRoute` e `register_result_routes`. |
+| Binding de request, operação e receipt tipados | `cli.result_route(metadata=..., model_cls=..., handler=..., success_formatter=...)`. |
+| Programa com um único comando | `cli.run_result_command(model_cls, handler, metadata, args=..., success_formatter=...)`. |
+| Serviço que também é seu input model | Binding já existente da operação `execute`; confirme campos e dependências na referência de serviços. |
 
-`_build_result_executor` owns every outcome:
+Use a capacidade que preserva o contrato já declarado. Não mantenha uma tabela manual
+com nomes, modelos e handlers que `service_routes` já deriva para a mesma superfície.
+Uma tabela de comandos específica, inclusive entradas de configuração de ferramentas,
+continua pertencendo ao consumidor quando sua gramática não deriva dessas operações.
 
-1. Failure → `u.Cli.framework_exit_result(result)`: inside a framework execution it
-   emits the structured error (`commands_emit_result_error` with
-   `error_code`/`error_data`/`exception`; traceback only when `settings.cli_verbose`),
-   captures the failure, exits 1. Outside, the executor calls
-   `cls.exit(code=cls.finalize_result(result))` — `framework_exit` raises `typer.Exit`
-   only in adapter execution, else `SystemExit`; real exceptions escape untouched.
-2. Success → `commands_resolve_success_message`: `success_formatter(value)` first, else
-   a `message` key or plain string in the JSON-normalized value, else the static
-   `success_message`; no message → no output. Emission renders per `success_type`,
-   JSON-looking text raw.
+## Request e rota
 
-`framework_execute` normalizes exits into `p.Result[bool]`: usage errors (vendored
-`ClickException`) → `e.fail_validation`; `typer.Exit`/`SystemExit`
-carrying a captured failure → `r[bool].from_failure`; non-zero int return → typed
-failure; success → `r[bool].ok(value=True)`. The outermost presenter (consumer:
-`AiHubCli.present_failure` → `commands_emit_result_error` + `SystemExit(1)`) is the
-single process-contract point: success exit 0, typed failure exit 1.
+`m.Cli.ResultCommandRoute` é congelado e rejeita campos extras. Declare `name`,
+`help_text`, `model_cls` e `handler`; preserve `success_message`, `success_formatter`
+e `success_type` quando usados. O tipo de mensagem padrão é
+`c.Cli.MessageTypes.SUCCESS`. Mantenha os nomes públicos de comando do consumidor.
 
-## Choosing the execution boundary
+`model_cls` aceita o modelo Pydantic ou um resolver sem argumentos. O framework resolve
+esse modelo quando o comando é analisado. Cada campo não excluído vira opção
+keyword-only; campo obrigatório exige opção e o default vem do modelo. Um campo com
+`exclude=True` precisa de default, pois o CLI não pode fornecê-lo. Campos internos
+obrigatórios causam `TypeError` ao construir o comando. Um request vazio produz comando
+sem opções; use o modelo vazio já existente ou `m.Cli.EmptyRequest` quando apropriado.
 
-| Need                                      | Owner                                                                                                                                               |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Run the adapter-owned app                 | `FlextCliCli.execute_app` → `u.Cli.framework_execute`                                                                                               |
-| Foreign Click-compatible command object   | `execute_external_command` → `u.Cli.framework_execute_external`                                                                                     |
-| Expose own app as a foreign Click command | `external_command` → `u.Cli.framework_external_command`                                                                                             |
-| External binary / subprocess              | `u.Cli.run` (fails on non-zero), `run_raw` (raw `CommandOutput`), `run_checked` (bool), `run_live` (inherited streams), `capture` (stripped stdout) |
-| Drive the real CLI in tests               | `invoke_app` → `u.Cli.framework_invoke` (CliRunner, forced `NO_COLOR`)                                                                              |
+Mantenha input models na fachada `m` do consumidor. Validações, descrições e aliases
+pertencem ao modelo. O handler recebe a instância validada e retorna `p.Result`.
+Não reconstrua o modelo, converta a entrada para dict ou valide argv novamente.
 
-`framework_execute` runs your own model-backed app inside the exit-normalizing boundary;
-`run_raw` runs an external argv as data. Never subprocess your own app; never import
-`typer`/`click` for a command object the facade already exposes.
+`cli.result_route` mantém a identidade do request e do receipt até o formatador.
+Apenas o texto formatado cruza a rota heterogênea. Uma falha passa por
+`r.from_failure`; o binding não apaga sua causa, código ou dados.
 
-## Consumer wiring (`AiHubCli`, `ai_hub/cli.py`)
+## Registro e execução
 
-1. `create_app_with_common_params(name=..., help_text=...)` installs the shared
-   global-flags callback.
-2. `register_result_routes(self._app, self.result_routes())`.
-3. Route table as data: `(name, help_text)` spec rows from consumer constants plus
-   `(name, help_text, model, handler)` tool-command rows.
-4. Resolve lazily: `_model_cls` derives `"<command> Input"` names (`city-enter` →
-   `CityEnterInput`) from `m`; `_handler` binds
-   `partial(self._invoke_route, operation)`, resolving the bound service method on first
-   run so `--help` stays cheap.
-5. `run()` → `execute_app`; `main()` defaults argv, then `present_failure`.
-
-## Before/after 1: hand-rolled typer command → typed route
-
-Before (upstream typer shape — a defect in project code; only
-`flext_cli/_utilities/framework.py` may hold it):
+A assinatura verificada de `register_result_command` recebe `route=`. Não passe
+`name`, `model_cls`, `handler` ou `success_message` como keywords desse método.
+Use o modelo de rota ou o construtor tipado existente. Com `request_model`, `operation`
+e `format_receipt` já definidos no consumidor, o binding é:
 
 ```python
-import typer
-
-
-@app.command(name="city-enter")
-def city_enter(agent: str = typer.Option(...)) -> None:
-    if not agent:
-        typer.echo("agent is required")  # hand-rolled validation + output
-        raise typer.Exit(code=1)  # hand-rolled exit semantics
-```
-
-After (real consumer code): strict input model `CityEnterInput` on `m`; handler
-`city_enter(cls, params) -> p.Result[bool]` (`services/city_entry.py`) validates the
-rig, bridges the external `gc` binary via `u.Cli.run_live`, returns
-`r.ok(True)`/`r.from_failure(...)`; plus one declarative route — a spec row or config
-row (`commands:` entries pairing `name`/`help_text` with `model`/`handler`, e.g.
-`crg-status` → `CrgStatusInput`/`crg_status`):
-
-Validation, help, output, and exit codes moved into the framework; the handler is typed
-business logic returning `p.Result`.
-
-## Before/after 2: imperative keyword soup → route table
-
-Before (real imperative API):
-
-```python
-cli.register_result_command(
-    app,
-    name="agent-list",
-    help_text="...",
-    model_cls=NoArgsInput,
-    handler=svc.agent_list,
-    success_message="listed",
+route = cli.result_route(
+    metadata=m.Cli.CommandMetadata(name="archive", help_text="Arquivar trabalhos."),
+    model_cls=request_model,
+    handler=operation,
+    success_formatter=format_receipt,
 )
-cli.register_result_command(
-    app,
-    name="city-enter",
-    help_text="...",
-    model_cls=CityEnterInput,
-    handler=svc.city_enter,
-    success_message=None,
-)
+cli.register_result_route(app, route=route)
 ```
 
-After (real `AiHubCli`): a data tuple and one call:
+Para várias rotas, use `cli.register_result_routes(app, routes)`. Preserve a ordem e
+os dados de saída do consumidor. Não adicione um segundo registro ou uma camada de
+apagamento de tipos que o framework já possui.
 
-```python
-def _register_commands(self) -> None:
-    AiHubCli.flext_cli().register_result_routes(self._app, self.result_routes())
+Leia [a referência de execução](execution.md) ao criar ou executar apps, escolher
+um comando único, adaptar commands externos ou chamar subprocess.
 
-def result_routes(self) -> tuple[m.Cli.ResultCommandRoute, ...]:
-    specs = tuple((name, help_text, None, None)
-                  for name, help_text in c.<Facade>.CLI_RESULT_ROUTE_SPECS)
-    tools = tuple((cmd.name, cmd.help_text, cmd.model, cmd.handler)
-                  for tool in config.<Facade>.tools.tools
-                  for cmd in tool.commands)
-    return tuple(self._route(spec) for spec in specs + tools)
-```
+## Saída e falhas
 
-Adding a command becomes one spec/config row plus its `m` input model and service
-handler — no registration-code change.
+Deixe o framework resolver sucesso: formatador explícito, depois texto ou chave
+`message` do valor normalizado, depois `success_message`. Sem mensagem, não imprima.
+Texto com forma de JSON é emitido sem decoração; demais mensagens usam `success_type`.
+Não reproduza essa seleção ou impressão dentro do handler.
 
-## Verification
+`execute_app` devolve falha ainda não apresentada, preservando erro, código, dados e
+exceção. `finalize_result` apresenta uma vez em stderr: sucesso retorna 0; falha de
+domínio usa `c.Cli.EXIT_CODE_FAILURE` (1); erro de uso mantém
+`c.Cli.EXIT_CODE_USAGE` (2) e a mensagem nativa com a opção. Não normalize todo erro
+para 1. Defeitos de chamada do framework podem levantar exceção; não os converta em
+sucesso ou ausência esperada.
 
-Prove the real CLI before tests: register the routes, then drive `invoke_app` or
-`execute_app` with an explicit argv — assert exit 0 with the resolved success message,
-exit 1 with the structured failure (`error_code`/`error_data` preserved). A route whose
-handler or input model cannot resolve from the real facade fails closed: request the
-exact missing contract — never invent a handler, register a placeholder, or hand-roll a
-command. Then run the native Make gates.
+Verifique separadamente a política de traceback do consumidor. Nas duas revisões
+consultadas, `u.Cli.commands_emit_result_error` imprime a exceção causal quando ela
+existe, sem condicionar esse trecho a `cli_verbose`. Não prometa traceback apenas no
+verboso sem prova. Se isso viola a política declarada do projeto, corrija o dono da
+apresentação em `flext-cli`; não descarte a causa nem adicione um wrapper no handler.
+
+## Verificação
+
+Prove `--help`, comando válido, entrada inválida e falha de domínio pela fachada real.
+Confirme saída única, código 0/1/2 apropriado, campos causais preservados e nenhum
+adapter construído antecipadamente quando o binding promete resolução tardia.
+Exercite subprocess quando esse é um efeito real do comando, incluindo nonzero,
+timeout e sinal conforme seu contrato. Depois execute os gates Make declarados.
+
+Se modelo, handler, porta ou API não existir na revisão instalada, peça a evidência
+exata ou ajuste o dono. Não registre placeholder, handler vizinho ou adapter próprio.
