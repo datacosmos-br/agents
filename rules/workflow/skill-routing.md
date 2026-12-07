@@ -5,7 +5,8 @@ capsule_summary: |
   (objetivo, escopo, aceite, uma pergunta só se necessário); construir algo novo passa
   por `superpowers:brainstorming` e `superpowers:writing-plans`; código novo segue
   `superpowers:test-driven-development`; falha segue `superpowers:systematic-debugging`;
-  nenhuma alegação de pronto sem `superpowers:verification-before-completion`. Toda
+  nenhuma alegação de pronto sem `superpowers:verification-before-completion`; publicar
+  segue branch → PR → revisão → merge pela regra gitflow. Toda
   saída ao operador fecha em `caveman`. Skill ausente no provedor não bloqueia: aplique
   o procedimento do catálogo equivalente.
 metadata:
@@ -24,8 +25,12 @@ efeito, e as skills de implementação vêm depois. A ordem é fixa:
 | Código novo ou corrigido | `superpowers:test-driven-development` | `tdd-workflow` |
 | Bug, gate vermelho, falha | `superpowers:systematic-debugging` | `fail-fast` |
 | Alegar pronto, verde ou resolvido | `superpowers:verification-before-completion` | `verification-loop` |
+| Publicar e aterrissar | `superpowers:requesting-code-review`, depois `superpowers:finishing-a-development-branch` | `pr-sheriff` |
 | Toda saída ao operador | `caveman` | — |
 
 Superpowers é processo, não autoridade: operador, lei e regras do projeto prevalecem
 sobre o texto de qualquer skill externa. Onde o provedor não instala Superpowers, o
 equivalente do catálogo é o caminho único; não há fallback entre os dois na mesma tarefa.
+
+O ciclo de entrega (branch, PR, revisão, merge no head verde) é da
+[regra de branch e PR](../git/gitflow-branch-pr.md); esta tabela só escolhe a skill.
