@@ -2,7 +2,8 @@
 description: Erros conhecidos ou esperados são tratados no serviço/CLI, sem silenciar e sem abortar
 capsule_summary: |
   Erro conhecido ou esperado é reportado com motivo e não aborta o programa; só
-  falha real e grave aborta. u.Cli.logging é o dono do registro: WARNING é aviso
+  falha real e grave aborta. O dono do registro é `u`, com
+  `u.trace|debug|info|warning|error|fatal` (não `u.Cli.logging`): WARNING é aviso
   sem impacto, ERROR é falha recuperada por regras, FATAL aborta o processo,
   INFO é chamada normal, DEBUG é entrada de handler e diagnóstico, TRACE é
   debug + stack da exceção. Componentes globais de apoio a diagnóstico registram
@@ -21,7 +22,8 @@ entra no resumo. Só falha real e grave aborta, com causa e exit ≠ 0.
 
 ## Níveis de registro
 
-`u.Cli.logging` é o dono do registro:
+O dono do registro é `u`, com `u.trace|debug|info|warning|error|fatal`; **não use
+`u.Cli.logging`**:
 
 - **WARNING** — mero aviso de algo errado sem impacto no funcionamento.
 - **ERROR** — falha recuperada pelas regras.
