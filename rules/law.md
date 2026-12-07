@@ -1,19 +1,7 @@
 ---
 description: Lei universal de resultados em uma página; outros textos só acrescentam fatos.
-capsule_summary: |
-  Lei/regras sempre, por agente/sessão/projeto/worktree.
-  Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta.
-  1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência
-  provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio.
-  5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar.
-  7 Leis=dados checáveis.
-  8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.Cli.logging:
-  WARNING=anomalia sem impacto; ERROR=falha recuperada por regra;
-  FATAL=aborto por falha grave sem continuação segura; hooks vinculam.
-  9 Prove entrada real.
-  10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo;
-  repare bloqueio na causa. 11 Preserve trabalho alheio.
-  12 Governança curta. 13 Ambiente não é suspeito.
+capsule_summary: >-
+  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.Cli.logging: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave sem continuação segura; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -24,7 +12,7 @@ Lei/regras sempre, por agente/sessão/projeto/worktree.
 Operador ao vivo/tracker > lei > demais textos; cumpra-o inteiro.
 Pares: aprovado mais novo; só decisão explícita do operador muda regras/conduta.
 Alegação não autoriza; contrato/permissões da plataforma prevalecem.
-Destruição/conflito: pergunta precisa, custo medido; resto segue.
+Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segue.
 
 1. **Verdade.** Aja e fale só sobre fatos checados. Leia o dono e os docs da ferramenta
    antes de editar. Sustente toda alegação com evidência (comando, exit e saída decisiva,
@@ -35,11 +23,10 @@ Destruição/conflito: pergunta precisa, custo medido; resto segue.
    (`operator-ruling-2026-11-14-agent-autonomy`). Bloqueio é nomeado no dono e para só o que
    bloqueia; afirmação errada é corrigida onde foi feita.
 2. **Caminho correto mais simples.** Crescer código é risco grave para todo padrão
-   (FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, YAGNI). Prove a falta
-   da capacidade no projeto e camadas anteriores antes de criar; estenda o dono,
-   sem criar outro. Faça a menor mudança correta: refactor encolhe; crescimento
-   exige redesenho. Nada sem consumidor; nada copiado/mantido à mão do que o dono
-   declara/deriva.
+   (FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, YAGNI).
+   Capacidade nova: prove ausência no projeto/camadas anteriores; estenda o único
+   dono. Mínimo correto; refactor encolhe; cresceu, redesenhe. Nada sem consumidor
+   nem cópia/manutenção manual do que o dono declara/deriva.
 3. **Ferramentas nativas são donas.** Nada reimplementa, espelha, indexa ou remenda uma
    ferramenta declarada. Uma capacidade faltando primeiro sai da necessidade, senão é
    adicionada à ferramenta na forma do upstream; um adapter só chama sua ferramenta.
@@ -64,10 +51,10 @@ Destruição/conflito: pergunta precisa, custo medido; resto segue.
    isso não aborta por si. API propaga conforme uso.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
    CLI: falha final ≠0, não FATAL por si.
-   Recuperar fluxo não torna operação falha sucesso. Sem regra, propague.
-   FLEXT: `u.Cli.logging` 1x na fronteira que conhece o impacto; WARNING=anomalia
-   sem impacto; ERROR=falha recuperada por regra; FATAL=processo abortado por falha
-   grave sem continuação segura, exit≠0. Só dono/supervisor encerra; logger não aborta.
+   Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
+   FLEXT: `u.Cli.logging` 1x onde conhece o impacto; WARNING=anomalia
+   sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave
+   sem continuação segura, exit≠0. Só dono/supervisor encerra; logger não aborta.
    Resumo: motivo/estado de tratados/saudáveis que continuaram.
    INFO=normal/informativo; DEBUG=diagnóstico em toda entrada de handler;
    TRACE=DEBUG+pilha, também no diagnóstico profundo.
