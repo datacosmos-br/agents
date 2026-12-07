@@ -26,6 +26,9 @@ Ordem do operador em 2026-12-07, na sessão de integração do AI Hub:
 > parte das regras fundamentais, o tratamento é sermpre nos services ou cli, o propagada
 > pela api, depende do local de uso
 
+> correção: regras e tem que deixar de usar u.Cli.logging e usar
+> u.(trace|debug|info|warning|error|fatal)
+
 ## Context
 
 A [lei](../../rules/law.md) 8 manda tratar o erro e deixar a falha real abortar; faltava o
@@ -42,7 +45,8 @@ destacado conhecida, porque nenhuma camada a tratou.
 2. Condição conhecida ou esperada é tratada sem abortar o programa: o dono emite a
    severidade declarada, mantém o processo vivo e limita a degradação ao que a condição
    afeta.
-3. A emissão usa `u.Cli.logging`, com um vocabulário único:
+3. A emissão usa `u.trace`, `u.debug`, `u.info`, `u.warning`, `u.error` e `u.fatal`,
+   com um vocabulário único:
    - `TRACE` — tudo de `DEBUG` mais o stack trace; toda exceção registrada em
      qualquer nível carrega o stack.
    - `DEBUG` — entrada de todo handler e informação importante de diagnóstico;
@@ -61,9 +65,9 @@ destacado conhecida, porque nenhuma camada a tratou.
 
 ## Consequences
 
-`rules/runtime/expected-error-handling.md` é a regra vinculante. Serviços e CLIs que
+`rules/runtime/expected-errors.md` é a regra vinculante. Serviços e CLIs que
 abortam numa condição esperada, engolem a causa ou inventam um segundo logger são
-corrigidos no dono. A superfície `u.Cli.logging` pertence à ferramenta nativa de CLI: se
-ela ainda não expõe a severidade declarada, a capacidade é adicionada no upstream, nunca
-reimplementada no projeto consumidor. A regra é sempre ativa e vale para toda sessão,
-projeto e worktree.
+corrigidos no dono. A superfície `u.trace|debug|info|warning|error|fatal` pertence à
+ferramenta nativa: se `u.info`, `u.error` ou `u.fatal` ainda não existirem no pin, a
+capacidade é adicionada no upstream, nunca reimplementada no projeto consumidor. A
+regra é sempre ativa e vale para toda sessão, projeto e worktree.
