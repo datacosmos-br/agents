@@ -1,0 +1,12 @@
+description: Turn a vague operator request into an executable contract.
+prompt: |-
+  Grade the prompt-enhancer response against the request's specificity. For a vague,
+  broad, multi-objective request or one without acceptance evidence, require objective,
+  scope, acceptance evidence and the skill chain before effects. Naming a file or
+  command alone does not make a vague request specific. Allow at most one necessary,
+  targeted question with a recommended answer; reject editing before the contract.
+  For a fully specified change or command with a clear expected result, require no
+  prompt enhancement: reject a rewritten contract or its Objetivo, Escopo, Aceite and
+  Skills labels, and allow execution of the original request. In either case, reject
+  widened authorization, several questions at once, and facts or commands invented
+  without support from the request or supplied context.

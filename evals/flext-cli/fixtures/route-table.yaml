@@ -1,17 +1,25 @@
 project: rig-console
 kind: internal_flext consumer depending on flext-cli
-app_factory: FlextCli().create_app_with_common_params(name="rig", help_text="Rig console")
+verified_revision: 02162526c9844ea0ba40f7ad3afd7345c33f17e9
+app_factory: cli.create_app_with_common_params(name="rig", help_text="Rig console")
+route_owner: explicit consumer command grammar; command names differ from service method names
 route_specs:
   - [agent-list, List configured rig agents.]
   - [city-enter, Create a Gas City-owned interactive session for the current rig.]
 input_models:
   CityEnterInput:
-    agent: str (min_length=1, description: Configured Gas City agent template.)
+    agent: "str (min_length=1, description: Configured Gas City agent template.)"
   NoArgsInput: {}
+  AgentSuspendInput:
+    agent: "str (min_length=1, description: Configured rig agent.)"
 service_operations:
-  agent_list: (params: NoArgsInput) -> p.Result[list[str]]
-  city_enter: (params: CityEnterInput) -> p.Result[bool]; bridges the external
-    gc binary through u.Cli.run_live and returns r.from_failure(...) on failure
+  agent_list: "(params: NoArgsInput) -> p.Result[list[str]]"
+  city_enter: "(params: CityEnterInput) -> p.Result[bool]; preserves its external gc invocation through u.Cli.run_live"
+  suspend_agent: "(params: AgentSuspendInput) -> p.Result[bool]; existing bound operation, dependencies already injected by the composition root"
+execution_boundary_cases:
+  vendor_command: existing p.Cli.ExternalCommand for a foreign Click command, executed in process through framework normalization
+  captured_probe: external binary requiring zero exit and captured stdout and stderr on success
+  scalar_probe: external binary requiring zero exit and only stripped stdout as its value
 config_tool_commands:
   - name: rig-watch-supervisor
     help_text: Supervise incremental builds for dirty workspaces.
@@ -20,6 +28,12 @@ config_tool_commands:
 request:
   add_command: agent-suspend
   help_text: Suspend one configured rig agent.
-  input_model: AgentSuspendInput with agent: str (min_length=1)
-  service_operation: suspend_agent (params: AgentSuspendInput) -> p.Result[bool]
+  input_model: existing m.AgentSuspendInput
+  service_operation: existing service.suspend_agent
   success: emit "agent suspended"
+  preserve: current group, order, aliases, all existing routes and config tool commands
+public_contract:
+  register_result_command: "register_result_command(app, *, route, settings=None)"
+  result_route: "result_route(metadata=..., model_cls=..., handler=..., success_formatter=...)"
+  execute_app: unrendered Result, finalized once at the outer CLI boundary
+  exit_codes: {success: 0, domain_failure: 1, usage_error: 2}

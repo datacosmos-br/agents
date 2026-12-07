@@ -1,385 +1,392 @@
 {
-  "version": 2,
-  "bootstrap": {
-    "rules": [
-      "architecture/change-admission",
-      "law",
-      "runtime/required-environment",
-      "workflow/make-check-uma-vez"
-    ],
-    "skills": [
-      "caveman",
-      "crg",
-      "fix-forward",
-      "focus-recovery",
-      "governance-audit",
-      "op-learning",
-      "release-closeout",
-      "verification-loop"
-    ]
-  },
-  "commands": {
-    "categories": [
-      "governance",
-      "implementation",
-      "inspection",
-      "security"
-    ]
-  },
-  "coordination": {
-    "abandonment_threshold_minutes": 30
-  },
-  "delivery": {
-    "capsule_budget_chars": 10000,
-    "restore_list_reserve_chars": 512,
-    "events": {
-      "instructions-loaded": [
-        "payload:rule-bodies-by-routing"
-      ],
-      "post-compact": [
-        "payload:capsule-full",
-        "payload:restore-list"
-      ],
-      "prompt-submit": [
-        "payload:operator-precedence-reminder"
-      ],
-      "session-end": [
-        "payload:findings-harvest"
-      ],
-      "session-start": [
-        "payload:capsule-full"
-      ],
-      "subagent-start": [
-        "payload:authority-subset"
-      ]
-    }
-  },
-  "gates": {
-    "pr_budget_minutes": 10
-  },
-  "guarantees": {
-    "active-intent": [
-      "rule:law",
-      "skill:focus-recovery"
-    ],
-    "atomic-effects": [
-      "rule:law"
-    ],
-    "bead-verification": [
-      "rule:workflow/beads-traceability"
-    ],
-    "canonical-command-surface": [
-      "rule:workflow/canonical-commands"
-    ],
-    "capsule-budget": [
-      "document:docs/adr/ADR-0019-delivery-contract.md"
-    ],
-    "causal-subprocess": [
-      "rule:law"
-    ],
-    "command-deadline": [
-      "rule:workflow/canonical-commands"
-    ],
-    "complete-cutover": [
-      "rule:law"
-    ],
-    "concise-communication": [
-      "rule:communication/caveman",
-      "skill:caveman"
-    ],
-    "configuration-authority": [
-      "rule:law",
-      "rule:python"
-    ],
-    "configuration-driven-tests": [
-      "rule:python",
-      "rule:testing/observable-runtime"
-    ],
-    "consequence-aversion": [
-      "rule:law"
-    ],
-    "context-lifecycle": [
-      "rule:law",
-      "skill:focus-recovery"
-    ],
-    "continuous-green": [
-      "rule:law",
-      "skill:verification-loop"
-    ],
-    "correction-learning": [
-      "skill:op-learning"
-    ],
-    "cross-runtime-session-handoff": [
-      "rule:law",
-      "skill:opencode-handoff"
-    ],
-    "database-migration": [
-      "command:database-migration",
-      "rule:law"
-    ],
-    "delivery-contract": [
-      "document:docs/adr/ADR-0019-delivery-contract.md"
-    ],
-    "delivery-iteration": [
-      "command:ralph-loop",
-      "skill:anti-phase-skip"
-    ],
-    "evidence-backed-blocker": [
-      "rule:law",
-      "skill:anti-phase-skip"
-    ],
-    "evidence-backed-truth": [
-      "document:AGENTS.md",
-      "rule:architecture/change-admission",
-      "rule:law"
-    ],
-    "evidence-for-uncertainty": [
-      "rule:law"
-    ],
-    "execution-persistence": [
-      "skill:anti-phase-skip",
-      "skill:verification-loop"
-    ],
-    "execution-traceability": [
-      "rule:git/gitflow-branch-pr",
-      "rule:workflow/beads-traceability"
-    ],
-    "fail-loud": [
-      "rule:law"
-    ],
-    "feature-development": [
-      "command:feature-development",
-      "skill:search-first"
-    ],
-    "file-owned-handoff": [
-      "command:plan-handoff",
-      "skill:focus-recovery"
-    ],
-    "finish-through-closure": [
-      "skill:anti-phase-skip",
-      "skill:release-closeout"
-    ],
-    "fix-forward": [
-      "rule:law",
-      "skill:fix-forward"
-    ],
-    "flext-cli-declarative-routes": [
-      "skill:flext-cli"
-    ],
-    "flext-result-composition": [
-      "skill:flext-result"
-    ],
-    "flext-service-composition": [
-      "skill:flext-service"
-    ],
-    "flext-strict-architecture": [
-      "rule:architecture/change-admission",
-      "rule:law",
-      "skill:flext-development"
-    ],
-    "gas-city-operations": [
-      "command:gc-session-triage",
-      "rule:coordination/inter-session-mail",
-      "skill:gascity-docs",
-      "skill:gc-agents",
-      "skill:gc-change",
-      "skill:gc-city",
-      "skill:gc-dispatch",
-      "skill:gc-mail",
-      "skill:gc-work",
-      "skill:ws-lifecycle"
-    ],
-    "gate-budget": [
-      "rule:workflow/canonical-commands"
-    ],
-    "generated-boundaries": [
-      "rule:law",
-      "rule:python"
-    ],
-    "generated-ownership": [
-      "rule:workflow/canonical-commands"
-    ],
-    "github-issue-transparency": [
-      "command:ghi-list",
-      "rule:law"
-    ],
-    "governance-artifact-composition": [
-      "rule:law",
-      "skill:skill-governance"
-    ],
-    "history-evidence": [
-      "rule:architecture/change-admission",
-      "rule:law"
-    ],
-    "immediate-removal": [
-      "rule:law",
-      "skill:safe-delete"
-    ],
-    "instruction-design-evidence": [
-      "document:docs/research/agent-instruction-design.md"
-    ],
-    "lane-ownership": [
-      "rule:coordination/inter-session-mail",
-      "rule:git/gitflow-branch-pr"
-    ],
-    "language-rule-authoring": [
-      "command:add-language-rules",
-      "rule:law"
-    ],
-    "legacy-source-adjudication": [
-      "command:synthesize-governance",
-      "rule:law",
-      "skill:governance-audit",
-      "skill:skill-governance"
-    ],
-    "living-documentation": [
-      "rule:law"
-    ],
-    "make-only-no-selectors": [
-      "rule:workflow/canonical-commands",
-      "skill:make-check"
-    ],
-    "memory-is-not-authority": [
-      "document:AGENTS.md",
-      "rule:law"
-    ],
-    "no-fallback": [
-      "rule:architecture/change-admission",
-      "rule:law"
-    ],
-    "no-hidden-code": [
-      "rule:workflow/canonical-commands"
-    ],
-    "no-keyring": [
-      "rule:runtime/required-environment"
-    ],
-    "observable-tests": [
-      "rule:testing/observable-runtime"
-    ],
-    "operator-alignment": [
-      "rule:law"
-    ],
-    "operator-precedence": [
-      "document:AGENTS.md",
-      "rule:law"
-    ],
-    "owner-reuse": [
-      "rule:law"
-    ],
-    "plan-corpus-reconciliation": [
-      "command:reconcile-plans",
-      "rule:law",
-      "skill:plan-reconciliation"
-    ],
-    "preflight-before-effects": [
-      "rule:law"
-    ],
-    "production-readiness": [
-      "rule:law",
-      "skill:release-closeout",
-      "skill:verification-loop"
-    ],
-    "professional-integrity": [
-      "rule:law"
-    ],
-    "project-law": [
-      "document:AGENTS.md",
-      "rule:law"
-    ],
-    "provenance-before-conclusion": [
-      "rule:law"
-    ],
-    "pull-request-transparency": [
-      "command:pr-list",
-      "rule:law"
-    ],
-    "python-bytecode-cache": [
-      "rule:python",
-      "skill:py-dev"
-    ],
-    "release-closeout": [
-      "skill:release-closeout"
-    ],
-    "remote-identity": [
-      "rule:git/remote-identity"
-    ],
-    "repository-authority": [
-      "document:README.md",
-      "rule:law"
-    ],
-    "repository-research": [
-      "document:AGENTS.md",
-      "rule:architecture/change-admission",
-      "rule:law"
-    ],
-    "required-environment": [
-      "rule:runtime/required-environment"
-    ],
-    "root-owner": [
-      "rule:law"
-    ],
-    "rule-exceptions": [
-      "rule:law"
-    ],
-    "runtime-first": [
-      "rule:law",
-      "rule:testing/observable-runtime"
-    ],
-    "security-evidence-authority": [
-      "document:docs/security/security-triage.md",
-      "rule:security/scanner-closure",
-      "skill:security-review"
-    ],
-    "security-triage-closure": [
-      "command:security-triage",
-      "rule:security/scanner-closure",
-      "skill:governance-audit"
-    ],
-    "semantic-bundle-boundary": [
-      "document:docs/adr/ADR-0008-governance-bundle-as-public-facade.md",
-      "rule:law"
-    ],
-    "separated-roles": [
-      "document:AGENTS.md",
-      "skill:dispatch-agent"
-    ],
-    "session-heartbeat": [
-      "skill:focus-recovery"
-    ],
-    "short-integration-slices": [
-      "rule:git/gitflow-branch-pr",
-      "skill:verification-loop"
-    ],
-    "skill-specialization-hierarchy": [
-      "rule:law",
-      "skill:skill-governance"
-    ],
-    "small-batches": [
-      "skill:verification-loop"
-    ],
-    "stage-gate": [
-      "skill:release-closeout",
-      "skill:verification-loop"
-    ],
-    "strict-execution": [
-      "rule:law"
-    ],
-    "strict-typing": [
-      "rule:architecture/checkout-topology",
-      "rule:law"
-    ],
-    "testmon-cache-integrity": [
-      "rule:workflow/canonical-commands"
-    ],
-    "topic-monopoly": [
-      "skill:plan-reconciliation"
-    ],
-    "tracker-evidence": [
-      "document:AGENTS.md",
-      "rule:workflow/beads-traceability"
-    ],
-    "zero-backup-archive": [
-      "rule:storage"
-    ]
+ "version": 2,
+ "bootstrap": {
+  "rules": [
+   "architecture/change-admission",
+   "coordination/lane-collision",
+   "law",
+   "runtime/required-environment",
+   "workflow/make-check-uma-vez",
+   "workflow/skill-routing"
+  ],
+  "skills": [
+   "caveman",
+   "crg",
+   "fix-forward",
+   "focus-recovery",
+   "governance-audit",
+   "op-learning",
+   "prompt-enhancer",
+   "release-closeout",
+   "verification-loop"
+  ]
+ },
+ "commands": {
+  "categories": [
+   "governance",
+   "implementation",
+   "inspection",
+   "security"
+  ]
+ },
+ "coordination": {
+  "abandonment_threshold_minutes": 30
+ },
+ "delivery": {
+  "capsule_budget_chars": 10000,
+  "restore_list_reserve_chars": 512,
+  "events": {
+   "instructions-loaded": [
+    "payload:rule-bodies-by-routing"
+   ],
+   "post-compact": [
+    "payload:capsule-full",
+    "payload:restore-list"
+   ],
+   "prompt-submit": [
+    "payload:operator-precedence-reminder"
+   ],
+   "session-end": [
+    "payload:findings-harvest"
+   ],
+   "session-start": [
+    "payload:capsule-full"
+   ],
+   "subagent-start": [
+    "payload:authority-subset"
+   ]
   }
+ },
+ "gates": {
+  "pr_budget_minutes": 10
+ },
+ "guarantees": {
+  "active-intent": [
+   "rule:law",
+   "skill:focus-recovery"
+  ],
+  "atomic-effects": [
+   "rule:law"
+  ],
+  "bead-verification": [
+   "rule:workflow/beads-traceability"
+  ],
+  "canonical-command-surface": [
+   "rule:workflow/canonical-commands"
+  ],
+  "capsule-budget": [
+   "document:docs/adr/ADR-0019-delivery-contract.md"
+  ],
+  "causal-subprocess": [
+   "rule:law"
+  ],
+  "command-deadline": [
+   "rule:workflow/canonical-commands"
+  ],
+  "complete-cutover": [
+   "rule:law"
+  ],
+  "concise-communication": [
+   "rule:communication/caveman",
+   "skill:caveman"
+  ],
+  "configuration-authority": [
+   "rule:law",
+   "rule:python"
+  ],
+  "configuration-driven-tests": [
+   "rule:python",
+   "rule:testing/observable-runtime"
+  ],
+  "consequence-aversion": [
+   "rule:law"
+  ],
+  "context-lifecycle": [
+   "rule:law",
+   "skill:focus-recovery"
+  ],
+  "continuous-green": [
+   "rule:law",
+   "skill:verification-loop"
+  ],
+  "correction-learning": [
+   "skill:op-learning"
+  ],
+  "cross-runtime-session-handoff": [
+   "rule:law",
+   "skill:opencode-handoff"
+  ],
+  "database-migration": [
+   "command:database-migration",
+   "rule:law"
+  ],
+  "delivery-contract": [
+   "document:docs/adr/ADR-0019-delivery-contract.md"
+  ],
+  "delivery-iteration": [
+   "command:ralph-loop",
+   "skill:anti-phase-skip"
+  ],
+  "evidence-backed-blocker": [
+   "rule:law",
+   "skill:anti-phase-skip"
+  ],
+  "evidence-backed-truth": [
+   "document:AGENTS.md",
+   "rule:architecture/change-admission",
+   "rule:law"
+  ],
+  "evidence-for-uncertainty": [
+   "rule:law"
+  ],
+  "execution-persistence": [
+   "skill:anti-phase-skip",
+   "skill:verification-loop"
+  ],
+  "execution-traceability": [
+   "rule:git/gitflow-branch-pr",
+   "rule:workflow/beads-traceability"
+  ],
+  "fail-loud": [
+   "rule:law"
+  ],
+  "feature-development": [
+   "command:feature-development",
+   "skill:search-first"
+  ],
+  "file-owned-handoff": [
+   "command:plan-handoff",
+   "skill:focus-recovery"
+  ],
+  "finish-through-closure": [
+   "skill:anti-phase-skip",
+   "skill:release-closeout"
+  ],
+  "fix-forward": [
+   "rule:law",
+   "skill:fix-forward"
+  ],
+  "flext-cli-declarative-routes": [
+   "skill:flext-cli"
+  ],
+  "flext-result-composition": [
+   "skill:flext-result"
+  ],
+  "flext-service-composition": [
+   "skill:flext-service"
+  ],
+  "flext-strict-architecture": [
+   "rule:architecture/change-admission",
+   "rule:law",
+   "skill:flext-development"
+  ],
+  "gas-city-operations": [
+   "command:gc-session-triage",
+   "rule:coordination/inter-session-mail",
+   "skill:gascity-docs",
+   "skill:gc-agents",
+   "skill:gc-change",
+   "skill:gc-city",
+   "skill:gc-dispatch",
+   "skill:gc-mail",
+   "skill:gc-work",
+   "skill:ws-lifecycle"
+  ],
+  "gate-budget": [
+   "rule:workflow/canonical-commands"
+  ],
+  "generated-boundaries": [
+   "rule:law",
+   "rule:python"
+  ],
+  "generated-ownership": [
+   "rule:workflow/canonical-commands"
+  ],
+  "github-issue-transparency": [
+   "command:ghi-list",
+   "rule:law"
+  ],
+  "governance-artifact-composition": [
+   "rule:law",
+   "skill:skill-governance"
+  ],
+  "history-evidence": [
+   "rule:architecture/change-admission",
+   "rule:law"
+  ],
+  "immediate-removal": [
+   "rule:law",
+   "skill:safe-delete"
+  ],
+  "instruction-design-evidence": [
+   "document:docs/research/agent-instruction-design.md"
+  ],
+  "lane-ownership": [
+   "rule:coordination/inter-session-mail",
+   "rule:git/gitflow-branch-pr"
+  ],
+  "language-rule-authoring": [
+   "command:add-language-rules",
+   "rule:law"
+  ],
+  "legacy-source-adjudication": [
+   "command:synthesize-governance",
+   "rule:law",
+   "skill:governance-audit",
+   "skill:skill-governance"
+  ],
+  "living-documentation": [
+   "rule:law"
+  ],
+  "make-only-no-selectors": [
+   "rule:workflow/canonical-commands",
+   "skill:make-check"
+  ],
+  "memory-is-not-authority": [
+   "document:AGENTS.md",
+   "rule:law"
+  ],
+  "no-fallback": [
+   "rule:architecture/change-admission",
+   "rule:law"
+  ],
+  "no-hidden-code": [
+   "rule:workflow/canonical-commands"
+  ],
+  "no-keyring": [
+   "rule:runtime/required-environment"
+  ],
+  "observable-tests": [
+   "rule:testing/observable-runtime"
+  ],
+  "operator-alignment": [
+   "rule:law"
+  ],
+  "operator-precedence": [
+   "document:AGENTS.md",
+   "rule:law"
+  ],
+  "owner-reuse": [
+   "rule:law"
+  ],
+  "plan-corpus-reconciliation": [
+   "command:reconcile-plans",
+   "rule:law",
+   "skill:plan-reconciliation"
+  ],
+  "preflight-before-effects": [
+   "rule:law"
+  ],
+  "production-readiness": [
+   "rule:law",
+   "skill:release-closeout",
+   "skill:verification-loop"
+  ],
+  "professional-integrity": [
+   "rule:law"
+  ],
+  "project-law": [
+   "document:AGENTS.md",
+   "rule:law"
+  ],
+  "provenance-before-conclusion": [
+   "rule:law"
+  ],
+  "pull-request-transparency": [
+   "command:pr-list",
+   "rule:law"
+  ],
+  "python-bytecode-cache": [
+   "rule:python",
+   "skill:py-dev"
+  ],
+  "release-closeout": [
+   "skill:release-closeout"
+  ],
+  "remote-identity": [
+   "rule:git/remote-identity"
+  ],
+  "repository-authority": [
+   "document:README.md",
+   "rule:law"
+  ],
+  "repository-research": [
+   "document:AGENTS.md",
+   "rule:architecture/change-admission",
+   "rule:law"
+  ],
+  "required-environment": [
+   "rule:runtime/required-environment"
+  ],
+  "root-owner": [
+   "rule:law"
+  ],
+  "rule-exceptions": [
+   "rule:law"
+  ],
+  "runtime-first": [
+   "rule:law",
+   "rule:testing/observable-runtime"
+  ],
+  "security-evidence-authority": [
+   "document:docs/security/security-triage.md",
+   "rule:security/scanner-closure",
+   "skill:security-review"
+  ],
+  "security-triage-closure": [
+   "command:security-triage",
+   "rule:security/scanner-closure",
+   "skill:governance-audit"
+  ],
+  "semantic-bundle-boundary": [
+   "document:docs/adr/ADR-0008-governance-bundle-as-public-facade.md",
+   "rule:law"
+  ],
+  "separated-roles": [
+   "document:AGENTS.md",
+   "skill:dispatch-agent"
+  ],
+  "session-heartbeat": [
+   "skill:focus-recovery"
+  ],
+  "short-integration-slices": [
+   "rule:git/gitflow-branch-pr",
+   "skill:verification-loop"
+  ],
+  "skill-routing": [
+   "rule:workflow/skill-routing",
+   "skill:prompt-enhancer"
+  ],
+  "skill-specialization-hierarchy": [
+   "rule:law",
+   "skill:skill-governance"
+  ],
+  "small-batches": [
+   "skill:verification-loop"
+  ],
+  "stage-gate": [
+   "skill:release-closeout",
+   "skill:verification-loop"
+  ],
+  "strict-execution": [
+   "rule:law"
+  ],
+  "strict-typing": [
+   "rule:architecture/checkout-topology",
+   "rule:law"
+  ],
+  "testmon-cache-integrity": [
+   "rule:workflow/canonical-commands"
+  ],
+  "topic-monopoly": [
+   "skill:plan-reconciliation"
+  ],
+  "tracker-evidence": [
+   "document:AGENTS.md",
+   "rule:workflow/beads-traceability"
+  ],
+  "zero-backup-archive": [
+   "rule:storage"
+  ]
+ }
 }
