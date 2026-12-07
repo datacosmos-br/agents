@@ -4,109 +4,106 @@ Consulte para levantar casos concretos, planejar recursos e editar instruções.
 
 ## Sumário
 
-- [Entender os casos](#step-1-understanding-the-skill-with-concrete-examples)
-- [Planejar recursos](#step-2-planning-the-reusable-skill-contents)
-- [Editar a skill](#step-4-edit-the-skill)
-- [Iterar](#step-6-iterate)
+- [Entender os casos](#etapa-1-entender-a-skill-com-exemplos-concretos)
+- [Planejar recursos](#etapa-2-planejar-o-conteúdo-reutilizável-da-skill)
+- [Editar a skill](#etapa-4-editar-a-skill)
+- [Iterar](#etapa-6-iterar)
 
-### Step 1: Understanding the Skill with Concrete Examples
+### Etapa 1: Entender a skill com exemplos concretos
 
-Skip this step only when the skill's usage patterns are already clearly understood. It
-remains valuable even when working with an existing skill.
+Pule esta etapa apenas quando os padrões de uso da skill já estiverem claros. Ela
+continua útil mesmo ao trabalhar com uma skill existente.
 
-To create an effective skill, clearly understand concrete examples of how the skill will
-be used. This understanding can come from either direct user examples or generated
-examples that are validated with user feedback.
+Para criar uma skill eficaz, compreenda exemplos concretos de como ela será usada.
+Essa compreensão pode vir de exemplos fornecidos pelo usuário ou de exemplos propostos
+e validados com o retorno dele.
 
-For example, when building an image-editor skill, relevant questions include:
+Por exemplo, ao criar uma skill image-editor, as perguntas relevantes incluem:
 
-- "What functionality should the image-editor skill support? Editing, rotating, anything
-  else?"
-- "Can you give some examples of how this skill would be used?"
-- "I can imagine users asking for things like 'Remove the red-eye from this image' or
-  'Rotate this image'. Are there other ways you imagine this skill being used?"
-- "What would a user say that should trigger this skill?"
+- "Quais funcionalidades a skill image-editor deve oferecer? Edição, rotação, algo
+  mais?"
+- "Pode dar alguns exemplos de como esta skill seria usada?"
+- "Imagino pedidos como 'Remova os olhos vermelhos desta imagem' ou 'Gire esta imagem'.
+  Há outras formas de uso que você imagina?"
+- "O que o usuário diria para acionar esta skill?"
 
-To avoid overwhelming users, avoid asking too many questions in a single message. Start
-with the most important questions and follow up as needed for better effectiveness.
+Evite sobrecarregar o usuário com muitas perguntas em uma única mensagem. Comece pelas
+mais importantes e aprofunde conforme a necessidade para obter melhores resultados.
 
-Conclude this step when there is a clear sense of the functionality the skill should
-support.
+Conclua esta etapa quando estiverem claras as funcionalidades que a skill deve oferecer.
 
-### Step 2: Planning the Reusable Skill Contents
+### Etapa 2: Planejar o conteúdo reutilizável da skill
 
-To turn concrete examples into an effective skill, analyze each example by:
+Para transformar exemplos concretos em uma skill eficaz, analise cada exemplo:
 
-1. Considering how to execute on the example from scratch
-2. Identifying what scripts, references, and assets would be helpful when executing
-   these workflows repeatedly
+1. Considere como executá-lo do zero
+2. Identifique quais scripts, referências e assets ajudariam a repetir esses fluxos
+   de trabalho
 
-Example: When building a `pdf-editor` skill to handle queries like "Help me rotate this
-PDF," the analysis shows:
+Exemplo: Ao criar uma skill `pdf-editor` para pedidos como "Ajude a girar este PDF",
+a análise mostra:
 
-1. Rotating a PDF requires re-writing the same code each time
-2. A `scripts/rotate_pdf.py` script would be helpful to store in the skill
+1. Girar um PDF exige reescrever o mesmo código a cada vez
+2. Seria útil incluir na skill um script `scripts/rotate_pdf.py`
 
-Example: When designing a `frontend-webapp-builder` skill for queries like "Build me a
-todo app" or "Build me a dashboard to track my steps," the analysis shows:
+Exemplo: Ao projetar uma skill `frontend-webapp-builder` para pedidos como "Crie um
+aplicativo de tarefas" ou "Crie um painel para acompanhar meus passos", a análise mostra:
 
-1. Writing a frontend webapp requires the same boilerplate HTML/React each time
-2. An `assets/hello-world/` template containing the boilerplate HTML/React project files
-   would be helpful to store in the skill
+1. Criar uma aplicação web frontend exige a mesma estrutura inicial HTML/React a cada vez
+2. Seria útil incluir na skill um modelo `assets/hello-world/` com os arquivos do
+   projeto inicial HTML/React
 
-Example: When building a `big-query` skill to handle queries like "How many users have
-logged in today?" the analysis shows:
+Exemplo: Ao criar uma skill `big-query` para pedidos como "Quantos usuários fizeram
+login hoje?", a análise mostra:
 
-1. Querying BigQuery requires re-discovering the table schemas and relationships each
-   time
-2. A `references/schema.md` file documenting the table schemas would be helpful to store
-   in the skill
+1. Consultar o BigQuery exige redescobrir os schemas e relacionamentos das tabelas a
+   cada vez
+2. Seria útil incluir na skill um arquivo `references/schema.md` que documente os
+   schemas das tabelas
 
-To establish the skill's contents, analyze each concrete example to create a list of the
-reusable resources to include: scripts, references, and assets.
+Para definir o conteúdo da skill, analise cada exemplo concreto e liste os recursos
+reutilizáveis que serão incluídos: scripts, referências e assets.
 
-### Step 4: Edit the Skill
+### Etapa 4: Editar a skill
 
-When editing the (newly-generated or existing) skill, remember that the skill is being
-created for another agent instance to use. Focus on including information that would be
-beneficial and non-obvious to the agent. Consider what procedural knowledge,
-domain-specific details, or reusable assets would help another agent instance execute
-these tasks more effectively.
+Ao editar uma skill nova ou existente, considere que outra instância do agente irá
+utilizá-la. Inclua informações úteis que não sejam óbvias para o agente. Identifique
+quais conhecimentos procedurais, detalhes de domínio ou assets reutilizáveis ajudariam
+essa outra instância a executar as tarefas com mais eficácia.
 
-#### Start with Reusable Skill Contents
+#### Comece pelos recursos reutilizáveis
 
-To begin implementation, start with the reusable resources identified above: `scripts/`,
-`references/`, and `assets/` files. Note that this step may require user input. For
-example, when implementing a `brand-guidelines` skill, the user may need to provide
-brand assets or templates to store in `assets/`, or documentation to store in
-`references/`.
+Comece a implementação pelos recursos identificados acima: arquivos em `scripts/`,
+`references/` e `assets/`. Esta etapa pode exigir informações do usuário. Por
+exemplo, ao implementar uma skill `brand-guidelines`, o usuário pode precisar fornecer
+recursos da marca ou modelos para `assets/`, ou documentação para `references/`.
 
-Also, delete any example files and directories not needed for the skill. The
-initialization script creates example files in `scripts/`, `references/`, and `assets/`
-to demonstrate structure, but most skills won't need all of them.
+Exclua também os arquivos e diretórios de exemplo que não serão necessários. O script
+de inicialização cria exemplos em `scripts/`, `references/` e `assets/` para
+demonstrar a estrutura, mas a maioria das skills não precisa de todos eles.
 
-#### Update SKILL.md
+#### Atualize o SKILL.md
 
-**Writing Style:** Write the entire skill using **imperative/infinitive form**
-(verb-first instructions), not second person. Use objective, instructional language
-(e.g., "To accomplish X, do Y" rather than "You should do X" or "If you need to do X").
-This maintains consistency and clarity for AI consumption.
+**Estilo de escrita:** Escreva toda a skill na **forma imperativa ou infinitiva**,
+com o verbo no início da instrução, sem usar a segunda pessoa. Use linguagem objetiva
+e instrucional, como "Para realizar X, faça Y", em vez de "Você deve fazer X" ou "Se você
+precisar fazer X". Isso mantém consistência e clareza para o consumo por IA.
 
-To complete SKILL.md, answer the following questions:
+Para completar o SKILL.md, responda:
 
-1. What is the purpose of the skill, in a few sentences?
-2. When should the skill be used?
-3. In practice, how should the agent use the skill? All reusable skill contents
-   developed above should be referenced so that the agent knows how to use them.
+1. Qual é o propósito da skill, em poucas frases?
+2. Quando a skill deve ser usada?
+3. Na prática, como o agente deve usar a skill? Referencie todos os recursos
+   reutilizáveis desenvolvidos acima para que o agente saiba utilizá-los.
 
-### Step 6: Iterate
+### Etapa 6: Iterar
 
-After testing the skill, users may request improvements. Often this happens right after
-using the skill, with fresh context of how the skill performed.
+Após testar a skill, o usuário pode pedir melhorias. Isso costuma acontecer logo
+depois do uso, quando o contexto de seu desempenho ainda está recente.
 
-**Iteration workflow:**
+**Fluxo de iteração:**
 
-1. Use the skill on real tasks
-2. Notice struggles or inefficiencies
-3. Identify how SKILL.md or bundled resources should be updated
-4. Implement changes and test again
+1. Use a skill em tarefas reais
+2. Observe dificuldades ou ineficiências
+3. Identifique como atualizar o SKILL.md ou os recursos incluídos
+4. Implemente as mudanças e teste novamente

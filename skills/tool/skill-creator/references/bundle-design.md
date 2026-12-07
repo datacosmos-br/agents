@@ -5,27 +5,28 @@ referência preserva os conceitos e exemplos da fonte declarada no SKILL.md.
 
 ## Sumário
 
-- [Capacidades](#what-skills-provide)
-- [Anatomia e recursos](#anatomy-of-a-skill)
-- [Divulgação progressiva](#progressive-disclosure-design-principle)
+- [Capacidades](#capacidades)
+- [Anatomia e recursos](#anatomia-de-uma-skill)
+- [Divulgação progressiva](#princípio-de-divulgação-progressiva)
 
-## About Skills
+## Sobre skills
 
-Skills are modular, self-contained packages that extend the agent's capabilities by
-providing specialized knowledge, workflows, and tools. Think of them as "onboarding
-guides" for specific domains or tasks—they transform a general-purpose agent into a
-specialized agent equipped with procedural knowledge that no model can fully possess.
+Skills são pacotes modulares e autocontidos que ampliam as capacidades do agente com
+conhecimentos especializados, fluxos de trabalho e ferramentas. Pense nelas como
+"guias de integração" para domínios ou tarefas específicos: transformam um agente de
+propósito geral em um agente especializado, equipado com conhecimento procedural que
+nenhum modelo consegue possuir por completo.
 
-### What Skills Provide
+### Capacidades
 
-1. Specialized workflows - Multi-step procedures for specific domains
-2. Tool integrations - Instructions for working with specific file formats or APIs
-3. Domain expertise - Company-specific knowledge, schemas, business logic
-4. Bundled resources - Scripts, references, and assets for complex and repetitive tasks
+1. Fluxos especializados - Procedimentos com várias etapas para domínios específicos
+2. Integrações com ferramentas - Instruções para formatos de arquivo ou APIs específicos
+3. Conhecimento de domínio - Conhecimentos, schemas e lógica de negócio da empresa
+4. Recursos incluídos - Scripts, referências e assets para tarefas complexas e repetitivas
 
-### Anatomy of a Skill
+### Anatomia de uma skill
 
-Every skill consists of a required SKILL.md file and optional bundled resources:
+Toda skill contém um arquivo SKILL.md obrigatório e pode incluir recursos opcionais:
 
 ```text
 skill-name/
@@ -40,70 +41,72 @@ skill-name/
     └── assets/           - Files used in output (templates, icons, fonts, etc.)
 ```
 
-#### SKILL.md (required)
+#### SKILL.md (obrigatório)
 
-**Metadata Quality:** The `name` and `description` in YAML frontmatter determine when
-the agent will use the skill. Be specific about what the skill does and when to use it.
-Apply the current description contract owned by $skill-governance and the catalog.
-Do not impose a second frontmatter style contract here.
+**Qualidade dos metadados:** `name` e `description` no frontmatter YAML determinam
+quando o agente usará a skill. Especifique o que a skill faz e quando utilizá-la.
+Aplique o contrato vigente de description, definido por $skill-governance e pelo catálogo.
+Não imponha aqui um segundo contrato de estilo para o frontmatter.
 
-#### Bundled Resources (optional)
+#### Recursos incluídos (opcionais)
 
 ##### Scripts (`scripts/`)
 
-Executable code (Python/Bash/etc.) for tasks that require deterministic reliability or
-are repeatedly rewritten.
+Código executável (Python/Bash/etc.) para tarefas que exigem comportamento confiável e
+determinístico ou cujo código é reescrito repetidamente.
 
-- **When to include**: When the same code is being rewritten repeatedly or deterministic
-  reliability is needed
-- **Example**: `scripts/rotate_pdf.py` for PDF rotation tasks
-- **Benefits**: Token efficient, deterministic, may be executed without loading into
-  context
-- **Note**: Scripts may still need to be read by the agent for patching or
-  environment-specific adjustments
+- **Quando incluir**: Quando o mesmo código é reescrito repetidamente ou quando é
+  necessário garantir comportamento determinístico
+- **Exemplo**: `scripts/rotate_pdf.py` para tarefas de rotação de PDF
+- **Benefícios**: Economizam tokens, são determinísticos e podem ser executados sem
+  carregar seu conteúdo no contexto
+- **Observação**: O agente ainda pode precisar ler os scripts para corrigi-los ou
+  adaptá-los ao ambiente
 
-##### References (`references/`)
+##### Referências (`references/`)
 
-Documentation and reference material intended to be loaded as needed into context to
-inform the agent's process and thinking.
+Documentação e material de referência carregados no contexto conforme a necessidade
+para orientar o processo e o raciocínio do agente.
 
-- **When to include**: For documentation that the agent should reference while working
-- **Examples**: `references/finance.md` for financial schemas, `references/mnda.md` for
-  company NDA template, `references/policies.md` for company policies,
-  `references/api_docs.md` for API specifications
-- **Use cases**: Database schemas, API documentation, domain knowledge, company
-  policies, detailed workflow guides
-- **Benefits**: Keeps SKILL.md lean, loaded only when the agent determines it's needed
-- **Best practice**: If files are large (>10k words), include grep search patterns in
-  SKILL.md
-- **Avoid duplication**: Information should live in either SKILL.md or references files,
-  not both. Prefer references files for detailed information unless it's truly core to
-  the skill—this keeps SKILL.md lean while making information discoverable without
-  hogging the context window. Keep only essential procedural instructions and workflow
-  guidance in SKILL.md; move detailed reference material, schemas, and examples to
-  references files.
+- **Quando incluir**: Para documentação que o agente deve consultar durante o trabalho
+- **Exemplos**: `references/finance.md` para schemas financeiros, `references/mnda.md`
+  para um modelo de NDA da empresa, `references/policies.md` para políticas da empresa
+  e `references/api_docs.md` para especificações de API
+- **Casos de uso**: Schemas de banco de dados, documentação de API, conhecimento de
+  domínio, políticas da empresa e guias detalhados de fluxo de trabalho
+- **Benefícios**: Mantêm o SKILL.md enxuto; são carregadas apenas quando o agente
+  identifica a necessidade
+- **Boa prática**: Se os arquivos forem grandes (>10 mil palavras), inclua no SKILL.md
+  padrões de busca com grep
+- **Evite duplicação**: Cada informação deve ficar no SKILL.md ou nos arquivos de
+  referência, nunca nos dois. Prefira referências para informações detalhadas, a menos
+  que sejam essenciais à skill. Isso mantém o SKILL.md enxuto e a informação acessível,
+  sem ocupar desnecessariamente a janela de contexto. Mantenha no SKILL.md apenas as
+  instruções procedurais essenciais e a orientação do fluxo de trabalho; mova material
+  de consulta detalhado, schemas e exemplos para os arquivos de referência.
 
 ##### Assets (`assets/`)
 
-Files not intended to be loaded into context, but rather used within the output the
-agent produces.
+Arquivos usados nos artefatos produzidos pelo agente, sem a intenção de carregar seu
+conteúdo no contexto.
 
-- **When to include**: When the skill needs files that will be used in the final output
-- **Examples**: `assets/logo.png` for brand assets, `assets/slides.pptx` for PowerPoint
-  templates, `assets/frontend-template/` for HTML/React boilerplate, `assets/font.ttf`
-  for typography
-- **Use cases**: Templates, images, icons, boilerplate code, fonts, sample documents
-  that get copied or modified
-- **Benefits**: Separates output resources from documentation, enables the agent to use
-  files without loading them into context
+- **Quando incluir**: Quando a skill precisa de arquivos que serão usados no resultado
+  final
+- **Exemplos**: `assets/logo.png` para recursos da marca, `assets/slides.pptx` para
+  modelos de PowerPoint, `assets/frontend-template/` para uma estrutura inicial
+  HTML/React e `assets/font.ttf` para tipografia
+- **Casos de uso**: Modelos, imagens, ícones, código inicial, fontes e documentos de
+  exemplo que serão copiados ou modificados
+- **Benefícios**: Separam os recursos de saída da documentação e permitem usar arquivos
+  sem carregar seu conteúdo no contexto
 
-### Progressive Disclosure Design Principle
+### Princípio de divulgação progressiva
 
-Skills use a three-level loading system to manage context efficiently:
+As skills usam três níveis de carregamento para gerenciar o contexto com eficiência:
 
-1. **Metadata (name + description)** - Always in context (~100 words)
-2. **SKILL.md body** - When skill triggers (<5k words)
-3. **Bundled resources** - As needed by the agent (Unlimited*)
+1. **Metadados (name + description)** - Sempre no contexto (~100 palavras)
+2. **Corpo do SKILL.md** - Quando a skill é acionada (<5k palavras)
+3. **Recursos incluídos** - Conforme a necessidade do agente (sem limite*)
 
-*Unlimited because scripts can be executed without reading into context window.
+*Sem limite porque os scripts podem ser executados sem leitura na janela de contexto.
 

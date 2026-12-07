@@ -3,65 +3,66 @@
 Consulte antes de executar os scripts e ao preparar uma exportação ZIP. Os exemplos
 partem do diretório desta skill; use o Python do ambiente selecionado pelo projeto.
 
-### Step 3: Initializing the Skill
+### Etapa 3: Inicializar a skill
 
-At this point, it is time to actually create the skill.
+Nesta etapa, crie a skill.
 
-Skip this step only if the skill being developed already exists, and iteration or
-packaging is needed. In this case, continue to the next step.
+Pule esta etapa apenas se a skill já existir e precisar de iteração ou empacotamento.
+Nesse caso, siga para a próxima etapa.
 
-When creating a new skill from scratch, always run the `init_skill.py` script. The
-script conveniently generates a new template skill directory that automatically includes
-everything a skill requires, making the skill creation process much more efficient and
-reliable.
+Ao criar uma skill do zero, execute sempre o script `init_skill.py`. Ele gera um
+diretório de modelo com todos os elementos necessários à skill, tornando sua criação
+mais eficiente e confiável.
 
-Usage:
+Uso:
 
 ```bash
 scripts/init_skill.py <skill-name> --path <output-directory>
 ```
 
-The script:
+O script:
 
-- Creates the skill directory at the specified path
-- Generates a SKILL.md template with proper frontmatter and TODO placeholders
-- Creates example resource directories: `scripts/`, `references/`, and `assets/`
-- Adds example files in each directory that can be customized or deleted
+- Cria o diretório da skill no caminho especificado
+- Gera um modelo de SKILL.md com frontmatter adequado e placeholders TODO
+- Cria diretórios de recursos de exemplo: `scripts/`, `references/` e `assets/`
+- Adiciona arquivos de exemplo em cada diretório, que podem ser personalizados ou
+  excluídos
 
-After initialization, customize or remove the generated SKILL.md and example files as
-needed.
+Após a inicialização, personalize ou remova o SKILL.md e os arquivos de exemplo gerados,
+conforme a necessidade.
 
-### Step 5: Packaging a Skill
+### Etapa 5: Empacotar uma skill
 
-When a distributable ZIP is requested, package the ready skill after the canonical
-bundle gates pass. ZIP export does not replace publication by the catalog consumer.
-The packaging script runs quick validation before creating the archive:
+Quando houver pedido de um ZIP para distribuição, empacote a skill pronta após a
+aprovação nos gates canônicos do bundle. A exportação ZIP não substitui a publicação
+pelo consumidor do catálogo. O script de empacotamento executa a validação rápida
+antes de criar o arquivo:
 
 ```bash
 scripts/package_skill.py <path/to/skill-folder>
 ```
 
-Optional output directory specification:
+Diretório de saída opcional:
 
 ```bash
 scripts/package_skill.py <path/to/skill-folder> ./dist
 ```
 
-The packaging script will:
+O script de empacotamento:
 
-1. **Validate** the skill automatically, checking:
-   - YAML frontmatter format and required fields
-   - Skill naming conventions
-   - The description checks implemented by `quick_validate.py`
+1. **Valida** a skill automaticamente, verificando:
+   - Formato do frontmatter YAML e campos obrigatórios
+   - Convenções de nome da skill
+   - Checagens de description implementadas por `quick_validate.py`
 
-   The catalog gates own directory, resource-reference and full bundle validation;
-   the packaging script is not a second implementation of those gates.
+   Os gates do catálogo validam o diretório, as referências a recursos e o bundle
+   completo; o script de empacotamento não reimplementa esses gates.
 
-2. **Package** the skill if validation passes, creating a zip file named after the skill
-   (e.g., `my-skill.zip`) that includes all files and maintains the proper directory
-   structure for distribution.
+2. **Empacota** a skill se a validação passar, criando um arquivo ZIP com o nome da
+   skill, como `my-skill.zip`, que inclui todos os arquivos e mantém a estrutura de
+   diretórios adequada à distribuição.
 
-If validation fails, the script exits with code 1 without creating a package.
-The packaging CLI does not print the reason. Check the requirements above, correct
-the metadata, and package again.
+Se a validação falhar, o script encerra com código 1 sem criar o pacote.
+A CLI do empacotador não imprime o motivo. Confira os requisitos acima, corrija os
+metadados e empacote novamente.
 
