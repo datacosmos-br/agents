@@ -10,12 +10,10 @@ capsule_summary: |
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
   vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
-  7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado no
-  serviço/CLI sem silenciar nem abortar; só falha grave aborta; use
-  u.(trace|debug|info|warning|error|fatal); detalhe em
-  rules/runtime/expected-errors.md; hooks vinculam. 9 Prove no ponto de entrada
-  real. 10 Done é o escopo inteiro mesclado na ponta após review e CI verde, vivo
-  em runtime; um bloqueio é removido na causa.
+  7 Leis são dados checáveis. 8 Erros conhecidos/esperados são tratados no
+  serviço/CLI e reportados por u.<nível>; só o grave aborta; hooks vinculam.
+  9 Prove no ponto de entrada real. 10 Done é o escopo inteiro mesclado na ponta
+  após review e CI verde, vivo em runtime; um bloqueio é removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -70,13 +68,16 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate o erro, um caminho.** A fronteira trata o erro: conhecido ou esperado
-   vira resultado com motivo e não aborta; falha real e grave aborta com causa e
-   exit ≠ 0. Use `u.trace`, `u.debug`, `u.info`, `u.warning`, `u.error` e `u.fatal`:
-   TRACE = DEBUG + stack, DEBUG na entrada de handler, INFO normal, WARNING sem
-   impacto, ERROR recuperado, FATAL aborta; o tratamento fica no serviço/CLI e a
-   API propaga conforme o uso. As demais regras de erro estão em
-   `rules/runtime/expected-errors.md`.
+8. **Trate o erro, um caminho.** Serviços/CLI tratam erros conhecidos/esperados; a
+   API propaga. Preserve causa e traceback; recuperação não torna a operação falha
+   bem-sucedida. Registre por `u.trace|debug|info|warning|error|fatal`: TRACE =
+   DEBUG + stack; DEBUG na entrada/componentes globais; INFO normal; WARNING
+   sem impacto; ERROR recuperado; FATAL aborta. Só falha grave aborta; falha
+   bloqueia dependentes; CLI falha retorna exit ≠ 0, não FATAL; traceback no log.
+   Nunca silencie; recusa/gate vermelho/entrada não confiável não viram sucesso;
+   repare no dono. Só dono/supervisor encerra processo; failover declarado é o
+   caminho, troca após condição desconhecida é fallback; hooks vinculam até
+   correção no dono.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
