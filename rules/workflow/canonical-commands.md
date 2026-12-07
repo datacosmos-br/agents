@@ -38,7 +38,7 @@ enfraquecer regras FLEXT nem mudar o que lint, CI e verbos make checam
 (`operator-decision-2026-11-22-aggregate-prs-own-load`). Recusa ou verbo lento é defeito de
 custo: perfile e pouse otimização com os mesmos achados e contrato Make, anunciada às
 sessões donas. Repositório sem `.beads/` não tem
-lane do AI Hub; sua lane é `git worktree add` da base declarada. Verbo longo de terminal de agente roda destacado no worktree (`setsid nohup make <verbo>`, saída em
+lane do projeto; sua lane é `git worktree add` da base declarada. Verbo longo de terminal de agente roda destacado no worktree (`setsid nohup make <verbo>`, saída em
 `<worktree>/nohup.out`) e é aguardado por um
 `tail --pid=<pid> -n 0 -f <worktree>/nohup.out` em background, nunca loop de shell
 (`operator-order-2026-11-22-long-verbs-detached`). Um gate de pull request cabe em
