@@ -25,8 +25,10 @@ primary/shared checkout; this procedure adds no isolation prerequisite.
 - Keep lane logs in the canonical durable location. Never use `/tmp` for lane logs or
   recovery evidence.
 - Use absolute fix-forward: preserve and adopt the current authorized worktree,
-  integrate with `git merge --no-ff`, and revalidate the combined tree. Rebase,
-  force-push, cherry-pick replacement, and branch rewriting are prohibited.
+  integrate with `git merge --no-ff`, and revalidate the combined tree. Adopting
+  another lane's commits with `git cherry-pick -x` is required and never duplicates;
+  rebase, force-push, and branch rewriting (replaying a branch over its shared history)
+  are prohibited.
 - Open PRs early so CI can run in parallel while gates close. An early PR is a
   coordination surface, not merge authorization.
 
