@@ -62,5 +62,6 @@ The packaging script will:
    structure for distribution.
 
 If validation fails, the script exits with code 1 without creating a package.
-Run `quick_validate.py` to inspect the validation result, fix the cause, and package again.
+The packaging CLI does not print the reason. Check the requirements above, correct
+the metadata, and package again.
 
