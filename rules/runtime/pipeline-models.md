@@ -32,3 +32,8 @@ configuração, nunca o modelo real. Um modelo local compartilhado serve só os 
 que o operador nomeia, pelo proxy, com sua taxa e threads declaradas na configuração.
 Enquanto a decisão temporária de free tier do operador valer, o proxy admite só modelos
 free tier de contas free.
+
+Variantes de acelerador (por exemplo `*-turbo*` e `*-fast*`) ficam fora do pipeline por
+padrões declarados na configuração do pipeline, nunca por lista fixa no código. `flash` é
+modelo primário e não entra nesses padrões; as lanes e o alias `ai-hub-fast` continuam
+publicados.
