@@ -52,7 +52,7 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    Preserve causa/código/dados/exceção/contexto/estado/exit.
    CLI: falha final ≠0, não FATAL por si.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
-   FLEXT: `u.Cli.logging` 1x onde conhece o impacto; WARNING=anomalia
+   FLEXT: u.Cli.logging 1x na fronteira que conhece o impacto; WARNING=anomalia
    sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave
    sem continuação segura, exit≠0. Só dono/supervisor encerra; logger não aborta.
    Resumo: motivo/estado de tratados/saudáveis que continuaram.
@@ -60,7 +60,7 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    TRACE=DEBUG+pilha, também no diagnóstico profundo.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
    Diagnóstico global: DEBUG/TRACE automático, sem repetição pelo chamador.
-   Logger paralelo/`print`/`sys.stderr` não são donos do registro.
+   Logger paralelo/print/sys.stderr não são donos do registro.
    Falha bloqueia dependentes; independentes saudáveis seguem regra;
    não invente continuidade segura. Não silencie nem transforme
    recusa/gate vermelho/entrada não confiável em sucesso; repare no dono.
