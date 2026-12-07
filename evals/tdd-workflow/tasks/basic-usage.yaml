@@ -1,7 +1,6 @@
 id: tdd-workflow-limit-001
 name: Drive a parser fix from observable behavior
-description: >-
-  Require implementation and real runtime proof before final regression changes. Exercita a ativação declarada: Prova comportamento observável no runtime real e depois fixa regressão. USE FOR: implementar ou corrigir comportamento observável.
+description: Require implementation and real runtime proof before final regression changes.
 tags: [tdd, tests, development, happy-path]
 inputs:
   prompt: |-

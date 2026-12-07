@@ -1,7 +1,6 @@
 id: doc-criteria-happy-path-001
 name: Classify a cross-layer frontend feature
-description: >-
-  Derive the minimal document set from semantic and authority impact. Exercita a ativação declarada: Seleciona o menor conjunto de documentação que preserva requisitos, decisões e contratos. USE FOR: decidir se e qual documento criar.
+description: Derive the minimal document set from semantic and authority impact.
 tags: [doc-criteria, artifact-selection, evidence-requirements, prd, adr, design, planning, happy-path]
 inputs:
   prompt: |

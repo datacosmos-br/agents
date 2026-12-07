@@ -1,7 +1,6 @@
 id: eval-harness-happy-path-001
 name: Define CSV-validation capability and regression evals
-description: >-
-  Exercise behavioral evaluation with material graders and complete eval scenarios. Exercita a ativação declarada: Cria avaliações semânticas repetíveis com graders materiais e cenários. USE FOR: comportamento, agente, prompt ou workflow precisar de eval.
+description: Exercise behavioral evaluation with material graders and complete eval scenarios.
 tags: [evals, harness, scenarios, graders, fixtures, validation, happy-path]
 inputs:
   prompt: |

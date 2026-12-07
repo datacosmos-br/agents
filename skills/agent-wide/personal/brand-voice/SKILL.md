@@ -1,6 +1,6 @@
 ---
 name: brand-voice
-description: "Deriva um perfil de voz durável de material real e o reaplica na escrita. USE FOR: texto precisar soar como uma marca ou autor específico a partir do corpus deles."
+description: "Deriva um perfil de voz durável de material real e o reaplica na escrita. USE FOR: texto precisar soar como uma marca ou autor específico a partir do corpus deles. DO NOT USE FOR: definir posicionamento ou identidade de marca do zero (use brand-discovery)."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

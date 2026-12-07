@@ -166,6 +166,37 @@ def _eval_projection(
     _write(destination, projection, str(source.relative_to(source.parents[2])))
 
 
+_ACTIVATION_ROLES = frozenset({"happy_path", "non_trigger"})
+
+
+def _attach_activation(
+    destination: Path,
+    skill: SkillRecord,
+    eval_policy: EvalPolicy,
+) -> None:
+    """Declare which eval role exercises the skill's activation contract.
+
+    Waza's deterministic spec verifier reads task text and tags. The semantic
+    suite owns behavior; this projection adds the skill's description to the
+    role that exercises activation (happy path) and to the role that exercises
+    the boundary (non-trigger). The source tasks stay free of a copied
+    description, and the projection is the single place that binds them.
+    """
+    for role, relative in eval_policy.tasks:
+        if role not in _ACTIVATION_ROLES:
+            continue
+        path = destination / relative
+        task = _load(path)
+        tags = task.get("tags")
+        if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
+            raise TypeError(f"{path}: tags must be a string list")
+        task["tags"] = [*tags, f"activation:{skill.description}"]
+        path.write_text(
+            yaml.safe_dump(task, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+
+
 def _copy_suite(
     source: Path,
     destination: Path,
@@ -175,6 +206,7 @@ def _copy_suite(
     skill: SkillRecord,
 ) -> None:
     _copy_physical_tree(source, destination)
+    _attach_activation(destination, skill, eval_policy)
     (destination / "suite.yaml").unlink()
     _eval_projection(
         source / "suite.yaml",

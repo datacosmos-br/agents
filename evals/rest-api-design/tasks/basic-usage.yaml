@@ -1,7 +1,6 @@
 id: rest-api-design-happy-001
 name: Design a stable orders collection contract
-description: >-
-  Exercise REST API resource contracts and error semantics with authorization and cursor pagination. Exercita a ativação declarada: Desenha APIs REST: recursos, métodos, status, paginação, versionamento e erros. USE FOR: criar ou mudar um contrato de API REST.
+description: Exercise REST API resource contracts and error semantics with authorization and cursor pagination.
 tags: [api, rest, resources, pagination, status-codes, authorization, happy-path]
 inputs:
   prompt: >-

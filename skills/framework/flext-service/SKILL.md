@@ -1,6 +1,6 @@
 ---
 name: flext-service
-description: "Declara e liga serviços FlextService com injeção de dependência. USE FOR: criar um serviço FLEXT, injetar dependências ou mudar seu ciclo de vida."
+description: "Declara e liga serviços FlextService com injeção de dependência. USE FOR: criar um serviço FLEXT, injetar dependências ou mudar seu ciclo de vida. DO NOT USE FOR: operações de Result ($flext-result), comandos CLI ($flext-cli) ou classes Python sem FLEXT."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-18","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---

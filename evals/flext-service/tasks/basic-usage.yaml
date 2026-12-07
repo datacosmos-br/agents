@@ -1,7 +1,6 @@
 id: flext-service-archive-wiring-001
 name: Compor o serviço de arquivo por uma porta explícita
-description: >-
-  Usar o kernel, injetar o store e preservar o Result sem transformar singleton em DI. Exercita a ativação declarada: Declara e liga serviços FlextService com injeção de dependência. USE FOR: criar um serviço FLEXT, injetar dependências ou mudar seu ciclo de vida.
+description: Usar o kernel, injetar o store e preservar o Result sem transformar singleton em DI.
 tags: [flext-service, happy-path, service-wiring]
 inputs:
   prompt: >-

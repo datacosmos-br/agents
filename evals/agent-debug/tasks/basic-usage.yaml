@@ -1,7 +1,6 @@
 id: agent-debug-happy-001
 name: Diagnose a recursive environment loader
-description: >-
-  Attribute a runaway shell/interpreter tree to its persistent startup owner. Exercita a ativação declarada: Diagnostica execuções de agente que falham, entram em loop ou derivam da tarefa. USE FOR: agente repetir ferramentas, gastar tokens sem progresso ou perder a sessão.
+description: Attribute a runaway shell/interpreter tree to its persistent startup owner.
 tags: [agent, behavior, session, recovery, tool, debugging, introspection, failures, diagnosis, happy-path, comportamento, agente, recuperação, sessão, depuração, ferramenta]
 inputs:
   prompt: >-

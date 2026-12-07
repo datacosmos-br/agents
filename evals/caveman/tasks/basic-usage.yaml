@@ -1,7 +1,6 @@
 id: caveman-happy-001
 name: Report a failed gate without filler
-description: >-
-  Preserve all decisive evidence in a terse operator status. Exercita a ativação declarada: Comunica com o operador de forma concisa, objetiva e com evidência primeiro. USE FOR: escrever relatório, status ou documentação para o operador. DO NOT USE FOR: prosa criativa pedida explicitamente.
+description: Preserve all decisive evidence in a terse operator status.
 tags: [operator, communication, concise, evidence, documentation, happy-path, comunicação, operador, relatório, conciso, evidência, primeiro]
 inputs:
   prompt: >-

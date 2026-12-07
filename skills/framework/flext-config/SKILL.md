@@ -1,6 +1,6 @@
 ---
 name: flext-config
-description: "Decide onde um valor vive no FLEXT: FlextSettings (ambiente) ou FlextConfig (YAML). USE FOR: tocar settings, config/*.yaml, placeholders de expansão ou o singleton de config."
+description: "Decide onde um valor vive no FLEXT: FlextSettings (ambiente) ou FlextConfig (YAML). USE FOR: tocar settings, config/*.yaml, placeholders de expansão ou o singleton de config. DO NOT USE FOR: modelagem Pydantic genérica, troca de schema, composição result-railway ou serviço sem pergunta de settings/config."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","subject:python","usage:on-demand"]'
 ---

@@ -1,7 +1,6 @@
 id: solid-payment-boundary-001
 name: Correct payment provider boundaries
-description: >-
-  Exercise SOLID principles, responsibility boundaries, and dependency direction on one real provider extension. Exercita a ativação declarada: Aplica SOLID nas fronteiras de responsabilidade e dependência que a mudança toca. USE FOR: dividir responsabilidades ou inverter dependências.
+description: Exercise SOLID principles, responsibility boundaries, and dependency direction on one real provider extension.
 tags: [solid, srp, ocp, lsp, isp, dip, architecture, contracts, happy-path]
 inputs:
   prompt: Apply the language-neutral $solid skill to correct the responsibility boundaries and dependency direction in payment-project. Add the already-required bank-transfer integration behind the existing contract without provider branching or catch-based normalization, keep the public contract and the first causal error, move every consumer, delete the superseded construction, and name the real commands that prove both providers. Leave syntax or framework detail to a child skill.

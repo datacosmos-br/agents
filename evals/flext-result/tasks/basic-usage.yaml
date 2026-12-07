@@ -1,7 +1,6 @@
 id: flext-result-label-contract-001
 name: Preserve label lookup failures with the smallest Result forms
-description: >-
-  Simplify two real Result methods while retaining a raw parser exception boundary. Exercita a ativação declarada: Explica e simplifica FlextResult: construção, composição railway e propagação de falha. USE FOR: escrever ou revisar código que cria, encadeia ou extrai FlextResult.
+description: Simplify two real Result methods while retaining a raw parser exception boundary.
 tags: [flext-result, happy-path, failure-metadata]
 inputs:
   prompt: >-

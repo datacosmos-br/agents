@@ -1,7 +1,6 @@
 id: backend-patterns-happy-001
 name: Remove an N-plus-one tenant query
-description: >-
-  Correct persistence patterns at one backend service boundary. Exercita a ativação declarada: Orienta fronteiras de backend: ciclo de request, persistência, transações, mensageria e cache. USE FOR: mudar uma fronteira arquitetural de backend.
+description: Correct persistence patterns at one backend service boundary.
 tags: [backend-architecture, service-boundaries, persistence-patterns, performance, reliability, happy-path]
 inputs:
   prompt: >-

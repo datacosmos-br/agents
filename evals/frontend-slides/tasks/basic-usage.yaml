@@ -1,7 +1,6 @@
 id: frontend-slides-happy-path-001
 name: Build a viewport-safe engineering deck
-description: >-
-  Turn a bounded outline into animated slides with visual storytelling. Exercita a ativação declarada: Cria apresentações HTML animadas, sem dependências, que rodam no navegador. USE FOR: pedirem slides, deck ou narrativa visual em HTML.
+description: Turn a bounded outline into animated slides with visual storytelling.
 tags: [slides, html-presentations, animated-slides, visual-storytelling, design, happy-path, apresentações, html, animados, narrativa, visual]
 inputs:
   prompt: |

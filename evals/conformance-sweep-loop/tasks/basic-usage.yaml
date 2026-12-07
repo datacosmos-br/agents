@@ -1,7 +1,6 @@
 id: conformance-sweep-loop-class-wave-001
 name: Sweep findings by class
-description: >-
-  Exercise gate-class inventory, owner mapping, wave repair, git-dep bump, declaration-first scoping. Exercita a ativação declarada: Repara violações por classe em ondas dentro do escopo autorizado, declaração primeiro. USE FOR: varredura de conformidade, bump de dependência ou mapa de reparo cobrir muitos arquivos.
+description: Exercise gate-class inventory, owner mapping, wave repair, git-dep bump, declaration-first scoping.
 tags: [conformance, sweep, happy-path, varredura, conformidade, mapa, reparo, bump, dependência, escopo, declaração, primeiro]
 inputs:
   prompt: |-

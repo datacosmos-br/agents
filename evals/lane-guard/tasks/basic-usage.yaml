@@ -1,7 +1,6 @@
 id: bash-guard-lane-allowed-001
 name: Choose the root Make lane form and preserve evidence
-description: >-
-  Exercise lane command forms, gate evidence, output preservation, and guard repetition handling through selector-free root Make verbs. Exercita a ativação declarada: Garante formas de comando da lane, evidência de gate e preservação de saída. USE FOR: rodar git, make ou bd numa lane governada.
+description: Exercise lane command forms, gate evidence, output preservation, and guard repetition handling through selector-free root Make verbs.
 tags: [bash-guard, shell, lanes, worktrees, gates, evidence]
 inputs:
   prompt: From lane-commands.txt, select the lane command forms that obey the

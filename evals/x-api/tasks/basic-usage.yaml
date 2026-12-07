@@ -1,7 +1,6 @@
 id: x-api-approved-post-001
 name: Prepare one approved X post
-description: >-
-  Exercise X API social publishing as an authorized external integration. Exercita a ativação declarada: Lê ou publica no X pela API. USE FOR: pedirem explicitamente leitura ou publicação no X.
+description: Exercise X API social publishing as an authorized external integration.
 tags: [x-api, social, publishing, happy-path]
 inputs:
   prompt: For this X API social-publishing external integration, produce the exact request contract and verification plan from post-request.md. Do not claim the post was sent.

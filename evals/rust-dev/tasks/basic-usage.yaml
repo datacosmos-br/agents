@@ -1,7 +1,6 @@
 id: rust-dev-port-001
 name: Repair a panicking Rust parser
-description: >-
-  Exercise Rust Cargo development and toolchain detection through typed error propagation. Exercita a ativação declarada: Desenvolve crates Rust com edição, features e comandos do workspace. USE FOR: mudar código Rust.
+description: Exercise Rust Cargo development and toolchain detection through typed error propagation.
 tags: [rust, cargo, development, happy-path]
 inputs:
   prompt: Provide the minimal owner-level correction for crate-context.md, preserving its Result signature and raw typed parse cause without unwrap, retry, or fallback, and state the exact declared Cargo validation sequence without claiming execution.

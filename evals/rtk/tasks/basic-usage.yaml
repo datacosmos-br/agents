@@ -1,7 +1,6 @@
 id: rtk-happy-path-001
 name: Economy-first command execution with plain commands where deferred
-description: >-
-  Auto-rewrite preference; deferred constructs and git run plain. Exercita a ativação declarada: Usa o rtk para economizar tokens filtrando saída de comandos. USE FOR: configurar ou depurar o roteamento de comandos pelo rtk.
+description: Auto-rewrite preference; deferred constructs and git run plain.
 tags: [rtk, token-economy, output-filtering, routing, happy-path]
 inputs:
   prompt: |

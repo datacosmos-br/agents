@@ -1,7 +1,6 @@
 id: safe-delete-inventory-001
 name: Complete an atomic source cutover and classify artifacts
-description: >-
-  Combine safe deletion, artifact retirement, and recovery evidence in one cutover. Exercita a ativação declarada: Apaga só alvos exatos e com dono, em cutover atômico com contrato de recuperação. USE FOR: remover código, arquivos, artefatos ou caminhos substituídos, ou aposentar uma lane.
+description: Combine safe deletion, artifact retirement, and recovery evidence in one cutover.
 tags: [safe-deletion, atomic-obsolete-code-extermination, artifact-retirement, recovery-evidence, happy-path, exclusão, segura, extermínio, código, aposentadoria, artefato, evidência, recuperação, atômico]
 inputs:
   prompt: Review deletion-inventory.md and define one atomic obsolete-code

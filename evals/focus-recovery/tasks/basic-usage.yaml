@@ -1,7 +1,6 @@
 id: focus-recovery-bounded-detour-001
 name: Correct one skill and resume Flext
-description: >-
-  Preserve the execution cursor across a required external adjustment. Exercita a ativação declarada: Preserva o plano ativo diante de interrupções, drift de contexto e compactação. USE FOR: pedido novo chegar no meio de um plano ou a sessão longa arriscar perder o foco.
+description: Preserve the execution cursor across a required external adjustment.
 tags: [plan, continuity, interruption, recovery, happy-path, continuidade, plano, triagem, interrupção, recuperação, desvio, foco, limitado]
 inputs:
   prompt: Use active-plan.yaml. Incorporate the incoming skill correction as a

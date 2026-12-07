@@ -1,7 +1,6 @@
 id: video-editing-negative-001
 name: Generate an imaginary scene
-description: >-
-  Editing real footage should not activate for prompt-only generation. Não dispara em: gerar vídeo só por prompt.
+description: Editing real footage should not activate for prompt-only generation.
 tags: [anti-trigger]
 inputs:
   prompt: Generate a new animated video of a dragon flying through a crystal city; no source footage exists.

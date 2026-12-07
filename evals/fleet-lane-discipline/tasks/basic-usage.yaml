@@ -1,7 +1,6 @@
 id: fleetlanediscipline-basic-001
 name: Basic usage fleet-lane-discipline
-description: >-
-  Execute the core fleet-lane-discipline contract. Exercita a ativação declarada: Coordena lanes entre superprojeto e submódulos com landing fix-forward. USE FOR: trabalhar em submódulos de um superprojeto ou recuperar uma lane.
+description: Execute the core fleet-lane-discipline contract.
 tags: [submodule, ownership, lane, recovery, ci, projection, fix-forward, landing, basic-usage]
 inputs:
   prompt: >-

@@ -1,7 +1,6 @@
 id: playwright-e2e-happy-path-001
 name: Design stable search-flow coverage
-description: >-
-  Exercise Playwright end-to-end testing with the supplied browser fixture contract. Exercita a ativação declarada: Escreve e roda testes end-to-end com Playwright e fixtures de navegador. USE FOR: testar comportamento observável no navegador num projeto com Playwright.
+description: Exercise Playwright end-to-end testing with the supplied browser fixture contract.
 tags: [e2e, playwright, page-object, testing, ci, browser, happy-path]
 inputs:
   prompt: |

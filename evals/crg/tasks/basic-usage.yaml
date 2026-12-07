@@ -1,7 +1,6 @@
 id: crg-happy-path-001
 name: Fresh lane graph before deletion blast radius
-description: >-
-  Exercise code-review-graph fleet contract, graph freshness, structural impact, and worktree graphs through a lane deletion. Exercita a ativação declarada: Mapeia código pelo code-review-graph antes de ler ou editar, com impacto estrutural. USE FOR: no início de toda exploração ou mudança de código.
+description: Exercise code-review-graph fleet contract, graph freshness, structural impact, and worktree graphs through a lane deletion.
 tags: [crg, freshness, impact, dead-code, submodule, happy-path]
 inputs:
   prompt: |

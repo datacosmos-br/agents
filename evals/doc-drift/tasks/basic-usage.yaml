@@ -1,7 +1,6 @@
 id: doc-drift-happy-path-001
 name: Reconcile stale orchestrator lifecycle commands
-description: >-
-  Compare a stale guide with the supplied static command owner. Exercita a ativação declarada: Compara documentação com código, configuração e docs upstream, tratando comandos como interface. USE FOR: suspeitar que a documentação está desatualizada.
+description: Compare a stale guide with the supplied static command owner.
 tags: [documentation, drift, runtime-contracts, authority-reconciliation, commands, validation, happy-path]
 inputs:
   prompt: |

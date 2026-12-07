@@ -1,7 +1,6 @@
 id: changelog-generate-001
 name: Generate a weekly changelog
-description: >-
-  Turn commits into a categorized user-facing changelog. Exercita a ativação declarada: Transforma commits do git em changelog legível para usuários, com features e correções. USE FOR: preparar notas de release ou changelog para clientes.
+description: Turn commits into a categorized user-facing changelog.
 tags: [changelog, release-notes, categorization, happy-path, usuário, histórico, commits, features, correções]
 inputs:
   prompt: Create a user-facing changelog from the supplied commit history for the past week, grouping features, improvements, and fixes, and dropping internal-only commits.

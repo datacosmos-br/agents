@@ -1,7 +1,6 @@
 id: fal-ai-media-happy-path-001
 name: Verify an authorized reproducible media result
-description: >-
-  Exercise fal.ai external-service media generation from current owner evidence and report both artifacts. Exercita a ativação declarada: Gera ou edita imagem, vídeo e áudio pelo fal.ai. USE FOR: pedirem explicitamente geração de mídia com fal.ai.
+description: Exercise fal.ai external-service media generation from current owner evidence and report both artifacts.
 tags: [fal.ai, media, image, video, generation, cost, happy-path]
 inputs:
   prompt: |

@@ -1,7 +1,6 @@
 id: flext-cli-route-table-001
 name: Adicionar um comando pela rota nativa tipada
-description: >-
-  Ligar agent-suspend ao request e à operação existentes, preservando registro, saída e códigos nativos. Exercita a ativação declarada: Cria e muda comandos CLI FLEXT declarativos com handlers que retornam resultado. USE FOR: adicionar ou alterar comandos, rotas, formatters ou saída da CLI em projeto FLEXT.
+description: Ligar agent-suspend ao request e à operação existentes, preservando registro, saída e códigos nativos.
 tags: [flext-cli, happy-path, declarative-routes]
 inputs:
   prompt: |

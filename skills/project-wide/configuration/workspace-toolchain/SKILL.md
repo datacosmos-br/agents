@@ -1,6 +1,6 @@
 ---
 name: workspace-toolchain
-description: "Decide onde cada binário, pin de ferramenta e PATH pertence no workspace. USE FOR: precisar instalar ou fixar uma ferramenta ou decidir seu dono."
+description: "Decide onde cada binário, pin de ferramenta e PATH pertence no workspace. USE FOR: precisar instalar ou fixar uma ferramenta ou decidir seu dono. DO NOT USE FOR: mudança geral de código sem pergunta de dono de ferramenta."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'

@@ -1,7 +1,6 @@
 id: frontend-design-direction-001
 name: Design a distinctive landing page
-description: >-
-  Produce an intentional aesthetic direction. Exercita a ativação declarada: Dá direção visual distinta: paleta, tipografia e assinatura, sem cara de template. USE FOR: criar ou redesenhar a identidade visual de uma interface ou página.
+description: Produce an intentional aesthetic direction.
 tags: [frontend-design, aesthetics, typography, happy-path, direção, visual, paleta, tipografia, assinatura]
 inputs:
   prompt: Design the visual direction for a landing page for an analog synthesizer repair studio; avoid templated looks and name the signature element.

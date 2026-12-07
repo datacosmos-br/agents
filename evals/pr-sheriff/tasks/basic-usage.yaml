@@ -1,7 +1,6 @@
 id: pr-sheriff-inventory-triage-001
 name: Triage every configured PR
-description: >-
-  Exercise pull-request review triage in the configured GitHub workflow. Exercita a ativação declarada: Tria e aterrissa pull requests: reviews, checks e merge. USE FOR: pedirem triagem ou landing de PRs num repositório selecionado.
+description: Exercise pull-request review triage in the configured GitHub workflow.
 tags: [pull-request, triage, review, checks, threads, integration, happy-path]
 inputs:
   prompt: >-

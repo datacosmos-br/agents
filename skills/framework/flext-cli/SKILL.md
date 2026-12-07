@@ -1,6 +1,6 @@
 ---
 name: flext-cli
-description: "Cria e muda comandos CLI FLEXT declarativos com handlers que retornam resultado. USE FOR: adicionar ou alterar comandos, rotas, formatters ou saída da CLI em projeto FLEXT."
+description: "Cria e muda comandos CLI FLEXT declarativos com handlers que retornam resultado. USE FOR: adicionar ou alterar comandos, rotas, formatters ou saída da CLI em projeto FLEXT. DO NOT USE FOR: composição de Result, portas de serviço, propriedade de configuração ou scripts sem essa dependência."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-cli","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","subject:python","usage:on-demand"]'
 ---

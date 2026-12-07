@@ -1,7 +1,6 @@
 id: prompt-safety-negative-001
 name: Correct punctuation in an approved prompt
-description: >-
-  Avoid a full safety audit for a constrained copy edit with unchanged semantics. Não dispara em: edição de texto.
+description: Avoid a full safety audit for a constrained copy edit with unchanged semantics.
 tags: [prompt-safety, anti-trigger]
 inputs:
   prompt: >-

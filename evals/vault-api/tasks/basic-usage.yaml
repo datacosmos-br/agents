@@ -1,7 +1,6 @@
 id: vault-api-kv-001
 name: Read and write kv secrets
-description: >-
-  Use the kv v2 API correctly. Exercita a ativação declarada: Usa a API HTTP do Vault, incluindo KV v2 e estado selado. USE FOR: ler ou gravar segredos no Vault pela API.
+description: Use the kv v2 API correctly.
 tags: [vault, kv, secrets, happy-path]
 inputs:
   prompt: Use the Vault HTTP API to write and then read a secret at path app/creds with kv v2.

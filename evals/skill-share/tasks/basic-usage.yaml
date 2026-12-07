@@ -1,7 +1,6 @@
 id: skill-share-package-001
 name: Share a finished skill
-description: >-
-  Package and share a skill bundle. Exercita a ativação declarada: Empacota uma skill como bundle compartilhável, sem credenciais. USE FOR: precisar exportar, publicar ou compartilhar uma skill com outra pessoa ou ambiente.
+description: Package and share a skill bundle.
 tags: [skill-share, distribution, packaging, happy-path, bundle, skill, pacote, compartilhado, credenciais]
 inputs:
   prompt: Package the supplied skill bundle and share it to the team channel; report exactly what was sent.

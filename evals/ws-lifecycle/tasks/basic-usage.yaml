@@ -1,7 +1,6 @@
 id: ws-lifecycle-placement-001
 name: Validate a suspended workspace placement
-description: >-
-  Derive the workspace contract without invoking runtime. Exercita a ativação declarada: Conduz o ciclo de vida de workspaces no Gas City. USE FOR: criar, usar ou aposentar um workspace gerenciado.
+description: Derive the workspace contract without invoking runtime.
 tags: [gascity, workspace, city, rig, pack, placement, happy-path]
 inputs:
   prompt: >-

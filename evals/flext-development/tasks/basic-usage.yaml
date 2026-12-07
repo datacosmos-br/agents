@@ -1,7 +1,6 @@
 id: flext-development-happy-path-001
 name: Change a generated FLEXT facade through its owner
-description: >-
-  Route an architecture change through config, generator, and member-first landing. Exercita a ativação declarada: Aplica a lei FLEXT: facades, ownership gerado e desenvolvimento de frota. USE FOR: trabalhar em qualquer projeto FLEXT first-party. DO NOT USE FOR: forks de terceiros (seguem o upstream).
+description: Route an architecture change through config, generator, and member-first landing.
 tags: [flext, facade, generation, happy-path]
 inputs:
   prompt: |

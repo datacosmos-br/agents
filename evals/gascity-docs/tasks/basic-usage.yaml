@@ -1,7 +1,6 @@
 id: gascity-docs-happy-001
 name: Document worker drain and restart behavior
-description: >-
-  Update project docs guides and reference pages from the runtime owner in the existing IA structure, and prove the docs verification gate. Exercita a ativação declarada: Convenções de escrita, estrutura e verificação de documentação dos projetos gerenciados. USE FOR: editar docs/, guias, referências, ADRs, diagramas, navegação ou AGENTS.md.
+description: Update project docs guides and reference pages from the runtime owner in the existing IA structure, and prove the docs verification gate.
 tags: [gas-city, gascity-docs, docs, writing, ia-structure, verification-gates, happy-path]
 inputs:
   prompt: >-

@@ -1,6 +1,6 @@
 ---
 name: react-patterns
-description: "Define fronteiras de componente, estado, renderização, roteamento e acessibilidade em React. USE FOR: mudar arquitetura ou comportamento de UI num projeto React."
+description: "Define fronteiras de componente, estado, renderização, roteamento e acessibilidade em React. USE FOR: mudar arquitetura ou comportamento de UI num projeto React. DO NOT USE FOR: TypeScript geral (use ts-dev) ou frontend não React."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:react","effective:2026-08-29","route:project","subject:react","supersedes:skill:react-frontend-patterns","usage:on-demand"]'
 ---

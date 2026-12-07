@@ -1,6 +1,6 @@
 ---
 name: settings-vs-config
-description: "Decide se um valor é setting ajustável em runtime ou config estática de regra. USE FOR: precisar escolher onde um valor deve viver."
+description: "Decide se um valor é setting ajustável em runtime ou config estática de regra. USE FOR: precisar escolher onde um valor deve viver. DO NOT USE FOR: modelagem Pydantic genérica, composição de result-railway ou wiring de serviço sem questão de dono."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-18","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---

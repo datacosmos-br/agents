@@ -1,7 +1,6 @@
 id: gc-agents-happy-001
 name: Reconcile one draining agent pool
-description: >-
-  Restore declared capacity without disrupting the healthy session. Exercita a ativação declarada: Gerencia agentes do Gas City: ciclo de sessão, capacidade de pool, drain, restart e reconciliação. USE FOR: operar sessões ou pools de agentes do Gas City.
+description: Restore declared capacity without disrupting the healthy session.
 tags: [gas-city, gc-agents, happy-path]
 inputs:
   prompt: >-

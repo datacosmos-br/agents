@@ -1,7 +1,6 @@
 id: investor-materials-one-pager-001
 name: Draft one consistent fundraising narrative packet
-description: >-
-  Reuse one capital narrative across an investor memo and fundraising deck. Exercita a ativação declarada: Constrói decks, memos e propostas para investidores ou conselho, consistentes e defensáveis. USE FOR: preparar material de captação ou narrativa de capital.
+description: Reuse one capital narrative across an investor memo and fundraising deck.
 tags: [investor, fundraising-decks, investor-memos, capital-narratives, executive-budgets, board-proposals, fundraising, metrics, happy-path, decks, captação, memos, investidor, narrativa, capital, orçamento, executivo, conselho]
 inputs:
   prompt: Use fundraising-facts.yaml to create one capital narrative, a concise

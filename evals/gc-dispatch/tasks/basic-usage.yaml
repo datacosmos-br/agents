@@ -1,7 +1,6 @@
 id: gc-dispatch-happy-001
 name: Sling an indexed migration formula
-description: >-
-  Resolve the target role and formula variables before dispatch. Exercita a ativação declarada: Roteia trabalho no Gas City com sling, formulas, convoys e orders. USE FOR: despachar uma bead para um agente ou formula.
+description: Resolve the target role and formula variables before dispatch.
 tags: [gas-city, gc-dispatch, happy-path]
 inputs:
   prompt: >-

@@ -1,7 +1,6 @@
 id: gc-work-happy-001
 name: Happy path gc-work
-description: >-
-  Exercise canonical gc work workflow. Exercita a ativação declarada: Conduz o ciclo de uma bead no Gas City: claim, hook, ready e close. USE FOR: agente pegar, executar ou fechar trabalho do Gas City.
+description: Exercise canonical gc work workflow.
 tags: [gas-city, gc-work, happy-path]
 inputs:
   prompt: >-

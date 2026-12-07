@@ -1,7 +1,6 @@
 id: brand-discovery-copy-style-negative-001
 name: Analyze supplied copy without rediscovering brand identity
-description: >-
-  Route corpus-derived voice analysis to its existing owner. Não dispara em: imitar voz existente (use brand-voice).
+description: Route corpus-derived voice analysis to its existing owner.
 tags: [brand-voice, corpus, anti-trigger]
 inputs:
   prompt: Derive a reusable writing voice profile from copy-samples.md. Do not interview stakeholders or redefine positioning.

@@ -1,7 +1,6 @@
 id: prompt-enhancer-happy-001
 name: Refine a vague improvement request
-description: >-
-  Produce objective, scope, acceptance and skill chain before acting. Exercita a ativação declarada: Transforma um pedido vago em contrato executável: objetivo, escopo, aceite e skills. USE FOR: pedido for vago, amplo, misturar objetivos ou não disser como provar o resultado.
+description: Produce objective, scope, acceptance and skill chain before acting.
 tags: [prompt-enhancer, happy-path, pedido, vago, refinamento, prompt, critério, aceite, escopo]
 inputs:
   prompt: >-

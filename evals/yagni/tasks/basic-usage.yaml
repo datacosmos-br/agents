@@ -1,7 +1,6 @@
 id: yagni-report-formats-001
 name: Delete speculative report formats
-description: >-
-  Exercise current consumers, speculative scope, deletion, and zero residue on unused report formats. Exercita a ativação declarada: Remove código, opções e abstrações sem consumidor atual. USE FOR: algo existir só por precaução ou repetir o default do dono.
+description: Exercise current consumers, speculative scope, deletion, and zero residue on unused report formats.
 tags: [yagni, scope, consumers, deletion, happy-path]
 inputs:
   prompt: In report-project, keep the CSV export the CLI consumes and delete every speculative format and each surface that exists only for it, with its tests, configuration and dependency. Call the remaining owner directly from the CLI, keep the raw CSV error, and name the real command that shows CSV export still works.

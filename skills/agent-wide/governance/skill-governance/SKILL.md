@@ -1,6 +1,6 @@
 ---
 name: skill-governance
-description: "Governa criação, mudança, classificação, avaliação e remoção de bundles de skill do catálogo. USE FOR: criar, editar, renomear, avaliar ou apagar uma skill ou sua suíte de evals."
+description: "Governa criação, mudança, classificação, avaliação e remoção de bundles de skill do catálogo. USE FOR: criar, editar, renomear, avaliar ou apagar uma skill ou sua suíte de evals. DO NOT USE FOR: comandos, agentes ou regras."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'

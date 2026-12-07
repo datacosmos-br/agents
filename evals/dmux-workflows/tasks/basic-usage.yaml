@@ -1,7 +1,6 @@
 id: dmux-workflows-happy-path-001
 name: Plan independent read-only review panes
-description: >-
-  Exercise dmux terminal orchestration and agent coordination while keeping dependent synthesis serial. Exercita a ativação declarada: Orquestra agentes em painéis de terminal com dmux. USE FOR: pedir dmux ou agentes em painéis paralelos.
+description: Exercise dmux terminal orchestration and agent coordination while keeping dependent synthesis serial.
 tags: [multi-agent, orchestration, tmux, panes, parallelism, workflows, happy-path]
 inputs:
   prompt: |

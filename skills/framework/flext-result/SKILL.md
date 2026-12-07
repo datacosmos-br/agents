@@ -1,6 +1,6 @@
 ---
 name: flext-result
-description: "Explica e simplifica FlextResult: construção, composição railway e propagação de falha. USE FOR: escrever ou revisar código que cria, encadeia ou extrai FlextResult."
+description: "Explica e simplifica FlextResult: construção, composição railway e propagação de falha. USE FOR: escrever ou revisar código que cria, encadeia ou extrai FlextResult. DO NOT USE FOR: valores Python simples, Result de outra biblioteca ou mudanças de layout FLEXT sem relação."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---

@@ -1,7 +1,6 @@
 id: code-review-happy-001
 name: Review a vulnerable payments patch
-description: >-
-  Perform correctness analysis and regression detection in a code review. Exercita a ativação declarada: Revisa um diff concreto com evidência: correção, regressões e riscos. USE FOR: pedirem revisão de diff, patch, mudança staged ou intervalo de commits.
+description: Perform correctness analysis and regression detection in a code review.
 tags: [code-review, correctness-analysis, regression-detection, security, evidence, happy-path]
 inputs:
   prompt: >-

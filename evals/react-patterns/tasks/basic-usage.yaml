@@ -1,7 +1,6 @@
 id: react-patterns-happy-path-001
 name: Repair an unstable accessible search component
-description: >-
-  Exercise React UI architecture and component patterns through one material owner refactor. Exercita a ativação declarada: Define fronteiras de componente, estado, renderização, roteamento e acessibilidade em React. USE FOR: mudar arquitetura ou comportamento de UI num projeto React.
+description: Exercise React UI architecture and component patterns through one material owner refactor.
 tags: [frontend, react, ui-architecture, component-patterns, state, performance, accessibility, happy-path]
 inputs:
   prompt: |

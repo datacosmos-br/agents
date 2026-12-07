@@ -1,6 +1,6 @@
 ---
 name: codemod
-description: "Escreve regras ast-grep generalizadas, uma por lei, com testes e snapshots. USE FOR: criar ou mudar regras de codemod aplicadas pelo verbo do repositório."
+description: "Escreve regras ast-grep generalizadas, uma por lei, com testes e snapshots. USE FOR: criar ou mudar regras de codemod aplicadas pelo verbo do repositório. DO NOT USE FOR: edição única num site, achado em arquivo gerado ou lei que precisa de fatos que o ast-grep não vê no arquivo."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-infra","detect:marker:sgconfig.yml","effective:2026-11-03","route:project","subject:ast-grep","usage:on-demand"]'
 ---

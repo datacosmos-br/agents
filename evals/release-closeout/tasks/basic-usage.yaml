@@ -1,7 +1,6 @@
 id: releasecloseout-basic-001
 name: Basic usage release-closeout
-description: >-
-  Execute the core release-closeout contract. Exercita a ativação declarada: Fecha uma integração com auditoria de resíduo, merge de superprojeto e evidência no tracker. USE FOR: release, fase ou lane for encerrado e precisar de fechamento atômico.
+description: Execute the core release-closeout contract.
 tags: [integration, closeout, push-sync, audit, superproject, merge, lane, commits, tracker, evidence, basic-usage, fechamento, integração, auditoria, resíduo, superprojeto, evidência]
 inputs:
   prompt: >-

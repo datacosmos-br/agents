@@ -1,7 +1,6 @@
 id: deep-research-happy-path-001
 name: Research a current regulatory decision
-description: >-
-  Produce a cited decision report from a bounded research brief. Exercita a ativação declarada: Produz relatório de pesquisa multifonte com citações, usando busca web via MCP. USE FOR: a pergunta exigir várias fontes autoritativas e evidência citada.
+description: Produce a cited decision report from a bounded research brief.
 tags: [research, synthesis, sources, web, citations, evidence, happy-path, pesquisa, multifonte, evidência, autoritativa, citações, fonte]
 inputs:
   prompt: |

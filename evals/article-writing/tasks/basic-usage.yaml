@@ -1,7 +1,6 @@
 id: article-writing-happy-001
 name: Explain a measured build-cache improvement
-description: >-
-  Exercise source synthesis as long-form technical writing for platform engineers. Exercita a ativação declarada: Escreve artigos técnicos longos com ponto de vista e fontes sintetizadas, sem texto genérico. USE FOR: pedirem artigo, post longo, ensaio ou guia narrativo.
+description: Exercise source synthesis as long-form technical writing for platform engineers.
 tags: [article, technical-writing, source-synthesis, long-form-writing, guides, blog, newsletter, tutorials, happy-path, artigos, técnicos, síntese, fontes, escrita, longa]
 inputs:
   prompt: >-

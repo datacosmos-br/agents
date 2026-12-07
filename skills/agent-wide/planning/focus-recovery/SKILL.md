@@ -1,6 +1,6 @@
 ---
 name: focus-recovery
-description: "Preserva o plano ativo diante de interrupções, drift de contexto e compactação. USE FOR: pedido novo chegar no meio de um plano ou a sessão longa arriscar perder o foco."
+description: "Preserva o plano ativo diante de interrupções, drift de contexto e compactação. USE FOR: pedido novo chegar no meio de um plano, sessão longa arriscar perder o foco, ou drift de contexto e compactação ameaçarem o plano ativo."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:context-canary","supersedes:skill:plan-focus-recovery","supersedes:skill:strategic-compact","usage:router"]'

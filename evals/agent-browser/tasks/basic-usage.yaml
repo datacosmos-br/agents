@@ -1,7 +1,6 @@
 id: agent-browser-happy-001
 name: Complete a dynamic profile form
-description: >-
-  Use snapshot refs through submission and capture the rendered result. Exercita a ativação declarada: Automatiza navegador para interagir com páginas web. USE FOR: exigir interação real no navegador ou um artefato produzido por ele.
+description: Use snapshot refs through submission and capture the rendered result.
 tags: [browser, automation, forms, screenshots, web, testing, happy-path, navegador, automação, páginas, interação, artefato, agente]
 inputs:
   prompt: >-

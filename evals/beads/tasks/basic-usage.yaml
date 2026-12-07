@@ -1,7 +1,6 @@
 id: beads-happy-001
 name: Preserve completion evidence during suspension
-description: >-
-  Report a merged change without invoking or falsely closing its canonical issue. Exercita a ativação declarada: Opera o tracker Beads selecionado para trabalho durável. USE FOR: projeto ou operador selecionar uma rota Beads e o pedido envolver o tracker.
+description: Report a merged change without invoking or falsely closing its canonical issue.
 tags: [beads, issues, tracking, dependencies, workflow, happy-path]
 inputs:
   prompt: >-

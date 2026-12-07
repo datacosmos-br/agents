@@ -1,7 +1,6 @@
 id: cosmos-gitops-happy-path-001
 name: Land a chart member without cluster authority
-description: >-
-  Validate a declarative member and root pointer while withholding live effects. Exercita a ativação declarada: Opera charts Cosmos, Argo CD, reconciliação GitOps, segredos e promoção de ambiente. USE FOR: projeto declarar cosmos-gitops e a tarefa tocar esses artefatos ou seus gitlinks.
+description: Validate a declarative member and root pointer while withholding live effects.
 tags: [cosmos-gitops, helm, happy-path, submodule]
 inputs:
   prompt: |
