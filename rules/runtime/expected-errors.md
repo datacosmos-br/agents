@@ -1,10 +1,13 @@
 ---
-description: Erros conhecidos ou esperados são tratados no serviço/CLI, sem silenciar e sem abortar
+description: Erros conhecidos ou esperados são tratados no serviço/CLI, sem silenciar e sem abortar; o registro usa u.trace|debug|info|warning|error|fatal
 capsule_summary: |
   Erro conhecido ou esperado é reportado com motivo e não aborta o programa; só
-  falha real e grave aborta. u.trace/debug/info/warning/error/fatal são o dono do registro: WARNING é aviso
-  sem impacto, ERROR é falha recuperada por regras, FATAL aborta o processo. O
-  tratamento fica no serviço/CLI; a API propaga conforme o uso.
+  falha real e grave aborta. O registro usa a superfície nativa `u`: `u.trace`
+  é DEBUG com pilha, `u.debug` detalha entradas e diagnóstico, `u.info` registra
+  chamadas normais, `u.warning` é aviso sem impacto, `u.error` é falha recuperada
+  por regras e `u.fatal` aborta o processo. Componentes globais de diagnóstico
+  registram automaticamente. O tratamento fica no serviço/CLI; a API propaga
+  conforme o uso.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -19,16 +22,23 @@ entra no resumo. Só falha real e grave aborta, com causa e exit ≠ 0.
 
 ## Níveis de registro
 
-`u.trace`, `u.debug`, `u.info`, `u.warning`, `u.error` e `u.fatal` são o dono do
-registro (funções top-level do `u`, não `u.Cli.<nível>`), com auto logging nos
-componentes globais de apoio a diagnóstico:
+O registro usa a superfície nativa `u`, com um método por nível:
 
-- **TRACE** — DEBUG com a pilha (trace stack).
-- **DEBUG** — registra toda entrada de handler e informação importante.
-- **INFO** — chamadas normais e informativas.
-- **WARNING** — mero aviso de algo errado sem impacto no funcionamento.
-- **ERROR** — falha recuperada pelas regras.
-- **FATAL** — ação que aborta o processo.
+- **`u.trace`** — DEBUG com a pilha de chamadas (trace stack); use em entradas de
+  handler e no diagnóstico profundo. Se houver exceção, o traceback acompanha o
+  registro em todos os níveis.
+- **`u.debug`** — detalhe de diagnóstico; toda entrada de handler registra as
+  informações importantes para diagnosticar a chamada.
+- **`u.info`** — chamadas normais e informativas.
+- **`u.warning`** — mero aviso de algo errado sem impacto no funcionamento.
+- **`u.error`** — falha recuperada pelas regras.
+- **`u.fatal`** — ação que aborta o processo.
+
+`u.Cli.logging`, um logger paralelo, `print` ou escrita direta em `sys.stderr`
+não são donos do registro.
+
+Componentes globais de apoio a diagnóstico registram automaticamente em DEBUG e
+TRACE; o chamador não repete o registro que o componente já emite.
 
 ## Regras gerais de erro
 
