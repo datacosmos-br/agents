@@ -28,10 +28,12 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
 3. **Nunca tocar lane alheia.** Não editar, `reset --hard`, `stash`, `checkout`
    ou force-push em branch/worktree de outra sessão. Adoção exige **prova medida de
    que a sessão dona parou** (claim/lease inativo, sem processo vivo), transferência
-   de posse no tracker e `git cherry-pick -x`; nunca se adota um snapshot parcial de
-   dono vivo. Antes do cherry-pick a worktree é `CLEAN`: `cherry-pick` transfere
+   de posse no tracker, captura do WIP não commitado da dona (commitado e
+   preservado no forge, ou comprovadamente limpo) e `git cherry-pick -x`; nunca se
+   adota um snapshot parcial de dono vivo nem se deixa WIP não commitado para trás. Antes do cherry-pick a worktree é `CLEAN`: `cherry-pick` transfere
    apenas commits, então toda alteração não commitada é preservada primeiro em ref
-   autorizado (`preserve/<data>/...`) ou commit de preservação, e o ref de adoção
+   autorizado no forge (`preserve/<data>/...`), empurrado antes do cherry-pick; um
+   commit de preservação local, sozinho, não autoriza a adoção, e o ref de adoção
    aponta para esse HEAD. WIP não commitado nunca fica só no diretório.
 4. **WIP alheio é dado, não lixo.** Antes de remover qualquer worktree ou branch,
    o ref de preservação precisa existir **no forge** (`preserve/<data>/<worktree>`)
