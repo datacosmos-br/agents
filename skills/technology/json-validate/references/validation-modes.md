@@ -113,5 +113,6 @@ validator.validate(data, schema, { includeErrors: ["INVALID_TYPE"] });
 validator.validate(data, schema, { excludeErrors: ["MIN_LENGTH", "MAX_LENGTH"] });
 ```
 
-Consulte a [lista completa de códigos de erro](error-codes-part1.md) quando precisar
-interpretar um código.
+Consulte as [partes 1](error-codes-part1.md), [2](error-codes-part2.md),
+[3](error-codes-part3.md) e [4](error-codes-part4.md) da lista de códigos de erro
+quando precisar interpretar um código.

@@ -54,12 +54,29 @@ validator.setRemoteReference("http://example.com/schemas/person.json", personSch
 
 ### Carregar com schema reader
 
+Use uma raiz de schemas controlada pela aplicação. Resolva os symlinks antes de
+verificar se o arquivo permanece nessa raiz. O reader abaixo aceita arquivos
+regulares locais, inclusive em subdiretórios, e mantém a convenção `<uri>.json`.
+
 ```typescript
 import fs from "node:fs";
 import path from "node:path";
 
+const schemaRoot = fs.realpathSync(path.resolve(__dirname, "schemas"));
+
 ZSchema.setSchemaReader((uri) => {
-  const filePath = path.resolve(__dirname, "schemas", uri + ".json");
+  const filePath = fs.realpathSync(path.resolve(schemaRoot, uri + ".json"));
+  const relativePath = path.relative(schemaRoot, filePath);
+  if (
+    relativePath === ".." ||
+    relativePath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativePath)
+  ) {
+    throw new Error("Schema reference escapes the schema root");
+  }
+  if (!fs.statSync(filePath).isFile()) {
+    throw new Error("Schema reference must resolve to a regular file");
+  }
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 });
 ```
