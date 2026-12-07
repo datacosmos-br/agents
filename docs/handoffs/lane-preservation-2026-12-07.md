@@ -4,16 +4,21 @@ Preservação integral antes da poda. Cada worktree suja foi commitada e empurra
 
 ## Resumo
 
-| Projeto | Preservadas | Removidas | Restantes |
-|---|---|---|---|
-| ai-hub | 47 worktrees + 77 branches | 140 worktrees, 64+77 branches | 33 worktrees, 36 branches |
-| flext | 111 worktrees + primária | 32 worktrees, 143 branches | 82 worktrees, 100 branches |
-| agents | 5 worktrees + primária | 6 worktrees | 13 worktrees, 17 branches |
-| code-review-graph | 28 worktrees + primária | 20 worktrees | 23 worktrees, 33 branches |
-| dataop | primária | 0 | 7 worktrees, 14 branches |
-| cosmos-docgen | primária | 0 | 5 worktrees, 7 branches |
-| odoo | primária | 0 | 1 worktree, 4 branches |
-| cliproxy | 1 worktree + primária | 1 worktree | 1 worktree, 9 branches |
+| Projeto | Linhas no manifesto (T0) | Sujas (T0) | Detached (T0) | Preservadas | Removidas | Restantes |
+|---|---|---|---|---|---|---|
+| ai-hub | 172 | 65 | 12 | 47 worktrees + 77 branches | 140 worktrees, 64+77 branches | 33 worktrees, 36 branches |
+| flext | 114 | 113 | 7 | 111 worktrees + primária | 32 worktrees, 143 branches | 82 worktrees, 100 branches |
+| agents | 26 | 6 | 3 | 5 worktrees + primária | 6 worktrees | 13 worktrees, 17 branches |
+| code-review-graph | 43 | 28 | 0 | 28 worktrees + primária | 20 worktrees | 23 worktrees, 33 branches |
+| dataop | 7 | 0 | 0 | primária | 0 | 7 worktrees, 14 branches |
+| cosmos-docgen | 5 | 0 | 0 | primária | 0 | 5 worktrees, 7 branches |
+| odoo | 2 | 0 | 0 | primária | 0 | 1 worktree, 4 branches |
+| cliproxy | 2 | 1 | 0 | 1 worktree + primária | 1 worktree | 1 worktree, 9 branches |
+
+**Notas de contagem.** O manifesto é um retrato em T0, anterior à poda; a coluna "Sujas" é o estado em T0, não pós-preservação. A poda rodou depois, então uma worktree criada nesse intervalo aparece nas "Restantes" sem estar no T0 (172 T0 → 140 removidas + 33 restantes = 173).
+
+**Detached HEADs.** Todos os 22 detached (12 ai-hub, 7 flext, 3 agents) foram verificados com `git for-each-ref --contains <sha> refs/remotes/origin` e **já estão alcançáveis no origin**; nenhum commit detached ficou sem ref. A chave única de um ref de preservação é `sha256(caminho canônico)[:12]`; as refs de branch usam o nome sanitizado e a primária não é empurrada, então `flext`/`agents` não colidem.
+
 
 **Branches únicas preservadas no fechamento:** 63 em `preserve/2026-12-07/branch-*`.
 **Worktrees merged removidas no fechamento:** 35.
