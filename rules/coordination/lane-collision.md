@@ -21,14 +21,20 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    primário e o branch `dev` são de integração: mudanças entram por pull request e
    merge, nunca por edição direta no workspace compartilhado.
 2. **Identidade**. Branch `wip/<bead-id>`; worktree `~/<project>-wip-<bead-id>`.
-   A lane só começa depois de reivindicar o bead (`bd claim`) e consultar o
-   manifesto de lanes preservadas.
+   A lane só começa com a operação **atômica e escopada por sessão** do tracker,
+   nomeando o bead (`bd claim <bead-id>`, com a identidade da sessão), e depois de
+   consultar o manifesto de lanes preservadas. Um claim genérico, sem bead ou sem
+   sessão, não prova posse.
 3. **Nunca tocar lane alheia.** Não editar, `reset --hard`, `stash`, `checkout`
-   ou force-push em branch/worktree de outra sessão. Trabalho alheio é adotado por
-   cherry-pick, com a proveniência preservada.
+   ou force-push em branch/worktree de outra sessão. Adoção exige **prova medida de
+   que a sessão dona parou** (claim/lease inativo, sem processo vivo), transferência
+   de posse no tracker e `git cherry-pick -x`; nunca se adota um snapshot parcial de
+   dono vivo.
 4. **WIP alheio é dado, não lixo.** Antes de remover qualquer worktree ou branch,
-   o WIP precisa constar commitado e empurrado no manifesto
-   (`preserve/<data>/<worktree>`); sem isso, a lane permanece.
+   o ref de preservação precisa existir **no forge** (`preserve/<data>/<worktree>`)
+   e estar ligado ao item do tracker e ao manifesto com o worktree e o HEAD exatos.
+   Manifesto local, sozinho, não autoriza retirada; sem o ref autorizado, a lane
+   permanece.
 5. **Mudança compartilhada é PR.** Arquivos globais (`AGENTS.md`, governança,
    `dev`, locks) mudam por PR com review; nenhuma sessão os reescreve direto.
 6. **Locks são compartilhados.** O gate de admissão e os locks de infra
