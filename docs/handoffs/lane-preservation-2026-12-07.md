@@ -6,14 +6,18 @@ Preservação integral antes da poda. Cada worktree suja foi commitada e empurra
 
 | Projeto | Preservadas | Removidas | Restantes |
 |---|---|---|---|
-| ai-hub | 47 + 77 branches | 140 worktrees | 33 |
-| flext | 111 | 32 | 82 |
-| agents | 5 + primária | 0 | 19 |
-| code-review-graph | 24 + primária | 0 | 43 |
-| dataop | primária | 0 | 7 |
-| cosmos-docgen | primária | 0 | 5 |
-| odoo | primária | 0 | 2 |
-| cliproxy | primária | 0 | 2 |
+| ai-hub | 47 worktrees + 77 branches | 140 worktrees, 64+77 branches | 33 worktrees, 36 branches |
+| flext | 111 worktrees + primária | 32 worktrees, 143 branches | 82 worktrees, 100 branches |
+| agents | 5 worktrees + primária | 6 worktrees | 13 worktrees, 17 branches |
+| code-review-graph | 28 worktrees + primária | 20 worktrees | 23 worktrees, 33 branches |
+| dataop | primária | 0 | 7 worktrees, 14 branches |
+| cosmos-docgen | primária | 0 | 5 worktrees, 7 branches |
+| odoo | primária | 0 | 1 worktree, 4 branches |
+| cliproxy | 1 worktree + primária | 1 worktree | 1 worktree, 9 branches |
+
+**Branches únicas preservadas no fechamento:** 63 em `preserve/2026-12-07/branch-*`.
+**Worktrees merged removidas no fechamento:** 35.
+
 
 ## Manifesto ai-hub (worktree/branch/HEAD/dirty)
 
