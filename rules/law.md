@@ -69,20 +69,22 @@ resto prossegue.
    declarados uma vez na configuração da ferramenta.
 8. **Trate e registre o erro no dono.** Serviços ou CLI tratam condições conhecidas
    ou esperadas por regras explícitas; a API propaga o resultado até a fronteira
-   responsável, conforme o local de uso. Preserve causa, código, contexto e estado no
-   relatório; a CLI preserva o código de saída da operação. Nos projetos FLEXT, registre
-   por `u.Cli.logging`: `WARNING` é desvio sem impacto no funcionamento; `ERROR` é
-   falha recuperada por regra; `FATAL` registra falha grave cujo dono ou supervisor
-   decidiu abortar o processo; só eles podem interrompê-lo. Condição esperada
-   não aborta por si só.
-   Sem recuperação declarada, propague a falha; nunca invente continuidade segura.
+   responsável, conforme o local de uso. Preserve causa, código, dados, contexto e
+   estado no relatório; a CLI preserva o código de saída da operação. Nos projetos
+   FLEXT, registre por `u.Cli.logging`: `WARNING` é desvio sem impacto no
+   funcionamento; `ERROR` é falha recuperada por regra; `FATAL` registra falha grave
+   cujo dono ou supervisor decidiu abortar o processo, com causa e exit ≠ 0; só eles
+   podem interrompê-lo. A chamada de logging não interrompe o processo. Condição
+   conhecida ou esperada não aborta por si só. Sem recuperação declarada, propague
+   a falha; nunca invente continuidade segura. O que está saudável continua conforme
+   as regras, e o tratado entra no resumo.
    Registre uma vez no ponto que conhece o impacto, sem traceback cru na tela fora do
    verboso ou log. Falha engolida ou recusa, gate vermelho e entrada não confiável
    convertidos em sucesso são defeitos: repare no dono. Cada operação tem um caminho e
    cada escrita é inteira; failover declarado entre candidatos saudáveis é o caminho,
-   trocar de abordagem após condição desconhecida é fallback. Hook vincula como gate
-   até o dono corrigir: cumpra no turno, sem pular ou contornar. O que só o operador
-   concede é pedido uma vez, com evidência, enquanto o desbloqueado continua.
+   trocar de abordagem após condição desconhecida é fallback. Hook vincula como gate,
+   mesmo errado, até o dono corrigir: cumpra no turno, sem pular ou contornar. O que só
+   o operador concede é pedido uma vez, com evidência, enquanto o desbloqueado continua.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
