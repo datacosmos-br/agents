@@ -73,7 +73,8 @@ resto prossegue.
    relatório; a CLI preserva o código de saída da operação. Nos projetos FLEXT, registre
    por `u.Cli.logging`: `WARNING` é desvio sem impacto no funcionamento; `ERROR` é
    falha recuperada por regra; `FATAL` registra falha grave cujo dono ou supervisor
-   decidiu abortar o processo. Condição esperada não aborta por si só.
+   decidiu abortar o processo; só eles podem interrompê-lo. Condição esperada
+   não aborta por si só.
    Sem recuperação declarada, propague a falha; nunca invente continuidade segura.
    Registre uma vez no ponto que conhece o impacto, sem traceback cru na tela fora do
    verboso ou log. Falha engolida ou recusa, gate vermelho e entrada não confiável
