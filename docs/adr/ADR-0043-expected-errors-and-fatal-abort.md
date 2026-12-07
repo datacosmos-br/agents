@@ -16,6 +16,16 @@ Ordem do operador em 2026-12-07, na sessão de integração do AI Hub:
 
 > sim, e aplique sempre
 
+> veja que erros conhecidos ou esperados (sem silenciamento), serviços e cli tem que
+> tratar, e não abortar o programa se não for algo grave, coloque isso como regra
+> fundamental, regras e tem que usar u.Cli.logging , WARNING - mero aviso de coisa errada
+> sem impacto no funcioannamento, ERROR - falha , recuperada por regras, FATAL - processo
+> abortado , info - chamadas normais e informativas, debug - em toda entrada de handler,
+> informacoes importantes, auto logging em comopnentes globais de apoio a diagnositico,
+> trace -> debug + trace stack (se excessao em todos logging ), isso tb tem que fazer
+> parte das regras fundamentais, o tratamento é sermpre nos services ou cli, o propagada
+> pela api, depende do local de uso
+
 ## Context
 
 A [lei](../../rules/law.md) 8 manda tratar o erro e deixar a falha real abortar; faltava o
@@ -33,6 +43,12 @@ destacado conhecida, porque nenhuma camada a tratou.
    severidade declarada, mantém o processo vivo e limita a degradação ao que a condição
    afeta.
 3. A emissão usa `u.Cli.logging`, com um vocabulário único:
+   - `TRACE` — tudo de `DEBUG` mais o stack trace; toda exceção registrada em
+     qualquer nível carrega o stack.
+   - `DEBUG` — entrada de todo handler e informação importante de diagnóstico;
+     componentes globais de apoio (HTTP, subprocesso, CLI, hooks) registram
+     automaticamente na entrada.
+   - `INFO` — chamadas normais e informativas.
    - `WARNING` — algo errado sem impacto no funcionamento; o trabalho continua.
    - `ERROR` — falha recuperada por uma regra; o resultado declara o que não foi feito.
    - `FATAL` — processo abortado; reservado à falha grave.
