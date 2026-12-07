@@ -3,8 +3,10 @@ description: Erros conhecidos ou esperados são tratados no serviço/CLI, sem si
 capsule_summary: |
   Erro conhecido ou esperado é reportado com motivo e não aborta o programa; só
   falha real e grave aborta. u.Cli.logging é o dono do registro: WARNING é aviso
-  sem impacto, ERROR é falha recuperada por regras, FATAL aborta o processo. O
-  tratamento fica no serviço/CLI; a API propaga conforme o uso.
+  sem impacto, ERROR é falha recuperada por regras, FATAL aborta o processo,
+  INFO é chamada normal, DEBUG é entrada de handler e diagnóstico, TRACE é
+  debug + stack da exceção. Componentes globais de apoio a diagnóstico registram
+  automaticamente. O tratamento fica no serviço/CLI; a API propaga conforme o uso.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -24,6 +26,14 @@ entra no resumo. Só falha real e grave aborta, com causa e exit ≠ 0.
 - **WARNING** — mero aviso de algo errado sem impacto no funcionamento.
 - **ERROR** — falha recuperada pelas regras.
 - **FATAL** — ação que aborta o processo.
+- **INFO** — chamadas normais e informativas.
+- **DEBUG** — entrada de cada handler, com as informações importantes do caso.
+- **TRACE** — DEBUG mais o stack trace; toda chamada de log que carrega uma
+  exceção inclui o stack.
+
+Componentes globais de apoio a diagnóstico (MCP, hooks, serviços e CLI) fazem
+**auto logging**: registram a própria operação e a causa de qualquer falha sem que
+o chamador precise instrumentar cada ponto.
 
 ## Regras gerais de erro
 

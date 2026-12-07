@@ -12,8 +12,8 @@ capsule_summary: |
   vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
   7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado no
   serviço/CLI sem silenciar nem abortar; só falha grave aborta; use u.Cli.logging
-  (WARNING/ERROR/FATAL); detalhe em rules/runtime/expected-errors.md; hooks
-  vinculam. 9 Prove no ponto de entrada real. 10 Done é o escopo inteiro
+  (WARNING/ERROR/FATAL/INFO/DEBUG/TRACE) com auto logging nos componentes de
+  diagnóstico; detalhe em rules/runtime/expected-errors.md; hooks vinculam. 9 Prove no ponto de entrada real. 10 Done é o escopo inteiro
   mesclado na ponta após review e CI verde, vivo em runtime; um bloqueio é
   removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
@@ -72,8 +72,10 @@ resto prossegue.
    declarados uma vez na configuração da ferramenta.
 8. **Trate o erro, um caminho.** A fronteira trata o erro: conhecido ou esperado
    vira resultado com motivo e não aborta; falha real e grave aborta com causa e
-   exit ≠ 0. Use `u.Cli.logging` (WARNING/ERROR/FATAL); o tratamento fica no
-   serviço/CLI e a API propaga conforme o uso. As demais regras de erro estão em
+   exit ≠ 0. Use `u.Cli.logging` (WARNING/ERROR/FATAL/INFO/DEBUG/TRACE); TRACE é
+   DEBUG mais o stack da exceção; componentes globais de apoio a diagnóstico
+   registram automaticamente. O tratamento fica no serviço/CLI e a API propaga
+   conforme o uso. As demais regras de erro estão em
    `rules/runtime/expected-errors.md`.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
