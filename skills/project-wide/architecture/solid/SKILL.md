@@ -1,6 +1,6 @@
 ---
 name: solid
-description: "solid principles, responsibility boundaries, dependency direction"
+description: "Aplica SOLID nas fronteiras de responsabilidade e dependência que a mudança toca. Use quando dividir responsabilidades ou inverter dependências."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

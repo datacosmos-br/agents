@@ -1,6 +1,6 @@
 ---
 name: data-modeling
-description: "data models, model composition, field ownership"
+description: "Compõe modelos por herança e composição, com cada campo declarado uma vez no dono. Use quando criar ou mudar modelos de dados e seus campos."
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:data-modeling-analysis","usage:on-demand"]'
 ---

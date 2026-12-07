@@ -1,6 +1,6 @@
 ---
 name: ws-lifecycle
-description: "gas city, workspace lifecycle, runtime orchestration"
+description: "Conduz o ciclo de vida de workspaces no Gas City. Use quando criar, usar ou aposentar um workspace gerenciado."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gascity","effective:2026-08-30","route:agent","subject:gascity","supersedes:skill:gascity-workspace-lifecycle","usage:on-demand"]'
 ---

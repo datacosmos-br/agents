@@ -1,6 +1,6 @@
 ---
 name: skill-share
-description: "bundle de skill, pacote, compartilhado, credenciais"
+description: "Empacota uma skill como bundle compartilhável, sem credenciais. Use quando precisar exportar, publicar ou compartilhar uma skill com outra pessoa ou ambiente."
 license: unlicensed (attributed)
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

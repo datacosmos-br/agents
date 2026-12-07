@@ -1,6 +1,6 @@
 ---
 name: arch-docs
-description: "architecture decisions, system boundaries, technical documentation"
+description: "Documenta estrutura, ownership, fluxo de dados e decisões de arquitetura com evidência. Use quando escrever ADR ou documentação de arquitetura do sistema."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:architecture-documentation","usage:on-demand"]'
 ---

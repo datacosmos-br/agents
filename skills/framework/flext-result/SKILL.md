@@ -1,6 +1,6 @@
 ---
 name: flext-result
-description: "flext result, railway composition, result mnemonics, failure metadata"
+description: "Explica e simplifica FlextResult: construção, composição railway e propagação de falha. Use quando escrever ou revisar código que cria, encadeia ou extrai FlextResult."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---

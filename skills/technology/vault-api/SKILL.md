@@ -1,6 +1,6 @@
 ---
 name: vault-api
-description: "vault http api, kv v2, secret, sealed"
+description: "Usa a API HTTP do Vault, incluindo KV v2 e estado selado. Use quando ler ou gravar segredos no Vault pela API."
 license: unlicensed (attributed)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:vault","effective:2026-09-07","route:project","subject:vault","usage:on-demand"]'

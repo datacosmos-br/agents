@@ -1,6 +1,6 @@
 ---
 name: dmux-workflows
-description: "dmux, terminal orchestration, agent coordination"
+description: "Orquestra agentes em painéis de terminal com dmux. Use quando o operador pedir dmux ou agentes em painéis paralelos."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:dmux","effective:2026-08-28","route:agent","subject:dmux","usage:on-demand"]'
 ---

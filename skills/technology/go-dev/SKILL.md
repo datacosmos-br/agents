@@ -1,6 +1,6 @@
 ---
 name: go-dev
-description: "go, module development, toolchain detection"
+description: "Desenvolve módulos Go com a toolchain e os comandos nativos do projeto. Use quando mudar código em um módulo ou workspace Go."
 license: MIT
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:go.mod","detect:marker:go.work","effective:2026-08-28","route:project","subject:go","supersedes:skill:go-development","usage:router"]'

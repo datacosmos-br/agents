@@ -1,6 +1,6 @@
 ---
 name: flext-service
-description: "flext service composition, service wiring, dependency injection"
+description: "Declara e liga serviços FlextService com injeção de dependência. Use quando criar um serviço FLEXT, injetar dependências ou mudar seu ciclo de vida."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-18","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---

@@ -1,6 +1,6 @@
 ---
 name: doc-criteria
-description: "documentation criteria, artifact selection, evidence requirements"
+description: "Seleciona o menor conjunto de documentação que preserva requisitos, decisões e contratos. Use quando decidir se e qual documento criar."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:documentation-criteria","usage:on-demand"]'
 ---

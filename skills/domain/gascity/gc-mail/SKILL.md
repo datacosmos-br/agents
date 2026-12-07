@@ -1,6 +1,6 @@
 ---
 name: gc-mail
-description: "gas city mail, inter-agent messaging, bead threads, inbox"
+description: "Usa o mail do Gas City, mensagens entre agentes como beads. Use quando enviar, ler ou responder mensagens entre sessões ou agentes."
 allowed-tools: Bash(mise *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:gc-mail","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'

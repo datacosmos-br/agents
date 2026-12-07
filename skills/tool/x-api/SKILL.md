@@ -1,6 +1,6 @@
 ---
 name: x-api
-description: "x api, social publishing, external integration"
+description: "Lê ou publica no X pela API. Use quando pedirem explicitamente leitura ou publicação no X."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:x-api","effective:2026-08-28","route:agent","subject:x-api","usage:on-demand"]'
 ---

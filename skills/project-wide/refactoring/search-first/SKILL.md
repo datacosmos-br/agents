@@ -1,6 +1,6 @@
 ---
 name: search-first
-description: "decision order, native tools, owner reuse, smallest new code"
+description: "Busca primeiro ferramenta nativa, dono existente e código reutilizável antes de escrever novo. Use antes de mudar código ou configuração."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

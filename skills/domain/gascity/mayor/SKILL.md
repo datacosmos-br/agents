@@ -1,8 +1,6 @@
 ---
 name: mayor
-description:
-  "gas city mayor, requirements, implementation plan, bead creation, formula workflow
-  launch"
+description: "Coordena como mayor do Gas City: entrevista requisitos, escreve plano e cria beads, sem implementar. Use quando planejar trabalho para um rig e transformá-lo em beads e formulas."
 allowed-tools: "Bash(gc *), Bash(python3 *)"
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:mayor","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'

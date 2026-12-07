@@ -1,6 +1,6 @@
 ---
 name: video-editing
-description: "edição de vídeo, montagem de footage, cortes finais"
+description: "Corta, monta e entrega edições a partir de footage existente. Use quando trabalhar com vídeo gravado; não para gerar vídeo só por prompt."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

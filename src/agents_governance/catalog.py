@@ -51,26 +51,8 @@ _OPTIONAL_STRING_FIELDS = frozenset({"allowed-tools", "compatibility", "license"
 _BUDGET_FIELDS = frozenset(
     {"router_tokens", "frozen_tokens", "on_demand_tokens", "max_lines"}
 )
-_DESCRIPTION_TOKEN = r"[a-z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f](?:[a-z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f+./_-]*[a-z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f+])?"
-_DESCRIPTION_TERM = re.compile(
-    rf"{_DESCRIPTION_TOKEN}(?: {_DESCRIPTION_TOKEN}){{0,2}}\Z"
-)
-_PROSE_MARKERS = frozenset(
-    {
-        "after",
-        "because",
-        "before",
-        "during",
-        "if",
-        "then",
-        "that",
-        "when",
-        "where",
-        "which",
-        "while",
-        "whose",
-    }
-)
+_DESCRIPTION_LIMITS = (40, 320)
+_DESCRIPTION_TRIGGER = re.compile(r"\bUse (?:quando|antes|em|no|when|before)\b")
 
 
 class SkillCategory(StrEnum):
@@ -225,17 +207,14 @@ class Catalog:
             raise ValueError(f"{path}: description is required")
         if value != value.strip() or "\n" in value or "\r" in value:
             raise ValueError(f"{path}: description must be one trimmed line")
-        if not 12 <= len(value) <= 96 or value != value.casefold():
-            raise ValueError(f"{path}: description must be 12-96 lowercase characters")
-        if re.search(r",(?! )| ,", value):
-            raise ValueError(f"{path}: description terms require comma-space")
-        terms = value.split(", ")
-        if not 3 <= len(terms) <= 10 or len(terms) != len(set(terms)):
-            raise ValueError(f"{path}: description requires 3-10 unique terms")
-        if any(marker in term.split() for term in terms for marker in _PROSE_MARKERS):
-            raise ValueError(f"{path}: description must be terms, not prose")
-        if any(_DESCRIPTION_TERM.fullmatch(term) is None for term in terms):
-            raise ValueError(f"{path}: description contains an invalid term")
+        low, high = _DESCRIPTION_LIMITS
+        if not low <= len(value) <= high:
+            raise ValueError(f"{path}: description must contain {low}-{high} characters")
+        if _DESCRIPTION_TRIGGER.search(value) is None:
+            raise ValueError(
+                f"{path}: description must state what the skill does and"
+                " when to use it (\"Use quando ...\")"
+            )
 
     @staticmethod
     def _physical_tree(directory: Path) -> tuple[Path, ...]:

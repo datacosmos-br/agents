@@ -1,6 +1,6 @@
 ---
 name: human-style
-description: "prosa natural, escrita formulaica, edição de estilo"
+description: "Edita texto para soar escrito por pessoa, removendo padrões típicos de IA. Use quando revisar ou escrever prosa que precise parecer natural e não formulaica."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:human-writing-style","usage:on-demand"]'
 ---
