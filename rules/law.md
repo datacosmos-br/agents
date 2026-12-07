@@ -10,12 +10,13 @@ capsule_summary: |
   refactor encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
   4 Resultados e portas injetadas; uma responsabilidade por classe. 5 Valide uma
   vez na fronteira. 6 Apague a causa no dono; exterminado fica exterminado.
-  7 Leis são dados checáveis. 8 Trate o erro: conhecido/esperado é tratado e
-  reportado sem silenciar e sem abortar; só falha real e grave aborta; registre por
-  u.Cli.logging (WARNING/ERROR/FATAL); tratamento no serviço/CLI, API propaga
-  conforme uso; hooks vinculam. 9 Prove no ponto de entrada real. 10 Done é o
-  escopo inteiro mesclado na ponta após review e CI verde, vivo em runtime; um
-  bloqueio é removido na causa.
+  7 Leis são dados checáveis. 8 Serviços/CLI tratam erros conhecidos/esperados;
+  API propaga. u.Cli.logging: WARNING, anomalia sem impacto funcional;
+  ERROR, falha recuperada por regra; FATAL, aborto efetivo do processo.
+  Só o grave aborta; preserve a causa, sem silenciar ou falsificar sucesso;
+  hooks vinculam.
+  9 Prove no ponto de entrada real. 10 Done é o escopo inteiro mesclado na ponta
+  após review e CI verde, vivo em runtime; um bloqueio é removido na causa.
   11 Nunca destrua trabalho alheio. 12 Governança curta. 13 O ambiente nunca é
   suspeito.
 metadata:
@@ -70,26 +71,22 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Trate o erro, um caminho.** A fronteira que o entende trata o erro: condição
-   esperada vira resultado com motivo, estado no relatório; falha real para o dependente
-   e a CLI responde com a causa, código e exit ≠ 0 (traceback só no verboso ou log).
-   Traceback cru na tela e falha engolida são defeitos, como flag, wrapper, default ou
-   projeção que faz de recusa, gate vermelho ou entrada não confiável sucesso: repare
-   no dono. Cada operação tem um caminho e cada escrita é inteira; só dono ou
-   supervisor interrompe processo; failover declarado entre candidatos saudáveis é o
-   caminho, trocar de abordagem após condição desconhecida é fallback. Hook vincula como
-   gate, mesmo errado, até o dono corrigir: faça o exigido no turno; nada o pula ou
-   contorna. O que só o operador concede é pedido uma vez, com evidência,
-   enquanto o desbloqueado continua.
-   Erro conhecido ou esperado — timeout do provedor, dependência ausente, formato não
-   suportado, modelo ou tier indisponível, entrada inválida — é tratado pelo serviço e
-   pelo CLI: reportado com motivo, nunca silenciado, e não aborta o programa; o que
-   está saudável continua e o tratado entra no resumo. Só falha real e grave aborta,
-   com causa e exit ≠ 0. (Operador, 2026-12-07.)
-   Use `u.Cli.logging` como dono do registro: WARNING para mero aviso de algo errado
-   sem impacto no funcionamento; ERROR para falha recuperada pelas regras; FATAL para
-   ação que aborta o processo. O tratamento fica sempre no serviço ou no CLI; a API
-   propaga conforme o local de uso. (Operador, 2026-12-07.)
+8. **Trate o erro, um caminho.** Serviços/CLI tratam erros conhecidos/esperados;
+   a API propaga conforme o uso. Preserve causa, código, dados, exceção e traceback.
+   Recuperação segue regra declarada; recuperar o fluxo não torna bem-sucedida
+   uma operação que falhou. Registre motivo, resultado e decisão uma vez por
+   `u.Cli.logging`: WARNING, anomalia sem impacto funcional; ERROR, falha
+   recuperada pela regra; FATAL, aborto efetivo do processo. Só falha grave que
+   impede a continuação segura aborta, esperada ou não. Operação falha bloqueia
+   seus dependentes; trabalho independente saudável continua. Na CLI, resultado
+   final falho retorna exit ≠ 0; isso sozinho não é FATAL. Traceback fica no
+   log/verboso. Nunca silencie ou faça recusa, gate vermelho ou entrada não confiável
+   virar sucesso: repare no dono.
+   Cada operação tem um caminho; cada escrita é inteira; só dono/supervisor encerra
+   processo. Failover declarado entre candidatos saudáveis é o caminho; trocar de
+   abordagem após condição desconhecida é fallback. Hooks vinculam como gates,
+   mesmo errados, até correção no dono; cumpra sem pular/contornar. O que só o
+   operador concede é pedido uma vez, com evidência; o desbloqueado continua.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
