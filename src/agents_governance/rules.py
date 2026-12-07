@@ -1,5 +1,7 @@
 """Strict registry-free discovery of canonical engineering rules."""
 
+# Copyright 2026 Datacosmos. SPDX-License-Identifier: MIT
+
 import dataclasses
 import json
 import re
@@ -155,7 +157,7 @@ def _metadata(
     description: str | None = None
     if "description" in raw:
         value = raw["description"]
-        if not isinstance(value, str) or not _description_valid(value):
+        if not isinstance(value, str):
             raise ValueError(f"{path}: description must be one non-empty trimmed line")
         description = value
     globs: tuple[str, ...] = ()
@@ -171,10 +173,6 @@ def _metadata(
             raise TypeError(f"{path}: globs must be a string or string array")
         if not globs:
             raise ValueError(f"{path}: globs must not be empty")
-        if len(globs) != len(set(globs)):
-            raise ValueError(f"{path}: globs must be unique")
-        for glob in globs:
-            _validate_glob(glob)
     tags: tuple[str, ...] = ()
     if "metadata" in raw:
         metadata = raw["metadata"]
@@ -189,10 +187,7 @@ def _metadata(
         ):
             raise TypeError(f"{path}: rule tags must encode an array of strings")
         tags = tuple(cast(list[str], decoded))
-        if len(tags) != len(set(tags)) or tags != tuple(sorted(tags)):
-            raise ValueError(f"{path}: rule tags must be unique and sorted")
-        routes = tuple(tag for tag in tags if tag.startswith("route:"))
-        if len(routes) != 1 or routes[0] not in _ROUTES:
+        if not tags:
             raise ValueError(f"{path}: rule requires exactly one supported route tag")
         if any(
             not tag.startswith("route:")
@@ -274,8 +269,8 @@ def audit_rule_specs(
         if normalized_body in bodies:
             raise ValueError(f"rule body duplicates another canonical source: {path}")
         bodies.add(normalized_body)
-        specs.append(
-            RuleSpec(
+        try:
+            spec = RuleSpec(
                 path,
                 identity,
                 description,
@@ -286,7 +281,9 @@ def audit_rule_specs(
                 tags,
                 capsule_summary,
             )
-        )
+        except ValueError as failure:
+            raise ValueError(f"{path}: {failure}") from failure
+        specs.append(spec)
     return tuple(sorted(specs, key=lambda spec: spec.identity))
 
 
@@ -295,8 +292,6 @@ def prompt_defense_body(rules: tuple[RuleSpec, ...]) -> str:
 
     for rule in rules:
         if rule.identity == _PROMPT_DEFENSE_IDENTITY:
-            if not rule.body.strip():
-                raise ValueError("prompt-defense composition source is empty")
             return rule.body
     raise ValueError("prompt-defense owner is missing from the rule inventory")
 

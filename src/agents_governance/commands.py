@@ -1,5 +1,7 @@
 """Strict provider-neutral command discovery."""
 
+# Copyright 2026 Datacosmos. SPDX-License-Identifier: MIT
+
 from __future__ import annotations
 
 import json
@@ -11,8 +13,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import cast
 
-from .approvals import APPROVAL_NAMESPACES, core_tags, resolve_approval_tags
-from .frontmatter import parse_frontmatter
+from .approvals import core_tags, resolve_approval_tags
+from .frontmatter import cast_mapping, parse_frontmatter
 from .resources import CatalogResource, source_text
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -67,11 +69,18 @@ def _argument_hint_valid(value: str) -> bool:
 
 
 def _validate_spec(spec: CommandSpec) -> None:
-    if _SLUG.fullmatch(spec.name) is None or spec.path.stem != spec.name:
+    if (
+        not isinstance(spec.name, str)
+        or _SLUG.fullmatch(spec.name) is None
+        or spec.path.stem != spec.name
+    ):
         raise ValueError("command name must equal its lowercase filename slug")
-    if not _short_sentence(spec.description):
+    if not isinstance(spec.description, str) or not _short_sentence(spec.description):
         raise ValueError("command description must be one short sentence")
-    if spec.argument_hint is not None and not _argument_hint_valid(spec.argument_hint):
+    if spec.argument_hint is not None and (
+        not isinstance(spec.argument_hint, str)
+        or not _argument_hint_valid(spec.argument_hint)
+    ):
         raise ValueError("command argument-hint must be one short non-empty line")
     if not spec.body.strip():
         raise ValueError("command body must be non-empty")
@@ -97,15 +106,6 @@ def _tags(path: Path, raw: object) -> tuple[tuple[str, ...], CommandRoute]:
     ):
         raise TypeError(f"{path}: command tags must encode an array of strings")
     tags = tuple(cast(list[str], decoded))
-    if len(tags) != len(set(tags)) or tags != tuple(sorted(tags)):
-        raise ValueError(f"{path}: command tags must be unique and sorted")
-    if any(
-        not tag.startswith("route:") and tag.split(":", 1)[0] not in APPROVAL_NAMESPACES
-        for tag in tags
-    ):
-        raise ValueError(
-            f"{path}: command tags support only route and approval namespaces"
-        )
     route_values = tuple(
         tag.removeprefix("route:") for tag in tags if tag.startswith("route:")
     )
@@ -126,36 +126,26 @@ def _load_command(
         )
     if "name" not in payload:
         raise ValueError(f"{path}: command name is required")
-    name = payload["name"]
-    if not isinstance(name, str) or name != path.stem or _SLUG.fullmatch(name) is None:
-        raise ValueError(f"{path}: command name must equal lowercase filename slug")
+    name = cast(str, payload["name"])
     if "description" not in payload:
         raise ValueError(f"{path}: command description is required")
-    description = payload["description"]
-    if not isinstance(description, str) or not _short_sentence(description):
-        raise ValueError(f"{path}: command description must be one short sentence")
+    description = cast(str, payload["description"])
     argument_hint: str | None = None
     if "argument-hint" in payload:
         raw_hint = payload["argument-hint"]
-        if not isinstance(raw_hint, str) or not _argument_hint_valid(raw_hint):
+        if raw_hint is None:
             raise ValueError(f"{path}: command argument-hint must be one short line")
-        argument_hint = raw_hint
-    if _ARGUMENTS in body and argument_hint is None:
-        raise ValueError(f"{path}: command argument-hint is required with $ARGUMENTS")
-    if not body.strip():
-        raise ValueError(f"{path}: command body must be non-empty")
+        argument_hint = cast(str, raw_hint)
     if "metadata" not in payload:
         raise ValueError(f"{path}: command metadata is required")
-    metadata = payload["metadata"]
-    if not isinstance(metadata, dict) or not all(
-        isinstance(key, str) for key in metadata
-    ):
-        raise TypeError(f"{path}: command metadata must be a mapping")
-    typed_metadata = cast(dict[str, object], metadata)
+    typed_metadata = cast_mapping(payload["metadata"], f"{path}: command metadata")
     if frozenset(typed_metadata) != _METADATA_FIELDS:
         raise ValueError(f"{path}: command metadata fields must equal aihub.tags")
     tags, route = _tags(path, typed_metadata["aihub.tags"])
-    return CommandSpec(path, name, description, argument_hint, tags, route, body)
+    try:
+        return CommandSpec(path, name, description, argument_hint, tags, route, body)
+    except ValueError as failure:
+        raise ValueError(f"{path}: {failure}") from failure
 
 
 def audit_command_specs(
