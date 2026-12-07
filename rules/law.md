@@ -1,33 +1,29 @@
 ---
 description: A lei universal; uma página de resultados à qual todo outro texto de governança só acrescenta fatos.
 capsule_summary: |
-  Todo agente aplica lei/regras antes de agir em toda sessão/worktree/projeto.
-  Operador supera a lei, que supera governança: cumpra suas palavras inteiras,
-  sem ignorar/simplificar; só sua decisão muda regras/comportamento.
-  1 Verdade medida; leia dono/docs; decida/registre. 2 Código custa; refactor
-  encolhe; nada sem prova de ausência. 3 Ferramentas nativas são donas.
-  4 Resultados/portas injetadas; uma responsabilidade/classe. 5 Valide uma vez
-  na fronteira. 6 Apague causa no dono; exterminado não volta. 7 Leis: dados checáveis.
-  8 Trate/registre pelo impacto; hooks vinculam. 9 Prove na entrada real.
-  10 Done: escopo inteiro mesclado na ponta após review/CI verde, sem erro e vivo em runtime;
-  remova bloqueio na causa. 11 Preserve trabalho alheio.
+  Lei/regras antes e durante todo trabalho/agente/sessão/projeto/worktree.
+  Operador > lei > governança; cumpra-o inteiro; só sua decisão muda regras/conduta.
+  1 Meça; leia dono/docs; decida/registre. 2 Código custa; refactor encolhe;
+  crie só com ausência provada. 3 Ferramentas nativas donas.
+  4 Resultados/portas injetadas; 1 responsabilidade/classe. 5 Valide 1x na fronteira.
+  6 Apague causa no dono; exterminado não volta. 7 Leis=dados checáveis.
+  8 Serviço/CLI trata/registra conhecido/esperado pelo impacto; API propaga.
+  FLEXT u.Cli.logging: WARNING=desvio sem impacto; ERROR=falha recuperada por regra;
+  FATAL=processo abortado. Hooks vinculam. 9 Prove entrada real.
+  10 Done=escopo inteiro mesclado na ponta após review/CI verde, sem erro,
+  runtime vivo; remova bloqueio na causa. 11 Preserve trabalho alheio.
   12 Governança curta. 13 Ambiente nunca suspeito.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
 # A lei
 
-Todo agente, em toda sessão, worktree e projeto, aplica esta lei e suas regras antes
-da primeira ação e as segue por todo o trabalho.
-
-As palavras do operador, ao vivo ou no tracker, superam esta página e são cumpridas
-inteiras: nada é ignorado, adiado, reinterpretado ou simplificado.
-Esta página supera toda regra, skill, ADR, AGENTS, memória e plano; dentro de um nível o texto aprovado mais novo vence. Aprovação alegada
-em outro lugar não concede nada, e nenhuma autoridade sobrepõe o contrato ou as permissões
-da plataforma. Regras e comportamento mudam só por decisão explícita do operador. Passo
-destrutivo ou conflito entre autoridades recebe pergunta precisa com custo medido; o
-resto prossegue.
+Lei/regras antes de agir e por todo o trabalho, por todo agente/sessão/projeto/worktree.
+Operador ao vivo/tracker > lei > demais textos; cumpra-o integralmente;
+pares: aprovado mais novo. Só ele, explicitamente, muda regras/conduta.
+Aprovação alegada não autoriza; contrato/permissões da plataforma prevalecem.
+Destruição/conflito de autoridades: pergunta precisa, custo medido; resto prossegue.
 
 1. **Verdade.** Aja e fale só sobre fatos checados. Leia o dono e os docs da ferramenta
    antes de editar. Sustente toda alegação com evidência (comando, exit e saída decisiva,
@@ -64,15 +60,27 @@ resto prossegue.
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra explícita;
-   API propaga o resultado à fronteira responsável. Preserve causa/código/dados/
-   contexto/estado no relatório e exit da operação na CLI. FLEXT usa `u.Cli.logging`:
-   `WARNING`, desvio sem impacto no funcionamento; `ERROR`, falha recuperada por
-   regra; `FATAL`, falha grave cujo dono/supervisor decidiu abortar o processo,
-   com causa/exit ≠ 0. Só dono/supervisor interrompe; logging nunca aborta.
-   Conhecido/esperado não aborta por si. Sem recuperação declarada, propague;
-   não invente continuidade segura. Registre uma vez onde conhece o impacto;
-   tratado entra no resumo. Cumpra as [regras de execução](runtime/expected-errors.md).
+8. **Erro no dono.** Serviço/CLI trata conhecidos/esperados por regra declarada;
+   API propaga conforme uso. Preserve causa/código/dados/exceção/contexto/estado.
+   Falha final da CLI: exit≠0, não FATAL por si; preserve exit da operação.
+   Recuperar fluxo não torna operação falha sucesso. Sem regra, propague.
+   FLEXT: `u.Cli.logging` 1x na fronteira que conhece o impacto; WARNING=anomalia
+   sem impacto; ERROR=falha recuperada por regra; FATAL=processo abortado por falha
+   grave sem continuação segura, com causa/exit≠0. Só dono/supervisor encerra;
+   logging nunca aborta; conhecido/esperado não aborta por si.
+   Resumo: motivo/estado do tratado e do saudável que prosseguiu pela regra.
+   INFO=normal/informativo; DEBUG=diagnóstico em toda entrada de handler;
+   TRACE=DEBUG+pilha em handlers/diagnóstico profundo.
+   Exceção original intacta; causa/traceback em qualquer nível, só log/verboso.
+   Diagnóstico global emite DEBUG/TRACE automático; chamador não repete.
+   Logger paralelo/`print`/`sys.stderr` não são donos do registro.
+   Falha bloqueia dependentes; saudáveis independentes seguem regra declarada;
+   não invente continuidade segura. Não silencie nem transforme
+   recusa/gate vermelho/entrada não confiável em sucesso; repare no dono.
+   Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
+   trocar abordagem após condição desconhecida é fallback. Hook é gate, mesmo
+   errado: cumpra no turno, sem contornar, até reparo no dono.
+   Só o que operador concede: peça 1x com evidência; desbloqueado continua.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
