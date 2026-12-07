@@ -209,11 +209,13 @@ class Catalog:
             raise ValueError(f"{path}: description must be one trimmed line")
         low, high = _DESCRIPTION_LIMITS
         if not low <= len(value) <= high:
-            raise ValueError(f"{path}: description must contain {low}-{high} characters")
+            raise ValueError(
+                f"{path}: description must contain {low}-{high} characters"
+            )
         if _DESCRIPTION_TRIGGER.search(value) is None:
             raise ValueError(
                 f"{path}: description must state what the skill does and"
-                " when to use it (\"Use quando ...\")"
+                ' when to use it ("Use quando ...")'
             )
 
     @staticmethod
