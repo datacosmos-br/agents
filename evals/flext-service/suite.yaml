@@ -13,7 +13,8 @@ prompt: |-
   solid -> py-dev -> flext-development -> flext-service. No ArchiveStatusService
   sem argumentos obrigatórios, substitua singleton manual pelo kernel herdado:
   mostre ArchiveStatusService.fetch_global(), ArchiveStatusService.reset_for_testing()
-  e with_settings. Esses accessors não injetam store em JobArchiveService.
+  e ArchiveStatusService.with_settings(settings). Esses accessors não injetam store
+  em JobArchiveService.
   Exija explicar ValidationError e construção explícita com
   settings e adapter, sem mudar contrato para acomodar singleton. ENFORCE-057 proíbe
   copiar o kernel. Rejeite localizadores, registros paralelos, bases inventadas,

@@ -15,13 +15,14 @@ assinaturas na revisão instalada; a fachada pública é o contrato do consumido
 
 ## Fontes e revisão
 
-Versão documental: 2.1. Data: 2026-12-07.
+Versão documental: 2.2. Data: 2026-12-07.
 Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.
 
 Contrato verificado em `flext-sh/flext-cli` no commit
 `02162526c9844ea0ba40f7ad3afd7345c33f17e9` e na
-[revisão pública `a51fd97b5e1e5f7caf1fd8da4241e6c452de1c33`](https://github.com/flext-sh/flext-cli/blob/a51fd97b5e1e5f7caf1fd8da4241e6c452de1c33/src/flext_cli/services/_cli/flextcliservicecli_part_05.py).
-Os donos de rotas descritos são idênticos nessas revisões. O nome da branch não
+[revisão pública `a51fd97b5e1e5f7caf1fd8da4241e6c452de1c33`](https://github.com/flext-sh/flext-cli/tree/a51fd97b5e1e5f7caf1fd8da4241e6c452de1c33/src/flext_cli/services/_cli).
+Os donos de registro e descoberta, `flextcliservicecli_part_05.py` e
+`flextcliservicecli_part_06.py`, são idênticos nessas revisões. O nome da branch não
 substitui o commit resolvido do consumidor.
 
 | Capacidade pública | Evidência do dono na revisão fixada |
