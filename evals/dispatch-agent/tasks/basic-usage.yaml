@@ -1,7 +1,7 @@
 id: dispatch-agent-parallel-happy-path-001
 name: Dispatch three disjoint read-only audits
 description: Admit authorized parallelism only across distinct evidence owners.
-tags: [agent, agent-delegation, bounded-work, happy-path, parallelism]
+tags: [agent, agent-delegation, bounded-work, happy-path, parallelism, delegação, agente, seleção, especialista, trabalho, limitado]
 inputs:
   prompt: |
     The approved plan authorizes three concurrent read-only audits: runtime

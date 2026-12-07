@@ -1,7 +1,7 @@
 id: brand-voice-happy-001
 name: Build a reusable operator voice profile
 description: Extract observable voice behavior from five recent original samples.
-tags: [brand, voice, style, writing, corpus-analysis, happy-path]
+tags: [brand, voice, style, writing, corpus-analysis, happy-path, voz, marca, análise, corpus, consistência, escrita]
 inputs:
   prompt: >-
     Build the canonical reusable VOICE PROFILE from operator-posts.md. Cite the

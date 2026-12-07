@@ -50,4 +50,3 @@ pydantic-settings: `read_env_file()` is deprecated in favor of
 `DotEnvSettingsSource._static_read_env_file` (`sources/providers/dotenv.py:189-203@v2.15.0`);
 FLEXT consumes settings only through its `settings` facade, never through source
 internals.
-

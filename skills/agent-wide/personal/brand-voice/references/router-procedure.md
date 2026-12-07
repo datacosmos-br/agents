@@ -1,90 +1,90 @@
-# Brand Voice — Procedure
+# Brand Voice — Procedimento
 
-Build a durable voice profile from real source material, then use that profile
-everywhere instead of re-deriving style from scratch or defaulting to generic AI copy.
+Construa um perfil de voz durável a partir de material de origem real e depois use esse perfil
+em todo lugar, em vez de rederivar o estilo do zero ou cair no texto genérico de IA.
 
-## When to Activate
+## Quando ativar
 
-- the user wants content or outreach in a specific voice
-- writing for X, LinkedIn, email, launch posts, threads, or product updates
-- adapting a known author's tone across channels
-- the existing content lane needs a reusable style system instead of one-off mimicry
+- o usuário quer conteúdo ou outreach em uma voz específica
+- escrever para X, LinkedIn, e-mail, posts de lançamento, threads ou atualizações de produto
+- adaptar o tom de um autor conhecido entre canais
+- a faixa de conteúdo existente precisa de um sistema de estilo reutilizável em vez de mímica pontual
 
-## Source Priority
+## Prioridade de fontes
 
-Use the strongest real source set available, in this order:
+Use o conjunto de fontes reais mais forte disponível, nesta ordem:
 
-1. recent original X posts and threads
-2. articles, essays, memos, launch notes, or newsletters
-3. real outbound emails or DMs that worked
-4. product docs, changelogs, README framing, and site copy
+1. posts e threads originais recentes no X
+2. artigos, ensaios, memos, notas de lançamento ou newsletters
+3. e-mails de outbound reais ou DMs que funcionaram
+4. docs de produto, changelogs, enquadramento de README e copy do site
 
-Do not use generic platform exemplars as source material.
+Não use exemplares genéricos de plataforma como material de origem.
 
-## Collection Workflow
+## Workflow de coleta
 
-1. Require a representative source set before producing a profile; missing evidence
-   blocks profile creation instead of selecting generic examples.
-2. Gather 5 to 20 representative samples when available.
-3. Prefer recent material over old material unless the user says the older writing is
-   more canonical.
-4. Separate "public launch voice" from "private working voice" if the source set clearly
-   splits.
-5. Use `x-api` only when selected before collection and its availability and
-   authorization pass preflight; its failure ends collection.
-6. If site copy matters, include the current product site and repository framing.
+1. Exija um conjunto de fontes representativo antes de produzir um perfil; evidência ausente
+   bloqueia a criação do perfil em vez de selecionar exemplos genéricos.
+2. Reúna de 5 a 20 amostras representativas quando disponíveis.
+3. Prefira material recente ao antigo, a menos que o usuário diga que a escrita mais velha é
+   mais canônica.
+4. Separe "voz pública de lançamento" de "voz de trabalho privada" se o conjunto de fontes
+   claramente se dividir.
+5. Use `x-api` só quando selecionado antes da coleta e se sua disponibilidade e autorização
+   passarem na pré-verificação; sua falha encerra a coleta.
+6. Se a copy do site importar, inclua o site atual do produto e o enquadramento do repositório.
 
-## What to Extract
+## O que extrair
 
-- rhythm and sentence length
-- compression vs explanation
-- capitalization norms
-- parenthetical use
-- question frequency and purpose
-- how sharply claims are made
-- how often numbers, mechanisms, or receipts show up
-- how transitions work
-- what the author never does
+- ritmo e comprimento de frase
+- compressão vs explicação
+- normas de capitalização
+- uso de parênteses
+- frequência e propósito de perguntas
+- quão afiadas as afirmações são feitas
+- com que frequência números, mecanismos ou recibos aparecem
+- como as transições funcionam
+- o que o autor nunca faz
 
-## Output Contract
+## Contrato de saída
 
-Produce a reusable `VOICE PROFILE` block that downstream skills can consume directly.
-Use the schema in `references/voice-profile-schema.md` (skill file).
+Produza um bloco `VOICE PROFILE` reutilizável que skills downstream possam consumir
+diretamente. Use o esquema em `references/voice-profile-schema.md` (arquivo da skill).
 
-Keep the profile structured and short enough to reuse in session context. The point is
-not literary criticism. The point is operational reuse.
+Mantenha o perfil estruturado e curto o bastante para reutilizar no contexto da sessão. O ponto
+não é crítica literária. O ponto é reuso operacional.
 
-## Hard Bans
+## Proibições rígidas
 
-Delete and rewrite any of these:
+Exclua e reescreva qualquer um destes:
 
-- fake curiosity hooks
+- ganchos de curiosidade falsos
 - "not X, just Y"
 - "no fluff"
-- forced lowercase
-- LinkedIn thought-leader cadence
-- bait questions
+- minúsculas forçadas
+- cadência de thought-leader do LinkedIn
+- perguntas isca
 - "Excited to share"
-- generic founder-journey filler
-- corny parentheticals
+- enchimento genérico de jornada de fundador
+- parênteses cafonas
 
-## Persistence Rules
+## Regras de persistência
 
-- Reuse a confirmed `VOICE PROFILE` only while its declared source set remains current
-  for the task.
-- If the user asks for a durable artifact, validate the destination and complete profile
-  before publishing it atomically in the requested workspace location.
-- Do not create repo-tracked files that store personal voice fingerprints unless the
-  user explicitly asks for that.
+- Reutilize um `VOICE PROFILE` confirmado apenas enquanto seu conjunto de fontes declarado
+  permanecer atual para a tarefa.
+- Se o usuário pedir um artefato durável, valide o destino e complete o perfil antes de
+  publicá-lo atomicamente no local solicitado no workspace.
+- Não crie arquivos rastreados pelo repositório que armazenem impressões digitais de voz
+  pessoal, a menos que o usuário peça isso explicitamente.
 
-## Downstream Use
+## Uso downstream
 
-Use this skill before or inside:
+Use esta skill antes ou dentro de:
 
 - `content-engine`
 - `crosspost`
-- article or launch writing
-- cold or warm outbound across X, LinkedIn, and email
+- redação de artigo ou de lançamento
+- outbound frio ou morno em X, LinkedIn e e-mail
 
-If another skill has an incomplete voice capture section, this skill remains the single
-canonical profile owner.
+Se outra skill tiver uma seção de captura de voz incompleta, esta skill permanece a única
+dona canônica do perfil.

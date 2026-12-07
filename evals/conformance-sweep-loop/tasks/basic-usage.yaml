@@ -1,7 +1,7 @@
 id: conformance-sweep-loop-class-wave-001
 name: Sweep findings by class
 description: Exercise gate-class inventory, owner mapping, wave repair, git-dep bump, declaration-first scoping.
-tags: [conformance, sweep, happy-path]
+tags: [conformance, sweep, happy-path, varredura, conformidade, mapa, reparo, bump, dependência, escopo, declaração, primeiro]
 inputs:
   prompt: |-
     Run a conformance sweep loop over the measured findings. Use a class-wave

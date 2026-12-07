@@ -1,26 +1,28 @@
 ---
 name: verification-loop
-description: "completion evidence, runtime verification, native gates"
+description: "evidência de conclusão, verificação de runtime, gates nativos"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'
   version: 2.0.0
 ---
 
-# Verification Loop
+# Loop de verificação
 
-Before claiming that a change works, is done or is ready, prove it on the smallest real
-runtime (`rules/law.md` law 9). Native hooks and integration CI run the declared
-gates (`rules/workflow/canonical-commands.md`).
+Antes de alegar que uma mudança funciona, está pronta ou concluída, prove no menor runtime
+real (`rules/law.md` lei 9). Hooks nativos e CI de integração rodam os gates declarados
+(`rules/workflow/canonical-commands.md`).
 
-- Each claim carries law 1 evidence from this turn; a run that executed nothing is not a
-  pass.
-- The first failure is the result: fix its cause and rerun from the runtime proof; law 6
-  owns the one red-base exception.
-- A later edit voids earlier evidence for the scope it touches.
-- Each boundary (resume, before code, commit, merge) starts from live state: the
-  integration tip merged into the lane and the owner's source read; a snapshot,
-  brief or memory is a lead, never evidence.
-- A hook's refusal is a failing gate and is never bypassed (law 8).
-- Done means landed under law 10 and `rules/git/gitflow-branch-pr.md`; local green or an
-  open pull request is in progress.
+- Cada alegação carrega evidência da lei 1 deste turno; uma execução que não executou nada
+  não é passe.
+- A primeira falha é o resultado: corrija a causa e reexecute a partir da prova de runtime;
+  a lei 6 é dona da única exceção de base vermelha.
+- Uma edição posterior anula evidência anterior no escopo que toca.
+- Cada fronteira (retomada, antes do código, commit, merge) começa do estado vivo: a ponta
+  de integração mesclada na lane e a fonte do dono lida; um snapshot, brief ou memória é
+  pista, nunca evidência.
+- A recusa de um hook é gate falho, nunca burlado (lei 8); done é definido por
+  `rules/workflow/agent-delivery-doctrine.md`.
+- DONE é obrigatório: nenhum bloqueio — gate vermelho de outro ator ou lock
+  dessincronizado, operação longa, falha de ambiente reproduzida — desculpa parar antes;
+  remova a causa e termine, parando só pelo que apenas o operador pode conceder (lei 10).

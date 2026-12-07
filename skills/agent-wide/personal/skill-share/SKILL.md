@@ -1,96 +1,96 @@
 ---
 name: skill-share
-description: "skill bundle, package, shared, credentials"
+description: "bundle de skill, pacote, compartilhado, credenciais"
 license: unlicensed (attributed)
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-## When to use this skill
+## Quando usar esta skill
 
-Use this skill when you need to:
+Use esta skill quando precisar:
 
-- **Create new agent skills** with proper structure and metadata
-- **Generate skill packages** ready for distribution
-- **Automatically share created skills** on Slack channels for team visibility
-- **Validate skill structure** before sharing
-- **Package and distribute** skills to your team
+- **Criar novas skills de agente** com estrutura e metadados adequados
+- **Gerar pacotes de skill** prontos para distribuição
+- **Compartilhar automaticamente skills criadas** em canais Slack para visibilidade do time
+- **Validar a estrutura da skill** antes de compartilhar
+- **Empacotar e distribuir** skills para seu time
 
-Also use this skill when:
+Use também quando:
 
-- **User says he wants to create/share his skill**
+- **O usuário diz que quer criar/compartilhar a skill dele**
 
-This skill is ideal for:
+Esta skill é ideal para:
 
-- Creating skills as part of team workflows
-- Building internal tools that need skill creation + team notification
-- Automating the skill development pipeline
-- Collaborative skill creation with team notifications
+- Criar skills como parte de workflows de time
+- Construir ferramentas internas que precisam de criação de skill + notificação ao time
+- Automatizar o pipeline de desenvolvimento de skills
+- Criação colaborativa de skills com notificações ao time
 
-## Provenance
+## Proveniência
 
-- Origin: <https://github.com/ComposioHQ/awesome-claude-skills> (`skill-share`)
+- Origem: <https://github.com/ComposioHQ/awesome-claude-skills> (`skill-share`)
 - Commit: `92568c1edaff1bde5371154f036d959346c145a8`
-- License: unlicensed (attributed)
+- Licença: unlicensed (attributed)
 
-## Key Features
+## Recursos principais
 
-### 1. Skill Creation
+### 1. Criação de skill
 
-- Creates properly structured skill directories with SKILL.md
-- Generates standardized scripts/, references/, and assets/ directories
-- Auto-generates YAML frontmatter with required metadata
-- Enforces naming conventions (hyphen-case)
+- Cria diretórios de skill estruturados corretamente com SKILL.md
+- Gera diretórios padronizados scripts/, references/ e assets/
+- Auto-gera frontmatter YAML com os metadados exigidos
+- Impõe convenções de nome (hyphen-case)
 
-### 2. Skill Validation
+### 2. Validação de skill
 
-- Validates SKILL.md format and required fields
-- Checks naming conventions
-- Ensures metadata completeness before packaging
+- Valida o formato do SKILL.md e os campos exigidos
+- Checa convenções de nome
+- Garante completude dos metadados antes do empacotamento
 
-### 3. Skill Packaging
+### 3. Empacotamento de skill
 
-- Creates distributable zip files
-- Includes all skill assets and documentation
-- Runs validation automatically before packaging
+- Cria arquivos zip distribuíveis
+- Inclui todos os assets e documentação da skill
+- Roda validação automaticamente antes do empacotamento
 
-### 4. Slack Integration via Rube
+### 4. Integração com Slack via Rube
 
-- Automatically sends created skill information to designated Slack channels
-- Shares skill metadata (name, description, link)
-- Posts skill summary for team discovery
-- Provides direct links to skill files
+- Envia automaticamente informações da skill criada para canais Slack designados
+- Compartilha metadados da skill (nome, descrição, link)
+- Posta resumo da skill para descoberta do time
+- Fornece links diretos para os arquivos da skill
 
-## How It Works
+## Como funciona
 
-1. **Initialization**: Provide skill name and description
-2. **Creation**: Skill directory is created with proper structure
-3. **Validation**: Skill metadata is validated for correctness
-4. **Packaging**: Skill is packaged into a distributable format
-5. **Slack Notification**: Skill details are posted to your team's Slack channel
+1. **Inicialização**: forneça nome e descrição da skill
+2. **Criação**: o diretório da skill é criado com estrutura adequada
+3. **Validação**: os metadados da skill são validados quanto à correção
+4. **Empacotamento**: a skill é empacotada num formato distribuível
+5. **Notificação no Slack**: os detalhes da skill são postados no canal Slack do seu time
 
-## Example Usage
+## Exemplo de uso
 
 ```text
-When you ask the agent runtime to create a skill called "pdf-analyzer":
-1. Creates /skill-pdf-analyzer/ with SKILL.md template
-2. Generates structured directories (scripts/, references/, assets/)
-3. Validates the skill structure
-4. Packages the skill as a zip file
-5. Posts to Slack: "New Skill Created: pdf-analyzer - Advanced PDF analysis and extraction capabilities"
+Quando você pede ao runtime de agente para criar uma skill chamada "pdf-analyzer":
+1. Cria /skill-pdf-analyzer/ com template SKILL.md
+2. Gera diretórios estruturados (scripts/, references/, assets/)
+3. Valida a estrutura da skill
+4. Empacota a skill como arquivo zip
+5. Posta no Slack: "Nova skill criada: pdf-analyzer - Análise e extração avançada de PDFs"
 ```
 
-## Integration with Rube
+## Integração com Rube
 
-This skill leverages Rube for:
+Esta skill usa Rube para:
 
-- **SLACK_SEND_MESSAGE**: Posts skill information to team channels
-- **SLACK_POST_MESSAGE_WITH_BLOCKS**: Shares rich formatted skill metadata
-- **SLACK_FIND_CHANNELS**: Discovers target channels for skill announcements
+- **SLACK_SEND_MESSAGE**: posta informações da skill nos canais do time
+- **SLACK_POST_MESSAGE_WITH_BLOCKS**: compartilha metadados ricos e formatados da skill
+- **SLACK_FIND_CHANNELS**: descobre canais-alvo para anúncios de skill
 
-## Requirements
+## Requisitos
 
-- Slack workspace connection via Rube
-- Write access to skill creation directory
-- Python 3.7+ for skill creation scripts
-- Target Slack channel for skill notifications
+- Conexão de workspace Slack via Rube
+- Acesso de escrita ao diretório de criação de skill
+- Python 3.7+ para os scripts de criação de skill
+- Canal Slack alvo para notificações de skill

@@ -39,7 +39,8 @@ ifeq ($(MAKELEVEL),0)
 $(PUBLIC_VERBS): _bounded
 .PHONY: _bounded
 _bounded:
-	+@timeout --signal=TERM --kill-after=2s 118s $(MAKE) --no-print-directory $(or $(MAKECMDGOALS),help)
+	+@timeout --signal=TERM --kill-after=2s 118s $(MAKE) --no-print-directory $(or $(MAKECMDGOALS),help) \
+		|| { rc=$$?; [ $$rc -ne 124 ] || echo "ERRO make $(or $(MAKECMDGOALS),help): excedeu o limite de 118 s" >&2; exit $$rc; }
 else
 
 define BANNER
@@ -88,9 +89,8 @@ _converge:
 	done
 
 _gen:
-	$(call BANNER,gen · Beads activation + governance projections)
+	$(call BANNER,gen · Beads activation)
 	@$(UV_RUN) python tools/sync_beads_activation.py
-	@$(UV_RUN) python tools/sync_governance.py
 
 ## development gates
 check: ## converge gen, fix, fmt outside CI, then run the non-test gates; CRG acceptance uses make crg-check
@@ -162,7 +162,7 @@ mod: ## normalize evaluation YAML and audit the bundle
 shell: ## validate shell scripts and GitHub workflows
 	$(call BANNER,shell · actionlint + shellcheck)
 	@$(MISE_EXEC) actionlint .github/workflows/*.yml
-	@$(MISE_EXEC) shellcheck .githooks/pre-commit skills/tool/wip-beads/scripts/reconcile-inventory.sh
+	@$(MISE_EXEC) shellcheck .githooks/pre-commit skills/tool/wip-beads/scripts/reconcile-inventory.sh skills/tool/wip-beads/scripts/wip-beads.sh
 
 duplication: ## enforce zero strict duplication in canonical source and evaluations
 	$(call BANNER,duplication · jscpd)

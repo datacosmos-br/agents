@@ -1,13 +1,21 @@
-"""Execute one causal subprocess and reject warning or empty evidence."""
+"""Execute one causal subprocess and reject warning or empty evidence.
+
+Copyright (c) 2026 Datacosmos. All rights reserved.
+SPDX-License-Identifier: MIT
+"""
 
 from __future__ import annotations
 
+import os
 import re
 import shlex
 import subprocess
 import sys
+import traceback
+from collections.abc import Callable
 from pathlib import Path
 from time import perf_counter
+from typing import NoReturn
 
 _WARNING = re.compile(r"\bwarn(?:ing)?\b", re.IGNORECASE)
 
@@ -28,7 +36,7 @@ def capture_strict(
     Performs no console I/O, so callers that run several commands concurrently
     can publish each command's evidence in a deterministic order. Nonzero exit
     propagates as the native ``CalledProcessError``; empty or warning-bearing
-    output raises ``RuntimeError``.
+    output raises ``RuntimeError``, retaining captured output for warning failures.
     """
     completed = subprocess.run(
         command,
@@ -43,7 +51,7 @@ def capture_strict(
     if not output.strip():
         raise RuntimeError(f"subprocess produced no evidence: {label}")
     if _WARNING.search(output):
-        raise RuntimeError(f"subprocess emitted a forbidden warning: {label}")
+        raise RuntimeError(f"subprocess emitted a forbidden warning: {label}\n{output}")
     return completed.stdout, completed.stderr
 
 
@@ -100,4 +108,35 @@ def run_strict(
                 )
 
 
-__all__ = ("capture_strict", "describe", "publish", "run_strict")
+def run_main(main: Callable[[], int | None]) -> NoReturn:
+    """Run one gate entry point as the CLI boundary that answers correctly.
+
+    A failure is reported as one ``ERRO`` line naming its cause and exits with
+    the failing command's code (1 otherwise). The traceback reaches the screen
+    only with ``AGENTS_VERBOSE=1``.
+    """
+    program = Path(sys.argv[0]).stem
+    try:
+        code = main()
+    except subprocess.CalledProcessError as failure:
+        argv = (
+            failure.cmd
+            if isinstance(failure.cmd, str)
+            else shlex.join(str(part) for part in failure.cmd)
+        )
+        _report(program, f"exit {failure.returncode}: {argv}", failure)
+        raise SystemExit(failure.returncode or 1) from None
+    except Exception as failure:  # noqa: BLE001 - the CLI boundary owns every failure
+        _report(program, f"{type(failure).__name__}: {failure}", failure)
+        raise SystemExit(1) from None
+    raise SystemExit(code or 0)
+
+
+def _report(program: str, cause: str, failure: BaseException) -> None:
+    """Print the failure line, and the traceback only in verbose mode."""
+    if os.environ.get("AGENTS_VERBOSE") == "1":
+        traceback.print_exception(failure)
+    print(f"ERRO {program}: {cause}", file=sys.stderr, flush=True)
+
+
+__all__ = ("capture_strict", "describe", "publish", "run_main", "run_strict")

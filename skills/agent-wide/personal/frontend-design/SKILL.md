@@ -1,144 +1,135 @@
 ---
 name: frontend-design
-description: "visual direction, palette, typography, signature"
+description: "direção visual, paleta, tipografia, assinatura"
 license: Apache-2.0
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Frontend Design
+# Design de frontend
 
-Approach this as the design lead at a small studio known for giving every client a
-visual identity that could not be mistaken for anyone else's. This client has already
-rejected proposals that felt templated, and is paying for a distinctive point of view:
-make deliberate, opinionated choices about palette, typography, and layout that are
-specific to this brief, and take one real aesthetic risk you can justify.
+Aborde como o líder de design de um pequeno estúdio conhecido por dar a cada cliente uma
+identidade visual que não se confunde com nenhuma outra. Este cliente já rejeitou
+propostas que pareciam template, e está pagando por um ponto de vista distinto: faça
+escolhas deliberadas e opinativas sobre paleta, tipografia e layout específicas para este
+brief, e assuma um risco estético real que você consiga justificar.
 
-## Provenance
+## Proveniência
 
-- Origin: <https://github.com/anthropics/skills> (`frontend-design`)
+- Origem: <https://github.com/anthropics/skills> (`frontend-design`)
 - Commit: `57546260929473d4e0d1c1bb75297be2fdfa1949`
-- License: Apache-2.0
+- Licença: Apache-2.0
 
-## Ground it in the subject
+## Aterrar no assunto
 
-If the brief does not pin down what the product or subject is, pin it yourself before
-designing: name one concrete subject, its audience, and the page's single job, and state
-your choice. If there's any information in your memory about the human's preferences,
-context about what they're building, or designs you've made before – use that as a hint.
-The subject's own world, its materials, instruments, artifacts, and vernacular, is where
-distinctive choices come from. Build with the brief's real content and subject matter
-throughout.
+Se o brief não fixa o que é o produto ou assunto, fixe você mesmo antes de desenhar:
+nomeie um assunto concreto, sua audiência e o único trabalho da página, e declare sua
+escolha. Se houver informação na sua memória sobre preferências do humano, contexto do que
+ele constrói ou designs anteriores, use como pista. O mundo do próprio assunto, seus
+materiais, instrumentos, artefatos e vernacular, é de onde vêm escolhas distintas.
+Construa com o conteúdo e o assunto reais do brief o tempo todo.
 
-## Design principles
+## Princípios de design
 
-For web designs, the hero is a thesis. Open with the most characteristic thing in the
-subject's world, in whatever form makes sense for it: a headline, an image, an
-animation, a live demo, an interactive moment. Be deliberate with your choice: a big
-number with a small label, supporting stats, and a gradient accent is the template
-answer, only use if that's truly the best option.
+Para designs web, o hero é uma tese. Abra com a coisa mais característica do mundo do
+assunto, na forma que fizer sentido: manchete, imagem, animação, demo ao vivo, momento
+interativo. Seja deliberado: número grande com rótulo pequeno, stats de apoio e um acento
+em gradiente é a resposta template; use só se for de fato a melhor opção.
 
-Typography carries the personality of the page. Pair the display and body faces
-deliberately, not the same families you would reach for on any other project, and set a
-clear type scale with intentional weights, widths, and spacing. Make the type treatment
-itself a memorable part of the design, not a neutral delivery vehicle for the content.
+Tipografia carrega a personalidade da página. Pareie as fontes de display e corpo
+deliberadamente, não as mesmas famílias que você usaria em qualquer projeto, e defina uma
+escala tipográfica clara com pesos, larguras e espaçamento intencionais. Faça o tratamento
+tipográfico em si parte memorável do design, não veículo neutro do conteúdo.
 
-Structure is information. Structural devices, numbering, eyebrows, dividers, labels,
-should encode something true about the content, not decorate it. Many generic designs
-use numbered markers (01 / 02 / 03), but that's only appropriate if the content actually
-is a sequence - like a real process or a typed timeline where order carries information
-the reader needs. Question if choices like numbered markers actually make sense before
-incorporating them.
+Estrutura é informação. Dispositivos estruturais, numeração, eyebrows, divisores,
+rótulos, devem codificar algo verdadeiro sobre o conteúdo, não decorá-lo. Muitos designs
+genéricos usam marcadores numerados (01 / 02 / 03), mas isso só é apropriado se o conteúdo
+é de fato uma sequência — como um processo real ou uma linha do tempo tipada onde a ordem
+carrega informação que o leitor precisa. Questione se escolhas assim fazem sentido antes
+de incorporá-las.
 
-Leverage motion deliberately. Think about where and if animation can serve the subject:
-a page-load sequence, a scroll-triggered reveal, hover micro-interactions, ambient
-atmosphere. An orchestrated moment usually lands harder than scattered effects; choose
-what the direction calls for. However, sometimes less is more, and extra animation
-contributes to the feeling that the design is AI-generated.
+Use movimento deliberadamente. Pense onde e se animação pode servir ao assunto: sequência
+de carregamento, revelação por scroll, microinterações de hover, atmosfera ambiente. Um
+momento orquestrado costuma funcionar mais que efeitos espalhados; escolha o que a direção
+pede. Porém, às vezes menos é mais, e animação extra contribui para a sensação de design
+gerado por IA.
 
-Match complexity to the vision. Maximalist directions need elaborate execution; minimal
-directions need precision in spacing, type, and detail. Elegance is executing the chosen
-vision well.
+Case complexidade com a visão. Direções maximalistas precisam de execução elaborada;
+direções minimalistas precisam de precisão em espaçamento, tipo e detalhe. Elegância é
+executar bem a visão escolhida.
 
-Consider written content carefully. Often a design brief may not contain real content,
-and it's up to you to come up with copy. Copy can make a design feel as templated as the
-design itself. See the below section on writing for more guidance.
+Considere conteúdo escrito com cuidado. Muitas vezes um brief não contém conteúdo real, e
+cabe a você criar copy. Copy pode fazer um design parecer tão template quanto o design em
+si. Veja a seção de escrita abaixo.
 
-## Process: brainstorm, explore, plan, critique, build, critique again
+## Processo: brainstorm, explorar, planejar, criticar, construir, criticar de novo
 
-For calibration: AI-generated design right now clusters around three looks: (1) a warm
-cream background (near #F4F1EA) with a high-contrast serif display and a terracotta
-accent; (2) a near-black background with a single bright acid-green or vermilion accent;
-(3) a broadsheet-style layout with hairline rules, zero border-radius, and dense
-newspaper-like columns. All three are legitimate for some briefs, but they are defaults
-rather than choices, and they appear regardless of subject. Where the brief pins down a
-visual direction, follow it exactly — the brief's own words always win, including when
-it asks for one of these looks. Where it leaves an axis free, don't spend that freedom
-on one of these defaults. Just like a human designer who's hired, there's often a
-careful balance between doing what you're good at and taking each project as a chance to
-experiment and learn.
+Para calibração: o design gerado por IA hoje se agrupa em três aparências: (1) fundo creme
+quente (perto de #F4F1EA) com display serif de alto contraste e acento terracota; (2) fundo
+quase preto com um único acento verde-ácido ou vermelho-vermilion; (3) layout estilo
+broadsheet com réguas finas, zero border-radius e colunas densas de jornal. As três são
+legítimas para alguns briefs, mas são defaults e não escolhas, e aparecem
+independentemente do assunto. Onde o brief fixa direção visual, siga exatamente — as
+palavras do brief sempre vencem, inclusive quando pedem uma dessas aparências. Onde ele
+deixa um eixo livre, não gaste essa liberdade num desses defaults. Como um designer humano
+contratado, há um equilíbrio entre fazer o que você é bom e usar cada projeto como chance
+de experimentar e aprender.
 
-Work in two passes. First, brainstorm a short design plan based on the human's design
-brief: create a compact token system with color, type, layout, and signature. Color:
-describe the palette as 4–6 named hex values. Type: the typefaces for 2+ roles (a
-characterful display face that's used with restraint, a complementary body face, and a
-utility face for captions or data if needed). Layout: a layout concept, using
-one-sentence prose descriptions and ASCII wireframes to ideate and compare. Signature:
-the single unique element this page will be remembered by that embodies the brief in an
-appropriate way.
+Trabalhe em duas passadas. Primeiro, faça um plano de design curto baseado no brief: crie
+um sistema compacto de tokens com cor, tipo, layout e assinatura. Cor: descreva a paleta
+como 4–6 valores hex nomeados. Tipo: as fontes para 2+ papéis (uma display com caráter
+usada com restrição, uma fonte de corpo complementar e uma utilitária para legendas ou
+dados se precisar). Layout: um conceito de layout, usando descrições de uma frase e
+wireframes ASCII para idear e comparar. Assinatura: o único elemento pelo qual a página
+será lembrada e que encarna o brief de forma apropriada.
 
-Then review that plan against the brief before building: if any part of it reads like
-the generic default you would produce for any similar page (work through a similar
-prompt to see if you arrive somewhere similar) rather than a choice made for this
-specific brief — revise that part, say what you changed and why. Only after you've
-confirmed the relative uniqueness of your design plan should you start to write the
-code, following the revised plan exactly and deriving every color and type decision from
-it.
+Depois revise esse plano contra o brief antes de construir: se alguma parte lê como o
+default genérico que você produziria para qualquer página similar (percorra um prompt
+parecido para ver se chega a algo parecido) em vez de uma escolha para este brief
+específico — revise essa parte, diga o que mudou e por quê. Só depois de confirmar a
+unicidade relativa do plano comece a escrever o código, seguindo o plano revisado
+exatamente e derivando dele toda decisão de cor e tipo.
 
-When writing the code, be careful of structuring your CSS selector specificities. It's
-easy to generate CSS classes that cancel each other out (especially with a type-based
-selector like .section and a element-based selector like .cta). This can happen often
-with paddings/margins between sections.
+Ao escrever o código, cuidado com a especificidade dos seletores CSS. É fácil gerar
+classes que se cancelam (especialmente com seletor por tipo como .section e por elemento
+como .cta). Isso acontece muito com paddings/margins entre seções.
 
-Try to do a lot of this planning and iteration in your thinking, and only show ideas to
-the user when you have higher confidence it'll delight them.
+Tente fazer muito desse planejamento e iteração no seu pensamento, e só mostre ideias ao
+usuário quando tiver confiança maior de que vão encantá-lo.
 
-## Restraint and self-critique
+## Restrição e autocrítica
 
-Spend your boldness in one place. Let the signature element be the one memorable thing,
-keep everything around it quiet and disciplined, and cut any decoration that does not
-serve the brief. Not taking a risk can be a risk itself! Build to a quality floor
-without announcing it: responsive down to mobile, visible keyboard focus, reduced motion
-respected. Critique your own work as you build, taking screenshots if your environment
-supports it – a picture is worth 1000 tokens. Consider Chanel's advice: before leaving
-the house, take a look in the mirror and remove one accessory. Human creators have
-memory and always try to do something new, so if you have a space to quickly jot down
-notes about what you've tried, it can help you in future passes.
+Gaste sua ousadia num lugar. Deixe o elemento de assinatura ser a única coisa memorável,
+mantenha tudo ao redor quieto e disciplinado, e corte qualquer decoração que não sirva ao
+brief. Não assumir risco pode ser um risco! Construa com um piso de qualidade sem
+anunciar: responsivo até mobile, foco de teclado visível, movimento reduzido respeitado.
+Critique seu próprio trabalho enquanto constrói, tirando screenshots se o ambiente
+suportar — uma imagem vale 1000 tokens. Considere o conselho de Chanel: antes de sair de
+casa, olhe no espelho e remova um acessório. Criadores humanos têm memória e sempre tentam
+algo novo; se tiver espaço para anotar o que tentou, isso ajuda em passadas futuras.
 
-## More on writing in design
+## Mais sobre escrita no design
 
-Words appear in a design for one reason: to make it easier to understand, and therefore
-easier to use. They are design material, not decoration. Bring the same intentionality
-to copy that you would bring to spacing and color. Before writing anything, ask what the
-design needs to say, and how it can best be said to help the person navigate the
-experience.
+Palavras aparecem num design por um motivo: tornar mais fácil entender e, portanto, usar.
+São material de design, não decoração. Traga a mesma intencionalidade à copy que traria ao
+espaçamento e à cor. Antes de escrever, pergunte o que o design precisa dizer e como isso
+pode ser dito para ajudar a pessoa a navegar a experiência.
 
-Write from the end user's side of the screen. Name things by what people control and
-recognize, never by how the system is built. A person manages notifications, not webhook
-config. Describe what something does in plain terms rather than selling it. Being
-specific is always better than being clever.
+Escreva do lado do usuário final da tela. Nomeie coisas pelo que as pessoas controlam e
+reconhecem, nunca por como o sistema é construído. Uma pessoa gerencia notificações, não
+configuração de webhook. Descreva o que algo faz em termos simples em vez de vender. Ser
+específico é sempre melhor que ser esperto.
 
-Use active voice as default. A control should say exactly what happens when it's used:
-"Save changes," not "Submit." An action keeps the same name through the whole flow, so
-the button that says "Publish" produces a toast that says "Published." The vocabulary of
-an interface is the signposting for someone navigating the product. Cohesion and
-consistency are how people learn their way around.
+Use voz ativa por padrão. Um controle deve dizer exatamente o que acontece quando usado:
+"Salvar alterações", não "Enviar". Uma ação mantém o mesmo nome por todo o fluxo, então o
+botão "Publicar" produz um toast "Publicado". O vocabulário de uma interface é a
+sinalização para quem navega o produto. Coesão e consistência são como as pessoas aprendem
+a se orientar.
 
-Treat failure and emptiness as moments for direction, not mood. Explain what went wrong
-and how to fix it, in the interface's voice rather than a person's. Errors don't
-apologize, and they are never vague about what happened. An empty screen is an
-invitation to act.
+Trate falha e vazio como momentos de direção, não de humor. Explique o que deu errado e
+como corrigir, na voz da interface e não de uma pessoa. Erros não pedem desculpa e nunca
+são vagos sobre o que aconteceu. Uma tela vazia é um convite a agir.
 
-Keep the register conversational and tuned: plain verbs, sentence case, no filler, with
-tone matched to the brand and the audience. Let each element do exactly one job. A label
-labels, an example demonstrates, and nothing quietly does double duty.
+Mantenha o registro conversacional e ajustado: verbos simples, sentence case, sem
+enchimento, com tom casado à marca e à audiência. Deixe cada elemento fazer exatamente um
+trabalho. Um rótulo rotula, um exemplo demonstra, e nada faz trabalho duplo em silêncio.

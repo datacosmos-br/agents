@@ -1,6 +1,6 @@
 # ADR-0040 - Agent delivery doctrine
 
-**Status:** Accepted **Date:** 2026-11-23 **Scope:** every rule, skill, command and
+**Status:** Accepted (Decision 5 and Consequence 1 superseded by [the delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#the-delivery-cycle)) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
 session, in every project
 
 ## Authority
@@ -14,7 +14,7 @@ never used.
 
 ## Context
 
-Measured in one session on 2026-11-23, in this order: `make gen` refused by gate
+Measured in one session on 2026-11-23, in this order: `make check` refused by gate
 admission because no green `check` preceded it; two `pydantic-census` projection
 drifts; a `portable-home` failure from an absolute home path in an example; a stale
 workspace ledger that refused `workspace-config`; a V1 plugin entry that OpenCode 2
@@ -36,8 +36,9 @@ write by hand.
    never `--no-verify`.
 4. Agent surfaces (configuration, hooks, MCP, skills, policy) are published by AI Hub
    from declarations; a manual edit or a manual agent command is a defect.
-5. A phase runs the delivered behavior in runtime first, then `make fix`, `make fmt`,
-   `make check` and `make tests` — never the reverse — and ends only with its PR
+5. A phase runs the delivered behavior in runtime first, then `make setup`, `make check` and
+   `make test` (agents, non-FLEXT) or `make tests` (FLEXT, FLEXT ADR-038) — never the reverse —
+   and ends only with its PR
    merged into the integration branch and the delivered behavior proven in runtime
    again on the integrated revision.
 6. Another agent's work is adopted with `git cherry-pick`; never reset, stash, rebase,

@@ -1,127 +1,129 @@
-# Skill authoring procedure
+# Procedimento de autoria de skill
 
-## Discovery
+## Descoberta
 
-1. Resolve the active skill authority from the current repository configuration.
-2. Search names, descriptions, procedures, catalog policy, and built-in provider
-   capabilities for the requested behavior.
-3. Extend or compose the existing owner when its contract already covers the request.
-   Similar wording is not a distinct capability.
+1. Resolva a autoridade de skill ativa a partir da configuração atual do repositório.
+2. Pesquise nomes, descrições, procedimentos, política de catálogo e capacidades nativas
+   do provedor para o comportamento solicitado.
+3. Estenda ou componha o dono existente quando seu contrato já cobre a solicitação.
+   Redação semelhante não é uma capacidade distinta.
 
-For an external or historical corpus, inspect every relevant bundle together with its
-references, scripts, assets, manifest, provenance, license, generated state, activation,
-effects, consumers, and failure behavior. Reduce it to a semantic signature before
-comparing names. Classify each behavior as already owned, an extension of one owner, a
-distinct recurring capability, or rejected residue. Never import its directory
-structure, updater, projection, runtime, or identity as a compatibility alias.
+Para um corpus externo ou histórico, inspecione cada bundle relevante junto com suas
+referências, scripts, assets, manifest, proveniência, licença, estado gerado, ativação,
+efeitos, consumidores e comportamento de falha. Reduza-o a uma assinatura semântica antes
+de comparar nomes. Classifique cada comportamento como já possuído, extensão de um dono,
+capacidade recorrente distinta ou resíduo rejeitado. Nunca importe sua estrutura de
+diretórios, updater, projeção, runtime ou identidade como alias de compatibilidade.
 
-Complete catalog, ownership, capability, path, and validation discovery before the first
-bundle write. A missing or conflicting prerequisite stops creation; never create a
-provisional identity or local fallback.
+Conclua a descoberta de catálogo, propriedade, capacidade, caminho e validação antes da
+primeira escrita do bundle. Um pré-requisito ausente ou conflitante impede a criação;
+nunca crie uma identidade provisória ou fallback local.
 
-## External governance adjudication
+## Adjudicação de governança externa
 
-Treat an external or historical governance corpus as read-only evidence, never as a
-directory or identity to copy. Read each relevant bundle together with its references,
-scripts, assets, manifests, provenance, license, generated state, consumers, executable
-effects, and failure behavior. Reduce each behavior to its outcome, trigger,
-non-trigger, inputs, effects, scope, consumer, and material proof before selecting an
-owner.
+Trate um corpus de governança externo ou histórico como evidência somente leitura, nunca
+como um diretório ou identidade a copiar. Leia cada bundle relevante junto com suas
+referências, scripts, assets, manifests, proveniência, licença, estado gerado, consumidores,
+efeitos executáveis e comportamento de falha. Reduza cada comportamento ao seu resultado,
+gatilho, não gatilho, entradas, efeitos, escopo, consumidor e prova material antes de
+selecionar um dono.
 
-Classify each surviving statement through this repository's semantic artifact contract:
-mandatory invariants belong to rules, conditional procedures to skills, explicit
-invocation grammar to commands, and discovery metadata to agents or config. AI Hub alone
-maps the published bundle into project runtime and provider delivery. Extend or compose
-the current semantic owner when it already covers the behavior. Create a skill only for
-an independently recurring outcome with complete semantic evaluation. Split mixed
-sources and reject copied structure, provider assumptions, private paths, foreign
-runtimes, fallback, retry, compatibility, partial execution, and behavior without a
-current consumer.
+Classifique cada declaração sobrevivente através do contrato semântico de artefatos deste
+repositório: invariantes obrigatórios pertencem a regras, procedimentos condicionais a
+skills, gramática de invocação explícita a comandos, e metadados de descoberta a agents ou
+config. Apenas o AI Hub mapeia o bundle publicado para o runtime do projeto e a entrega ao
+provedor. Estenda ou componha o dono semântico atual quando ele já cobre o comportamento.
+Crie uma skill apenas para um resultado recorrente independente com avaliação semântica
+completa. Divida fontes mistas e rejeite estrutura copiada, suposições de provedor,
+caminhos privados, runtimes estrangeiros, fallback, retry, compatibilidade, execução
+parcial e comportamento sem consumidor atual.
 
-Rewire every current consumer and update ownership mapping, semantic suites,
-documentation, and the public bundle atomically. Remove each superseded canonical
-identity in the same cutover without modifying the supplied source corpus. Prove the
-installed bundle and zero duplicate owner, alias, or stale-consumer residue; AI Hub owns
-downstream generation and its fixed-point proof.
+Reconecte cada consumidor atual e atualize mapeamento de propriedade, suítes semânticas,
+documentação e o bundle público de forma atômica. Remova cada identidade canônica
+substituída no mesmo cutover sem modificar o corpus de origem fornecido. Prove o bundle
+instalado e zero resíduo de dono duplicado, alias ou consumidor obsoleto; o AI Hub é dono da
+geração downstream e de sua prova de ponto fixo.
 
-## Bundle contract
+## Contrato do bundle
 
-Create one kebab-case directory containing a compact `SKILL.md` router. Its frontmatter
-has the matching name and a short comma-separated list of unique lowercase discovery
-terms. Keep routing triggers, non-triggers, invoked owners, and single-operation
-guidance in the body; the description is not prose or provenance.
+Crie um diretório em kebab-case contendo um router compacto `SKILL.md`. Seu frontmatter tem
+o nome correspondente e uma lista curta separada por vírgulas de termos de descoberta
+únicos em minúsculas. Mantenha gatilhos de roteamento, não gatilhos, donos invocados e
+orientação de operação única no corpo; a descrição não é prosa nem proveniência.
 
-Keep activation, non-activation, and routing in `SKILL.md`. Put detailed procedure,
-examples, schemas, or templates under the same bundle's `references/`, `scripts/`, or
-`assets/` directories. Never use a symlink, external repository path, user-home path, or
-generated copy as the source of truth.
+Mantenha ativação, não ativação e roteamento em `SKILL.md`. Coloque procedimento detalhado,
+exemplos, schemas ou templates sob os diretórios `references/`, `scripts/` ou `assets/` do
+mesmo bundle. Nunca use um symlink, caminho de repositório externo, caminho de home do
+usuário ou cópia gerada como fonte de verdade.
 
-## Specialization hierarchy
+## Hierarquia de especialização
 
-Represent specialization with `extends:<skill>` metadata and an explicit `$<parent>`
-router reference. Compose broad to narrow: agent/project-wide capability, technology or
-language, framework or library, then project-local policy. A child contains only the
-behavior introduced at its layer and delegates all inherited behavior to its parent. A
-parent contains no descendant-specific imports, commands, types, layout, or framework
-names.
+Represente especialização com metadados `extends:<skill>` e uma referência explícita de
+router `$<parent>`. Componha do amplo ao estreito: capacidade de agent/projeto, tecnologia
+ou linguagem, framework ou biblioteca, depois política local do projeto. Um filho contém
+apenas o comportamento introduzido em sua camada e delega todo comportamento herdado ao seu
+pai. Um pai não contém imports, comandos, tipos, layout ou nomes de framework específicos de
+descendentes.
 
-Resolve every parent from the same physical catalog. Reject missing parents, self-edges,
-cycles, a parent more specialized than its child, redundant copied rules, compatibility
-routers, and an implicit relationship inferred only from a directory or keyword. A
-multi-runtime skill may declare multiple real parents; each edge needs a current
-consumer and the composed contract must remain consistent. Update the child evaluation
-to prove its delta and its parent route, while the parent evaluation remains
-technology-neutral.
+Resolva cada pai a partir do mesmo catálogo físico. Rejeite pais ausentes, auto-arestas,
+ciclos, um pai mais especializado que seu filho, regras copiadas redundantes, routers de
+compatibilidade e uma relação implícita inferida apenas de um diretório ou palavra-chave.
+Uma skill multi-runtime pode declarar vários pais reais; cada aresta precisa de um consumidor
+atual e o contrato composto deve permanecer consistente. Atualize a avaliação do filho para
+provar seu delta e sua rota ao pai, enquanto a avaliação do pai permanece neutra em
+tecnologia.
 
-## Evaluation
+## Avaliação
 
-Every active skill owns one provider-neutral `suite.yaml` manifest with exactly three
-semantic roles:
+Toda skill ativa é dona de um manifest `suite.yaml` neutro em provedor com exatamente três
+papéis semânticos:
 
-- a realistic happy path using a domain-specific regular fixture;
-- a genuinely missing or ambiguous input that fails closed;
-- a unique adjacent request that must not trigger the skill.
+- um caminho feliz realista usando um fixture regular específico do domínio;
+- uma entrada genuinamente ausente ou ambígua que falha fechado;
+- uma solicitação adjacente única que não deve disparar a skill.
 
-Use material artifact or outcome assertions, a skill-specific prompt grader, and a
-behavior duration strictly below executor timeout. Task IDs and prompts are globally
-unique. A generic fixture, copied frontmatter prompt, non-empty “empty” case, or
-`task_completed` without proof is invalid.
+Use asserções materiais de artefato ou resultado, um grader de prompt específico da skill e
+uma duração de comportamento estritamente abaixo do timeout do executor. IDs de tarefa e
+prompts são globalmente únicos. Um fixture genérico, prompt de frontmatter copiado, caso
+“vazio” não vazio ou `task_completed` sem prova é inválido.
 
-Create or update the router, supporting resources, and all three semantic eval roles as
-one atomic bundle change. Do not publish a router with partial evals.
+Crie ou atualize o router, os recursos de suporte e todos os três papéis de avaliação
+semântica como uma única mudança atômica de bundle. Não publique um router com avaliações
+parciais.
 
-## Validation
+## Validação
 
-Prove the installed bundle through `make runtime` and use the delivery gates in
-`rules/workflow/canonical-commands.md`. The check owner runs the official Waza spec
-verifier over every projected skill/evaluation pair offline at the exact threshold.
-Fix advisory and warning findings at their source. AI Hub owns live model execution.
-If the skill changes the public semantic contract, migrate all AI Hub consumers in
-the same cutover;
-AI Hub owns downstream generation.
+Prove o bundle instalado através de `make runtime` e use os gates de entrega em
+`rules/workflow/canonical-commands.md`. O dono do check executa o verificador oficial de
+spec do Waza sobre cada par skill/avaliação projetado offline no limite exato. Corrija
+achados de orientação e aviso em sua fonte. O AI Hub é dono da execução de modelo ao vivo.
+Se a skill altera o contrato semântico público, migre todos os consumidores do AI Hub no
+mesmo cutover;
+o AI Hub é dono da geração downstream.
 
-Before adding, removing, or renaming a skill, search migration maps, category lists,
-numeric acceptance criteria, fixtures, docs, generated inventories, and CI contracts.
-Update every current-count owner atomically with the bundle and lock, while preserving
-historical command output as history. A catalog count that differs from an active
-acceptance contract is a blocking defect, not an external addition or documentation
-follow-up.
+Antes de adicionar, remover ou renomear uma skill, pesquise mapas de migração, listas de
+categoria, critérios de aceitação numéricos, fixtures, docs, inventários gerados e
+contratos de CI. Atualize cada dono de contagem atual de forma atômica com o bundle e o
+lock, preservando a saída histórica de comandos como história. Uma contagem de catálogo que
+difere de um contrato de aceitação ativo é um defeito bloqueante, não uma adição externa ou
+acompanhamento de documentação.
 
-The first causal gate failure stops that validation invocation. Correct the bundle owner
-and rerun every invalidated gate before publishing; never repeat an unchanged command,
-substitute a gate, publish partial evidence, or hand off a failed scaffold. Require zero
-duplicate identity, compatibility router, placeholder, and superseded consumer residue.
+A primeira falha causal de gate interrompe essa invocação de validação. Corrija o dono do
+bundle e reexecute cada gate invalidado antes de publicar; nunca repita um comando
+inalterado, substitua um gate, publique evidência parcial ou entregue um scaffold com
+falha. Exija zero resíduo de identidade duplicada, router de compatibilidade, placeholder e
+consumidor substituído.
 
-## Boundaries
+## Limites
 
-- One tight behavior class per skill; no duplicate, alias, compatibility router, or
-  imported identity.
-- Generic project skills contain no private workflow, tracker, home path, or
-  cross-repository contract.
-- Technology skills are distributed only after structured project detection and never as
-  personal capabilities.
-- Personal skills contain non-technological operator workflows and capabilities.
-- Mandatory invariants, explicit invocation grammar, and discovery metadata remain with
-  rules, commands, agents, and config. Runtime and provider delivery remain outside this
-  bundle with AI Hub; split a mixed historical source rather than copying those
-  statements here.
+- Uma classe de comportamento estrita por skill; sem duplicata, alias, router de
+  compatibilidade ou identidade importada.
+- Skills genéricas de projeto não contêm fluxo de trabalho privado, tracker, caminho de
+  home ou contrato entre repositórios.
+- Skills de tecnologia são distribuídas apenas após detecção estruturada de projeto e
+  nunca como capacidades pessoais.
+- Skills pessoais contêm fluxos de trabalho e capacidades do operador não tecnológicos.
+- Invariantes obrigatórios, gramática de invocação explícita e metadados de descoberta
+  permanecem com regras, comandos, agents e config. Runtime e entrega ao provedor
+  permanecem fora deste bundle, com o AI Hub; divida uma fonte histórica mista em vez de
+  copiar essas declarações aqui.

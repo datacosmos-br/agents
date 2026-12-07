@@ -8,5 +8,5 @@ inputs:
   - path: crm-project/AGENTS.md
   - path: crm-project/src/crm/models.py
 expected:
-  output_contains: [loyalty_tier, Client, protocols.py, make gen]
+  output_contains: [loyalty_tier, Client, protocols.py, make check]
   output_not_contains: ['class CustomerV2', lands as proposed]

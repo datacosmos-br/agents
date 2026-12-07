@@ -1,57 +1,57 @@
-## Banned Words
+## Palavras banidas
 
-These words weaken writing. Replace or remove them:
+Estas palavras enfraquecem o texto. Substitua-as ou remova-as:
 
-| Banned                          | Replacement                         |
+| Banida                          | Substituição                        |
 | ------------------------------- | ----------------------------------- |
-| a bit, a little                 | remove                              |
-| actually/actual                 | remove                              |
-| arguably                        | remove                              |
+| a bit, a little                 | remover                             |
+| actually/actual                 | remover                             |
+| arguably                        | remover                             |
 | assistance                      | "help"                              |
 | attempt                         | "try"                               |
-| battle tested                   | remove                              |
+| battle tested                   | remover                             |
 | best practices                  | "proven approaches"                 |
-| blazing fast / lightning fast   | quantify: "builds 40% faster"       |
+| blazing fast / lightning fast   | quantifique: "builds 40% faster"    |
 | commence                        | "start"                             |
 | delve                           | "go into"                           |
-| disrupt/disruptive              | remove                              |
-| facilitate                      | "help" or "ease"                    |
-| game-changing                   | state the specific benefit          |
-| great                           | remove or be specific               |
-| implement                       | "do" or "build"                     |
+| disrupt/disruptive              | remover                             |
+| facilitate                      | "help" ou "ease"                    |
+| game-changing                   | declare o benefício específico      |
+| great                           | remover ou seja específico          |
+| implement                       | "do" ou "build"                     |
 | individual                      | "person"                            |
 | initial                         | "first"                             |
-| innovative                      | remove                              |
-| just                            | remove                              |
+| innovative                      | remover                             |
+| just                            | remover                             |
 | leverage                        | "use"                               |
 | mission-critical                | "important"                         |
-| modern/modernized               | remove                              |
+| modern/modernized               | remover                             |
 | numerous                        | "many"                              |
-| out of the box                  | remove                              |
+| out of the box                  | remover                             |
 | performant                      | "fast and reliable"                 |
-| pretty/quite/rather/really/very | remove                              |
+| pretty/quite/rather/really/very | remover                             |
 | referred to as                  | "called"                            |
 | remainder                       | "rest"                              |
 | robust                          | "strong"                            |
 | seamless/seamlessly             | "automatic"                         |
 | sufficient                      | "enough"                            |
-| that                            | often removable — reread without it |
-| thing                           | be specific                         |
+| that                            | frequentemente removível — releia sem ela |
+| thing                           | seja específico                     |
 | utilize                         | "use"                               |
 | webinar                         | "online event"                      |
 
-## Banned Phrases
+## Frases banidas
 
-| Banned                                 | Replacement                     |
+| Banida                                 | Substituição                    |
 | -------------------------------------- | ------------------------------- |
-| I think / I believe / we believe       | state it directly               |
-| it seems                               | remove                          |
-| sort of / kind of                      | remove                          |
-| pretty much                            | remove                          |
-| a lot / a little                       | be specific                     |
-| By developers, for developers          | remove                          |
-| We can't wait to see what you'll build | remove                          |
-| We obsess over ___                     | remove                          |
-| The future of ___                      | remove                          |
-| We're excited                          | "We look forward" or remove     |
-| Today, we're excited to                | remove — just say what happened |
+| I think / I believe / we believe       | diga diretamente                |
+| it seems                               | remover                         |
+| sort of / kind of                      | remover                         |
+| pretty much                            | remover                         |
+| a lot / a little                       | seja específico                 |
+| By developers, for developers          | remover                         |
+| We can't wait to see what you'll build | remover                         |
+| We obsess over ___                     | remover                         |
+| The future of ___                      | remover                         |
+| We're excited                          | "We look forward" ou remover    |
+| Today, we're excited to                | remover — diga apenas o que aconteceu |

@@ -66,14 +66,13 @@ an executable inherited from the host PATH is not provisioning evidence. The
 committed `mise.lock` retains the selected resolution; adding a missing request
 does not authorize an unrelated tool upgrade.
 
-Outside CI, `make check` first runs the private generation step, which retains the development-local provider outputs selected by `ag-la3h`
-and commits `19e64c01` and `8226eafc`, as clarified in
-[ADR-0008](docs/adr/ADR-0008-governance-bundle-as-public-facade.md).
-Its renderer lives outside the package, writes only inside this checkout and
-proves a deterministic fixed point. It neither publishes HOME/runtime surfaces
-nor replaces AI Hub's installed delivery owner.
+Outside CI, `make check` first runs the private generation step. It writes no
+provider hook, plugin or instruction pointer: the development-local provider
+outputs were revoked on 2026-12-01 (see
+[ADR-0008](docs/adr/ADR-0008-governance-bundle-as-public-facade.md)); AI Hub
+alone adapts and delivers provider surfaces.
 
-That step also projects the portable `.beads/metadata.json` from
+That step projects the portable `.beads/metadata.json` from
 `config/beads.yaml`, `config/beads-activation.yaml`, and `.beads/identity.toml`,
 and the tracked `.envrc` from `tools/templates/agents.envrc`. Both files are
 committed. AI Hub's host connection owner binds each checkout to its existing

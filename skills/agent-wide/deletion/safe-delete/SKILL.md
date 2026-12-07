@@ -1,22 +1,20 @@
 ---
 name: safe-delete
-description:
-  "safe deletion, atomic obsolete-code extermination, artifact retirement, recovery
-  evidence"
+description: "exclusão segura, extermínio atômico, aposentadoria de artefato, evidência de recuperação"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-10-01","usage:on-demand"]'
   version: 2.0.0
 ---
 
-# Safe Delete
+# Exclusão segura
 
-Delete only exact, owned targets with an explicit recovery contract. This skill also
-applies when an approved cutover supersedes tracked code: the replacement, consumer
-rewire, and deletion are one atomic change, never a compatibility or rollback sequence.
-Tracked-source retirement keeps Git history instead of backup copies and preserves
-current WIP and published effects (`rules/law.md` items 6
-and 11); untracked, foreign, live or ownership-ambiguous state keeps its own exact
-ownership and recovery checks.
-Follow the complete `router procedure` (project file) and preserve its owners, evidence
-contracts, failure propagation, and required output standard.
+Apague só alvos exatos e com dono, com contrato explícito de recuperação. Esta skill
+também vale quando um cutover aprovado substitui código rastreado: a substituição, a
+religação de consumidores e a exclusão são uma mudança atômica, nunca sequência de
+compatibilidade ou rollback. Aposentadoria de fonte rastreada mantém o histórico Git em
+vez de cópias de backup e preserva WIP atual e efeitos publicados (`rules/law.md` itens 6
+e 11); estado não rastreado, estrangeiro, vivo ou de propriedade ambígua mantém suas
+próprias checagens exatas de propriedade e recuperação. Siga o `router procedure` completo
+(arquivo do projeto) e preserve seus donos, contratos de evidência, propagação de falha e
+padrão de saída exigido.

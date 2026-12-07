@@ -1,22 +1,22 @@
 ---
 name: governance-audit
-description: "governance drift, authority conflicts, stale instructions"
+description: "drift de governança, conflitos de autoridade, instruções obsoletas"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Governance Audit
+# Auditoria de governança
 
-Resolve the active project instructions, tracker owner, canonical documents, projection
-owner, and runtime state before auditing. You detect, document, and recommend; the
-declared owner enacts, merges, and closes. During tracker suspension, inspect only
-supplied static snapshots and repository files.
+Resolva as instruções ativas do projeto, dono do tracker, documentos canônicos, dono da
+projeção e estado de runtime antes de auditar. Você detecta, documenta e recomenda; o dono
+declarado executa, mescla e fecha. Durante suspensão de tracker, inspecione só snapshots
+estáticos fornecidos e arquivos do repositório.
 
-Read the `audit recipes` (skill file) for the single classification and severity
-contract. Inspect content, ownership, dependencies, live work, and source/projection
-bytes; timestamps alone do not establish staleness.
+Leia as `audit recipes` (arquivo da skill) para o contrato único de classificação e
+severidade. Inspecione conteúdo, propriedade, dependências, trabalho vivo e bytes de
+fonte/projeção; timestamps sozinhos não estabelecem obsolescência.
 
-Return one table of check, finding, decisive evidence, owner-correct action, and
-severity. A blocking finding or failed read-only inspection stops at its first cause. Do
-not mutate the tracker or a projection, invoke suspended tooling, load
-worker/orchestrator playbooks without that role, or continue after failed preflight.
+Retorne uma tabela de check, achado, evidência decisiva, ação correta do dono e severidade.
+Um achado bloqueante ou inspeção somente-leitura falha na primeira causa. Não mute o
+tracker ou uma projeção, invoque ferramenta suspensa, carregue playbooks de
+worker/orquestrador sem esse papel, ou continue após preflight falho.

@@ -1,83 +1,107 @@
 ---
 name: release-closeout
-description:
-  "integration closeout, push-sync audit, superproject merge, lane commits, tracker
-  evidence"
+description: "fechamento de integração, auditoria de resíduo, merge de superprojeto, evidência de tracker"
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","usage:router"]'
-  version: 1.1.0
+  version: 1.2.0
 ---
 
-# Release Closeout
+# Fechamento de release
 
-Activate before landing an integration branch: superproject gitlink commits,
-projection-only commits, and any closeout audit that lands member work into the
+Procedimento completo: [`references/procedure.md`](references/procedure.md) — preflight,
+evidência exigida, auditoria de zero resíduo e fechamento atômico.
+
+Ative antes de handoff, fechamento, integração ou auditoria de resíduo. Mantenha o
+incremento aberto até runtime, gates, review, pouso, prova pós-merge e contrato de tracker
+valerem. Durante suspensão de tracker, não crie tracker ou ledger substituto, preserve
+evidência só em Git/PR/CI separadamente autorizados, e mantenha o incremento aberto.
+
+O pouso exige um merge commit no-ff na branch de integração declarada do repositório,
+seguido de gates afetados frescos e evidência de runtime desse estado mesclado. PR aberto,
+lane local verde, status mergeable ou deploy de branch de feature nunca satisfazem o
+fechamento. Se não existir revisor independente, o fechamento pode substituir a linha de
+aprovação só depois que o operador autorizar explicitamente um merge administrativo; toda
+outra linha permanece obrigatória e a evidência registra a aprovação como autorizada pelo
+operador (`rules/law.md` item 10).
+
+O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta do
+GitHub para threads de review não resolvidas e checks falhando. Responda cada um com
+evidência de runtime e pouse antes de alegar fechamento. Nunca invoque helper removido ou
+script Python direto.
+
+Validações de token externo excluídas antes da invocação são registradas como
+`NOT EXECUTED` e não bloqueiam o fechamento; nunca são representadas como verdes. Uma vez
+invocadas, sua falha crua de credencial ou runtime bloqueia o fechamento normalmente. Essa
+exclusão vale só para o workflow indisponível: todo alerta, achado, PR aberto ou outro
+resíduo acionável observado independentemente continua bloqueando até ser corrigido e
+revalidado frescamente. Nunca rotule trabalho como completo enquanto lista trabalho
+pendente. Uma versão quebrada ou incompleta nunca deve ser entregue: o fechamento precisa de checks
+verdes no estado entregue, defeitos pré-existentes incluídos (`rules/law.md` itens 6 e 10).
+
+Ative antes de pousar uma branch de integração: commits de gitlink do superprojeto,
+commits só de projeção e qualquer auditoria de fechamento que pouse trabalho de membro no
 workspace.
 
-## Member push-sync audit before gitlink commits
+## Auditoria de push-sync de membro antes de commits de gitlink
 
-Before committing a subproject (gitlink) pointer in the superproject, check every
-touched member: the gitlink moves only when `git -C <member> rev-parse HEAD @{push}`
-prints one SHA twice. A missing, diverged or unreachable `@{push}` would point the
-gitlink at work no lane or CI can see: push the member, or stop and report the blocker.
+Use `ai-hub wip status` do workspace para verificar cada membro tocado. Avance o gitlink do
+superprojeto só quando o SHA exato do membro estiver publicado na sua branch de integração.
+Use o receipt de publicação WIP do membro como evidência.
 
-## Projection-only commits under concurrent WIP
+## Commits só de projeção sob WIP concorrente
 
-When other lanes hold WIP in the same member, commit projection-only files (regenerated
-facets, rendered templates, generated docs) with explicit paths — never `git add -A` or
-`git add .`. Staging by explicit path keeps another lane's in-flight source edits out of
-the projection commit. If the projection commit cannot be made without sweeping unknown
-WIP, stop and coordinate instead of committing.
+Quando outras lanes seguram WIP no mesmo membro, commite arquivos só de projeção (facets
+regenerados, templates renderizados, docs gerados) com paths explícitos — nunca
+`git add -A` ou `git add .` (`rules/git/gitflow-branch-pr.md`). Stage por path explícito
+mantém edições de fonte em voo de outra lane fora do commit de projeção. Se o commit de
+projeção não puder ser feito sem varrer WIP desconhecido, pare e coordene em vez de
+commitar.
 
-## Regeneration note
+## Nota de regeneração
 
-Generated file headers read `@flext-regenerate: make check` with no apply acknowledgement:
-every verb runs directly, with no apply selector or mutation guard.
+Cabeçalhos de arquivo gerado leem `@flext-regenerate: make check` sem reconhecimento de
+apply: todo verbo roda direto, sem seletor de apply ou guarda de mutação.
 
-## Superproject PR merge playbook (release lane → integration branch)
+## Playbook de merge de PR do superprojeto (lane de release → branch de integração)
 
-- Concurrent WIP is kept (`rules/law.md` item 11). Closeout needs no new merge
-  worktree and grants no checkout change or publication from analysis.
-- Conflict classes: (1) submodule/gitlink → OURS when integration tips are newer and
-  pushed; (2) generated facade `__init__.py` → THEIRS when theirs is the more complete
-  public facade; (3) prohibited lock/pin artifacts → remove from the merged result and
-  repair their producer in the same change. Never select OURS or THEIRS for a banned
-  artifact.
-- Everything else: decide per file, prefer fix-forward (preserve the other lane's
-  legitimate work), and record every resolution.
-- Commit with an explicit merge message listing the resolution classes on the release
-  lane and push it; the commit hook and the integration CI validate that SHA, and the
-  integration branch receives it only through the reviewed PR
-  (`rules/git/gitflow-branch-pr.md`), never a direct push.
+- WIP concorrente é mantido (`rules/law.md` item 11). O fechamento não precisa de novo
+  worktree de merge e não concede mudança de checkout ou publicação a partir da análise.
+- Classes de conflito: (1) submodule/gitlink → OURS quando as pontas de integração são mais
+  novas e empurradas; (2) facade gerada `__init__.py` → THEIRS quando a deles é a facade
+  pública mais completa; (3) artefatos proibidos de lock/pin → remova do resultado
+  mesclado e repare o produtor na mesma mudança. Nunca selecione OURS ou THEIRS para
+  artefato banido.
+- Todo o resto: decida por arquivo, prefira fix-forward (preserve o trabalho legítimo da
+  outra lane), e registre toda resolução.
+- Commite com mensagem de merge explícita listando as classes de resolução na lane de
+  release e faça push; o hook de commit e o CI de integração validam esse SHA, e a branch de
+  integração o recebe só pelo PR revisado (`rules/git/gitflow-branch-pr.md`), nunca por
+  push direto.
 
-## Concurrent-lane protocol (git index contention)
+## Protocolo de lane concorrente (contenção do índice git)
 
-- A sibling lane running `flext_infra codegen conform` loops creates transient
-  `.git/index.lock`; never delete a live lock, never kill the other lane's processes.
-- Coordinate and serialize index mutations with the current owner; retry only within
-  the agreed bounded window. Contention does not select another worktree.
-- Commit by explicit paths only: gitlinks + stable projections first; leave files a
-  sibling lane is actively rewriting (for example the typed dependency config or
-  generated `pyproject.toml`) to that lane, then verify and adopt after their push. A
-  banned lock/pin file is never preserved as concurrent WIP; fix the producer and remove
-  the artifact.
+- Uma lane irmã rodando loops de `flext_infra codegen conform` cria `.git/index.lock`
+  transitório; é trabalho dessa lane (`rules/law.md` item 11).
+- Coordene e serialize mutações de índice com o dono atual; retry só dentro da janela
+  limitada acordada. Contenção não seleciona outro worktree.
+- Commite só por paths explícitos: gitlinks + projeções estáveis primeiro; deixe arquivos
+  que uma lane irmã está reescrevendo ativamente (por exemplo a config tipada de
+  dependências ou o `pyproject.toml` gerado) para essa lane, depois verifique e adote após
+  o push deles. Um arquivo banido de lock/pin nunca é preservado como WIP concorrente;
+  corrija o produtor e remova o artefato.
 
-## Beads evidence contract during closeout
+## Contrato de evidência Beads durante o fechamento
 
-- Per resolved blocker, one evidence comment: command, exit code, decisive output line
-  and pushed SHA range.
-- New discovered work becomes a task bead with
-  `--deps discovered-from:<integration-bead>`.
-- Never close the integration bead until: all members push-synced (audit above),
-  superproject gitlinks committed+pushed, PR merge landed, and gen fixed-point green on
-  the merged tip.
+As linhas de evidência exigida em `references/procedure.md` são os critérios de
+fechamento, e cada uma carrega seu receipt na Bead: rastreie trabalho recém-descoberto com
+`--deps discovered-from:<integration-bead>`.
 
-## Runner environment gates (CI closeout)
+## Gates de ambiente do runner (fechamento de CI)
 
-- GitHub runners check out files as 0664 (umask 002), which exact-mode gates reject; the
-  CI workflow template normalizes modes once after checkout, before any gate, and the
-  canonical verification is never weakened.
-- A remote gate failure is reproduced locally under the runner's umask before it is
-  fixed; only a failure matching the CI log proves the cause, and a clone under the
-  developer's own umask proves nothing about the runner.
+- Runners GitHub fazem checkout com 0664 (umask 002), que gates de modo exato rejeitam; o
+  template de workflow de CI normaliza modos uma vez após o checkout, antes de qualquer
+  gate, e a verificação canônica nunca é enfraquecida.
+- Uma falha de gate remota é reproduzida localmente sob o umask do runner antes de ser
+  corrigida; só uma falha que casa com o log de CI prova a causa, e um clone sob o umask do
+  próprio desenvolvedor não prova nada sobre o runner.

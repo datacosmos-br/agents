@@ -1,92 +1,92 @@
-# Investor Outreach procedure
+# Procedimento de Abordagem a Investidores
 
-## Investor Outreach
+## Abordagem a Investidores
 
-Write investor communication that is short, concrete, and easy to act on.
+Escreva comunicação para investidores que seja curta, concreta e fácil de agir sobre ela.
 
-### When to Activate
+### Quando ativar
 
-- writing a cold email to an investor
-- drafting a warm intro request
-- sending follow-ups after a meeting or no response
-- writing investor updates during a process
-- tailoring outreach based on fund thesis or partner fit
+- escrever um e-mail frio para um investidor
+- redigir um pedido de introdução morna
+- enviar follow-ups após uma reunião ou após ausência de resposta
+- escrever atualizações para investidores durante um processo
+- adaptar a abordagem conforme a tese do fundo ou o fit com o sócio
 
-### Core Rules
+### Regras centrais
 
-1. Personalize every outbound message.
-2. Keep the ask low-friction.
-3. Use proof instead of adjectives.
-4. Stay concise.
-5. Never send copy that could go to any investor.
+1. Personalize cada mensagem enviada.
+2. Mantenha o pedido com baixo atrito.
+3. Use prova em vez de adjetivos.
+4. Seja conciso.
+5. Nunca envie um texto que poderia ir para qualquer investidor.
 
-### Voice Handling
+### Tratamento de voz
 
-If the user's voice matters, run `brand-voice` first and reuse its `VOICE PROFILE`. This
-skill should keep the investor-specific structure and ask discipline, not recreate its
-own parallel voice system. If that selected voice workflow fails, stop without drafting
-in a generic voice.
+Se a voz do usuário importa, execute `brand-voice` primeiro e reutilize seu `VOICE PROFILE`. Esta
+skill deve manter a estrutura específica de investidores e a disciplina do pedido, não recriar seu
+próprio sistema de voz paralelo. Se esse workflow de voz selecionado falhar, pare sem redigir
+em uma voz genérica.
 
-### Hard Bans
+### Banimentos rígidos
 
-Delete and rewrite any of these:
+Delete e reescreva qualquer um destes:
 
 - "I'd love to connect"
 - "excited to share"
-- generic thesis praise without a real tie-in
-- vague founder adjectives
-- begging language
-- soft closing questions when a direct ask is clearer
+- elogio genérico à tese sem uma conexão real
+- adjetivos vagos sobre o fundador
+- linguagem de súplica
+- perguntas de fechamento suaves quando um pedido direto é mais claro
 
-### Cold Email Structure
+### Estrutura do e-mail frio
 
-1. subject line: short and specific
-2. opener: why this investor specifically
-3. pitch: what the company does, why now, and what proof matters
-4. ask: one concrete next step
-5. sign-off: name, role, and one credibility anchor if needed
+1. linha de assunto: curta e específica
+2. abertura: por que este investidor especificamente
+3. pitch: o que a empresa faz, por que agora e que prova importa
+4. pedido: um próximo passo concreto
+5. assinatura: nome, cargo e uma âncora de credibilidade se necessário
 
-### Personalization Sources
+### Fontes de personalização
 
-Reference one or more of:
+Referencie um ou mais de:
 
-- relevant portfolio companies
-- a public thesis, talk, post, or article
-- a mutual connection
-- a clear market or product fit with the investor's focus
+- empresas relevantes do portfólio
+- uma tese, palestra, post ou artigo público
+- uma conexão em comum
+- um fit claro de mercado ou produto com o foco do investidor
 
-Validate the investor identity, fit evidence, company proof, ask, voice contract, and
-requested message set before drafting. Missing required context blocks the entire
-outbound set; do not return a generic or partial draft.
+Valide a identidade do investidor, a evidência de fit, a prova da empresa, o pedido, o contrato de voz e o
+conjunto de mensagens solicitado antes de redigir. Contexto obrigatório ausente bloqueia todo o
+conjunto de envios; não retorne um rascunho genérico ou parcial.
 
-### Follow-Up Cadence
+### Cadência de follow-up
 
-Use only dates or intervals approved in the request. Do not invent a cadence or extend
-the sequence beyond the authorized messages.
+Use apenas datas ou intervalos aprovados no pedido. Não invente uma cadência nem estenda
+a sequência além das mensagens autorizadas.
 
-### Warm Intro Requests
+### Pedidos de introdução morna
 
-Make life easy for the connector:
+Facilite a vida de quem faz a ponte:
 
-- explain why the intro is a fit
-- include a forwardable blurb
-- keep the forwardable blurb under 100 words
+- explique por que a introdução é um fit
+- inclua um blurb encaminhável
+- mantenha o blurb encaminhável com menos de 100 palavras
 
-### Post-Meeting Updates
+### Atualizações pós-reunião
 
-Include:
+Inclua:
 
-- the specific thing discussed
-- the answer or update promised
-- one new proof point if available
-- the next step
+- a coisa específica discutida
+- a resposta ou atualização prometida
+- um novo ponto de prova, se disponível
+- o próximo passo
 
-### Quality Gate
+### Gate de qualidade
 
-Before delivering:
+Antes de entregar:
 
-- the message is genuinely personalized
-- the ask is explicit
-- the proof point is concrete
-- filler praise and softener language are gone
-- word count stays tight
+- a mensagem é genuinamente personalizada
+- o pedido é explícito
+- o ponto de prova é concreto
+- elogios de enchimento e linguagem suavizante sumiram
+- a contagem de palavras se mantém enxuta

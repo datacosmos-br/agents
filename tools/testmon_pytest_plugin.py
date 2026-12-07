@@ -77,6 +77,8 @@ class TestmonAuditPlugin:
     warnings: int = 0
     skips: int = 0
     xfails: int = 0
+    environment: str | None = None
+    exec_id: int | None = None
 
     def validate(self) -> None:
         """Check plugin absence in full mode; inspect its fields only incrementally."""
@@ -95,6 +97,20 @@ class TestmonAuditPlugin:
                 raise pytest.UsageError(
                     f"testmon plugin {plugin} presence is not canonical for {self.mode}"
                 )
+        if active:
+            if not hasattr(self.config, "testmon_data"):
+                raise TypeError("testmon data is absent from the active pytest config")
+            data: object = self.config.testmon_data
+            if not hasattr(data, "exec_id") or not hasattr(data, "environment"):
+                raise TypeError("testmon data does not expose its active environment")
+            execution_id: object = data.exec_id
+            environment: object = data.environment
+            if type(execution_id) is not int or execution_id <= 0:
+                raise TypeError("testmon exec_id must be a positive environment id")
+            if type(environment) is not str or not environment:
+                raise TypeError("testmon environment must be non-empty text")
+            self.exec_id = execution_id
+            self.environment = environment
 
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         self.collected = {item.nodeid for item in session.items}
@@ -146,6 +162,8 @@ class TestmonAuditPlugin:
             "warnings": self.warnings,
             "skips": self.skips,
             "xfails": self.xfails,
+            "environment": self.environment,
+            "exec_id": self.exec_id,
         }
         with tempfile.NamedTemporaryFile(
             mode="w",

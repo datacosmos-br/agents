@@ -7,6 +7,7 @@ from .catalog import SkillCategory, SkillRecord
 from .commands import CommandRoute, CommandSpec
 from .governance_config import GovernanceConfig
 from .law_surface import LawSurface
+from .provenance import published_sha
 from .provenance import version as _distribution_version
 from .resources import CatalogResource, catalog_resources
 from .rules import RuleActivation, RuleDistribution, RuleSpec
@@ -46,5 +47,6 @@ __all__ = (
     "ToolDependency",
     "__version__",
     "catalog_resources",
+    "published_sha",
     "render_capsule",
 )

@@ -1,13 +1,13 @@
 ---
 name: video-editing
-description: "video editing, footage assembly, finished cuts"
+description: "edição de vídeo, montagem de footage, cortes finais"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Video Editing
+# Edição de vídeo
 
-Activate for cutting, assembling, processing, or delivering edits from existing source
-footage. Do not activate for prompt-only video generation. Follow the complete
-`router procedure` (project file) and preserve its owners, evidence contracts, failure
-propagation, and required output standard.
+Ative para cortar, montar, processar ou entregar edições a partir de footage-fonte
+existente. Não ative para geração de vídeo só por prompt. Siga o `router procedure`
+completo (arquivo do projeto) e preserve seus donos, contratos de evidência, propagação de
+falha e padrão de saída exigido.

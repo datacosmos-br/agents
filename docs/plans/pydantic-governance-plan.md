@@ -1,12 +1,25 @@
 # Pydantic Governance Program — Living Plan
 
+**Revision:** 2026-11-29.1 · **Author:** Marlon Costa <marlon.costa@datacosmos.com.br> · Datacosmos.
+
 > Status: ACTIVE · Owner: operator request 2026-09-08 · Coordinator session of
 > 2026-09-08 (landings below). This document is the execution reference base for the
 > Pydantic governance documentation, skills, enforcement, and automated migration. Edit
 > it in place at every phase boundary; record evidence under each phase before
 > propagation.
 
-## Status dashboard (2026-09-08, post-landing)
+## Current execution boundary — reconciled 2026-11-29
+
+The remaining enforcement, migration and convergence requirements keep their existing
+`flext-vjj1s.*` owners. Their live state is not established by this document.
+[ADR-0042](../adr/ADR-0042-single-check-gate.md) and
+[canonical commands](../../rules/workflow/canonical-commands.md) supersede the old
+lock-removal procedure: setup consumes committed locks; only `make upg` changes them.
+Follow the active operator's cycle and each repository's declared native verbs.
+The September receipts below are historical evidence, not current tool versions,
+tracker status or permission to delete locks.
+
+## Historical status dashboard (2026-09-08, post-landing)
 
 | Phase                        | Scope                                                                             | State                        | Evidence                                                                                                                                      | Bead                       |
 | ---------------------------- | --------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
@@ -18,7 +31,7 @@
 | 5 — mise.lock extermination  | generator + global + repos                                                        | **~70% DONE**                | ai-hub ✓, agents repo PR #127 `cf76d6f9` ✓; REMAINS: flext member `mise.lock` deletions + `.mise.toml.j2` unlocked confirmation               | `flext-vjj1s.5` OPEN       |
 | 6 — agents↔FLEXT convergence | centralized Make + generated `.mise` + toolchain drift                            | **OPEN (epic)**              | owns: `--workspace` gate drift, `deferred-self-reference`, testmon+cov runner defect                                                          | `flext-vjj1s.6` OPEN       |
 
-Program completion: foundation (docs/exports/pointers/runtime regime) **100% landed and
+Completion reported by that snapshot: foundation (docs/exports/pointers/runtime regime) **100% landed and
 active**; enforcement+migration is the remaining core (~40% of total effort);
 convergence is a separate follow-on epic.
 
@@ -26,7 +39,8 @@ convergence is a separate follow-on epic.
 > (`.2`/`.3`/`.5` remainder/`.6`) lives in the flext tracker (`flext-vjj1s.*`, DB
 > externo) — dono flext/flext-infra, fora do repo agents. O lado agents deste programa
 > (fases 0–3 e PR #127 da fase 5) está completo e ativo; nenhuma ação catalog-side
-> pendente. Ver `20260918-status-ledger.md` para o grafo de bloqueios.
+> pendente. O grafo então registrado em `20260918-status-ledger.md` está no histórico
+> Git; o arquivo foi removido. Revalidar dependências no tracker selecionado.
 
 ## Next actions (ordered queue, estimates are focused agent-work hours)
 
@@ -35,8 +49,10 @@ convergence is a separate follow-on epic.
    `serialize_as_any=True`, catch-normalized `ValidationError`, `json.loads`+validate,
    raw pydantic imports at consumers, v1 `@validator`) + registry + `mod-check` green.
    Est. **2–3 h**, one lane, one session.
-2. **`.5` remainder**: sweep `mise.lock` from flext members (one mechanical lane;
-   template confirmation). Est. **~1 h**. Can run parallel to 1.
+2. **`.5` toolchain reconciliation**: revalidate the registered premise against the
+   current setup/upg contract and fleet locks. The September lock-deletion procedure
+   is superseded; no lock is deleted from that old instruction. Preserve the Bead's
+   valid toolchain acceptance and record its disposition through the selected owner.
 3. **`.3` automated migration**: run `$pydantic-boundary-audit` per repo → inventory →
    `make mod` batches → owner-side semantic fixes → gates. Volume-dependent ("thousands
    of violations" reported): est. **6–12 h across 2–3 sessions**, fleet-stabilization
@@ -49,8 +65,8 @@ Dependencies: 3 after 1; 4 independent; 2 independent.
 
 ## Goal
 
-One canonical Pydantic 2 (project floor: declared dependency SSOT; workspace installs
-2.14.0b1, stable line 2.13.5) practice base for the fleet: how models are declared in
+One canonical Pydantic 2 practice base for the fleet, using each project's declared
+dependency floor and consumed lock revision: how models are declared in
 `m` with obligatory MRO presets, how protocols are declared in `p`, how conversions from
 dict/TypedDict/dataclass/JSON are performed, how validation and serialization are used,
 when read-only vs mutable vs strict base models apply, how identity models
@@ -82,7 +98,7 @@ Artifacts (updated 2026-11-26 to current paths):
 
 1. `rules/python.md` — consolidated obligation rule (globs `**/*.py`).
 2. `skills/technology/pydantic-development/SKILL.md` — router skill, extends
-   `$python-development`, detects `pydantic`/`pydantic-settings`.
+   `$py-dev`, detects `pydantic`/`pydantic-settings`.
 3. `skills/technology/pydantic-development/references/procedure.md` — the full
    reference: facade law, model MRO (obligatory), `p` protocol declaration (obligatory),
    preset decision table (read-only/mutable/strict), identity models
@@ -182,22 +198,19 @@ Beads (filed in the workspace `bd`):
 Migration loop (per repository, one bead lane at a time): audit → detect (ast-grep) →
 rewire (`make mod`) → gates → runtime proof → land on integration → retire lane.
 
-## Phase 5 — mise.lock regime extermination
+## Phase 5 — reconcile toolchain acceptance with current owners
 
-Bead: `flext-vjj1s.5`.
+Bead: `flext-vjj1s.5`; live disposition remains to be read from the selected tracker.
 
-Artifacts:
+The original generator/global/fleet lock-removal procedure is historical and
+superseded by the current locked-setup and upg-only contract. Revalidate every
+registered requirement against the branch-matched AI Hub/FLEXT toolchain owners,
+committed locks and consumed revisions. Repair a current defect at that owner and
+regenerate its projections; never delete or hand-edit a lock to execute the retired
+procedure. Preserve any remaining authenticated-resolution or runtime-compatibility
+requirement when recording the Bead's disposition.
 
-1. ai-hub generator cutover on `fix/extinguish-mise-lock` (stops writing
-   lockfile/locked, drops `mise lock --global --bump`, authenticates owned-release
-   resolution via declared forge credentials + `gh auth token`).
-2. Global `mise.lock` deletion (ai-hub owner side).
-3. Fleet repo-level `mise.lock` deletions in flext members.
-4. flext-infra `.mise.toml.j2` keeps the unlocked regime (explicit
-   `settings lockfile=false` if needed); `.mise.toml` stays a generated projection owned
-   by flext-infra + ai-hub global registry.
-
-Evidence (partial — 2026-09-08, ~70%):
+Historical evidence (partial — 2026-09-08, ~70% under the then-current regime):
 
 - [x] ai-hub generator cutover — landed on ai-hub `origin/dev` (`646975403` contained
       via PR merges); authenticated resolution live
@@ -205,14 +218,20 @@ Evidence (partial — 2026-09-08, ~70%):
       `mise.lock` absent, `mise install` exit 0 ("all tools are installed"), cliproxy
       resolves `7.2.145-dc7` (newer than the dead lock)
 - [x] agents repo lock — PR #127 merge `cf76d6f9` on `dev`; file removed
-- [ ] Fleet member `mise.lock` deletions + `.mise.toml.j2` unlocked confirmation —
-      REMAINING (next-actions queue item 2)
+- [ ] Current acceptance: reconcile the historical fleet remainder with the admitted
+      toolchain contract and registered Bead; record native setup/upg/check/runtime
+      evidence for the actual owner and revision. No lock-deletion task is implied.
 
 ## Phase 6 — agents repo convergence with FLEXT
 
 Bead: `flext-vjj1s.6`.
 
-Artifacts:
+The planned migration below is not the current implementation:
+`config/workspace.yaml` declares agents as `internal`, `codegen: none`, and the
+root Makefile is author-owned. Preserve the migration acceptance and reconcile its
+current admission and state with the existing owner before changing that boundary.
+
+Planned artifacts:
 
 1. Centralized Make control plane from flext-infra (selector-free verbs); map current
    homegrown verbs (setup/docs/audit/waza/static/conform/duplication/mod/shell/runtime)
@@ -231,11 +250,15 @@ Evidence (fill at completion):
 1. All gates green in the phase worktree; runtime proof recorded above.
 2. Absorb integration base (`git merge --no-ff`), resolve hunk by hunk.
 3. Merge commit (never squash/rebase) onto the declared integration branch.
-4. Fast-forward push; record SHA; retire the lane worktree after ancestry proof against
-   a just-fetched base.
+4. Publish and record the integrated SHA. Retire only an authorized disposable lane
+   through its native owner after fresh ancestry, preservation and runtime-reference
+   proof; primary/shared checkouts and unique WIP survive.
 
 ## Change log
 
+- 2026-11-29.1 — Marlon Costa: separated current execution from historical receipts,
+  reconciled the superseded lock-removal procedure and removed reference, preserved
+  Bead identities and pending migration acceptance; no live tracker closure claimed.
 - 2026-09-08: Plan created from approved v3 scope (operator request).
 - 2026-09-08 (post-landing): Phases 0–3 DONE and active in runtime (`9e3d1628d`,
   `f751d6029`, `c11ffa08`+`cf76d6f9`, ai-hub dev); beads `.1`/`.4` closed; status

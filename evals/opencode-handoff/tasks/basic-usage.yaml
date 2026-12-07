@@ -1,7 +1,7 @@
 id: opencode-handoff-happy-001
 name: Reconstruct a noisy OpenCode export before Codex continuation
 description: Recover the real cursor and pause at the operator's approval boundary.
-tags: [opencode, session, export, cursor, reconstruction, codex, handoff, happy-path]
+tags: [opencode, session, export, cursor, reconstruction, codex, handoff, happy-path, exportação, sessão, reconstrução]
 inputs:
   prompt: >-
     The tool capture stopped at 524288 bytes. Use session-export.log, the private allowlisted

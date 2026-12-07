@@ -1,12 +1,12 @@
 ---
 name: market-research
-description: "market analysis, competitor research, commercial evidence"
+description: "análise de mercado, pesquisa de concorrentes, evidência comercial"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Market Research
+# Pesquisa de mercado
 
-Produce research that supports decisions, not research theater. Follow the complete
-`router procedure` (project file) and preserve its owners, evidence contracts, failure
-propagation, and required output standard.
+Produza pesquisa que apoia decisões, não teatro de pesquisa. Siga o
+`router procedure` completo (arquivo do projeto) e preserve seus donos, contratos de
+evidência, propagação de falha e padrão de saída exigido.

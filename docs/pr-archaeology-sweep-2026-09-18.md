@@ -19,7 +19,7 @@ branch to `main`.
 | `agents-worktrees/crg-wiki-docs` | `docs/crg-wiki-cli` | `dev...branch` empty | Delivered via #153; discarded |
 | `agents-worktrees/rtk-guard-skills` | `docs/rtk-guard-skills` | tip == fork, 0 unique commits | Delivered via #152; discarded (generated `uv.lock` inside) |
 | `agents-worktrees/stage-guard` | `fix/stage-no-worktree-gitlink` | tip == fork, 0 unique commits; uncommitted `math.isclose` draft in `skill_evals.py` | Draft superseded: `dev` carries the stricter evolved form (numeric typecheck + `isclose` tol 0, `src/agents_governance/skill_evals.py`); delivered via #145; discarded |
-| `.flext-runtime/.../agents-skills` | `docs/bead-skills-fleet-protocol` | tip == fork, 0 unique commits; stale generated CLAUDE.md header | `dev` carries a newer generator output (`config/governance.json`, `make gen`); delivered via #146/#147/#143; discarded |
+| `.flext-runtime/.../agents-skills` | `docs/bead-skills-fleet-protocol` | tip == fork, 0 unique commits; stale generated CLAUDE.md header | `dev` carries a newer generator output (`config/governance.json`, `make check`); delivered via #146/#147/#143; discarded |
 
 ## Local branches without worktrees (3) — all discarded
 
@@ -56,8 +56,8 @@ Evaluated from fork point, content probed in `dev` (patch archived where non-emp
 
 ## Canonical make cycle at `dev` tip (fb22af55)
 
-`make setup` (environment built), `make gen` (fixed point: 10 hooks + 1 plugin +
-2 pointers), `make fix` (ruff: all checks passed), `make fmt` (14 files unchanged) —
+`make setup` (environment built), `make check` (fixed point: 10 hooks + 1 plugin +
+2 pointers), `make check` (ruff: all checks passed), `make check` (14 files unchanged) —
 zero tracked changes: `dev` was already in canonical state.
 
 ## Outcome

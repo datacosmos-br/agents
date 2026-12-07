@@ -43,9 +43,10 @@ sweep sequence, not another copy of those obligations.
    the limit is never raised. The current unit stays open until its proofs are complete.
 6. Review and land through `rules/git/gitflow-branch-pr.md` without rewriting shared
    history (`rules/law.md` item 11), rerun the gates on the merged revision and retain
-   source, PR head, integration and installed-artifact evidence separately; a local
-   green or an open PR is never a landed state. Continue the next unit from
-   the newly verified state; never infer fleet stability from a sampled repository.
+   source, PR head, integration and installed-artifact evidence separately (done is
+   defined in the [delivery doctrine](../../rules/workflow/agent-delivery-doctrine.md#the-delivery-cycle)).
+   Continue the next unit from the newly verified state; never infer fleet stability
+   from a sampled repository.
 
 Report the covered population, per-unit before/after findings, owner and consumer
 changes, removed residue, command/cwd/exit evidence, integration disposition and each

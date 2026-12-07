@@ -1,86 +1,85 @@
-# OpenCode Session Handoff — Procedure
+# Handoff de Sessão OpenCode — Procedimento
 
-An OpenCode session record is execution evidence, not authority to repeat stale actions.
+Um registro de sessão OpenCode é evidência de execução, não autoridade para repetir ações obsoletas.
 
 ## Preflight
 
-1. Resolve whether the operator authorized inspection only, replan-and-pause, or
-   continued execution. Session access does not imply execution permission.
-2. Read the destination repository's current instructions and resolve its tracker, Git,
-   projection, and runtime owners before effects.
-3. Confirm the session exists. Record its id, directory, title, agent, model, update
-   time, and token size.
+1. Resolva se o operador autorizou apenas inspeção, replanejar-e-pausar ou
+   execução continuada. Acesso à sessão não implica permissão de execução.
+2. Leia as instruções atuais do repositório de destino e resolva seus donos de tracker, Git,
+   projeção e runtime antes de efeitos.
+3. Confirme que a sessão existe. Registre seu id, diretório, título, agente, modelo, horário de
+   atualização e tamanho em tokens.
 
-## Export and read
+## Exportação e leitura
 
-Run the skill's deterministic exporter. It invokes the native export first and preserves
-its exit code and diagnostics before reading the database:
+Execute o exportador determinístico da skill. Ele invoca primeiro a exportação nativa e preserva
+seu código de saída e diagnósticos antes de ler o banco de dados:
 
 ```bash
 python scripts/export_session_snapshot.py <session-id>
 ```
 
-Plugins may print warnings containing JSON before the session document. Do not assume
-the first `{` begins the export, and never discard a provider or credential error merely
-to make parsing succeed.
+Plugins podem imprimir avisos contendo JSON antes do documento da sessão. Não presuma
+que o primeiro `{` inicia a exportação, e nunca descarte um erro de provider ou de credencial apenas
+para fazer o parsing ter sucesso.
 
-The script resolves OpenCode's data owner with `opencode debug paths`, writes native
-stdout and stderr directly to private files, validates the complete native document, and
-retains an invalid result with an explicit `.invalid` name. It opens the reported
-`opencode.db` through SQLite URI `mode=ro`, enables `query_only`, validates a strict
-table/column allowlist, and exports the exact session's complete message and part JSON,
-including text, reasoning, tool input, tool output, and tool error. The directory is
-published atomically below the OpenCode data owner's `exports/<session-id>/` path with
-mode `0700`; every file has mode `0600` and every source has a SHA-256 digest in
+O script resolve o dono de dados do OpenCode com `opencode debug paths`, grava stdout e stderr nativos
+diretamente em arquivos privados, valida o documento nativo completo e
+mantém um resultado inválido com um nome `.invalid` explícito. Ele abre o
+`opencode.db` reportado por meio da URI SQLite `mode=ro`, habilita `query_only`, valida uma
+allowlist estrita de tabelas/colunas e exporta o JSON completo de mensagens e partes da sessão exata,
+incluindo texto, raciocínio, entrada de ferramenta, saída de ferramenta e erro de ferramenta. O diretório é
+publicado atomicamente abaixo do caminho `exports/<session-id>/` do dono de dados do OpenCode com
+modo `0700`; todo arquivo tem modo `0600` e toda origem tem um digest SHA-256 em
 `manifest.json`.
 
-The database snapshot and native logs are private and may contain raw tool output. Only
-`handoff.sanitised.md` redacts secret keys and credential-shaped text for operator
-review. A failed or invalid native export makes the command nonzero after the evidence
-directory is published; database success never changes that native status.
+O snapshot do banco de dados e os logs nativos são privados e podem conter saída bruta de ferramentas. Apenas
+`handoff.sanitised.md` redige chaves de segredo e texto com formato de credencial para revisão do operador.
+Uma exportação nativa com falha ou inválida torna o comando diferente de zero após a publicação do diretório de evidência;
+o sucesso do banco de dados nunca altera esse status nativo.
 
-For a large session, read only the generated sanitised handoff and query the private
-snapshot locally for additional exact message ids. Never print the raw snapshot, query
-credential tables, or expose environment secrets.
+Para uma sessão grande, leia apenas o handoff sanitizado gerado e consulte o snapshot privado
+localmente para ids de mensagem exatos adicionais. Nunca imprima o snapshot bruto, consulte tabelas de
+credenciais ou exponha segredos de ambiente.
 
-## Reconstruct and cross-check
+## Reconstruir e cruzar verificações
 
-Recover one cursor containing:
+Recupere um cursor contendo:
 
-- original objective and newest operator correction;
-- persisted plan and first unfinished step;
-- last successful and failed commands, cwd, exit status, and decisive output;
-- repositories and paths changed;
-- tracker state and dependencies;
-- branch, HEAD, worktree changes, and integration state;
-- current runtime evidence relevant to the unfinished step;
-- gates invalidated by edits, newer commits, or runtime drift.
+- objetivo original e a correção mais recente do operador;
+- plano persistido e primeiro passo inacabado;
+- últimos comandos bem-sucedidos e com falha, cwd, status de saída e saída decisiva;
+- repositórios e caminhos alterados;
+- estado do tracker e dependências;
+- branch, HEAD, mudanças na worktree e estado de integração;
+- evidência de runtime atual relevante para o passo inacabado;
+- gates invalidados por edições, commits mais novos ou deriva de runtime.
 
-Cross-check every continuation claim against registered state records, Git history,
-measured reality, and current integrated-code intent. Correct stale session assumptions
-in the proposed plan; never change reality to preserve a stale transcript.
+Cruze cada alegação de continuação com registros de estado registrados, histórico Git,
+realidade medida e intenção atual do código integrado. Corrija suposições obsoletas da sessão
+no plano proposto; nunca mude a realidade para preservar uma transcrição obsoleta.
 
-## Transfer to Codex
+## Transferir para o Codex
 
-Codex owns execution after reconstruction. Do not resume OpenCode merely to transfer
-ownership, copy patches out of the transcript, switch a failed model or provider, or
-repeat discovery whose evidence remains current.
+O Codex é dono da execução após a reconstrução. Não retome o OpenCode apenas para transferir
+a propriedade, copiar patches da transcrição, trocar um modelo ou provider que falhou ou
+repetir descobertas cuja evidência continua atual.
 
-When approval was requested before continuation, stop after presenting what is proven
-complete, what remains invalid or unfinished, owned changes already present, the
-corrected ordered plan, invalidated gates, and the exact next command. Otherwise begin
-only at the first unfinished step after the cross-check passes.
+Quando a aprovação foi solicitada antes da continuação, pare após apresentar o que está comprovadamente
+completo, o que permanece inválido ou inacabado, as mudanças de propriedade já presentes, o
+plano ordenado corrigido, os gates invalidados e o próximo comando exato. Caso contrário, comece
+apenas no primeiro passo inacabado após a verificação cruzada passar.
 
-## Failure and output contract
+## Contrato de falha e saída
 
-- A failed export remains failed even if database inspection succeeds; report both
-  facts.
-- An invalid selected credential stops that invocation without provider/model
-  substitution.
-- Unknown command output, exit status, dirty-file ownership, or branch owner is an
-  unresolved fact to prove before mutation.
-- Todos do not prove completion. Current gates, landing, runtime proof, and tracker
-  closure do.
+- Uma exportação com falha permanece com falha mesmo que a inspeção do banco de dados tenha sucesso; relate ambos
+  os fatos.
+- Uma credencial selecionada inválida interrompe aquela invocação sem substituição de provider/modelo.
+- Saída de comando desconhecida, status de saída, propriedade de arquivo sujo ou dono de branch são um
+  fato não resolvido a provar antes de qualquer mutação.
+- Itens de todo não provam conclusão. Gates atuais, landing, prova em runtime e fechamento do tracker
+  provam.
 
-Report the session id, recovered cursor, divergences, exact evidence with cwd and exit
-code, replanned steps, and status: awaiting approval, active, or blocked.
+Relate o id da sessão, o cursor recuperado, divergências, evidência exata com cwd e código
+de saída, passos replanejados e o status: aguardando aprovação, ativo ou bloqueado.

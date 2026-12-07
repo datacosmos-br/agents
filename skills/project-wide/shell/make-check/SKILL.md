@@ -15,12 +15,18 @@ Read the repository instructions and root Makefile, then run its declared verbs 
 never an underlying tool in their place. `rules/workflow/canonical-commands.md` owns the
 verbs, deadlines, profiling, locks and test selection.
 
-- `make setup` provisions a lane and is never a commit-hook or CI row. `make check` is
-  the single gate (ADR-0042, FLEXT ADR-037): outside CI it converges gen → fix → fmt,
-  then runs the read-only gates; in CI it is verify-only. `gen`, `fix`, `fmt`, `lock`
-  and `ci` are not public verbs. `make upg` is the only lock writer. The ordered cycle
-  is owned by `rules/workflow/agent-delivery-doctrine.md`; outside it, an explicit gate
-  run only diagnoses a red one.
+- Follow the project's declared hook and CI rows and the delivery cycle in
+  `rules/workflow/agent-delivery-doctrine.md`. Use `make setup` to install the
+  committed locks and `make upg` to update them.
+- Context contract (ADR-0042 agents; FLEXT ADR-038):
+  - agents (non-FLEXT): hook = `make check`; CI = `make setup` + `make check` + `make test`.
+  - FLEXT projects: hook and CI = `make setup` + `make check` + `make tests` (same rows).
+  - Local convergence and coverage are defined by each project's accepted gate contract.
+- O hook de commit já é o `make check` da fatia (operador, 04/12/2026,
+  `operator-order-2026-12-04-hook-is-the-check`). todo commit dispara o hook;
+  rodar `make check` à mão antes de salvar, commitar ou `wip check` antes do save é checagem
+  duplicada e proibida. Entre edições use o verbo de lint rápido declarado do projeto; o hook só vale como prova de fecho com tudo staged (valida a árvore de trabalho; edição não staged fica fora do commit); falha do hook se corrige na causa e
+  salva de novo.
 - Record each run's command, directory, exit and decisive output for its scope.
   Compare native timing receipts for the same workload and verify behavior and coverage.
 

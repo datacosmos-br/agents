@@ -1,7 +1,7 @@
 id: market-research-entry-decision-001
 name: Assess a warehouse-software niche
 description: Turn competitor research and commercial evidence into a bounded market analysis.
-tags: [market-analysis, competitor-research, commercial-evidence, sizing, diligence, happy-path]
+tags: [market-analysis, competitor-research, commercial-evidence, sizing, diligence, happy-path, análise, mercado, pesquisa, concorrentes, evidência, comercial]
 inputs:
   prompt: Use market-evidence.yaml for market analysis and a bounded competitive
     benchmark. Decide whether the warehouse-maintenance product merits ten

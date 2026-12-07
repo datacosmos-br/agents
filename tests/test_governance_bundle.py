@@ -1,5 +1,7 @@
 """Observable contract tests for the public semantic bundle facade."""
 
+# Copyright 2026 Datacosmos. SPDX-License-Identifier: MIT
+
 from __future__ import annotations
 
 import hashlib
@@ -21,6 +23,7 @@ from agents_governance import (
     GovernanceBundle,
     __version__,
     catalog_resources,
+    published_sha,
     render_capsule,
 )
 from agents_governance.delivery import DeliveryContract
@@ -461,6 +464,76 @@ def test_command_category_outside_the_declared_taxonomy_is_rejected(
         GovernanceBundle.load(governance_source_fixture)
 
 
+@pytest.mark.parametrize(
+    ("artifact", "field", "value", "message"),
+    [
+        ("command", "name", "Not-A-Slug", "command name"),
+        ("command", "name", 123, "command name"),
+        ("command", "description", False, "command description"),
+        ("command", "argument-hint", [], "argument-hint"),
+        ("command", "argument-hint", None, "argument-hint"),
+        ("command", "description", "Two. Sentences.", "command description"),
+        ("command", "description", "Unterminated", "command description"),
+        ("command", "description", " ", "command description"),
+        ("command", "description", "x" * 160 + ".", "command description"),
+        ("command", "argument-hint", " ", "argument-hint"),
+        ("command", "argument-hint", "first\nsecond", "argument-hint"),
+        ("command", "body", " ", "command body"),
+        ("command", "body", "Apply $ARGUMENTS.", "argument-hint"),
+        ("rule", "description", " first ", "description"),
+        ("rule", "description", "first\nsecond", "description"),
+        ("rule", "globs", [], "globs"),
+        ("rule", "globs", ["src/**", "src/**"], "scopes must be unique"),
+        ("rule", "globs", "../outside/**", "repository-local"),
+        ("rule", "globs", "/outside/**", "repository-local"),
+    ]
+    + [
+        (artifact, "tags", tags, message)
+        for artifact in ("command", "rule")
+        for tags, message in (
+            (list[str](), "route"),
+            (["route:agent", "route:agent"], "(route|unique)"),
+            (["route:project"], "sorted"),
+            (["route:unknown"], "(route|CommandRoute)"),
+            (["route:project", "subject:python"], "tags"),
+        )
+    ],
+)
+def test_command_and_rule_invariants_are_enforced_by_public_loading(
+    governance_bundle: GovernanceBundle,
+    governance_source_fixture: Path,
+    artifact: str,
+    field: str,
+    value: str | int | list[str] | None,
+    message: str,
+) -> None:
+    record = (
+        governance_bundle.commands[0]
+        if artifact == "command"
+        else next(rule for rule in governance_bundle.rules if rule.tags)
+    )
+    path = governance_source_fixture / record.path.relative_to(governance_bundle.root)
+    metadata, body = parse_frontmatter(path)
+    if field == "body":
+        assert isinstance(value, str)
+        metadata.pop("argument-hint", None)
+        body = value
+    elif field == "tags":
+        assert isinstance(value, list)
+        tags = sorted(
+            [tag for tag in record.tags if not tag.startswith("route:")] + value
+        )
+        if message == "sorted":
+            tags.reverse()
+        metadata["metadata"] = {"aihub.tags": json.dumps(tags)}
+    else:
+        metadata[field] = value
+    path.write_text(f"---\n{json.dumps(metadata)}\n---\n{body}", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=message):
+        GovernanceBundle.load(governance_source_fixture)
+
+
 def test_delivery_contract_rejects_payload_outside_grammar() -> None:
     with pytest.raises(ValueError, match="payload:<slug>"):
         DeliveryContract.from_mapping(
@@ -505,3 +578,18 @@ def test_agent_approval_lineage_is_complete(
     for agent in governance_bundle.agents:
         namespaces = {tag.split(":", 1)[0] for tag in agent.tags}
         assert {"decision", "effective"} <= namespaces
+
+
+def test_editable_install_publishes_the_checkout_head(
+    governance_bundle: GovernanceBundle,
+) -> None:
+    """An editable install binds acceptance to the source checkout HEAD."""
+    root = Path(__file__).resolve().parents[1]
+    head = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    assert published_sha() == head
+    assert governance_bundle.published_sha == head

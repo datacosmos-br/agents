@@ -17,6 +17,7 @@ from .governance_config import (
     load_governance_config,
 )
 from .law_surface import LawSurface
+from .provenance import published_sha as _published_sha
 from .provenance import version as distribution_version
 from .resources import (
     CatalogResource,
@@ -47,6 +48,7 @@ class GovernanceBundle:
     rules: tuple[RuleSpec, ...]
     law: LawSurface
     delivery: DeliverySnapshot
+    published_sha: str | None
     _catalog_resources: tuple[CatalogResource, ...] = field(repr=False)
 
     @classmethod
@@ -92,7 +94,8 @@ class GovernanceBundle:
             rules,
             law,
             delivery,
-            captured,
+            published_sha=_published_sha(),
+            _catalog_resources=captured,
         )
 
 

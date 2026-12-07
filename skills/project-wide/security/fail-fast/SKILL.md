@@ -9,8 +9,11 @@ metadata:
 
 # Fail Fast
 
-Applies wherever code can hide a failure. The outcome is `rules/law.md` law 8, with the
-original traceback intact and every child process the work started stopped.
+Applies wherever code can hide a failure. The outcome is `rules/law.md` law 8: every
+error handled at the boundary that understands it, expected conditions reported as typed
+states with their reason, and a real failure aborting with its original cause, a clear
+CLI message, an error code and a non-zero exit (traceback only in verbose mode or logs),
+with every child process the work started stopped.
 
 - Delete catch-and-continue, retries, alternate paths, cached or partial success,
   ignored child exits, remapped exit codes and log-only errors.

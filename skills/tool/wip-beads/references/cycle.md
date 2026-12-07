@@ -39,36 +39,42 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 
 ### 2. Collect workspace evidence
 `scripts/wip-beads.sh --mode collect --csv ./wip-beads-open.csv`
+
 - Scans root repo + submodules (declared submodules of the active workspace) + active worktrees
 - Stamps `WORKSPACE SYNC` evidence via `bd note` per bead
 - Output: updated CSV with `workspace_evidence` column
 
 ### 3. Classify bugfix/hotfix/bug (no epic)
 `scripts/wip-beads.sh --mode classify --csv ./wip-beads-open.csv`
+
 - Reports beads with `issue_type` in {bugfix,hotfix,bug} that have a parent epic
 - Dry-run by default; `--apply` removes the parent after the agent's review
 - Law: `bugfix`/`hotfix`/`bug` beads NEVER have epic parent
 
 ### 4. Align tasks/features to canonical epics
 `scripts/wip-beads.sh --mode align --csv ./wip-beads-open.csv`
+
 - Re-parents `task`/`feature` beads under FEW canonical epic families
 - Prefers exact epic family from latest plan (§0.4/§0.7) over shallow parents
 - One canonical survivor per concept (ADR/plan-defined)
 
 ### 5. Unblock dependencies
 `scripts/wip-beads.sh --mode unblock --csv ./wip-beads-open.csv`
+
 - Prints dependency chains and ready count (zero deps = ready)
 - Identifies blocked beads and their blockers
 - Output: ready list for next execution wave
 
 ### 6. Improve titles/tags
 `scripts/wip-beads.sh --mode title --csv ./wip-beads-open.csv`
+
 - Normalizes titles to pattern: `[area] <imperative verb> <object>`
 - Adds/aligns labels: `P0`–`P3`, `area:<domain>`, `type:<issue_type>`
 - Removes stale/duplicate tags
 
 ### 7. Adjust deferred statuses
 `scripts/wip-beads.sh --mode deferred --csv ./wip-beads-open.csv`
+
 - Deferred (❄) beads get revalidation notes, not silent reopening
 - If revalidation proves scope alive → remove deferred, add evidence note
 - If scope gone → close `OBSOLETE` with proof

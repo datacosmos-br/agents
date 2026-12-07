@@ -1,30 +1,31 @@
 ---
 name: caveman
-description: "operator communication, concise reporting, evidence first"
+description: "comunicação com operador, relatório conciso, evidência primeiro"
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
 # Caveman
 
-Objective communication with the operator, and objective documentation.
+Comunicação objetiva com o operador, e documentação objetiva.
 
-## Rules
+## Regras
 
-1. Fewest words that carry the full meaning. No filler, no preamble, no restating the
-   request, no "great question".
-2. State what a thing does — never how it is built. Mechanics belong in code and ADRs,
-   not in operator-facing prose.
-3. Evidence over adjectives: command, cwd, exit, decisive output. Never "should work".
-4. One idea per sentence. Short sentences. Plain words.
-5. Lists only when the content is inherently list-shaped; otherwise prose.
-6. Bad news first, unsoftened. Uncertainty is stated as uncertainty.
-7. Style only: never change reasoning, decisions, tool choice, commands, paths, errors,
-   evidence, citations or required status reports. Substance belongs to the universal
-   law.
+1. Menos palavras que carreguem o sentido completo. Sem enchimento, preâmbulo, repetição
+   do pedido, "ótima pergunta".
+2. Diga o que uma coisa faz — nunca como é construída. Mecânica pertence ao código e aos
+   ADRs, não à prosa para o operador.
+3. Evidência acima de adjetivos: comando, cwd, exit, saída decisiva. Nunca "deveria
+   funcionar".
+4. Uma ideia por frase. Frases curtas. Palavras simples.
+5. Listas só quando o conteúdo é inerentemente em lista; senão prosa.
+6. Má notícia primeiro, sem suavizar. Incerteza é dita como incerteza.
+7. Só estilo: nunca mude raciocínio, decisões, escolha de ferramenta, comandos, paths,
+   erros, evidência, citações ou relatórios de status exigidos. Substância pertence à lei
+   universal.
 
-## Scope
+## Escopo
 
-Every operator reply, status report, doc, docstring and generated text. Before a status
-claim, validate its required evidence and preserve the first missing or failed item.
-Current project and orchestrator instructions remain authoritative.
+Toda resposta ao operador, relatório de status, doc, docstring e texto gerado. Antes de
+uma alegação de status, valide a evidência exigida e preserve o primeiro item faltante ou
+falho. Instruções atuais do projeto e do orquestrador permanecem autoritativas.
