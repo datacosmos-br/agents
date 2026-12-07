@@ -65,7 +65,7 @@ comando de lane roda no worktree ou pelo verbo de lane, com direnv e rtk automat
 `operator-order-2026-11-21-worktree-cwd-only`), ou fallback `||`, e nunca burla hook. Shell
 aninhado (`sh -c`, `bash -c`) não é comando simples; stage, commit e push são chamadas
 separadas. Negação de hook ou classificador é respondida na forma da mensagem e dos docs do dono, nunca por retry reescrito ou fallback
-cru; verbo recusado é reparado no dono. `git`/`gh`/beads via `ai-hub wip`; sem subverbo, avise o dono do verbo e use direto; uma espera é um comando nativo de observação (`gh pr checks --watch`,
+cru; verbo recusado é reparado no dono. `git`/`gh`/beads via o verbo de lane; sem subverbo, avise o dono do verbo e use direto; uma espera é um comando nativo de observação (`gh pr checks --watch`,
 `gh run watch`), nunca loop de shell
 (`operator-order-2026-11-21-no-forbidden-command-forms`).
 Ferramentas declaradas (`python`, `uv`, `pytest`, etc.) rodam pelo verbo do projeto;
