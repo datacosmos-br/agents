@@ -1,6 +1,6 @@
 ---
 name: gascity-docs
-description: "project docs, writing conventions, ia structure, verification gates"
+description: "Convenções de escrita, estrutura e verificação de documentação dos projetos gerenciados. USE FOR: editar docs/, guias, referências, ADRs, diagramas, navegação ou AGENTS.md."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gascity-docs","detect:selected-tag:documentation","effective:2026-08-29","route:agent","route:project","subject:gascity","usage:on-demand"]'
 ---

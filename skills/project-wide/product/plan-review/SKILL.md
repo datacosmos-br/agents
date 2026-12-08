@@ -1,6 +1,6 @@
 ---
 name: plan-review
-description: "implementation plans, decision completeness, adversarial review"
+description: "Revisa um plano de implementação de forma adversarial antes do código. USE FOR: pedirem revisão ou promoção de um plano concreto."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:implementation-plan-review","usage:on-demand"]'
 ---

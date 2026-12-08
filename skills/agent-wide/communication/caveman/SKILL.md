@@ -1,6 +1,6 @@
 ---
 name: caveman
-description: "comunicação com operador, relatório conciso, evidência primeiro"
+description: "Comunica com o operador de forma concisa, objetiva e com evidência primeiro. USE FOR: escrever relatório, status ou documentação para o operador. DO NOT USE FOR: prosa criativa pedida explicitamente."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

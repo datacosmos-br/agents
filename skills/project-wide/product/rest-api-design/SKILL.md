@@ -1,6 +1,6 @@
 ---
 name: rest-api-design
-description: "rest api, resource contracts, error semantics"
+description: "Desenha APIs REST: recursos, métodos, status, paginação, versionamento e erros. USE FOR: criar ou mudar um contrato de API REST."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

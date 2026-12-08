@@ -1,6 +1,6 @@
 ---
 name: runtime-skew-triage
-description: "triagem de skew, runtime systemd, prova de runtime, corrida cas"
+description: "Triagem de skew entre daemon publicador e binário de longa duração no systemd. USE FOR: a publicação falhar após redeploy, upgrade ou restart, com 4xx/5xx, conflito CAS ou serviço ativo mas morto."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-11","usage:router"]'

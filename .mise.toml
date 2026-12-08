@@ -16,5 +16,5 @@ shellcheck = "latest"
 snyk = "latest"
 
 [tools."go:github.com/microsoft/waza/cmd/waza"]
-version = "0.38.8"
-install_env = { GOFLAGS = "-ldflags=-X=main.version=0.38.8" }
+version = "0.42.2"
+install_env = { GOFLAGS = "-ldflags=-X=main.version=0.42.2" }

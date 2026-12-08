@@ -1,6 +1,6 @@
 ---
 name: anti-hardcode
-description: "configuration ownership, portable policy, hardcode removal"
+description: "Move valores de operador, ambiente ou deploy para seu dono tipado de configuração. USE FOR: encontrar endpoint, credencial, caminho, timeout ou modelo embutido no código. DO NOT USE FOR: invariante matemático, de protocolo, de formato ou de domínio imutável cuja autoridade e testes provam que não varia."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'

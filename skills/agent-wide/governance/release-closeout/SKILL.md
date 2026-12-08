@@ -1,6 +1,6 @@
 ---
 name: release-closeout
-description: "fechamento de integração, auditoria de resíduo, merge de superprojeto, evidência de tracker"
+description: "Fecha uma integração com auditoria de resíduo, merge de superprojeto e evidência no tracker. USE FOR: release, fase ou lane for encerrado e precisar de fechamento atômico."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","usage:router"]'

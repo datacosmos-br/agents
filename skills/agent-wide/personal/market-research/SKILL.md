@@ -1,6 +1,6 @@
 ---
 name: market-research
-description: "análise de mercado, pesquisa de concorrentes, evidência comercial"
+description: "Pesquisa mercado e concorrentes com evidência comercial que apoia decisões. USE FOR: precisar de análise de mercado, dimensionamento ou benchmark de concorrentes."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

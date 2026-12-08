@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "code review, correctness analysis, regression detection"
+description: "Revisa um diff concreto com evidência: correção, regressões e riscos. USE FOR: pedirem revisão de diff, patch, mudança staged ou intervalo de commits. DO NOT USE FOR: implementação de uma correção já revisada, quando o pedido é só implementar."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:code-review-expert","usage:on-demand"]'
 ---

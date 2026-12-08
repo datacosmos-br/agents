@@ -1,6 +1,6 @@
 ---
 name: ts-dev
-description: "typescript, project development, toolchain detection"
+description: "Desenvolve pacotes e aplicações TypeScript, sem regras de framework. USE FOR: mudar código TypeScript."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:tsconfig.json","effective:2026-08-29","route:project","subject:ts","supersedes:skill:typescript-development","usage:router"]'
 ---

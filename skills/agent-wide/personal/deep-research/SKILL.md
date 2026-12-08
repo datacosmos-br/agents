@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: "pesquisa multifonte, evidência autoritativa, citações de fonte"
+description: "Produz relatório de pesquisa multifonte com citações, usando busca web via MCP. USE FOR: a pergunta exigir várias fontes autoritativas e evidência citada."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

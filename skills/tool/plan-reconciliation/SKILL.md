@@ -1,6 +1,6 @@
 ---
 name: plan-reconciliation
-description: "plan corpus reconciliation, attachment provenance, sequential integration"
+description: "Reconcilia o acervo de planos com anexos, implementação e tracker. USE FOR: pedirem /reconcile-plans ou reconciliação dos planos acumulados."
 license: MIT
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:plan-reconciliation","effective:2026-11-03","extends:arch-docs","extends:beads","extends:doc-criteria","extends:focus-recovery","route:agent","subject:beads","usage:router"]'

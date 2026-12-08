@@ -1,6 +1,6 @@
 ---
 name: doc-drift
-description: "documentation drift, runtime contracts, authority reconciliation"
+description: "Compara documentação com código, configuração e docs upstream, tratando comandos como interface. USE FOR: suspeitar que a documentação está desatualizada."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

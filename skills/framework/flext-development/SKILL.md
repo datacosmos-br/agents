@@ -1,6 +1,6 @@
 ---
 name: flext-development
-description: "flext framework, facade architecture, generated ownership, fleet development"
+description: "Aplica a lei FLEXT: facades, ownership gerado e desenvolvimento de frota. USE FOR: trabalhar em qualquer projeto FLEXT first-party. DO NOT USE FOR: forks de terceiros (seguem o upstream)."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-11-03","extends:py-dev","route:project","subject:flext","subject:python","usage:router"]'
 ---

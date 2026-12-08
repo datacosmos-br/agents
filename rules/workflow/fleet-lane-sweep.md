@@ -9,7 +9,7 @@ capsule_summary: |
   Toda conclusão passa por PR com bead; nenhuma branch fica dangling. Bitbucket
   só muda por ordem explícita.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:personal"]'
 ---
 
 # Varredura de lanes e worktrees

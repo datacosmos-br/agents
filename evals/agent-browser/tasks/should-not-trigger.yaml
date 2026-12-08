@@ -1,7 +1,7 @@
 id: agent-browser-negative-001
 name: Review static form accessibility
 description: Keep interactive automation out of a source-only HTML review.
-tags: [agent-browser, anti-trigger]
+tags: [agent-browser, anti-trigger, navegador, automação, páginas, web, interação, artefato, agente]
 inputs:
   prompt: >-
     Review the supplied HTML source for missing labels and accessible names. Do

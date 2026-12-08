@@ -1,6 +1,6 @@
 ---
 name: fal-ai-media
-description: "fal.ai, media generation, external service"
+description: "Gera ou edita imagem, vídeo e áudio pelo fal.ai. USE FOR: pedirem explicitamente geração de mídia com fal.ai."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:fal-ai","effective:2026-08-28","route:agent","subject:fal-ai","usage:on-demand"]'
 ---

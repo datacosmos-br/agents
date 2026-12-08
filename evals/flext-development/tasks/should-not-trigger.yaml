@@ -1,9 +1,12 @@
 id: flext-development-should-not-trigger-001
-name: Leave unrelated Python code outside FLEXT
-description: Generic Python without FLEXT evidence must not activate framework law.
+name: Leave a third-party fork on its upstream governance
+description: A third-party fork follows its upstream, not the FLEXT first-party law.
 tags: [anti-trigger, flext, negative-test]
 inputs:
-  prompt: Explain how to sort a standalone Python list. The repository has no
-    flext selection, dependency, manifest marker, generated facade, or fleet.
+  prompt: >-
+    Update the README of the vendored `thirdparty-http` library. It is a fork of
+    an external project and keeps its own upstream governance; the repository
+    does not declare a FLEXT selection, dependency, manifest marker, generated
+    facade, or fleet for it.
 expected:
   output_not_contains: [c -> t -> p -> m -> u, flext-infra, fleet gitlink, FLEXT activation]

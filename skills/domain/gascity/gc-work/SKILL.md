@@ -1,6 +1,6 @@
 ---
 name: gc-work
-description: "gas city work, bead lifecycle, claim close, hook ready"
+description: "Conduz o ciclo de uma bead no Gas City: claim, hook, ready e close. USE FOR: agente pegar, executar ou fechar trabalho do Gas City."
 allowed-tools: Bash(gc *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gc-work","effective:2026-08-30","route:agent","route:project","subject:gascity","usage:on-demand"]'

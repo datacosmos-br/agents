@@ -1,6 +1,6 @@
 ---
 name: archify
-description: architecture diagrams, codebase maps, sequence dataflow, explainers, interactive html
+description: "Gera diagramas de arquitetura, mapas de código e views interativas a partir de IR validada. USE FOR: precisar visualizar arquitetura, sequência ou fluxo de dados."
 license: MIT
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:archify","effective:2026-11-14","extends:arch-docs","route:agent","subject:architecture","usage:on-demand"]'

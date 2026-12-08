@@ -1,6 +1,6 @@
 ---
 name: py-dev
-description: "python, package development, toolchain detection"
+description: "Desenvolve pacotes Python com a versão, dono de dependências e comandos do projeto. USE FOR: mudar código Python."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:pyproject.toml","detect:marker:requirements-dev.txt","detect:marker:requirements.txt","effective:2026-08-29","extends:solid","route:project","subject:python","supersedes:skill:python-development","usage:router"]'
 ---

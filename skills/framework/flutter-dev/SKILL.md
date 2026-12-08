@@ -1,6 +1,6 @@
 ---
 name: flutter-dev
-description: "flutter, dart applications, sdk development"
+description: "Desenvolve pacotes Dart e aplicações Flutter detectados pelo manifesto. USE FOR: mudar código Dart ou Flutter."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:dart:sdk:flutter","effective:2026-08-29","route:project","subject:dart","subject:flutter","supersedes:skill:flutter-development","usage:router"]'
 ---

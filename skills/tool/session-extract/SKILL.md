@@ -1,6 +1,6 @@
 ---
 name: session-extract
-description: "session extraction, private evidence, conversation flow, rollout jsonl"
+description: "Extrai e inspeciona sessões de agentes a partir dos registros do provedor. USE FOR: pedirem extração, inspeção ou reconciliação de uma sessão."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:session-extract","effective:2026-09-27","route:agent","subject:agents","supersedes:skill:claude-session-extract","supersedes:skill:poolside-session-extract","supersedes:skill:zcode-extract","usage:router"]'
 ---

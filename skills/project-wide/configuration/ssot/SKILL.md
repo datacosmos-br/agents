@@ -1,6 +1,6 @@
 ---
 name: ssot
-description: "single authority, projection convergence, ownership mapping"
+description: "Garante uma única autoridade gravável por fato, com o resto como projeção derivada. USE FOR: duas fontes para o mesmo valor, schema ou contrato."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
