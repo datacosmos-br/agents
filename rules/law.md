@@ -1,7 +1,7 @@
 ---
 description: Lei universal de resultados em uma página; outros textos só acrescentam fatos.
 capsule_summary: >-
-  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.trace..fatal: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave sem continuação segura; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
+  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.trace..fatal: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra ou ciclo de daemon com continuação declarada; FATAL=saída falha da CLI ou saída grave irrecuperável do daemon; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -47,28 +47,26 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra declarada;
-   isso não aborta por si. API propaga conforme uso.
+8. **Erro no dono.** Serviço/CLI trata esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
-   CLI: falha final ≠0, não FATAL por si.
+    CLI: falha final (inclusive exit≠0 controlado) = FATAL único na saída.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
-   FLEXT: u.* 1x na fronteira que
-   conhece o impacto; WARNING=anomalia
-   sem impacto; ERROR=falha recuperada por regra; FATAL=aborto por falha grave
-   sem continuação segura, exit≠0. Só dono/supervisor encerra; logger não aborta.
-   Resumo: motivo/estado de tratados/saudáveis que continuaram.
-   INFO=normal/informativo; DEBUG=diagnóstico em toda entrada de handler;
-   TRACE=DEBUG+pilha, também no diagnóstico profundo.
+    FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
+    WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
+    Daemon: ERROR no loop se a regra permite seguir; FATAL na saída grave irrecuperável.
+    Só dono/supervisor encerra; logger não aborta.
+    Resumo: motivo/estado de tratados e saudáveis que seguiram.
+    INFO=normal e padrão CLI/daemon; biblioteca não configura.
+    Dispatcher emite DEBUG a cada entrada de handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
-   Diagnóstico global: DEBUG/TRACE automático, sem repetição pelo chamador.
-   Logger paralelo/print/sys.stderr não são donos do registro.
-   Falha bloqueia dependentes; independentes saudáveis seguem regra;
-   não invente continuidade segura. Não silencie nem transforme
-   recusa/gate vermelho/entrada não confiável em sucesso; repare no dono.
+    DEBUG/TRACE global automático; chamador não repete.
+    Sem logger paralelo/print/sys.stderr para registrar.
+    Falha bloqueia dependentes; saudáveis seguem só por regra.
+    Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
    mudar abordagem após desconhecido é fallback. Hooks vinculam até
    reparo no dono; cumpra no turno, mesmo errado, sem pular/contornar.
-   Peça concessão exclusiva ao operador 1x com evidência; desbloqueado continua.
+    Concessão exclusiva: peça ao operador 1x com evidência; prossiga no desbloqueado.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;

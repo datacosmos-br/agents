@@ -1,8 +1,8 @@
-# ADR-0043 — Erros conhecidos são tratados; só a falha grave aborta
+# ADR-0043 — Tratamento de erros e severidade na saída da CLI e do daemon
 
 **Status:** Accepted (operator, 2026-12-07).
 **Scope:** todo serviço e CLI de todo projeto, suas APIs, testes e projeções.
-**Revision:** 1.2, 2026-12-07.
+**Revision:** 1.3, 2026-12-08.
 **Author:** Marlon Costa <marlon.costa@datacosmos.com.br> — Datacosmos.
 
 ## Authority
@@ -53,14 +53,14 @@ sozinha sua gravidade.
    o trabalho independente saudável; falha da operação conserva o bloqueio dos seus
    dependentes e aparece no resumo.
 3. A fronteira que decide emite uma vez por `u.trace`, `u.debug`, `u.info`,
-   `u.warning`, `u.error` ou `u.fatal`, nos níveis definidos pela lei 8: TRACE =
-   DEBUG + stack; DEBUG na entrada de handler e nos componentes globais de
-   diagnóstico; INFO normal; WARNING sem impacto; ERROR recuperado; FATAL aborta.
-   O logger registra a decisão; o dono do processo controla o aborto.
+   `u.warning`, `u.error` ou `u.fatal`, nos níveis definidos pela lei 8. A revisão
+   de 2026-12-08 distingue a falha final da CLI, inclusive a saída controlada
+   não zero (FATAL uma vez na saída), do ciclo falho de daemon com continuação
+   declarada (ERROR uma vez no loop). O daemon emite FATAL só ao encerrar por
+   falha grave sem recuperação. O logger registra; o dono do processo encerra.
 4. Gravidade depende da possibilidade de continuar com segurança. Corrupção ou
    perda de dados, invariante violada e estado inseguro exigem essa avaliação;
-   desconhecer a classificação não torna a falha fatal por si só. Uma saída
-   controlada não zero também não prova aborto.
+   desconhecer a classificação não torna a falha grave por si só.
 5. Propagação conserva causa, código, dados, exceção e traceback. Logging não
    substitui o resultado necessário ao chamador. Um fallback que apaga a causa,
    `except` vazio ou equivalente não é tratamento.
