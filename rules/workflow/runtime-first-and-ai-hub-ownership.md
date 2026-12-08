@@ -38,3 +38,7 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
   `coordination.abandonment_threshold_minutes` em `config/governance.json`, nunca um
   valor fixo neste texto. Lane ativa, index conflitado ou PR aguardando decisão nunca é
   retirada sem adjudicação do operador.
+- Um worktree pertence à sessão da sua lane: nunca troque a branch nem o HEAD de um
+  worktree que não é o da sua lane, nem reuse o nome de outra lane. Se a sua lane foi
+  retirada ou a branch mudou sob você, recrie o worktree a partir da ref publicada da
+  sua Bead e reaplique o trabalho por patch; o conteúdo já publicado nunca é perdido.
