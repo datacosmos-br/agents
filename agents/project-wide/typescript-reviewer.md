@@ -151,10 +151,13 @@ You DO NOT refactor or rewrite code — you report findings only.
 
 ```bash
 make runtime
-make check
+make lint
 make security
 make test
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Approval Criteria
 

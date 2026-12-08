@@ -57,10 +57,14 @@ ponto fixo. Siga `rules/git/gitflow-branch-pr.md` e
 
 ## G5 — Provar o runtime
 
-Prove cada CLI por pacote em um ambiente limpo e isolado, com o artefato instalado.
-Para gitops, faça a varredura de fontes em dry-run no tenant real e reconcilie com
-Argo CD; para charts, renderize cada chart pelo verbo nativo e execute a verificação
-de drift. Cada operação usa seu dono de runtime e as permissões do escopo.
+`flext-core → flext-cli → flext-tests → flext-infra → charts → gitops → root`. Per repo:
+hermetic deps (`env -u VIRTUAL_ENV -u UV_PROJECT_ENVIRONMENT`), pinned lock + cooldown,
+structural rewrites through `make mod` to a verified fixed point (never direct ast-grep
+or an engine module), then the
+[delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)
+(runtime proof and the narrow tests of the change; the commit hook runs `make check`
+and CI runs `make check` and the suite, per `rules/workflow/make-check-uma-vez.md`), scoped
+commit → **PR** (no develop bypass), merge, gates on merged SHA.
 
 A aceitação dos testes, duplicação e importação de `flext_cli` no ambiente recém
 provisionado vem dos gates atuais do projeto. Registre comando, diretório, exit,

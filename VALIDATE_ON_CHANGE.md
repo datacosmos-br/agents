@@ -11,9 +11,9 @@ test selection and phase closure; this guide does not restate them.
 | Catalog and context budget | `make audit` | Validated public bundle inventory and calculated delivery margin |
 | Documentation | `make docs` | Catalog validation, ADR identities and relative links |
 | Semantic suite structure | `make waza` | A second generation that changes nothing, token budgets and every suite's specification coverage |
-| Complete non-test acceptance | `make check` | Documentation, code/resources, structural rules, workflows, duplication and isolated artifacts |
+| Complete non-test acceptance (the commit hook's single run, [check once](rules/workflow/make-check-uma-vez.md)) | `make check` | Documentation, code/resources, structural rules, workflows, duplication and isolated artifacts |
 | Incremental tests | `make test` | Native testmon selection or integrity-checked cache-hit accounting |
-| Complete local tests | `make test-full` | Entire local suite; existing testmon database preserved |
+| Complete tests (explicit operator order only) | `make test-full` | Entire suite without testmon; existing testmon database preserved |
 | Semantic gate profile | `make profile-waza`, `make profile-waza-report` | Coordinator cProfile and total wall time; child code is not instrumented |
 
 Inspect `make help` before invoking an operation. Use an existing, valid environment;

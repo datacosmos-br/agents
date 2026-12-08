@@ -34,7 +34,7 @@ passing with minimal changes — no refactoring, no architecture changes, no imp
 ## Diagnostic Commands
 
 ```bash
-make check
+make lint
 make build
 ```
 
@@ -42,7 +42,9 @@ make build
 
 ### 1. Collect All Errors
 
-- Run `make check` to get all type errors through the root owner
+- Run the project's fast verb (`make lints`/`make lint`) to get all type errors through
+  the root owner; `make check` runs once, in the commit hook
+  ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Categorize: type inference, missing types, imports, config, dependencies
 - Prioritize: build-blocking first, then type errors, then warnings
 
@@ -99,7 +101,7 @@ For each error:
 ## Quick Recovery
 
 ```bash
-make check
+make lint
 make build
 ```
 
@@ -109,7 +111,8 @@ preserved.
 
 ## Success Metrics
 
-- `make check` exits with code 0 and zero warnings
+- The project's fast verb exits with code 0 and zero warnings, and the commit hook's
+  single `make check` passes ([check once](../../rules/workflow/make-check-uma-vez.md))
 - `make build` completes successfully
 - No new errors introduced
 - Minimal lines changed (< 5% of affected file)
