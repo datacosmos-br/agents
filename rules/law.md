@@ -49,18 +49,18 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    declarados uma vez na configuração da ferramenta.
 8. **Erro no dono.** Serviço/CLI trata esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
-    CLI: falha final (inclusive exit≠0 controlado) = FATAL único na saída.
+    CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
     FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
     WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
     Daemon: ERROR no loop se a regra permite seguir; FATAL na saída grave irrecuperável.
-    Só dono/supervisor encerra; logger não aborta.
+    Dono/supervisor encerra; logger só registra.
     Resumo: motivo/estado de tratados e saudáveis que seguiram.
     INFO=normal e padrão CLI/daemon; biblioteca não configura.
-    Dispatcher emite DEBUG a cada entrada de handler. TRACE opt-in=DEBUG+pilha.
+    Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
     DEBUG/TRACE global automático; chamador não repete.
-    Sem logger paralelo/print/sys.stderr para registrar.
+    Sem registro por logger paralelo/print/sys.stderr.
     Falha bloqueia dependentes; saudáveis seguem só por regra.
     Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
