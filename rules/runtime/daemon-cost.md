@@ -1,5 +1,5 @@
 ---
-description: Daemons are cheap, bounded and compute shared facts once
+description: Daemons baratos, limitados e que calculam fatos compartilhados uma vez
 capsule_summary: |
   Nenhum daemon pesa no desktop: sem varredura de HOME ou worktrees em ciclo,
   sem poll curto sem backoff, sem trabalho refeito quando nada mudou, toda unit
@@ -14,37 +14,39 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-04","route:personal"]'
 ---
 
-# Daemons are cheap, bounded and share their work
+# Daemons são baratos, limitados e compartilham o trabalho
 
-AI Hub daemons must never weigh on the desktop (`ag-6fih`). This applies to
-every daemon, supervisor, watcher, hook and spawner.
+Daemons do AI Hub não devem pesar no desktop (`ag-6fih`). Vale para todo daemon,
+supervisor, watcher, hook e spawner.
 
-## Prohibited practices
+## Práticas proibidas
 
-- Walking `$HOME` or every worktree on a timer. Wide scans run only on an
-  explicit operator verb; cycles read declared roots and the persisted inventory.
-- Fixed short polls (< 5 s) without exponential backoff and a deadline.
-- One subprocess (`git`, `uv`, `gh`, `bd`, `make`, `crg`) per repository per
-  tick when the answer did not change; unbounded pools (`cpu_count`, `len(items)`).
-- A cycle that redoes the whole job when its inputs are unchanged.
-- A unit without `nice`, `cpu_weight`, `io_weight`, `cpu_quota` and memory
-  limits; background units also take `io_scheduling_class: idle` and E-cores.
+- Varredura de `$HOME` ou de toda worktree em timer. Varreduras amplas rodam
+  apenas por verbo explícito do operador; ciclos leem raízes declaradas e o
+  inventário persistido.
+- Polls curtos fixos (< 5 s) sem backoff exponencial e deadline.
+- Um subprocesso (`git`, `uv`, `gh`, `bd`, `make`, `crg`) por repositório por
+  tick quando a resposta não mudou; pools não limitados (`cpu_count`,
+  `len(items)`).
+- Ciclo que refaz o trabalho inteiro quando suas entradas não mudaram.
+- Unit sem `nice`, `cpu_weight`, `io_weight`, `cpu_quota` e limites de memória;
+  units de segundo plano também usam `io_scheduling_class: idle` e E-cores.
 
-## Shared work, computed once
+## Trabalho compartilhado, calculado uma vez
 
-- Results that many consumers read (workspace inventory, `git` identity, forge
-  facts, CRG graph, model inventory) have one owner that computes them once,
-  persists them with an input fingerprint (mtime, HEAD, revision) and serves
-  every daemon, hook and session from that record.
-- A consumer only reads the record. When the fingerprint changed or the TTL
-  expired, the consumer asks the owner to refresh and awaits that result; it
-  never recomputes the fact itself. Two daemons computing the same fact is a
-  defect at the owner, removed there (law 6).
-- Concurrent requests for the same fact wait on the one in flight (single
-  flight); they never start a second run.
+- Resultados que muitos consumidores leem (inventário de workspaces, identidade
+  `git`, fatos do forge, grafo CRG, inventário de modelos) têm um dono que
+  calcula uma vez, persiste com fingerprint de entrada (mtime, HEAD, revisão) e
+  serve todo daemon, hook e sessão a partir desse registro.
+- Um consumidor apenas lê o registro. Quando o fingerprint mudou ou o TTL
+  expirou, o consumidor pede ao dono para atualizar e aguarda esse resultado;
+  nunca recalcula o fato sozinho. Dois daemons calculando o mesmo fato é defeito
+  no dono, removido lá (lei 6).
+- Requisições concorrentes do mesmo fato aguardam a única em voo (single
+  flight); nunca iniciam uma segunda execução.
 
-## Enforcement
+## Execução
 
-Review rejects a unit without the resource keys above and a new loop, scan or
-fan-out that does not name its cadence, cap and cache owner. A unit found
-without them is a defect fixed at `config/services.yaml`.
+A revisão rejeita unit sem as chaves de recurso acima e um novo loop, varredura
+ou fan-out que não nomeie sua cadência, teto e dono do cache. Uma unit encontrada
+sem elas é defeito corrigido em `config/services.yaml`.
