@@ -1,8 +1,8 @@
-# ADR-0043 — Erros conhecidos são tratados; só a falha grave aborta
+# ADR-0043 — Tratamento de erros e severidade na saída da CLI e do daemon
 
-**Status:** Accepted (operator, 2026-12-07).
+**Status:** Accepted (operator, 2026-12-08).
 **Scope:** todo serviço e CLI de todo projeto, suas APIs, testes e projeções.
-**Revision:** 1.2, 2026-12-07.
+**Revision:** 1.3, 2026-12-08.
 **Author:** Marlon Costa <marlon.costa@datacosmos.com.br> — Datacosmos.
 
 ## Authority
@@ -31,6 +31,10 @@ Ordem do operador em 2026-12-07, na sessão de integração do AI Hub:
 > correção: regras e tem que deixar de usar u.Cli.logging e usar
 > u.(trace|debug|info|warning|error|fatal)
 
+Em 2026-12-08, o operador aprovou FATAL único para a falha final da CLI,
+inclusive saída controlada não zero; para o daemon, ERROR no loop quando há
+continuação declarada e FATAL apenas no encerramento por falha grave irrecuperável.
+
 ## Context
 
 Antes desta decisão, a [lei](../../rules/law.md) 8 não distinguia explicitamente
@@ -53,14 +57,11 @@ sozinha sua gravidade.
    o trabalho independente saudável; falha da operação conserva o bloqueio dos seus
    dependentes e aparece no resumo.
 3. A fronteira que decide emite uma vez por `u.trace`, `u.debug`, `u.info`,
-   `u.warning`, `u.error` ou `u.fatal`, nos níveis definidos pela lei 8: TRACE =
-   DEBUG + stack; DEBUG na entrada de handler e nos componentes globais de
-   diagnóstico; INFO normal; WARNING sem impacto; ERROR recuperado; FATAL aborta.
-   O logger registra a decisão; o dono do processo controla o aborto.
+   `u.warning`, `u.error` ou `u.fatal`, conforme a lei 8. O dono do processo
+   decide o encerramento.
 4. Gravidade depende da possibilidade de continuar com segurança. Corrupção ou
    perda de dados, invariante violada e estado inseguro exigem essa avaliação;
-   desconhecer a classificação não torna a falha fatal por si só. Uma saída
-   controlada não zero também não prova aborto.
+   desconhecer a classificação não torna a falha grave por si só.
 5. Propagação conserva causa, código, dados, exceção e traceback. Logging não
    substitui o resultado necessário ao chamador. Um fallback que apaga a causa,
    `except` vazio ou equivalente não é tratamento.
