@@ -54,13 +54,13 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
     FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
     WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
     Daemon: ERROR no loop se a regra permite seguir; FATAL na saída grave irrecuperável.
-    Dono/supervisor encerra; logger só registra.
+    Só dono/supervisor encerra.
     Resumo: motivo/estado de tratados e saudáveis que seguem.
     INFO=normal e padrão CLI/daemon; biblioteca não configura.
     Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
     DEBUG/TRACE global automático; chamador não repete.
-    Sem logger paralelo/print/sys.stderr.
+    Log só via u.*.
     Falha bloqueia dependentes; saudáveis seguem só por regra.
     Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
