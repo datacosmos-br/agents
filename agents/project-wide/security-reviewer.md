@@ -35,8 +35,11 @@ they reach production.
 
 ```bash
 make security
-make check
+make lint
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Review Workflow
 

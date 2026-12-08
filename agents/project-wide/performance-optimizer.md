@@ -40,8 +40,11 @@ faster, lighter, and more responsive.
 ```bash
 make audit
 make runtime
-make check
+make lint
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Performance Review Workflow
 
@@ -138,7 +141,7 @@ const sortedItems = useMemo(
 
 ```bash
 make audit
-make check
+make lint
 ```
 
 **Optimization Strategies:**
@@ -308,7 +311,7 @@ useEffect(() => {
 # 5. Look for detached DOM nodes, event listeners, closures
 
 # Node.js memory debugging
-make check
+make lint
 # Open chrome://inspect
 # Take heap snapshots and compare
 ```
@@ -319,7 +322,7 @@ make check
 
 ```bash
 make runtime
-make check
+make lint
 ```
 
 ### Performance Budgets

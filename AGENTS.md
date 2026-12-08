@@ -37,5 +37,6 @@ binds every session: every red is the agent's own, the integration tip is the on
 base, native verbs run the work, and a phase ends only with its PR merged and its
 runtime proof. DONE is mandatory: no blocker — another actor's red gate or unsynced
 lock, a long operation, a reproduced environment fault — excuses stopping short;
-remove the cause and finish (law 10).
+remove the cause and finish (law 10). Gate execution follows
+[make-check-uma-vez](rules/workflow/make-check-uma-vez.md).
 <!-- AIHUB-AGENTS-SCOPE-LOCAL-END -->

@@ -35,8 +35,10 @@ residue-free; never infer merge or closure.
   the next change begins.
 - Evidence is runtime, not attestation: paste command, working directory, exit status,
   and decisive output. "Should pass" or "logic is correct" is not evidence.
-- Generated projections are never hand-edited; change the owner input, use
-  the project's declared fast-lint verb between edits; for a fully staged candidate, record the project's declared commit-hook gate command, exit status and decisive output as evidence.
+- Generated projections are never hand-edited: change the owner input and regenerate
+  through its declared verb; run the declared fast-lint verb between edits
+  (`rules/workflow/make-check-uma-vez.md`). Record the commit hook's command, exit status
+  and decisive output as evidence.
 - On resume, reconcile bead notes against live `git status`/`git log` first; the
   worktree is fresher than the note and wins.
 

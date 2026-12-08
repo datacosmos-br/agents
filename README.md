@@ -110,8 +110,9 @@ validated as installed artifacts by `make runtime`.
 
 The test verbs' Testmon contract is declared in
 [`rules/workflow/canonical-commands.md`](rules/workflow/canonical-commands.md). CI runs
-`make setup`, the verify-only `make check` and `make test`; `make test-full` runs only
-on the operator's order. The Waza gate proves the projected suite schema,
+the rows declared in
+[`rules/workflow/make-check-uma-vez.md`](rules/workflow/make-check-uma-vez.md). The Waza
+gate proves the projected suite schema,
 every skill/evaluation reference, the exact spec threshold, and token ceilings; model
 execution belongs to a selected AI Hub runtime and is not claimed by this package.
 

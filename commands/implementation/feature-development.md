@@ -28,10 +28,10 @@ complete the plan while coding.
 3. Before code, correct the owning ADRs, documentation, selected plan, tracker and
    canonical skills, rules and commands the change would contradict. A projection or
    deployment goes through the existing planner and publisher: each effect is complete
-   or absent, foreign content is kept; the commit hook's single `make check` on a fully staged tree is the proof
-   ([the law](../../rules/law.md) items 5 and 8). Provider-specific decisions stay in
-   the consuming project's policy. Generated output conforms at its producer, never
-   through a post-generation fixer or an edited projection.
+   or absent, foreign content is kept ([the law](../../rules/law.md) items 8 and 11).
+   Provider-specific decisions stay in the consuming project's policy. Generated output
+   conforms at its producer, never through a post-generation fixer or an edited
+   projection.
 4. Establish the expected public behavior from the approved contract and its real
    consumer. Reproduce the relevant current behavior before tests encode it; an
    observed defect never becomes the expected contract.
@@ -40,6 +40,7 @@ complete the plan while coding.
    interface. Generate production projections through their native owner, not pytest.
 6. Exercise the public candidate, then commit; the commit hook and the integration CI
    run the gates in the delivery sequence of `rules/workflow/canonical-commands.md`.
+   Validation follows `rules/workflow/make-check-uma-vez.md`.
    Respect an explicitly documentary scope; excluded implementation findings remain
    identified without an unauthorized repair or false completion.
 7. Record each checkpoint with its evidence and next required proof in the selected

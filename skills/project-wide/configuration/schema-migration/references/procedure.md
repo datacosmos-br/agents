@@ -45,7 +45,6 @@ ambiguous value raises unchanged and publishes nothing.
 
 Run the final-format runtime through every supported public entry point before adjusting
 tests. Then prove valid final input, invalid and old input rejection, information
-preservation, and the commit hook's single `make check` on a fully staged tree, which converges generated output (fast-lint verb between edits; see
-`skills/project-wide/shell/make-check/SKILL.md`), plus its
-static, behavioral, security, and build gates. Search the scoped source tree for every
+preservation, and the static, behavioral, security, and build gates. Validation follows
+`rules/workflow/make-check-uma-vez.md`. Search the scoped source tree for every
 removed key and term; any live match blocks closure.

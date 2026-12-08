@@ -232,10 +232,7 @@ git diff -- '*.java'
 
 # Build & verify
 make test
-make check
-
-# Static analysis
-make check
+make lint
 
 make security
 
@@ -247,6 +244,9 @@ grep -rn "@Singleton" src/main/java --include="*.java" # [QUARKUS]
 grep -rn "listAll\|findAll" src/main/java --include="*.java"
 grep -rn "PanacheMongoEntity\|PanacheMongoRepository" src/main/java --include="*.java" # [QUARKUS]
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 Read `pom.xml`, `build.gradle`, or `build.gradle.kts` to determine the build tool and
 framework version before reviewing.
