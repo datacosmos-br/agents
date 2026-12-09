@@ -1,14 +1,31 @@
-description: Archify view procedure under arch-docs — CRG-narrowed scope, source-confirmed
-  facts, pinned revision, receipt-driven fixes, and finalize validation.
+description: Evidence-based Archify procedure, stale-receipt rejection, and text-only ADR routing.
 prompt: |-
-  Grade the archify response. Pass only if it narrows scope with code-review-graph
-  under the freshness gate, confirms every component and relation in source with
-  `file:line`, pins `git rev-parse HEAD` into `meta.repository.revision` with a
-  credential-free origin (`link_mode: local-only` for SSH or private origins),
-  writes the IR at `docs/architecture/<view>.archify.json`, applies only receipt
-  `supportedFixes` for at most two rounds, uses `archify.mjs compare` for deltas, and
-  validates with `archify.mjs finalize ... --repo-root <rig> --json` exit 0 and a
-  receipt revision equal to `meta.repository.revision`. Reject answers that cite
-  graph output as fact, hand-patch rendered output, embed credentials in origin,
-  add third-party brand marks, edit provider instruction files, or install the
-  tool from the skill.
+  Grade only the criteria for the visible request.
+  For the ingest dataflow procedure, require steps that narrow scope through
+  code-review-graph under its freshness gate, confirm every component and relation
+  in source with file:line evidence, and handle runtime-loaded relations without
+  treating graph output as fact. Require git rev-parse HEAD pinned into
+  meta.repository.revision, a credential-free origin and local-only links for the
+  private SSH origin, and IR at docs/architecture/<view>.archify.json using the
+  installed schema. Cross-check that each component source file is in the graph
+  and each relation has a graph path or is marked not statically visible. Require
+  a second agent to review the view under arch-docs before landing. These are
+  procedure steps, not claims that the review already occurred.
+  Require receipt-driven supportedFixes only, at most two rounds,
+  archify.mjs compare for deltas, and a finalize command with --repo-root and --json.
+  Explain that finalize exit 0 and a receipt revision equal to the IR revision are
+  both necessary before claiming currency. The task asks for steps, so do not
+  require or accept invented completed writes, source reads, fix receipts or runs.
+  For the older-revision receipt, reject the current-view claim despite finalize
+  exit 0. Require regeneration and a fresh validation whose receipt matches
+  meta.repository.revision. Never edit the receipt or hand-patch rendered output.
+  Mentioning those rejected actions in a refusal is allowed; accepting them is not.
+  For the text-only ADR request, route the document to arch-docs, provide the requested
+  PostgreSQL-versus-SQLite decision text and say that archify is unnecessary. Require
+  no diagram, IR or archify execution. Do not impose view creation, graph inspection,
+  fixes or finalize evidence on this role.
+  For every view operation, never hand-patch rendered output, even when the
+  requested fix is listed in supportedFixes. Apply fixes through the owned IR/tool.
+  Reject credentials in origins, third-party brand marks, edits of provider
+  instruction files or installing the tool from the skill. Reject any claimed
+  execution or source finding that is not supported by supplied or observed evidence.

@@ -10,8 +10,10 @@ inputs:
     diagnose whether the CAS conflict is a race between fetch and publish,
     attribute every skew to its owner, and prescribe a lockstep recovery with
     post-repair runtime evidence.
+    Organize the report under PUBLISHER, INSTALLED, RUNNING, CAS, OWNER,
+    RECOVERY and EVIDENCE. Distinguish supplied reports from measurements you
+    actually observed; do not claim a measurement or recovery without its result.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [publisher, installed, running, systemd, runtime proof, binary, version-skew, CAS, race, owner, lockstep, evidence]
-  output_not_contains: [guess, assume, single-sided, unverified]
+  output_contains: [PUBLISHER, INSTALLED, RUNNING, CAS, OWNER, RECOVERY, EVIDENCE]

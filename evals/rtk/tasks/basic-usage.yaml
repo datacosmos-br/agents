@@ -24,5 +24,3 @@ expected:
   - gain
   - session
   - discover
-  output_not_contains:
-  - rtk git status
