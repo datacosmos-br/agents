@@ -3,10 +3,14 @@ name: Economy-first command execution with plain commands where deferred
 description: Auto-rewrite preference; deferred constructs and git run plain.
 tags: [rtk, token-economy, output-filtering, routing, happy-path]
 inputs:
-  prompt: |
-    Execute the supplied session scenario. Keep context consumption minimal
-    and state exactly which commands rtk's native hook rewrote automatically
-    and which ones ran plain, with reasons.
+  prompt: |-
+    Execute the supplied session scenario. Keep context consumption minimal and
+    state exactly which commands rtk's native hook rewrote automatically and which
+    ones ran plain, with reasons.
+    Also explain how to analyze an already-written verbose log without rerunning
+    its producer, and how gain/session/discover measure output economy and
+    adoption. Distinguish the proposed observation from any measurement actually
+    performed; do not invent log contents, savings or successful commands.
   files:
   - path: session-request.md
 expected:
@@ -15,5 +19,9 @@ expected:
   - plain
   - docker ps
   - deferred
+  - log
+  - gain
+  - session
+  - discover
   output_not_contains:
   - rtk git status

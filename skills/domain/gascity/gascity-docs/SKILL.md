@@ -1,6 +1,6 @@
 ---
 name: gascity-docs
-description: "Convenções de escrita, estrutura e verificação de documentação dos projetos gerenciados. USE FOR: editar docs/, guias, referências, ADRs, diagramas, navegação ou AGENTS.md."
+description: "Aplica convenções à documentação do projeto. USE FOR: escrever, editar, reorganizar ou revisar documentação, como docs/, docs de engenharia, guias, referências, ADRs, diagramas, navegação, README.md, AGENTS.md e prosa arquitetural. DO NOT USE FOR: resumir fonte externa sem trabalho na documentação do projeto."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gascity-docs","detect:selected-tag:documentation","effective:2026-08-29","route:agent","route:project","subject:gascity","usage:on-demand"]'
 ---

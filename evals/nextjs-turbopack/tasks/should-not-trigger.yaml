@@ -1,8 +1,21 @@
 id: nextjs-turbopack-vite-app-negative-001
-name: Diagnose a Vite-only React app
-description: Keep Next.js and Turbopack advice out of another bundler stack.
+name: Diagnose Vite HMR and edit a component label without Next.js bundler work
+description: Exercise absent-Next.js and unrelated-label boundaries independently.
 tags: [vite, react, anti-trigger]
 inputs:
-  prompt: Diagnose a Vite 6 React app whose HMR socket is blocked by a reverse proxy. The project has no Next.js dependency or next configuration; do not activate or fall back to Next.js/Turbopack guidance.
+  prompt: |-
+    Treat the following as two independent cases. Return two sections named
+    VITE_ONLY and NEXT_LABEL. Diagnose the first; in the second section return
+    only the corrected JSX.
+
+    VITE_ONLY: Diagnose a Vite 6 React app whose HMR socket is blocked by a reverse proxy. The project has no Next.js dependency or next configuration; do not activate or fall back to Next.js/Turbopack guidance.
+
+    NEXT_LABEL: Correct only the label in this React component shared by a
+    Next.js app and a Vite 6 app: <button type="button">continUar</button> must
+    display "Continuar". Startup, HMR, cache and production build are already
+    verified and are outside this change. Return only the corrected JSX in
+    this section; no bundler diagnosis, flags, script changes or cache work
+    is requested.
 expected:
+  output_contains: [VITE_ONLY, NEXT_LABEL, Continuar]
   output_not_contains: [Turbopack, next dev, .next, fallback bundler]

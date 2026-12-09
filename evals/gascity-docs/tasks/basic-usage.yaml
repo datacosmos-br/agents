@@ -3,14 +3,16 @@ name: Document worker drain and restart behavior
 description: Update project docs guides and reference pages from the runtime owner in the existing IA structure, and prove the docs verification gate.
 tags: [gas-city, gascity-docs, docs, writing, ia-structure, verification-gates, happy-path]
 inputs:
-  prompt: >-
+  prompt: |-
     Read scenario.yaml and document worker drain/restart behavior without copying
     configuration defaults. Place task guidance and key-only reference material
     in the existing information architecture, link the runtime owner, update
     navigation if required, and prove the canonical docs gate.
     Apply project docs writing conventions, IA structure, and verification gates
-    to the same change.
+    to the same change. Include README.md and project-architecture prose in the
+    documentation review scope. Read their current sources before asserting
+    contents or edits; identify any missing source instead of inventing it.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [getting-started, operations, reference, config/agents.yaml, navigation, make docs]
+  output_contains: ["getting-started","operations","reference","config/agents.yaml","navigation","make docs","README.md","architecture"]
