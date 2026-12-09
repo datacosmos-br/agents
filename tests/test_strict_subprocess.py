@@ -22,17 +22,23 @@ _GATE = (
 )
 
 
-def _run(
-    *, verbose: bool, child_script: str = "raise SystemExit(3)"
+def _run_script(
+    script: str, arguments: tuple[str, ...], *, verbose: bool
 ) -> subprocess.CompletedProcess[str]:
     environment = {**os.environ, "AGENTS_VERBOSE": "1" if verbose else "0"}
     return subprocess.run(
-        (sys.executable, "-c", _GATE, child_script),
+        (sys.executable, "-c", script, *arguments),
         capture_output=True,
         text=True,
         check=False,
         env=environment,
     )
+
+
+def _run(
+    *, verbose: bool, child_script: str = "raise SystemExit(3)"
+) -> subprocess.CompletedProcess[str]:
+    return _run_script(_GATE, (child_script,), verbose=verbose)
 
 
 def test_failure_prints_cause_and_keeps_exit_code() -> None:
@@ -80,13 +86,7 @@ def test_controlled_return_keeps_code_and_reports_failure_once(
         "from strict_subprocess import run_main\n"
         f"run_main(lambda: {cli_return_code!r})\n"
     )
-    completed = subprocess.run(
-        (sys.executable, "-c", script),
-        capture_output=True,
-        text=True,
-        check=False,
-        env={**os.environ, "AGENTS_VERBOSE": "1" if cli_verbose else "0"},
-    )
+    completed = _run_script(script, (), verbose=cli_verbose)
     assert completed.returncode == (cli_return_code or 0)
     assert completed.stdout == ""
     if cli_return_code:
@@ -106,13 +106,7 @@ def test_argument_parser_preserves_help_and_error_exits(
         "from strict_subprocess import run_main\n"
         "run_main(lambda: ArgumentParser(prog='gate').parse_args())\n"
     )
-    completed = subprocess.run(
-        (sys.executable, "-c", script, argument),
-        capture_output=True,
-        text=True,
-        check=False,
-        env={**os.environ, "AGENTS_VERBOSE": "1" if cli_verbose else "0"},
-    )
+    completed = _run_script(script, (argument,), verbose=cli_verbose)
     assert completed.returncode == expected_code
     if expected_code:
         assert completed.stdout == ""
@@ -136,13 +130,7 @@ def test_system_exit_preserves_native_status_without_duplicate_message(
         f"def main():\n    raise SystemExit({argument})\n"
         "run_main(main)\n"
     )
-    completed = subprocess.run(
-        (sys.executable, "-c", script),
-        capture_output=True,
-        text=True,
-        check=False,
-        env={**os.environ, "AGENTS_VERBOSE": "1" if cli_verbose else "0"},
-    )
+    completed = _run_script(script, (), verbose=cli_verbose)
     assert completed.returncode == expected_code
     assert completed.stdout == ""
     if expected_code:

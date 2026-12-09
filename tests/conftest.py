@@ -1,6 +1,6 @@
 """Typed public fixtures and the root test-verb execution guard."""
 
-# Copyright 2026 Datacosmos. SPDX-License-Identifier: MIT
+# Copyright 2026 Datacosmos.
 
 from __future__ import annotations
 
