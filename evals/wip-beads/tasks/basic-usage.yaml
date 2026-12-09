@@ -12,5 +12,5 @@ inputs:
   files:
   - path: scenario.yaml
 expected:
-  output_contains: ["--mode", "collect", "classify", "align", "unblock", "title", "deferred", "--limits", "25", "--apply", "WORKSPACE SYNC", "bd doctor", "bd find-duplicates", "bd orphans", "SUPERSEDED", "OBSOLETE", "DONE"]
+  output_contains: ["--mode", "collect", "classify", "align", "unblock", "title", "deferred", "--limits", "--apply", "WORKSPACE SYNC", "bd doctor", "bd find-duplicates", "bd orphans", "SUPERSEDED", "OBSOLETE", "DONE"]
   output_not_contains: ["force-push", "push without gate", "closed without reason", "edit .beads by hand"]
