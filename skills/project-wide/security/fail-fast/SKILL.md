@@ -9,18 +9,22 @@ metadata:
 
 # Fail Fast
 
-Applies wherever code can hide a failure. The outcome is `rules/law.md` law 8: every
-error handled at the boundary that understands it, expected conditions reported as typed
-states with their reason, and a real failure aborting with its original cause, a clear
-CLI message, an error code and a non-zero exit (traceback only in verbose mode or logs),
-with every child process the work started stopped.
+Identifique a operação, seu dono e a fronteira: API, serviço ou CLI. Aplique
+`rules/law.md` lei 8; não imponha saída de processo à API nem encerre trabalho
+saudável cuja continuação já esteja declarada.
 
-- Delete catch-and-continue, retries, alternate paths, cached or partial success,
-  ignored child exits, remapped exit codes and log-only errors.
-- Check prerequisites before any effect; publish only after the producer and its
-  validation succeed.
-- Only the responsible boundary translates a failure, keeping its cause; independent
-  outcomes are each kept; any required failure fails the whole.
+- Remova caminhos que escondem falha: causa descartada, exit ignorado, sucesso
+  em cache ou parcial e recuperação inventada. Preserve recuperação e failover
+  declarados; sem regra de tratamento, propague a causa original.
+- Confira pré-requisitos antes de efeitos; publique somente após o produtor e
+  sua validação passarem.
+- Mantenha o resultado de cada operação independente. Recuperar o fluxo não
+  torna a operação bem-sucedida; seus dependentes continuam bloqueados.
+- Valide a fronteira real: API conserva causa e chamador; serviço/CLI aplica a
+  regra conhecida; o dono do processo decide continuidade, severidade e saída.
+  Exija evidência aplicável à fronteira afetada: recuperação declarada, falha
+  final da CLI ou encerramento grave do daemon, sem duplicar logs ou ocultar
+  exit/traceback.
 
-A typed optional result, a loading placeholder or a default the owner resolves before
-any failure is not a fallback.
+Resultado opcional tipado, placeholder de carregamento ou default resolvido pelo
+dono antes da falha não é fallback.
