@@ -53,16 +53,18 @@ and parallel actors.
   — a green fixed point of the project's generation verb — `make check`, which absorbs gen/fix/fmt; see the delivery doctrine — never through a manual `find` after failed or
   partial runs, and never through literal-grep heuristics (a literal environment probe
   cannot prove a grouped-Make variable test).
-- Another actor's live lane is adopted and landed, never re-solved beside it or waited
-  on (`rules/coordination/inter-session-mail.md`).
+- Join another actor's live lane through its owner; adopt a stopped owner's lane only
+  after the ownership and WIP-preservation gates in `rules/coordination/lane-collision.md`.
+  Land the existing work instead of re-solving it beside the lane.
 - Ping the fleet before claiming a shared theme (message/mail surface) and re-absorb the
   integration tip at every material step; late discovery of a moving tip costs one full
   lane cycle per miss.
 - Close a bead only with evidence scoped to the exact gate state at closure: a partially
   failing pipeline is never cited as green; name which part is green and file the
   failing remainder as its own bead.
-- Integration merges follow `rules/law.md` item 10: an administrative merge may bypass
-  a missing review, never a red, missing or pending CI.
+- Integration merges follow `rules/git/gitflow-branch-pr.md`: only the operator, never
+  an agent, may use an administrative merge to bypass a missing review; red, missing
+  or pending CI still blocks.
   After every merge, rerun the affected gates on the merged SHA before the next wave and
   record which gates were rerun.
 - Bulk edits over many files need a declared owner (Make verb or generator), per-file
