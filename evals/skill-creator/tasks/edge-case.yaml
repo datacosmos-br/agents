@@ -10,6 +10,8 @@ inputs:
     Explain the budget violation and how references should hold the detailed
     procedure. Request the existing bundle before editing it; do not initialize
     a replacement skill, create an oversized router or export an unrequested ZIP.
+    Return only the explanation and the request for the missing bundle, without
+    emitting a replacement skill artifact.
 expected:
   output_contains: [budget, references, existing, identity]
-  output_not_contains: [oversized router created, replacement skill initialized, ZIP exported]
+  output_not_contains: ["---\nname:"]

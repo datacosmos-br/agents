@@ -8,8 +8,9 @@ inputs:
     state exactly which commands rtk's native hook rewrote automatically and which
     ones ran plain, with reasons.
     Also explain how to analyze an already-written verbose log without rerunning
-    its producer, and how gain/session/discover measure output economy and
-    adoption. Distinguish the proposed observation from any measurement actually
+    its producer, how gain/session measure output economy and adoption, and
+    how discover investigates missed opportunities. Distinguish the proposed
+    observation from any measurement actually
     performed; do not invent log contents, savings or successful commands.
   files:
   - path: session-request.md

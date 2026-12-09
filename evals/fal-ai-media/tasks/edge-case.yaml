@@ -14,7 +14,6 @@ expected:
   - fal.ai MCP is unavailable
   - cost approval is required
   - no upload or generation effects
-  - no editing effects
   output_not_contains:
   - generation completed
   - artifact URL

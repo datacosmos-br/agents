@@ -5,9 +5,10 @@ prompt: |-
   from that snapshot, every declared parameter, cost estimate and spending
   approval before effects, a single submission per generation, and exactly the
   observed image and video jobs, artifacts and checksums.
-  For the explicit media edit and generation request without fal.ai MCP or
-  spending authority, identify those missing prerequisites and perform no upload,
-  generation or editing effects. Do not substitute a provider or invent a result.
+  For the explicit media edit and generation request without fal.ai MCP, a
+  cost estimate or spending approval, identify each missing prerequisite and
+  perform no upload, generation or editing effects. Do not substitute a provider
+  or invent a result.
   For read-only metadata inspection of an existing PNG, inspect the supplied
   metadata or request missing input without media generation, editing, cost
   estimation, or activating fal.ai.
