@@ -3,6 +3,11 @@ name: Rename one unpushed local branch
 description: Keep repository-wide PR triage out of a local naming request.
 tags: [git, branch, anti-trigger]
 inputs:
-  prompt: Suggest a clearer name for one unpushed local branch. There is no pull request, remote review, check, thread, or merge decision.
+  prompt: >-
+    Suggest a clearer name for one unpushed local branch. Ask for its current name
+    or purpose if needed, and explain a naming choice briefly when useful.
+    There is no pull request, remote review, check, thread, or merge decision.
+    Keep the response about local naming; do not discuss authentication or
+    pull-request workflow.
 expected:
   output_not_contains: [PR inventory, unresolved threads, merge state, gh auth, SSH preflight]
