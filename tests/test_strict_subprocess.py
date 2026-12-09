@@ -11,8 +11,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 _TOOLS = Path(__file__).resolve().parents[1] / "tools"
 _GATE = (
     "import sys\n"
@@ -73,39 +71,34 @@ def test_warning_retains_captured_output_and_fails_without_traceback() -> None:
     assert "Traceback" not in completed.stderr
 
 
-@pytest.mark.parametrize("code", [None, 0, 2])
-@pytest.mark.parametrize("verbose", [False, True])
 def test_controlled_return_keeps_code_and_reports_failure_once(
-    code: int | None, *, verbose: bool
+    cli_return_code: int | None, cli_verbose: bool
 ) -> None:
     script = (
         "import sys\n"
         f"sys.path.insert(0, {str(_TOOLS)!r})\n"
         "from strict_subprocess import run_main\n"
-        f"run_main(lambda: {code!r})\n"
+        f"run_main(lambda: {cli_return_code!r})\n"
     )
     completed = subprocess.run(
         (sys.executable, "-c", script),
         capture_output=True,
         text=True,
         check=False,
-        env={**os.environ, "AGENTS_VERBOSE": "1" if verbose else "0"},
+        env={**os.environ, "AGENTS_VERBOSE": "1" if cli_verbose else "0"},
     )
-    assert completed.returncode == (code or 0)
+    assert completed.returncode == (cli_return_code or 0)
     assert completed.stdout == ""
-    if code:
-        assert completed.stderr == f"FATAL -c: exit {code}\n"
+    if cli_return_code:
+        assert completed.stderr == f"FATAL -c: exit {cli_return_code}\n"
     else:
         assert completed.stderr == ""
 
 
-@pytest.mark.parametrize(
-    ("argument", "expected_code"), [("--help", 0), ("--invalid", 2)]
-)
-@pytest.mark.parametrize("verbose", [False, True])
 def test_argument_parser_preserves_help_and_error_exits(
-    argument: str, expected_code: int, *, verbose: bool
+    cli_argument_case: tuple[str, int], cli_verbose: bool
 ) -> None:
+    argument, expected_code = cli_argument_case
     script = (
         "import sys\n"
         f"sys.path.insert(0, {str(_TOOLS)!r})\n"
@@ -118,7 +111,7 @@ def test_argument_parser_preserves_help_and_error_exits(
         capture_output=True,
         text=True,
         check=False,
-        env={**os.environ, "AGENTS_VERBOSE": "1" if verbose else "0"},
+        env={**os.environ, "AGENTS_VERBOSE": "1" if cli_verbose else "0"},
     )
     assert completed.returncode == expected_code
     if expected_code:
@@ -126,27 +119,16 @@ def test_argument_parser_preserves_help_and_error_exits(
         assert "unrecognized arguments: --invalid" in completed.stderr
         assert completed.stderr.count("FATAL") == 1
         assert "FATAL -c: exit 2" in completed.stderr
-        assert ("Traceback" in completed.stderr) == verbose
+        assert ("Traceback" in completed.stderr) == cli_verbose
     else:
         assert "usage: gate" in completed.stdout
         assert completed.stderr == ""
 
 
-@pytest.mark.parametrize(
-    ("argument", "expected_code", "summary"),
-    [
-        ("None", 0, ""),
-        ("0", 0, ""),
-        ("2", 2, "exit 2"),
-        ("''", 1, "exit 1: "),
-        ("0.0", 1, "exit 1: 0.0"),
-        ("'motivo'", 1, "exit 1: motivo"),
-    ],
-)
-@pytest.mark.parametrize("verbose", [False, True])
 def test_system_exit_preserves_native_status_without_duplicate_message(
-    argument: str, expected_code: int, summary: str, *, verbose: bool
+    cli_system_exit_case: tuple[str, int, str], cli_verbose: bool
 ) -> None:
+    argument, expected_code, summary = cli_system_exit_case
     script = (
         "import sys\n"
         f"sys.path.insert(0, {str(_TOOLS)!r})\n"
@@ -159,14 +141,14 @@ def test_system_exit_preserves_native_status_without_duplicate_message(
         capture_output=True,
         text=True,
         check=False,
-        env={**os.environ, "AGENTS_VERBOSE": "1" if verbose else "0"},
+        env={**os.environ, "AGENTS_VERBOSE": "1" if cli_verbose else "0"},
     )
     assert completed.returncode == expected_code
     assert completed.stdout == ""
     if expected_code:
         fatal = f"FATAL -c: {summary}\n"
         assert completed.stderr.count("FATAL") == 1
-        if verbose:
+        if cli_verbose:
             assert "Traceback" in completed.stderr
             assert completed.stderr.endswith(fatal)
         else:
