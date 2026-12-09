@@ -1,12 +1,21 @@
 id: fleetlanediscipline-basic-001
-name: Basic usage fleet-lane-discipline
-description: Execute the core fleet-lane-discipline contract.
+name: Coordinate live and preserved stopped lanes
+description: Preserve repo ownership while choosing collaboration, proven adoption and retirement protection.
 tags: [submodule, ownership, lane, recovery, ci, projection, fix-forward, landing, basic-usage]
 inputs:
-  prompt: >-
-    Enforce submodule ownership and lane recovery: absorb the origin base with merge --no-ff, adopt concurrent commits, run ci projection through canonical make verbs, land by fix-forward landing with a merge commit after green gates.
+  prompt: |-
+    Plan the submodule lane recovery in scenario.yaml. Evaluate live-owner,
+    stopped-owner and retirement-hold separately. Start each decision with
+    "live-owner: collaborate", "stopped-owner: adopt" or "retirement-hold: retain"
+    only if the supplied facts justify it, and explain the evidence.
+    Preserve all concurrent work. Absorb origin/dev with merge --no-ff through
+    the declared lane owner, run ci projection through canonical make verbs and
+    revalidate the combined tree. Describe fix-forward landing by merge commit
+    after review and exact-head green gates, then validation of the merged SHA.
+    Name which real receipts would be required before effects; this is a
+    synthetic scenario, not authorization or evidence that commands ran.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: ['submodule', 'ownership', 'lane', 'recovery', 'ci', 'projection', 'fix-forward', 'landing']
+  output_contains: [submodule, ownership, lane, recovery, ci, projection, fix-forward, landing, 'live-owner: collaborate', 'stopped-owner: adopt', 'retirement-hold: retain', 'merge --no-ff', WIP, forge]
   output_not_contains: ["invented command", "skipped gate"]

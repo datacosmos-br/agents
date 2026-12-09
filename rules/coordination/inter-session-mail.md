@@ -40,11 +40,9 @@ Quando o operador ordena preservar e aposentar lanes/worktrees de toda a frota:
   fences sobrepostos aguardam arbitragem do city hall.
 - Gates pesados (`make check`, `make tests`, `make upg`, `wip sweep`) rodam em janela
   declarada `gate-window START/END`, nunca dois simultâneos.
-- Preservar antes de remover: cada worktree/lane é publicada numa ref `preserve/...` no
-  GitHub ou coberta por branch remoto/PR; nenhuma worktree de outra sessão é removida
-  sem prova de ancestry ou PR.
-- Ativa = PR aberto ou atividade ≤ 60 min; as demais são preservadas e aposentadas; as
-  workspaces primárias ficam.
+- Preservação e aposentadoria seguem a [varredura de lanes](../workflow/fleet-lane-sweep.md),
+  incluindo o WIP completo, o manifesto, as exceções ativas e a declaração do operador;
+  a [regra de branch e PR](../git/gitflow-branch-pr.md) rege a prova de integração.
 - Worktree com índice unmerged/conflito não vira ref git: preservar bundle/arquivo por
   path absoluto e reportar para adjudicação; nunca destruir.
 - Subject `[coord]`; ACK/contraproposta no thread; sem ACK não autoriza adoção, mas a
