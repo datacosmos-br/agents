@@ -4,14 +4,17 @@
 
 from __future__ import annotations
 
+import cProfile
 import hashlib
 import json
 import os
+import pstats
 import stat
 import sys
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Generator, Sequence
 from dataclasses import dataclass, field
+from io import StringIO
 from pathlib import Path
 from time import monotonic, process_time
 from types import MethodType
@@ -51,6 +54,11 @@ class WarningMessage(Protocol):
     filename: str
     lineno: int
 
+
+_PROFILE_TEST = (
+    "tests/test_governance_bundle.py::"
+    "test_skill_description_activation_is_enforced_by_public_loading"
+)
 
 _TESTMON_PLUGINS = ("TestmonCollect", "TestmonSelect")
 _RUNTIME_MODULES = (
@@ -128,6 +136,7 @@ class TestmonAuditPlugin:
     _started: float = field(default_factory=monotonic, init=False)
     _cpu_started: float = field(default_factory=process_time, init=False)
     _runtime_reported: bool = field(default=False, init=False)
+    _profile_attempted: bool = field(default=False, init=False)
 
     def validate(self) -> None:
         """Check plugin absence in full mode; inspect its fields only incrementally."""
@@ -235,6 +244,50 @@ class TestmonAuditPlugin:
         if self.progress is not None and not self._runtime_reported:
             self._runtime_reported = True
             self._runtime()
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_runtest_call(self, item: pytest.Item) -> Generator[None, object, object]:
+        if (
+            self.progress is None
+            or self._profile_attempted
+            or not isinstance(item, pytest.Function)
+            or item.nodeid.split("[", 1)[0] != _PROFILE_TEST
+            or not cast(tuple[str, bool], item.funcargs["skill_description_case"])[1]
+        ):
+            return (yield)
+        self._profile_attempted = True
+        if sys.monitoring.get_tool(sys.monitoring.PROFILER_ID) is not None:
+            self._progress(
+                "call_profile", item.nodeid, state="unavailable:profiler_in_use"
+            )
+            return (yield)
+        profile = cProfile.Profile()
+        profile.enable()
+        try:
+            return (yield)
+        finally:
+            primary = sys.exception()
+            try:
+                profile.disable()
+                with StringIO() as summary:
+                    stats = pstats.Stats(profile, stream=summary).sort_stats("cumtime")
+                    summary.write("General: top 30 by cumulative time\n")
+                    stats.print_stats(30)
+                    summary.write("agents_governance: all matching functions\n")
+                    stats.print_stats("agents_governance")
+                    self._progress(
+                        "call_profile",
+                        item.nodeid,
+                        state="captured",
+                        table=summary.getvalue(),
+                    )
+            except BaseException as diagnostic_failure:
+                if primary is None:
+                    raise
+                primary.add_note(
+                    "test call profile capture failed: "
+                    f"{type(diagnostic_failure).__name__}"
+                )
 
     def pytest_deselected(self, items: Sequence[object]) -> None:
         for item in items:
