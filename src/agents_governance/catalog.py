@@ -249,8 +249,12 @@ class Catalog:
     def _validate_record(self, record: SkillRecord) -> None:
         directory = record.directory
         skill_file = directory / "SKILL.md"
-        frontmatter = self._frontmatter(skill_file, self._captured)
-        self._require_description(frontmatter.get("description"), skill_file)
+        self._require_description(
+            record.description
+            if self._captured is not None
+            else self._frontmatter(skill_file, self._captured).get("description"),
+            skill_file,
+        )
         budgets = cast(dict[str, int], self._policy["budgets"])
         if (
             len(source_text(skill_file, self._captured).splitlines())
