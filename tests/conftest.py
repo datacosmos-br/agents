@@ -1,11 +1,14 @@
 """Typed public fixtures and the root test-verb execution guard."""
 
+# Copyright 2026 Datacosmos.
+
 from __future__ import annotations
 
 import os
 import subprocess
 import tomllib
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -56,3 +59,36 @@ def governance_source_fixture(
         check=True,
     )
     return root
+
+
+@pytest.fixture(params=[None, 0, 2])
+def cli_return_code(request: pytest.FixtureRequest) -> int | None:
+    """Controlled return values at the public CLI boundary."""
+    return cast(int | None, request.param)
+
+
+@pytest.fixture(params=[False, True])
+def cli_verbose(request: pytest.FixtureRequest) -> bool:
+    """Both supported traceback modes."""
+    return cast(bool, request.param)
+
+
+@pytest.fixture(params=[("--help", 0), ("--invalid", 2)])
+def cli_argument_case(request: pytest.FixtureRequest) -> tuple[str, int]:
+    """Native argument-parser success and failure scenarios."""
+    return cast(tuple[str, int], request.param)
+
+
+@pytest.fixture(
+    params=[
+        ("None", 0, ""),
+        ("0", 0, ""),
+        ("2", 2, "exit 2"),
+        ("''", 1, "exit 1: "),
+        ("0.0", 1, "exit 1: 0.0"),
+        ("'motivo'", 1, "exit 1: motivo"),
+    ],
+)
+def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]:
+    """Native SystemExit status and its expected public failure summary."""
+    return cast(tuple[str, int, str], request.param)

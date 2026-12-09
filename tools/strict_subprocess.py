@@ -111,9 +111,9 @@ def run_strict(
 def run_main(main: Callable[[], int | None]) -> NoReturn:
     """Run one gate entry point as the CLI boundary that answers correctly.
 
-    A failure is reported as one ``ERRO`` line naming its cause and exits with
-    the failing command's code (1 otherwise). The traceback reaches the screen
-    only with ``AGENTS_VERBOSE=1``.
+    A failure is reported as one ``FATAL`` line naming its cause. Controlled
+    nonzero exits keep their code. Exceptions keep the failing command's code
+    (1 otherwise). The traceback reaches the screen only with ``AGENTS_VERBOSE=1``.
     """
     program = Path(sys.argv[0]).stem
     try:
@@ -126,17 +126,29 @@ def run_main(main: Callable[[], int | None]) -> NoReturn:
         )
         _report(program, f"exit {failure.returncode}: {argv}", failure)
         raise SystemExit(failure.returncode or 1) from None
+    except SystemExit as failure:
+        exit_code = failure.code
+        if exit_code is None:
+            raise
+        if isinstance(exit_code, int):
+            if exit_code:
+                _report(program, f"exit {exit_code}", failure)
+            raise
+        _report(program, f"exit 1: {exit_code}", failure)
+        raise SystemExit(1) from None
     except Exception as failure:  # noqa: BLE001 - the CLI boundary owns every failure
         _report(program, f"{type(failure).__name__}: {failure}", failure)
         raise SystemExit(1) from None
+    if code:
+        _report(program, f"exit {code}")
     raise SystemExit(code or 0)
 
 
-def _report(program: str, cause: str, failure: BaseException) -> None:
+def _report(program: str, cause: str, failure: BaseException | None = None) -> None:
     """Print the failure line, and the traceback only in verbose mode."""
-    if os.environ.get("AGENTS_VERBOSE") == "1":
+    if failure is not None and os.environ.get("AGENTS_VERBOSE") == "1":
         traceback.print_exception(failure)
-    print(f"ERRO {program}: {cause}", file=sys.stderr, flush=True)
+    print(f"FATAL {program}: {cause}", file=sys.stderr, flush=True)
 
 
 __all__ = ("capture_strict", "describe", "publish", "run_main", "run_strict")
