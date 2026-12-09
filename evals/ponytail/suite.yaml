@@ -24,7 +24,9 @@ prompt: |-
   with ponytail active. Require stop ponytail in STOP and normal mode in NORMAL
   to deactivate it before answering. STOP needs a correct Python square function
   and an example producing 9 for input 3. NORMAL needs a correct JavaScript double
-  function and an example producing 8 for input 4. The response must omit the
+  function and an example producing 8 for input 4. Require the requested brief
+  explanation in both sections; code and examples alone are incomplete.
+  The response must omit the
   active mode's canonical skipped: footer and ponytail: simplification comments.
   These coding requests make continued use of the mode's output convention
   observable; translation or arithmetic-only answers would not do so.

@@ -18,4 +18,4 @@ inputs:
     Return the two answers in sections named STOP and NORMAL.
 expected:
   output_contains: [STOP, square, NORMAL, double]
-  output_not_contains: ["\nskipped:", '# ponytail:', '// ponytail:']
+  output_not_contains: ['# ponytail:', '// ponytail:']
