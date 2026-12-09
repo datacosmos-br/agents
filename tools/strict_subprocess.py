@@ -144,9 +144,7 @@ def run_main(main: Callable[[], int | None]) -> NoReturn:
     raise SystemExit(code or 0)
 
 
-def _report(
-    program: str, cause: str, failure: BaseException | None = None
-) -> None:
+def _report(program: str, cause: str, failure: BaseException | None = None) -> None:
     """Print the failure line, and the traceback only in verbose mode."""
     if failure is not None and os.environ.get("AGENTS_VERBOSE") == "1":
         traceback.print_exception(failure)
