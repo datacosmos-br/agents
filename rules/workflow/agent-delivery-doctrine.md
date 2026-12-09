@@ -90,10 +90,10 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    enfraqueça teste ou lock.
 5. **Gate à mão** segue [make-check-uma-vez](make-check-uma-vez.md).
 6. **Autor e um revisor independente, sempre.** Antes do commit, revisor de contexto novo
-   recebe só Bead/spec, diff, docs, ADRs e todo comentário do PR, inclusive resolvido,
-   sem briefing inicial do plano/raciocínio do autor. Confere a entrega contra eles
-   (item 8), reavalia comentários e corrige achados. Nada com aviso, erro, achado aberto
-   ou implementação incompleta é gravado
+   usa as [entradas e condições da revisão independente](revisao-independente.md).
+   Confere a entrega contra essas fontes (item 8) e reavalia todo comentário do PR,
+   mesmo resolvido. O autor corrige achados. Nada com aviso, erro, achado aberto ou
+   implementação incompleta é gravado
    (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
    `operator-order-2026-12-04-two-independent-reviews`).
 7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes, commite por

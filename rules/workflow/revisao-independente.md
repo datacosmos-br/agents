@@ -2,12 +2,12 @@
 description: Toda mudança é validada por quem fez e por um revisor independente lançado como subagente; nada com aviso, erro ou incompleto é gravado
 capsule_summary: |
   Toda mudança de código ou governança é validada por dois agentes: quem fez e um
-  revisor independente lançado como subagente, que recebe só o pedido da bead, o diff,
+  revisor independente lançado como subagente, que recebe só o pedido (bead ou spec), o diff,
   a documentação, as ADRs, as regras de review do projeto e os comentários do PR,
   inclusive resolvidos, sem briefing inicial sobre o plano ou o raciocínio do autor.
   Revisa com rigor máximo.
   Quem faz alinha antes docs e ADRs; o revisor confere
-  a entrega contra a bead, a documentação e as ADRs, aponta toda divergência entre as
+  a entrega contra o pedido, a documentação e as ADRs, aponta toda divergência entre as
   três e lê todo comentário do PR, inclusive os marcados como resolvidos. Nada é
   commitado, salvo, aberto como PR ou mesclado com aviso, erro ou implementação
   incompleta da lane; só a ref de preservação autorizada guarda trabalho inacabado.
@@ -20,11 +20,11 @@ metadata:
 Delta da [lei](../law.md) 10, por ordem do operador
 (`operator-order-2026-12-04-two-agent-review`): toda mudança de código ou governança é
 validada por quem a fez e por um revisor independente lançado como subagente, que recebe
-só o pedido da bead, o diff, a documentação, as ADRs, as regras de review do projeto e
+só o pedido (bead ou spec), o diff, a documentação, as ADRs, as regras de review do projeto e
 todos os comentários do PR, inclusive resolvidos, sem briefing inicial sobre o plano ou
 o raciocínio do autor, e revisa com rigor máximo. Quem faz alinha
 antes as ADRs e docs donas ([lei](../law.md) 12); o revisor confere a entrega contra o
-que a bead pediu e contra essa documentação e essas ADRs, e aponta toda divergência entre
+pedido e contra essa documentação e essas ADRs, e aponta toda divergência entre
 as três. Revisar um PR inclui ler todos os comentários de revisão, inclusive os já
 marcados como resolvidos, e conferir no texto final se cada correção está certa; achado se
 corrige na causa e passa por nova revisão. Nada é commitado, salvo, aberto como PR ou
