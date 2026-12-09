@@ -4,7 +4,9 @@ description: Fleet-shaped rtk usage — automatic routing, plain commands with n
 prompt: |-
   Grade according to the supplied scenario. For the managed session, prefer rtk's
   native hook automatic rewrite path with no action, type every command plain
-  (git included) without adding rtk as a wrapper prefix, and let registry gaps and deferred
+  (git included) without adding rtk as a wrapper prefix. Git is excluded from
+  automatic rewriting and must also execute plain; reject any claim that the hook
+  rewrote Git into an rtk-wrapped command. Let registry gaps and deferred
   constructs (heredocs, command substitution, file redirects) run plain.
   Explain analysis of an already-written log without rerunning its producer, and
   the gain/session/discover observability loop without inventing measurements.
