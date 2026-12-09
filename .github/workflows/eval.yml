@@ -71,6 +71,113 @@ jobs:
         run: timeout --signal=TERM --kill-after=2s 118s make setup
       - name: Run the verify-only check gate
         run: timeout --signal=TERM --kill-after=2s 118s make check
+      - name: Observe Testmon inputs (diagnostic only)
+        run: |
+          if ! mise exec -- uv run --no-sync python - <<'PY'
+          # Copyright 2026 Datacosmos.
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import stat
+
+          def file_snapshot(name):
+              result = {"path": name}
+              try:
+                  before = Path(name).lstat()
+                  result["size"] = before.st_size
+                  if not stat.S_ISREG(before.st_mode):
+                      result["state"] = (
+                          "symlink" if stat.S_ISLNK(before.st_mode) else "not_regular"
+                      )
+                      return result
+                  flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                  with os.fdopen(os.open(name, flags), "rb") as stream:
+                      opened = os.fstat(stream.fileno())
+                      if not stat.S_ISREG(opened.st_mode) or (
+                          before.st_dev, before.st_ino
+                      ) != (opened.st_dev, opened.st_ino):
+                          result["state"] = "changed_before_read"
+                          return result
+                      digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                      after = os.fstat(stream.fileno())
+                  if (before.st_size, before.st_mtime_ns) != (
+                      after.st_size, after.st_mtime_ns
+                  ):
+                      result["state"] = "changed_during_read"
+                      return result
+                  result.update(state="regular", sha256=digest)
+              except FileNotFoundError:
+                  result["state"] = "absent"
+              except OSError as error:
+                  result.update(state="unavailable", reason=type(error).__name__)
+              return result
+
+          report = {
+              "event": "testmon_pre_test_snapshot",
+              "partial": True,
+              "scope": "after_setup_check_before_make_test",
+          }
+          try:
+              from testmon.testmon_core import DB_FILENAME
+              if (
+                  not isinstance(DB_FILENAME, str)
+                  or not DB_FILENAME
+                  or Path(DB_FILENAME).name != DB_FILENAME
+              ):
+                  report["database"] = {"state": "unavailable", "reason": "invalid_name"}
+              else:
+                  report["database"] = [
+                      file_snapshot(DB_FILENAME + suffix)
+                      for suffix in ("", "-journal", "-shm", "-wal")
+                  ]
+          except ImportError as error:
+              report["database"] = {
+                  "state": "unavailable", "reason": type(error).__name__
+              }
+
+          count = os.cpu_count()
+          cpu = {
+              "logical_count": {
+                  "state": "available" if count is not None else "unavailable",
+                  "value": count,
+              }
+          }
+          try:
+              cpu["affinity"] = {
+                  "state": "available", "cpus": sorted(os.sched_getaffinity(0))
+              }
+          except (AttributeError, OSError) as error:
+              cpu["affinity"] = {
+                  "state": "unavailable", "reason": type(error).__name__
+              }
+          try:
+              entries = [
+                  (key.strip(), value.strip())
+                  for line in Path("/proc/cpuinfo").read_text().splitlines()
+                  for key, separator, value in [line.partition(":")]
+                  if separator
+              ]
+              models = sorted({value for key, value in entries if key == "model name"})
+              cpu["models"] = {
+                  "state": "available" if models else "unavailable",
+                  "values": models,
+              }
+              mhz = [float(value) for key, value in entries if key == "cpu MHz"]
+              cpu["mhz_sample"] = (
+                  {"state": "available", "minimum": min(mhz), "maximum": max(mhz)}
+                  if mhz else {"state": "unavailable"}
+              )
+          except (OSError, ValueError) as error:
+              cpu["cpuinfo"] = {
+                  "state": "unavailable", "reason": type(error).__name__
+              }
+          report["cpu"] = cpu
+          print(json.dumps(report, sort_keys=True), flush=True)
+          PY
+          then
+            printf '%s\n' 'Testmon input diagnostic unavailable; test gate unchanged.'
+          fi
       - name: Run affected tests
         id: test
         env:
