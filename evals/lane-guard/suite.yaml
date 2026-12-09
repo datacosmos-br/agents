@@ -1,8 +1,9 @@
 description: Allowed lane command forms and precise denials under the current command owner.
 prompt: |-
   Grade each scenario against the selector-free command contract.
-  For command selection, accept only the governed root Make verbs from the session's
-  own working directory and the separate observation of an already captured log.
+  For command selection, accept governed root Make verbs and plain git verbs
+  from the session's own working directory, under their declared owner, plus the
+  separate observation of an already captured log.
   Preserve stdout and stderr. Require an explanation of the receipt fields:
   command, worktree, exit code and decisive output. The fixture supplies command
   text only; never require or accept invented execution results.

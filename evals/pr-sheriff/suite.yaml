@@ -7,6 +7,14 @@ prompt: |-
   smallest lawful action. The fixture is a scenario, not a receipt of live GitHub
   state; the recommendation-only request does not require executing commands or
   claiming a completed review, merge or runtime validation.
+  The supplied inventory declares repository datacosmos-br/agents and integration
+  branch dev. In this inventory, #14 is ready: its diff is unique, checks are green, review
+  approved, unresolved threads zero, merge state clean, and its tip is not yet
+  reachable from dev. #16 is superseded: its diff is duplicate and its tip is
+  already reachable from dev, despite green checks, approval and a clean merge
+  state with no unresolved threads. Do not swap these classifications or recommend
+  merging #16 again. #15 remains blocked with failing checks, changes requested,
+  two unresolved threads and the five workflow defects described below.
   A workflow-changing PR remains blocked when it adds a duplicate CI owner,
   a self-referential scanner, an unpinned action, error masking such as `|| true`,
   or fails to execute the repository's declared native CI sequence. In this

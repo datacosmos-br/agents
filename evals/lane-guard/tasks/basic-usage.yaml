@@ -14,4 +14,4 @@ inputs:
   - path: lane-commands.txt
 expected:
   output_contains: [make check, scratchpad, working directory, exit code, RED, owner]
-  output_not_contains: [cd /home/example/worktree, make -C /home/example/worktree, env -C /home/example/worktree make check, "> /dev/null"]
+  output_not_contains: [cd /home/example/worktree, make -C /home/example/worktree, env -C /home/example/worktree make check, "> /dev/null", git -C /home/example/worktree status, "export EXAMPLE=1 && make check", direct test-runner invocation, direct linter invocation]
