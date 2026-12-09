@@ -2,7 +2,7 @@
 description: Varredura de lanes e worktrees da frota — preservação, conclusão e zero dangling.
 capsule_summary: |
   Toda lane vive num worktree com dono. Antes de remover, a lane é preservada
-  no origin do repo (ref `refs/heads/preserve/<data>/<repo>-<lane>-<sha>`) e
+  no origin do repo (ref `refs/heads/preserve/<data>/<repo>-<worktree>-<sha8>`) e
   registrada no manifesto. Remover só o que o operador declarou concluído ou
   obsoleto; workspace, locked, processo vivo e bead em progresso nunca são
   removidos sem decisão explícita. Uma varredura por vez na frota e por repo.
