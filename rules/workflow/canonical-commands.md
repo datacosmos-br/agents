@@ -9,9 +9,10 @@ metadata:
 Toda operação usa seu verbo nativo declarado ([lei](../law.md)). Gates cobrem fonte,
 testes, exemplos e scripts. Setup instala os locks
 commitados offline; upg muda pins. Prepare paths explícitos, commite de arquivo de mensagem, mescle a ponta movida com `git merge --no-ff`, faça push e abra o PR com
-`--body-file`. Hooks nativos de commit e push rodam os checks declarados só no índice,
-então leia `git status` antes de commitar: edições não staged ficam fora do commit
-validado. O CI de integração exigido passa no head exato do PR antes do merge revisado.
+`--body-file`. O commit grava só o índice; leia `git status` antes e depois.
+Edições não staged ficam fora do commit. A prova do hook e o staging das mudanças
+convergidas seguem [make-check-uma-vez](make-check-uma-vez.md). O CI de integração
+exigido passa no head exato do PR antes do merge revisado.
 Cada fase do plano, e o fim do plano, termina com seu PR mesclado na branch de integração
 antes da próxima fase; faltar o PR de integração é falha grave
 (`operator-order-2026-11-21-integration-pr-every-phase`). O ciclo ordenado
@@ -85,7 +86,8 @@ Uma lane commita e faz push com seu
 gates e nunca esperam na fila full, e o CI de integração decide o merge. Só
 `make setup` publica no host e só `make upg` muda versões. Trabalho longo roda em background
 ou subagente, e seu fim acorda a sessão. Trabalho de outra lane é integrado, nunca esperado:
-mescle a branch `--no-ff` ou `git cherry-pick -x` os commits. Fatias relacionadas podem
+adote a branch com merge `--no-ff`, conforme a [doutrina de entrega](agent-delivery-doctrine.md).
+Fatias relacionadas podem
 mesclar `--no-ff` numa lane, ser validadas juntas e pousar como um PR com um CI verde, cada
 Bead registrando sua evidência (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done
 é mesclado na ponta e ativo em runtime com prova.

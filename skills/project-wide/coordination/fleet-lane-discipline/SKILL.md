@@ -25,8 +25,8 @@ primary/shared checkout; this procedure adds no isolation prerequisite.
 - Keep lane logs in the canonical durable location. Never use `/tmp` for lane logs or
   recovery evidence.
 - Use absolute fix-forward: preserve and adopt the current authorized worktree,
-  integrate with `git merge --no-ff`, and revalidate the combined tree. Adopting
-  another lane's commits with `git cherry-pick -x` is required and never duplicates;
+  integrate with `git merge --no-ff`, and revalidate the combined tree. Adopt another
+  lane through the [delivery doctrine](../../../../rules/workflow/agent-delivery-doctrine.md);
   rebase, force-push, and branch rewriting (replaying a branch over its shared history)
   are prohibited.
 - Open PRs early so CI can run in parallel while gates close. An early PR is a
