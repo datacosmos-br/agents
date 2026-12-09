@@ -83,7 +83,7 @@ jobs:
             printf '%s\n' 'Testmon diagnostic unavailable: non-physical path.'
           elif [[ -f "$TESTMON_DIAGNOSTIC_FILE" && -s "$TESTMON_DIAGNOSTIC_FILE" ]]; then
             printf '%s\n' 'Testmon diagnostic only: partial events, not a final audit receipt.'
-            cat -- "$TESTMON_DIAGNOSTIC_FILE"
+            cat -- "$TESTMON_DIAGNOSTIC_FILE" || printf '%s\n' 'Testmon diagnostic unavailable: read failed; test-step result unchanged.'
           else
             printf '%s\n' 'Testmon diagnostic unavailable: file absent, empty, or not regular.'
           fi
