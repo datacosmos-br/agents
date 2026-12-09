@@ -4,16 +4,26 @@
 
 from __future__ import annotations
 
+import cProfile
+import hashlib
 import json
 import os
+import pstats
+import stat
+import sys
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Generator, Sequence
 from dataclasses import dataclass, field
+from io import StringIO
 from pathlib import Path
-from time import monotonic
-from typing import Protocol, cast
+from time import monotonic, process_time
+from types import MethodType
+from typing import TYPE_CHECKING, Protocol, cast
 
 import pytest
+
+if TYPE_CHECKING:
+    from coverage import Coverage
 
 
 class TestmonSettings(Protocol):
@@ -45,7 +55,46 @@ class WarningMessage(Protocol):
     lineno: int
 
 
+_PROFILE_TEST = (
+    "tests/test_governance_bundle.py::"
+    "test_skill_description_activation_is_enforced_by_public_loading"
+)
+
 _TESTMON_PLUGINS = ("TestmonCollect", "TestmonSelect")
+_RUNTIME_MODULES = (
+    "testmon.pytest_testmon",
+    "testmon.testmon_core",
+    "coverage.control",
+    "coverage.collector",
+    "coverage.tracer",
+    "coverage.pytracer",
+)
+
+
+def _runtime_module(name: str) -> dict[str, str]:
+    identity = {"module": name}
+    module = sys.modules.get(name)
+    if module is None:
+        return {**identity, "state": "not_loaded"}
+    filename: object = vars(module).get("__file__")
+    if not isinstance(filename, str):
+        return {**identity, "state": "no_file"}
+    identity["path"] = filename
+    path = Path(filename)
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+                return {**identity, "state": "not_regular"}
+            with os.fdopen(descriptor, "rb", closefd=False) as content:
+                digest = hashlib.file_digest(content, "sha256").hexdigest()
+        finally:
+            os.close(descriptor)
+    except OSError as error:
+        identity.update(state="read_error", error=type(error).__name__)
+    else:
+        identity.update(state="regular", sha256=digest)
+    return identity
 
 
 def account_testmon_deselection(names: Sequence[str], placeholders: int) -> set[str]:
@@ -85,6 +134,9 @@ class TestmonAuditPlugin:
     progress: Path | None = None
     _ordinals: dict[str, int] = field(default_factory=dict, init=False)
     _started: float = field(default_factory=monotonic, init=False)
+    _cpu_started: float = field(default_factory=process_time, init=False)
+    _runtime_reported: bool = field(default=False, init=False)
+    _profile_attempted: bool = field(default=False, init=False)
 
     def validate(self) -> None:
         """Check plugin absence in full mode; inspect its fields only incrementally."""
@@ -127,6 +179,7 @@ class TestmonAuditPlugin:
             "partial": True,
             "event": event,
             "elapsed_s": monotonic() - self._started,
+            "process_cpu_s": process_time() - self._cpu_started,
             **fields,
         }
         if nodeid is not None:
@@ -150,8 +203,91 @@ class TestmonAuditPlugin:
                 placeholders=self.placeholders,
             )
 
+    def _runtime(self) -> None:
+        module = sys.modules.get("coverage")
+        coverage_class: object = (
+            None if module is None else vars(module).get("Coverage")
+        )
+        current = (
+            cast("type[Coverage]", coverage_class).current()
+            if coverage_class is not None
+            else None
+        )
+        trace = sys.gettrace()
+        trace_type = (
+            type(trace.__self__) if isinstance(trace, MethodType) else type(trace)
+        )
+        self._progress(
+            "coverage",
+            coverage_current_present="true" if current is not None else "false",
+            configured_core=(
+                str(current.get_option("run:core"))
+                if current is not None
+                else "unavailable:no_current"
+            ),
+            configured_timid=(
+                str(current.get_option("run:timid"))
+                if current is not None
+                else "unavailable:no_current"
+            ),
+            active_trace_type=(
+                f"{trace_type.__module__}.{trace_type.__qualname__}"
+                if trace is not None
+                else "None"
+            ),
+        )
+        for name in _RUNTIME_MODULES:
+            self._progress("runtime_module", **_runtime_module(name))
+
     def pytest_runtest_logstart(self, nodeid: str) -> None:
         self._progress("start", nodeid)
+        if self.progress is not None and not self._runtime_reported:
+            self._runtime_reported = True
+            self._runtime()
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_runtest_call(self, item: pytest.Item) -> Generator[None, object, object]:
+        if (
+            self.progress is None
+            or self._profile_attempted
+            or not isinstance(item, pytest.Function)
+            or item.nodeid.split("[", 1)[0] != _PROFILE_TEST
+            or not cast(tuple[str, bool], item.funcargs["skill_description_case"])[1]
+        ):
+            return (yield)
+        self._profile_attempted = True
+        if sys.monitoring.get_tool(sys.monitoring.PROFILER_ID) is not None:
+            self._progress(
+                "call_profile", item.nodeid, state="unavailable:profiler_in_use"
+            )
+            return (yield)
+        profile = cProfile.Profile()
+        profile.enable()
+        try:
+            return (yield)
+        finally:
+            primary = sys.exception()
+            try:
+                profile.disable()
+                with StringIO() as summary:
+                    stats = pstats.Stats(profile, stream=summary).sort_stats("cumtime")
+                    summary.write("General: top 30 by cumulative time\n")
+                    stats.print_stats(30)
+                    summary.write("agents_governance: all matching functions\n")
+                    stats.print_stats("agents_governance")
+                    self._progress(
+                        "call_profile",
+                        item.nodeid,
+                        state="captured",
+                        table=summary.getvalue(),
+                    )
+            except BaseException as diagnostic_failure:
+                if primary is None:
+                    raise
+                primary.add_note(
+                    "test call profile capture failed: "
+                    f"{type(diagnostic_failure).__name__}"
+                )
 
     def pytest_deselected(self, items: Sequence[object]) -> None:
         for item in items:
