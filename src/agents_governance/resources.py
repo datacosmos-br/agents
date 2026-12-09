@@ -6,6 +6,8 @@ install the data files remain at the source checkout root and are resolved via
 PEP 610 metadata (see :mod:`provenance`).
 """
 
+# Copyright 2026 Datacosmos.
+
 from __future__ import annotations
 
 import hashlib
@@ -122,37 +124,40 @@ def bytecode_cache(relative: PurePath) -> bool:
 
 def catalog_members(directory: Path) -> tuple[Path, ...]:
     """Every authored member below ``directory``, sorted, without bytecode caches."""
+    depth = len(directory.parts)
     return tuple(
         sorted(
             path
             for path in directory.rglob("*")
-            if not bytecode_cache(path.relative_to(directory))
+            if not bytecode_cache(PurePosixPath(*path.parts[depth:]))
         )
     )
 
 
-def _catalog_files(root: Path, manifest: CatalogResource) -> tuple[Path, ...]:
+def _catalog_files(
+    root: Path, manifest: CatalogResource
+) -> tuple[tuple[Path, str], ...]:
     """Use the existing artifact enrollment, never scan the checkout root."""
     document = tomllib.loads(manifest.content.decode("utf-8"))
     enrollment = cast_mapping(
         document["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"],
         "wheel force-include",
     )
-    files: set[Path] = set()
+    files: dict[Path, str] = {}
 
-    def collect(path: Path) -> None:
-        relative = path.relative_to(root)
+    def collect(path: Path, relative: PurePosixPath) -> None:
         if bytecode_cache(relative):
             return
-        _relative_path(relative.as_posix())
+        identity = relative.as_posix()
+        _relative_path(identity)
         mode = path.lstat().st_mode
         if stat.S_ISREG(mode):
             if path in files:
                 raise ValueError(f"overlapping catalog enrollment: {path}")
-            files.add(path)
+            files[path] = identity
         elif stat.S_ISDIR(mode):
             for child in sorted(path.iterdir()):
-                collect(child)
+                collect(child, relative / child.name)
         else:
             raise ValueError(f"unsupported catalog resource type: {path}")
 
@@ -162,8 +167,8 @@ def _catalog_files(root: Path, manifest: CatalogResource) -> tuple[Path, ...]:
         if destination != expected:
             raise ValueError(f"catalog enrollment must preserve identity: {source}")
         path = _physical_path(root, relative)
-        collect(path)
-    return tuple(sorted(files, key=lambda path: path.relative_to(root).as_posix()))
+        collect(path, PurePosixPath(path.relative_to(root).as_posix()))
+    return tuple(sorted(files.items(), key=lambda item: item[1]))
 
 
 def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
@@ -184,8 +189,7 @@ def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
         hashlib.sha256(manifest_content).hexdigest(),
     )
     captured: list[CatalogResource] = []
-    for path in _catalog_files(root, manifest):
-        identity = path.relative_to(root).as_posix()
+    for path, identity in _catalog_files(root, manifest):
         if identity == manifest.relative_path:
             captured.append(manifest)
             continue
