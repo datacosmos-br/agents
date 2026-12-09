@@ -4,7 +4,8 @@ capsule_summary: |
   Toda mudança de código ou governança é validada por dois agentes: quem fez e um
   revisor independente lançado como subagente, que recebe só o pedido da bead, o diff,
   a documentação, as ADRs, as regras de review do projeto e os comentários do PR,
-  inclusive resolvidos (nunca o raciocínio de quem fez), e revisa com rigor máximo.
+  inclusive resolvidos, sem briefing inicial sobre o plano ou o raciocínio do autor.
+  Revisa com rigor máximo.
   Quem faz alinha antes docs e ADRs; o revisor confere
   a entrega contra a bead, a documentação e as ADRs, aponta toda divergência entre as
   três e lê todo comentário do PR, inclusive os marcados como resolvidos. Nada é
@@ -20,8 +21,8 @@ Delta da [lei](../law.md) 10, por ordem do operador
 (`operator-order-2026-12-04-two-agent-review`): toda mudança de código ou governança é
 validada por quem a fez e por um revisor independente lançado como subagente, que recebe
 só o pedido da bead, o diff, a documentação, as ADRs, as regras de review do projeto e
-todos os comentários do PR, inclusive resolvidos; nunca o plano nem o raciocínio de quem
-fez, e revisa com rigor máximo. Quem faz alinha
+todos os comentários do PR, inclusive resolvidos, sem briefing inicial sobre o plano ou
+o raciocínio do autor, e revisa com rigor máximo. Quem faz alinha
 antes as ADRs e docs donas ([lei](../law.md) 12); o revisor confere a entrega contra o
 que a bead pediu e contra essa documentação e essas ADRs, e aponta toda divergência entre
 as três. Revisar um PR inclui ler todos os comentários de revisão, inclusive os já
