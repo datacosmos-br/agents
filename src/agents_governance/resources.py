@@ -72,8 +72,8 @@ def resource_root() -> Path:
     return source_root()
 
 
-def _relative_path(value: str) -> PurePosixPath:
-    path = PurePosixPath(value)
+def _relative_path(value: str, *, parsed: PurePosixPath | None = None) -> PurePosixPath:
+    path = PurePosixPath(value) if parsed is None else parsed
     if (
         path.is_absolute()
         or path.as_posix() != value
@@ -107,9 +107,10 @@ def source_text(
     path: Path, captured: Mapping[Path, CatalogResource] | None = None
 ) -> str:
     """Decode source with the same universal-newline behavior as Path.read_text."""
-    with TextIOWrapper(
-        BytesIO(source_bytes(path, captured)), encoding="utf-8"
-    ) as source:
+    content = source_bytes(path, captured)
+    if type(content) is bytes:
+        return content.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    with TextIOWrapper(BytesIO(content), encoding="utf-8") as source:
         return source.read()
 
 
@@ -145,7 +146,7 @@ def _catalog_files(
         if bytecode_cache(relative):
             return
         identity = relative.as_posix()
-        _relative_path(identity)
+        _relative_path(identity, parsed=relative)
         mode = path.lstat().st_mode
         if stat.S_ISREG(mode):
             if path in files:
