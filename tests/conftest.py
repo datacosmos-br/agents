@@ -186,10 +186,7 @@ def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]
         ),
         pytest.param(
             (
-                (
-                    "DO NOT USE FOR: outro domínio; Use quando a tarefa exigir a "
-                    "rotina."
-                ),
+                ("DO NOT USE FOR: outro domínio; Use quando a tarefa exigir a rotina."),
                 True,
             ),
             id="negative-then-positive-semicolon",
