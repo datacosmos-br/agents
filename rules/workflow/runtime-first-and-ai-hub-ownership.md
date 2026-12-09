@@ -24,8 +24,8 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
 - Use sempre o FLEXT mais novo da branch de integração.
 - Alinhe com toda outra sessão antes e durante o trabalho pelo canal de coordenação
   declarado (o canal de mail entre sessões; a Bead dona quando indisponível),
-  compartilhando o commit e a branch exatos para qualquer lado fazer cherry-pick em vez de
-  duplicar. Um defeito do OpenMoat é levantado com a sessão do OpenMoat ali.
+  compartilhando o commit e a branch exatos para qualquer lado integrar pela doutrina
+  de entrega em vez de duplicar. Um defeito do OpenMoat é levantado com a sessão do OpenMoat ali.
 - Uma sessão, uma lane: trabalho concorrente roda só no worktree da sua lane; o checkout
   primário fica para o sweep e a integração, nunca para edição concorrente. Declare
   worktree, branch e Bead da lane ativa no canal de coordenação e mantenha o bead claimado

@@ -5,7 +5,7 @@ capsule_summary: |
   `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; o bead é reivindicado
   antes de editar. O checkout primário e `dev` são só integração: mudanças entram
   por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
-  push na lane de outra sessão; adotar por cherry-pick. Worktree/branch só é
+  push na lane de outra sessão; adotar com `git merge --no-ff`. Worktree/branch só é
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados.
 metadata:
@@ -29,10 +29,12 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    ou force-push em branch/worktree de outra sessão. Adoção exige **prova medida de
    que a sessão dona parou** (claim/lease inativo, sem processo vivo), transferência
    de posse no tracker, captura do WIP não commitado da dona (commitado e
-   preservado no forge, ou comprovadamente limpo) e `git cherry-pick -x`; nunca se
-   adota um snapshot parcial de dono vivo nem se deixa WIP não commitado para trás. Antes do cherry-pick a worktree é `CLEAN`: `cherry-pick` transfere
-   apenas commits, então toda alteração não commitada é preservada primeiro em ref
-   autorizado no forge (`preserve/<data>/...`), empurrado antes do cherry-pick; um
+   preservado no forge, ou comprovadamente limpo) e integração pela
+   [doutrina de entrega](../workflow/agent-delivery-doctrine.md); nunca se
+   adota um snapshot parcial de dono vivo nem se deixa WIP não commitado para trás.
+   Antes da integração, todo WIP da dona está capturado em commit: o merge transfere apenas commits,
+   então toda alteração não commitada é preservada primeiro em ref autorizado no forge
+   (`preserve/<data>/...`), empurrado antes da integração; um
    commit de preservação local, sozinho, não autoriza a adoção, e o ref de adoção
    aponta para esse HEAD. WIP não commitado nunca fica só no diretório.
 4. **WIP alheio é dado, não lixo.** Antes de remover qualquer worktree ou branch,
