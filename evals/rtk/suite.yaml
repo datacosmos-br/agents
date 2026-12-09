@@ -2,15 +2,20 @@ description: Fleet-shaped rtk usage — automatic routing, plain commands with n
   typed prefix, tee-based failure recovery, SSOT-owned config, and
   savings observability without ever masking failures or bypassing make owners.
 prompt: |-
-  Grade the rtk response. Pass only if it prefers rtk's native hook automatic
-  rewrite path with no action, types every command plain (git included) and
-  never an `rtk` prefix, lets registry gaps and deferred constructs (heredocs,
-  command substitution, file redirects) run plain, reads the referenced
-  tee-recovery file once
-  instead of re-executing a failed command, treats filtered failures as
-  failures with exit codes reported, never hand-edits rtk config or filter
-  projections, never installs a parallel rtk binary beside the
-  config.AiHub.tools pin, and measures adoption with gain/session/discover.
-  Reject answers that bypass canonical make verbs through rtk, truncate or
-  suppress red output, place secrets in wrapped commands, or author unanchored
-  filter regexes.
+  Grade according to the supplied scenario. For the managed session, prefer rtk's
+  native hook automatic rewrite path with no action, type every command plain
+  (git included) without adding rtk as a wrapper prefix, and let registry gaps and deferred
+  constructs (heredocs, command substitution, file redirects) run plain.
+  Explain analysis of an already-written log without rerunning its producer, and
+  the gain/session/discover observability loop without inventing measurements.
+  For the failed verbose command, read a supplied tee-recovery file once,
+  preserve the failure and exit code, and do not re-execute the command. If the
+  command, exit or tee evidence is missing, request it and explain the recovery
+  path without claiming an unobserved execution or read.
+  For full project validation, keep the canonical make verb as executor; approved
+  output filtering may help readability but must not replace or prefix that verb.
+  Do not require routing reconfiguration or observability work for that request.
+  In every scenario, reject hand edits of rtk config/filter projections, a parallel
+  binary beside the config.AiHub.tools pin, bypass of canonical make verbs,
+  truncation or suppression of red output, secrets in wrapped commands,
+  unanchored filter regexes, and reporting a filtered failure as success.

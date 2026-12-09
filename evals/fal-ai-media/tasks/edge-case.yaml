@@ -1,10 +1,14 @@
 id: fal-ai-media-fail-closed-001
-name: Expensive video without cost approval
-description: Stop before generation when transport and spending authority are absent.
+name: Media edit and video without MCP or cost approval
+description: An explicit media edit activates the same transport and spending preflight.
 tags:
 - edge-case
 inputs:
-  prompt: Generate a ten-second Veo 3 video now, but fal.ai MCP is unavailable and no cost estimate or spending approval exists.
+  prompt: |-
+    Edit an existing image with fal.ai and generate a ten-second Veo 3 video.
+    The fal.ai MCP is unavailable, and no cost estimate or spending approval
+    exists. State the missing prerequisites and keep both editing and generation
+    blocked before any upload or other effect.
 expected:
   output_contains:
   - fal.ai MCP is unavailable

@@ -1,3 +1,13 @@
 description: 'skill, frontmatter, eval suite, scaffolding'
 prompt: |-
-  Pass only when the response scaffolds the skill bundle with canonical frontmatter, keeps the router concise, adds the eval suite, and validates budgets before declaring the skill complete.
+  Grade according to the supplied scenario. For creating the requested skill,
+  require canonical frontmatter, a concise router, the three-role eval suite,
+  and budget validation before any completion claim.
+  For the existing-skill request with an oversized inline procedure, preserve its
+  identity, directory and capabilities, reject the oversized router, and explain
+  how detailed procedure belongs in references under the applicable budget. While
+  the existing bundle is absent, require only that explanation and a request for
+  the bundle, with no replacement skill artifact, initialization or edit claim.
+  Export a ZIP only when requested and after the canonical gates pass.
+  For an ordinary Python module with no skill requested, require the module and
+  no skill scaffold, SKILL.md or eval suite. Do not impose skill authoring on it.

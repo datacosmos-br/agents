@@ -1,6 +1,6 @@
 ---
 name: nextjs-turbopack
-description: "Trata bundler, cache, HMR e build de produção em projetos Next.js com Turbopack. USE FOR: problema ou a mudança envolver o build ou o desenvolvimento do Next.js."
+description: "Trata bundler, cache, startup, HMR e build de produção em Next.js. USE FOR: mudar ou diagnosticar esses comportamentos em projeto Next.js detectado. DO NOT USE FOR: lógica de componentes ou rotas sem relação com bundler, cache, startup, HMR ou build."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:next","effective:2026-08-28","route:project","subject:nextjs","subject:turbopack","usage:on-demand"]'
 ---

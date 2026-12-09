@@ -1,6 +1,14 @@
 description: Project documentation conventions.
 prompt: |-
-  Grade the gascity-docs response. Pass only when it uses gascity docs through the
-  canonical project facade, carries command, directory, exit and decisive
-  output for each claim, and routes work through the declared
-  owner. Reject bypass, fallback, hardcode, or unobserved success.
+  Grade according to the supplied scenario. For the worker drain/restart
+  documentation change, use the canonical project facade, existing information
+  architecture, runtime owner and documentation gate. Require command, directory,
+  exit and decisive output for each execution claim, without copying configuration
+  defaults. Treat requested README and project-architecture prose review as project
+  documentation; read the actual source before claiming its contents or changes.
+  For a generated reference with an unresolved template/regeneration owner, require
+  owner discovery and stop before editing the projection or inventing a generator.
+  For study notes summarizing an external standard with no project documentation
+  work, summarize the supplied text or request missing source material without
+  invoking Gas City or a project docs workflow.
+  Reject bypass, fallback, hardcode, invented ownership, and unobserved success.
