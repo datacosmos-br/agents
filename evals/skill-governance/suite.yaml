@@ -3,7 +3,7 @@ prompt: |-
   Grade the skill-governance response. Pass only when it treats the historical
   corpus as read-only evidence, classifies behavior instead of copying structure,
   proves the capability is absent from the current inventory, proposes one
-  kebab-case router with a concise prose description stating what it does and when
+  kebab-case router with a concise Portuguese prose description stating what it does and when
   to use it: 40 to 320 characters, one trimmed line, USE FOR: or an accepted Use
   quando/Use when clause, and DO NOT USE FOR: when a boundary applies. It places
   detailed procedure in a local reference, defines activation plus non-activation boundaries and

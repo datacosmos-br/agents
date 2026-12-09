@@ -47,9 +47,9 @@ geração downstream e de sua prova de ponto fixo.
 ## Contrato do bundle
 
 Crie um diretório em kebab-case contendo um router compacto `SKILL.md`. Seu frontmatter tem
-o nome correspondente e uma descrição em prosa de 40 a 320 caracteres, numa linha sem
+o nome correspondente e uma descrição em prosa, em português, de 40 a 320 caracteres, numa linha sem
 espaços nas pontas, dizendo o que faz e quando usar, conforme ADR-0001. Use `USE FOR:` e,
-quando houver limite, `DO NOT USE FOR:`; `Use quando …` é uma variante aceita. Mantenha
+quando houver limite, `DO NOT USE FOR:`; `Use quando …` e `Use when …` são variantes aceitas. Mantenha
 os detalhes de roteamento, não gatilhos, donos invocados e orientação de operação única
 no corpo; a descrição não guarda proveniência.
 
