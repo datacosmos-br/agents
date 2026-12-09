@@ -74,7 +74,7 @@ Ordens do operador para toda sessão, projeto e agente.
 Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 
 1. **Fetch e merge.** A lane sai da ponta de integração e a mescla sem fast-forward pelo
-   `ai-hub wip` ([comandos canônicos](canonical-commands.md)) antes do trabalho, após cada
+   verbo de lane ([comandos canônicos](canonical-commands.md)) antes do trabalho, após cada
    passo e antes de terminar; a integração recebe a lane só pelo PR do passo 7. Coordene
    antes de tocar outra lane.
 2. **Prepare a lane.** `make setup` provisiona; versões e locks seguem os

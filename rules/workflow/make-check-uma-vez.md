@@ -1,13 +1,13 @@
 ---
 description: Hook de commit é a execução única de make check; check à mão é duplicação
 capsule_summary: |
-  O hook de commit roda `make check`. Ciclo global: termine o trabalho, deixe `make lints`
+  O hook de commit roda `make check`. Ciclo global: termine o trabalho, deixe o lint declarado
   verde, rode `make check` para convergir as projeções e corrija o resto sem desfazer a
   geração (`operator-order-2026-12-05-lints-then-check-projection`). Repetir check como
-  prova e a suíte completa à mão antes do commit seguem proibidos; `ai-hub wip check`
+  prova e a suíte completa à mão antes do commit seguem proibidos; a verificação da lane
   roda o lint e lê o PR, nunca `make check`. Entre edições: o verbo rápido
-  de lint declarado (`make lints` FLEXT e ai-hub, `make lint` repo agents) e só os testes
-  estreitos da mudança (`make tests` FLEXT e ai-hub, `make test` repo agents). O hook
+  de lint declarado (`make lints` em FLEXT e onde adotado, `make lint` no agents) e só os testes
+  estreitos da mudança (`make tests` em FLEXT e onde adotado, `make test` no agents). O hook
   prova o commit só se `git status` não muda depois dele; o que ele convergiu vai ao
   índice e é commitado de novo; falha do hook se corrige na causa. Gate à mão só
   diagnostica um vermelho já visto. Fork externo segue o upstream.
@@ -20,25 +20,25 @@ metadata:
 Delta do [ciclo de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega)
 (`operator-order-2026-12-04-hook-is-the-check`,
 `operator-order-2026-12-02-check-once-lints-fast`). O hook de commit roda `make check`:
-todo commit, inclusive o de `ai-hub wip save`, roda o check, e essa é a execução única
+todo commit, inclusive o produzido pelo verbo de lane, roda o check, e essa é a execução única
 da fatia.
 
 Ordem de 05/12 (`operator-order-2026-12-05-lints-then-check-projection`), em toda
-sessão, projeto e agente: com o trabalho terminado e `make lints` verde, `make check`
+sessão, projeto e agente: com o trabalho terminado e o lint declarado verde, `make check`
 roda para convergir as projeções; o que sobrar se corrige sem desfazer a geração.
 Fora desse ciclo, `make check` repetido como prova é duplicado e proibido.
-`ai-hub wip check` roda o lint declarado e lê o PR, nunca `make check`. A suíte completa à mão (`make tests-full`; `make test-full` no
+A verificação da lane roda o lint declarado e lê o PR, nunca `make check`. A suíte completa à mão (`make tests-full`; `make test-full` no
 agents) antes do commit também é, salvo a ordem explícita de
 [comandos canônicos](canonical-commands.md).
 
 Linhas declaradas (dono único; ADR-0042 registra a decisão): hook = `make check`;
-CI = `make setup` + `make check` + `make tests` (FLEXT, ADR-038, e ai-hub) ou
-`make test` (agents e demais repos Make).
+CI = `make setup` + `make check` + o verbo de teste declarado: `make tests` em FLEXT
+(ADR-038) e onde adotado; `make test` no agents e nos demais repos Make com a forma singular.
 
-Entre edições rode o verbo rápido de lint declarado (`make lints` em FLEXT e ai-hub,
-`make lint` no agents) e só os testes estreitos da mudança: `make tests` em FLEXT e
-ai-hub (seleção incremental Testmon, seletor manual de arquivo proibido), `make test`
-no agents e nos demais repos Make. Nunca check à mão nem "até não haver diff"; plano,
+Entre edições rode o verbo rápido de lint declarado (`make lints` em FLEXT e onde adotado,
+`make lint` no agents) e só os testes estreitos da mudança: `make tests` em FLEXT e onde
+adotado (seleção incremental Testmon, seletor manual de arquivo proibido), `make test`
+no agents e nos demais repos Make com a forma singular. Nunca check à mão nem "até não haver diff"; plano,
 prompt, skill ou bead que peça outro é corrigido no dono.
 
 A execução do hook prova o commit só se `git status` não mostra mudança depois dela:
