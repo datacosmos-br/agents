@@ -1,5 +1,6 @@
 repository: datacosmos-br/agents
 integration_branch: dev
+native_ci_commands: [make setup, make check, make test]
 runtime:
   gascity: suspended
   tracker: suspended
