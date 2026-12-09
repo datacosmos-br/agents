@@ -70,8 +70,6 @@ jobs:
       - name: Provision declared tools and environment
         run: timeout --signal=TERM --kill-after=2s 118s make setup
       - name: Run the verify-only check gate
-        env:
-          ARTIFACT_PROFILE: '1'
         run: timeout --signal=TERM --kill-after=2s 118s make check
       - name: Run affected tests
         id: test

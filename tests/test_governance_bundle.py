@@ -169,12 +169,10 @@ def test_catalog_ignores_python_bytecode_caches_in_skill_bundles(
 ) -> None:
     """An installer that compiles bundled scripts adds no catalog resource."""
     root = governance_source_fixture
-    original = catalog_resources(GovernanceBundle.load(root))
+    bundle = GovernanceBundle.load(root)
+    original = catalog_resources(bundle)
     cache = (
-        GovernanceBundle.load(root).skills[0].directory
-        / "scripts"
-        / "__pycache__"
-        / "probe.cpython-313.pyc"
+        bundle.skills[0].directory / "scripts" / "__pycache__" / "probe.cpython-313.pyc"
     )
     cache.parent.mkdir(parents=True)
     # The CPython 3.13 bytecode magic: not UTF-8, as in an installed wheel.
