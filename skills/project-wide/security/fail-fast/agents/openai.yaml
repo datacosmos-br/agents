@@ -1,6 +1,6 @@
 interface:
   display_name: "Fail Fast"
-  short_description: "Eliminate silent failures and automatic failover"
+  short_description: "Expose failures at their owning boundary"
   brand_color: "#DC2626"
   default_prompt: "Use $fail-fast to trace swallowed errors and remove false-success paths at their owner."
 policy:
