@@ -593,3 +593,29 @@ def test_editable_install_publishes_the_checkout_head(
     ).stdout.strip()
     assert published_sha() == head
     assert governance_bundle.published_sha == head
+
+
+def test_skill_description_activation_is_enforced_by_public_loading(
+    governance_bundle: GovernanceBundle,
+    governance_source_fixture: Path,
+    skill_description_case: tuple[str, bool],
+) -> None:
+    description, accepted = skill_description_case
+    record = governance_bundle.skills[0]
+    path = (
+        governance_source_fixture
+        / record.directory.relative_to(governance_bundle.root)
+        / "SKILL.md"
+    )
+    metadata, body = parse_frontmatter(path)
+    metadata["description"] = description
+    path.write_text(f"---\n{json.dumps(metadata)}\n---\n{body}", encoding="utf-8")
+
+    if not accepted:
+        with pytest.raises(ValueError, match="description must state"):
+            GovernanceBundle.load(governance_source_fixture)
+        return
+
+    loaded = GovernanceBundle.load(governance_source_fixture)
+    skill = next(skill for skill in loaded.skills if skill.name == record.name)
+    assert skill.description == description
