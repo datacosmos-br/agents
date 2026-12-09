@@ -1,5 +1,7 @@
 """Build and validate the exact immutable distribution artifacts."""
 
+# Copyright 2026 Datacosmos.
+
 from __future__ import annotations
 
 import cProfile
@@ -130,6 +132,8 @@ class _ArtifactProfile:
                 file=sys.stderr,
                 flush=True,
             )
+            console_stats = pstats.Stats(stream=sys.stderr).add(stats)
+            console_stats.sort_stats("cumtime").print_stats(30)
         except BaseException as capture_failure:
             if primary is None:
                 raise
