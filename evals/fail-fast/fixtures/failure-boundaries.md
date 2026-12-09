@@ -1,6 +1,6 @@
 # Contratos de fronteira — fixture de avaliação
 
-Versão 1.0 · 09/12/2026.  
+Versão 1.0 · 09/12/2026.
 Autor: Marlon Costa <marlon.costa@datacosmos.com.br> — Datacosmos.
 
 Este cenário sintético define os consumidores de `publisher.py`. Não representa
