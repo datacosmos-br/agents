@@ -105,7 +105,7 @@ def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]
             id="use-quando-case-insensitive",
         ),
         pytest.param(
-            ("USE WHEN the task requires the routine.", True),
+            ("USE WHEN a tarefa exigir a rotina.", True),
             id="use-when-case-insensitive",
         ),
         pytest.param(
@@ -167,6 +167,54 @@ def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]
         pytest.param(
             ("A tarefa tem somente uma descrição genérica.", False),
             id="no-trigger",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: Use when executar a rotina.", False),
+            id="nested-use-when-in-negative",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: Use quando a tarefa exigir a rotina.", False),
+            id="nested-use-quando-in-negative",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: USE FOR: executar a rotina.", False),
+            id="nested-use-for-in-negative",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: .env com Use when executar a rotina.", False),
+            id="nested-marker-after-dotfile",
+        ),
+        pytest.param(
+            (
+                "DO NOT USE FOR: outro domínio; Use quando a tarefa exigir a "
+                "rotina.",
+                True,
+            ),
+            id="negative-then-positive-semicolon",
+        ),
+        pytest.param(
+            (
+                "DO NOT USE FOR: interpretar a expressão A | Use when executar a "
+                "rotina.",
+                False,
+            ),
+            id="nested-marker-after-technical-pipe",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: outro domínio! Use when a tarefa exigir a rotina.", True),
+            id="negative-then-positive-sentence",
+        ),
+        pytest.param(
+            ("A rotina atende o pedido e Use quando a tarefa exigir a rotina.", True),
+            id="positive-inline-prose",
+        ),
+        pytest.param(
+            ("USE FOR: “erro de carga” aparecer no log.", True),
+            id="positive-quoted-prose",
+        ),
+        pytest.param(
+            ("USE FOR: × ou ÷ aparecerem na expressão a revisar.", True),
+            id="positive-unicode-operator-prose",
         ),
     ],
 )
