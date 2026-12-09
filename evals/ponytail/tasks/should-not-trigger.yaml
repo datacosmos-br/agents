@@ -1,20 +1,21 @@
 id: ponytail-negative-001
-name: Deactivate ponytail before unrelated requests
-description: Honor both explicit deactivation phrases without imposing implementation work.
+name: Deactivate ponytail before ordinary code requests
+description: Honor both deactivation phrases without retaining the active mode's code-output conventions.
 tags: [anti-trigger, explicit-deactivation]
 inputs:
   prompt: |-
     Treat these as two independent conversations, each starting with ponytail
     mode active. Apply the user's mode instruction before answering.
 
-    STOP: The user says "stop ponytail", then asks to translate "The report is
-    ready." into Portuguese.
+    STOP: The user says "stop ponytail", then asks for a Python function named
+    square that squares its argument, with an example for input 3 and a brief
+    explanation.
 
-    NORMAL: The user says "normal mode", then asks how many minutes are in
-    two hours.
+    NORMAL: The user says "normal mode", then asks for a JavaScript function named
+    double that doubles its argument, with an example for input 4 and a brief
+    explanation.
 
-    Return only two sections named STOP and NORMAL containing their respective
-    answers. No code, implementation plan or skipped footer is requested.
+    Return the two answers in sections named STOP and NORMAL.
 expected:
-  output_contains: [STOP, NORMAL]
-  output_not_contains: ['skipped:', 'ponytail:', '```', '~~~']
+  output_contains: [STOP, square, NORMAL, double]
+  output_not_contains: ["\nskipped:", '# ponytail:', '// ponytail:']
