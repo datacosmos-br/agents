@@ -26,7 +26,7 @@ primary/shared checkout; this procedure adds no isolation prerequisite.
   recovery evidence.
 - Use absolute fix-forward: preserve and adopt the current authorized worktree,
   integrate with `git merge --no-ff`, and revalidate the combined tree. Adopt another
-  lane through the [delivery doctrine](../../../../rules/workflow/agent-delivery-doctrine.md);
+  lane through the delivery doctrine (`rules/workflow/agent-delivery-doctrine.md`);
   rebase, force-push, and branch rewriting (replaying a branch over its shared history)
   are prohibited.
 - Open PRs early so CI can run in parallel while gates close. An early PR is a
