@@ -126,11 +126,7 @@ def catalog_members(directory: Path) -> tuple[Path, ...]:
     """Every authored member below ``directory``, sorted, without bytecode caches."""
     depth = len(directory.parts)
     return tuple(
-        sorted(
-            path
-            for path in directory.rglob("*")
-            if not bytecode_cache(path, depth)
-        )
+        sorted(path for path in directory.rglob("*") if not bytecode_cache(path, depth))
     )
 
 
