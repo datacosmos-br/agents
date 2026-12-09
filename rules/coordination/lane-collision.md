@@ -5,7 +5,7 @@ capsule_summary: |
   `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; o bead é reivindicado
   antes de editar. O checkout primário e `dev` são só integração: mudanças entram
   por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
-  push na lane de outra sessão; adoção segue a doutrina de entrega. Worktree/branch só é
+  push na lane de outra sessão; adotar com `git merge --no-ff`. Worktree/branch só é
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados.
 metadata:
@@ -32,7 +32,7 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    preservado no forge, ou comprovadamente limpo) e integração pela
    [doutrina de entrega](../workflow/agent-delivery-doctrine.md); nunca se
    adota um snapshot parcial de dono vivo nem se deixa WIP não commitado para trás.
-   Antes da integração a worktree da dona é `CLEAN`: o merge transfere apenas commits,
+   Antes da integração, todo WIP da dona está capturado em commit: o merge transfere apenas commits,
    então toda alteração não commitada é preservada primeiro em ref autorizado no forge
    (`preserve/<data>/...`), empurrado antes da integração; um
    commit de preservação local, sozinho, não autoriza a adoção, e o ref de adoção

@@ -9,10 +9,9 @@ metadata:
 Toda operação usa seu verbo nativo declarado ([lei](../law.md)). Gates cobrem fonte,
 testes, exemplos e scripts. Setup instala os locks
 commitados offline; upg muda pins. Prepare paths explícitos, commite de arquivo de mensagem, mescle a ponta movida com `git merge --no-ff`, faça push e abra o PR com
-`--body-file`. O commit grava só o índice; leia `git status` antes e depois.
-Edições não staged ficam fora do commit. A prova do hook e o staging das mudanças
-convergidas seguem [make-check-uma-vez](make-check-uma-vez.md). O CI de integração
-exigido passa no head exato do PR antes do merge revisado.
+`--body-file`. Leia `git status` antes e depois: só o índice entra no commit.
+Hook e staging seguem [make-check-uma-vez](make-check-uma-vez.md).
+O CI de integração exigido passa no head exato do PR antes do merge revisado.
 Cada fase do plano, e o fim do plano, termina com seu PR mesclado na branch de integração
 antes da próxima fase; faltar o PR de integração é falha grave
 (`operator-order-2026-11-21-integration-pr-every-phase`). O ciclo ordenado
