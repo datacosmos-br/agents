@@ -79,11 +79,14 @@ jobs:
       - name: Publish Testmon progress (diagnostic only)
         if: ${{ always() && (steps.test.outcome == 'success' || steps.test.outcome == 'failure') }}
         run: |
-          if [[ -L "$GITHUB_WORKSPACE/.reports" || -L "$GITHUB_WORKSPACE/.reports/testmon" || -L "$TESTMON_DIAGNOSTIC_FILE" ]]; then
-            printf '%s\n' 'Testmon diagnostic unavailable: non-physical path.'
-          elif [[ -f "$TESTMON_DIAGNOSTIC_FILE" && -s "$TESTMON_DIAGNOSTIC_FILE" ]]; then
-            printf '%s\n' 'Testmon diagnostic only: partial events, not a final audit receipt.'
-            cat -- "$TESTMON_DIAGNOSTIC_FILE" || printf '%s\n' 'Testmon diagnostic unavailable: read failed; test-step result unchanged.'
-          else
-            printf '%s\n' 'Testmon diagnostic unavailable: file absent, empty, or not regular.'
-          fi
+          for diagnostic_file in "$TESTMON_DIAGNOSTIC_FILE" "${TESTMON_DIAGNOSTIC_FILE}.stacks.txt"; do
+            printf '%s\n' "Testmon diagnostic source: $diagnostic_file"
+            if [[ -L "$GITHUB_WORKSPACE/.reports" || -L "$GITHUB_WORKSPACE/.reports/testmon" || -L "$diagnostic_file" ]]; then
+              printf '%s\n' 'Testmon diagnostic unavailable: non-physical path.'
+            elif [[ -f "$diagnostic_file" && -s "$diagnostic_file" ]]; then
+              printf '%s\n' 'Testmon diagnostic only: partial events or stack snapshots, not a final audit receipt.'
+              cat -- "$diagnostic_file" || printf '%s\n' 'Testmon diagnostic unavailable: read failed; test-step result unchanged.'
+            else
+              printf '%s\n' 'Testmon diagnostic unavailable: file absent, empty, or not regular.'
+            fi
+          done

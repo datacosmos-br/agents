@@ -4,8 +4,10 @@
 
 from __future__ import annotations
 
+import faulthandler
 import json
 import os
+import sys
 import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -85,6 +87,7 @@ class TestmonAuditPlugin:
     progress: Path | None = None
     _ordinals: dict[str, int] = field(default_factory=dict, init=False)
     _started: float = field(default_factory=monotonic, init=False)
+    _stack_descriptor: int | None = field(default=None, init=False)
 
     def validate(self) -> None:
         """Check plugin absence in full mode; inspect its fields only incrementally."""
@@ -162,6 +165,46 @@ class TestmonAuditPlugin:
             else:
                 raise TypeError(f"deselected entry is not a pytest item: {item!r}")
 
+    def _close_finalization_stack(self) -> None:
+        descriptor = self._stack_descriptor
+        if descriptor is None:
+            return
+        primary = sys.exception()
+        try:
+            faulthandler.cancel_dump_traceback_later()
+            os.close(descriptor)
+            self._stack_descriptor = None
+            self._progress("finalization_stack", state="cancelled")
+        except BaseException as diagnostic_failure:
+            if primary is None:
+                raise
+            primary.add_note(
+                "finalization stack cleanup failed: "
+                f"{type(diagnostic_failure).__name__}"
+            )
+
+    def _arm_finalization_stack(self, nodeid: str) -> None:
+        if self.progress is None or self._stack_descriptor is not None:
+            return
+        timeout = cast(float | str, self.config.getini("faulthandler_timeout"))
+        if float(timeout) != 0:
+            self._progress(
+                "finalization_stack",
+                nodeid,
+                state="unavailable:pytest_faulthandler_timeout",
+            )
+            return
+        self._stack_descriptor = os.open(
+            f"{self.progress}.stacks.txt",
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+            0o600,
+        )
+        self.config.add_cleanup(self._close_finalization_stack)
+        faulthandler.dump_traceback_later(
+            2.0, repeat=True, file=self._stack_descriptor, exit=False
+        )
+        self._progress("finalization_stack", nodeid, state="armed", interval_s=2.0)
+
     def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
         if report.when == "call":
             self.executed.add(report.nodeid)
@@ -176,6 +219,12 @@ class TestmonAuditPlugin:
             outcome=report.outcome,
             duration=report.duration,
         )
+        if (
+            report.when == "teardown"
+            and self.progress is not None
+            and self._ordinals[report.nodeid] == len(self._ordinals)
+        ):
+            self._arm_finalization_stack(report.nodeid)
 
     def pytest_warning_recorded(
         self,
