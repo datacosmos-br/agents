@@ -57,16 +57,16 @@ ponto fixo. Siga `rules/git/gitflow-branch-pr.md` e
 
 ## G5 — Provar o runtime
 
-`flext-core → flext-cli → flext-tests → flext-infra → charts → gitops → root`. Per repo:
-hermetic deps (`env -u VIRTUAL_ENV -u UV_PROJECT_ENVIRONMENT`), pinned lock + cooldown,
-structural rewrites through `make mod` to a verified fixed point (never direct ast-grep
-or an engine module), then the
-[delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)
-(runtime proof and the narrow tests of the change; the commit hook runs `make check`
-and CI runs `make check` and the suite, per `rules/workflow/make-check-uma-vez.md`), scoped
-commit → **PR** (no develop bypass), merge, gates on merged SHA.
+Reutilize a população autorizada resolvida em G0 e a ordem de G4. Prove o
+comportamento alegado de cada alvo pelo ponto de entrada público do runtime
+entregue, no SHA de integração mergeado. Use os comandos e gates nativos aplicáveis,
+pelo dono de runtime e dentro das permissões do escopo. Para provar pacote CLI ou
+release instalado, use o artefato instalado em ambiente limpo e isolado; checkout
+editável não o prova. Provas de implantação ou reconciliação seguem o contrato do
+alvo, sem ampliar o escopo autorizado.
 
-A aceitação dos testes, duplicação e importação de `flext_cli` no ambiente recém
-provisionado vem dos gates atuais do projeto. Registre comando, diretório, exit,
+Exija os critérios de testes, duplicação e importação de `flext_cli` em ambiente
+recém-provisionado quando declarados pelos gates do alvo autorizado. Registre
+comando, diretório, exit,
 saída decisiva e revisão por etapa; retenha as quatro fontes de evidência exigidas
 pelo plano vigente. Uma amostra não prova a população inteira.
