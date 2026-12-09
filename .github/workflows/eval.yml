@@ -53,6 +53,7 @@ jobs:
     timeout-minutes: 20
     env:
       CHECK_PHASE: primary
+      TESTMON_DIAGNOSTIC_FILE: ${{ github.workspace }}/.reports/testmon/${{ github.run_id }}-${{ github.run_attempt }}.jsonl
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,4 +72,18 @@ jobs:
       - name: Run the verify-only check gate
         run: timeout --signal=TERM --kill-after=2s 118s make check
       - name: Run affected tests
+        id: test
+        env:
+          TESTMON_PROGRESS_PATH: ${{ env.TESTMON_DIAGNOSTIC_FILE }}
         run: timeout --signal=TERM --kill-after=2s 118s make test
+      - name: Publish Testmon progress (diagnostic only)
+        if: ${{ always() && (steps.test.outcome == 'success' || steps.test.outcome == 'failure') }}
+        run: |
+          if [[ -L "$GITHUB_WORKSPACE/.reports" || -L "$GITHUB_WORKSPACE/.reports/testmon" || -L "$TESTMON_DIAGNOSTIC_FILE" ]]; then
+            printf '%s\n' 'Testmon diagnostic unavailable: non-physical path.'
+          elif [[ -f "$TESTMON_DIAGNOSTIC_FILE" && -s "$TESTMON_DIAGNOSTIC_FILE" ]]; then
+            printf '%s\n' 'Testmon diagnostic only: partial events, not a final audit receipt.'
+            cat -- "$TESTMON_DIAGNOSTIC_FILE"
+          else
+            printf '%s\n' 'Testmon diagnostic unavailable: file absent, empty, or not regular.'
+          fi

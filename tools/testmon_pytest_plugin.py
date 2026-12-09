@@ -1,5 +1,7 @@
 """Emit strict test accounting for the canonical root test verbs."""
 
+# Copyright 2026 Datacosmos.
+
 from __future__ import annotations
 
 import json
@@ -8,6 +10,7 @@ import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
+from time import monotonic
 from typing import Protocol, cast
 
 import pytest
@@ -79,6 +82,9 @@ class TestmonAuditPlugin:
     xfails: int = 0
     environment: str | None = None
     exec_id: int | None = None
+    progress: Path | None = None
+    _ordinals: dict[str, int] = field(default_factory=dict, init=False)
+    _started: float = field(default_factory=monotonic, init=False)
 
     def validate(self) -> None:
         """Check plugin absence in full mode; inspect its fields only incrementally."""
@@ -112,8 +118,40 @@ class TestmonAuditPlugin:
             self.exec_id = execution_id
             self.environment = environment
 
+    def _progress(
+        self, event: str, nodeid: str | None = None, **fields: str | int | float
+    ) -> None:
+        if self.progress is None:
+            return
+        document: dict[str, object] = {
+            "partial": True,
+            "event": event,
+            "elapsed_s": monotonic() - self._started,
+            **fields,
+        }
+        if nodeid is not None:
+            document.update(
+                ordinal=self._ordinals[nodeid], test=nodeid.split("[", 1)[0]
+            )
+        with self.progress.open("a", encoding="utf-8") as output:
+            json.dump(document, output, sort_keys=True)
+            output.write("\n")
+
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         self.collected = {item.nodeid for item in session.items}
+        if self.progress is not None:
+            self._ordinals = {
+                item.nodeid: ordinal for ordinal, item in enumerate(session.items, 1)
+            }
+            self._progress(
+                "selection",
+                selected=len(session.items),
+                deselected_items=len(self.deselected),
+                placeholders=self.placeholders,
+            )
+
+    def pytest_runtest_logstart(self, nodeid: str) -> None:
+        self._progress("start", nodeid)
 
     def pytest_deselected(self, items: Sequence[object]) -> None:
         for item in items:
@@ -131,6 +169,13 @@ class TestmonAuditPlugin:
             self.skips += 1
         if hasattr(report, "wasxfail"):
             self.xfails += 1
+        self._progress(
+            "phase",
+            report.nodeid,
+            when=report.when,
+            outcome=report.outcome,
+            duration=report.duration,
+        )
 
     def pytest_warning_recorded(
         self,
@@ -195,4 +240,23 @@ def pytest_configure(config: pytest.Config) -> None:
         raise ValueError("TESTMON_AUDIT_PATH must be a new absolute path")
     plugin = TestmonAuditPlugin(config, mode, report)
     plugin.validate()
+    configured_progress = os.environ.get("TESTMON_PROGRESS_PATH")
+    if configured_progress is not None:
+        progress = Path(configured_progress)
+        reports = config.rootpath / ".reports"
+        if (
+            not progress.is_absolute()
+            or ".." in progress.parts
+            or reports not in progress.parents
+        ):
+            raise ValueError(
+                "TESTMON_PROGRESS_PATH must be an absolute path within .reports"
+            )
+        for parent in progress.parents:
+            if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+                raise ValueError("TESTMON_PROGRESS_PATH must have physical parents")
+        progress.parent.mkdir(parents=True, exist_ok=True)
+        with progress.open("x", encoding="utf-8"):
+            pass
+        plugin.progress = progress
     config.pluginmanager.register(plugin, "agents-testmon-audit")
