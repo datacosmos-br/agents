@@ -1,5 +1,7 @@
 """Strict semantic discovery and deterministic skill inventory."""
 
+# Copyright 2026 Datacosmos.
+
 from __future__ import annotations
 
 import json
@@ -53,7 +55,10 @@ _BUDGET_FIELDS = frozenset(
 )
 _DESCRIPTION_LIMITS = (40, 320)
 _DESCRIPTION_TRIGGER = re.compile(
-    r"(?:\bUSE FOR:|\bUse (?:quando|antes|em|no|when|before)\b)", re.IGNORECASE
+    r"\bDO\s+NOT\s+USE FOR:|"
+    r"(?P<positive>\b(?:USE FOR:|Use (?:quando|when)\b))"
+    r"\s*(?!\s|(?:DO\s+NOT\s+)?USE FOR:|Use (?:quando|when)\b)\S",
+    re.IGNORECASE,
 )
 
 
@@ -214,7 +219,9 @@ class Catalog:
             raise ValueError(
                 f"{path}: description must contain {low}-{high} characters"
             )
-        if _DESCRIPTION_TRIGGER.search(value) is None:
+        if not any(
+            match.group("positive") for match in _DESCRIPTION_TRIGGER.finditer(value)
+        ):
             raise ValueError(
                 f"{path}: description must state what the skill does and"
                 ' when to use it ("USE FOR: ..." or "Use quando ...")'

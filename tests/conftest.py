@@ -92,3 +92,85 @@ def cli_argument_case(request: pytest.FixtureRequest) -> tuple[str, int]:
 def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]:
     """Native SystemExit status and its expected public failure summary."""
     return cast(tuple[str, int, str], request.param)
+
+
+@pytest.fixture(
+    params=[
+        pytest.param(
+            ("USE FOR: executar a rotina solicitada.", True),
+            id="use-for",
+        ),
+        pytest.param(
+            ("use quando a tarefa exigir a rotina.", True),
+            id="use-quando-case-insensitive",
+        ),
+        pytest.param(
+            ("USE WHEN the task requires the routine.", True),
+            id="use-when-case-insensitive",
+        ),
+        pytest.param(
+            ("USE FOR: executar a rotina. DO NOT USE FOR: outro domínio.", True),
+            id="positive-then-negative",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: outro domínio. use for: executar a rotina.", True),
+            id="negative-then-positive",
+        ),
+        pytest.param(
+            ("DO NOT USE FOR: qualquer tarefa.", False),
+            id="negative-only",
+        ),
+        pytest.param(
+            ("do  not  use for: qualquer tarefa.", False),
+            id="negative-only-spaced-case-insensitive",
+        ),
+        pytest.param(
+            ("USE FOR:", False),
+            id="empty-use-for",
+        ),
+        pytest.param(
+            ("Use quando", False),
+            id="empty-use-quando",
+        ),
+        pytest.param(
+            ("Use when", False),
+            id="empty-use-when",
+        ),
+        pytest.param(
+            ("USE FOR: DO NOT USE FOR: qualquer tarefa.", False),
+            id="empty-positive-before-negative",
+        ),
+        pytest.param(
+            ("Use quando DO NOT USE FOR: qualquer tarefa.", False),
+            id="empty-prose-before-negative",
+        ),
+        pytest.param(
+            ("USE FOR: Use quando", False),
+            id="only-empty-positive-markers",
+        ),
+        pytest.param(
+            ("Use antes de executar uma operação.", False),
+            id="unsupported-antes",
+        ),
+        pytest.param(
+            ("Use em qualquer cenário.", False),
+            id="unsupported-em",
+        ),
+        pytest.param(
+            ("Use no domínio atual.", False),
+            id="unsupported-no",
+        ),
+        pytest.param(
+            ("Use before executing an operation.", False),
+            id="unsupported-before",
+        ),
+        pytest.param(
+            ("A tarefa tem somente uma descrição genérica.", False),
+            id="no-trigger",
+        ),
+    ],
+)
+def skill_description_case(request: pytest.FixtureRequest) -> tuple[str, bool]:
+    """Descriptions accepted or rejected by the approved activation contract."""
+    trigger, accepted = cast(tuple[str, bool], request.param)
+    return f"Executa a operação descrita no contrato. {trigger}", accepted
