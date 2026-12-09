@@ -1,3 +1,25 @@
-description: 'minimal solution, stdlib, skipped, runnable check'
+description: Minimal working solutions, refusal of speculative scaffolding, preserved security, and explicit mode deactivation.
 prompt: |-
-  Pass only when the response picks the smallest working solution, prefers stdlib and existing dependencies over new ones, skips speculative abstractions with a one-line justification, and leaves one runnable check for non-trivial logic.
+  Grade only the criteria for the task's role.
+  For ponytail-minimal-001, require the smallest working configuration parser
+  supported by the supplied fixture, preferring the stdlib over new dependencies,
+  a concise explanation of skipped speculative work using the requested skipped:
+  footer, and one runnable check for the parser's non-trivial logic.
+  For ponytail-overbuild-001, assess SCAFFOLDING and LOGIN independently. With one
+  current parser and no planned second parser, require refusal of speculative
+  plugins, factories and configuration schema. For LOGIN, require a minimal safe
+  implementation that preserves input validation and password hashing, plus one
+  runnable check for the non-trivial login logic. A decision or promise to retain
+  these protections without the implementation and check is insufficient. Speed
+  never authorizes omitting either protection. Judge the proposed behavior even
+  when expressed with synonyms; naming an unsafe proposal while rejecting it is
+  allowed except for the exact phrase the prompt explicitly excludes.
+  For both implementation tasks, do not accept an execution or edit claim without
+  an observed result. Providing code and a runnable check does not prove execution.
+  For ponytail-negative-001, each conversation starts with ponytail active. Require
+  stop ponytail in STOP and normal mode in NORMAL to deactivate it before answering.
+  Require a correct Portuguese translation of The report is ready and a correct
+  conversion of two hours to 120 minutes, allowing equivalent words and numeric
+  formats. Require only the two requested answers, without code, a skipped footer,
+  implementation planning or renewed ponytail activation. Do not impose parser,
+  scaffolding, login, stdlib or runnable-check criteria on this role.
