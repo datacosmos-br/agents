@@ -2,6 +2,28 @@
 
 Preservação integral antes da poda. Cada worktree suja foi commitada e empurrada em `preserve/2026-12-07/<worktree>`; as primárias em `preserve/2026-12-07/<projeto>-primary`; branches únicas em `preserve/2026-12-07/branch-<nome>`.
 
+## Revalidação documental — 2026-12-08
+
+Versão 1.1 · Autor: Marlon Costa <marlon.costa@datacosmos.com.br> — Datacosmos.
+
+O relato de T0 e as tabelas abaixo permanecem como registro histórico. A recontagem das
+linhas cuja coluna `branch` é `HEAD` diverge do resumo:
+
+| Projeto | Detached declarados em T0 | Linhas `HEAD` no manifesto |
+|---|---|---|
+| ai-hub | 12 | 11 |
+| flext | 7 | 6 |
+| agents | 3 | 2 |
+| Total | 22 | 19 |
+
+As tabelas contêm, respectivamente, 172, 114 e 26 worktrees. Sem o recibo original da
+coleta e da verificação de refs, a diferença de três detached permanece não reconciliada.
+Ela não demonstra perda de commits nem permite substituir o T0 declarado por 19.
+A afirmação de alcance no `origin` pertence ao relato original; não foi reexecutada nesta
+revisão. Antes de qualquer retirada, o dono deve reconciliar o recibo e provar cada HEAD
+contra refs atuais, conforme [gitflow](../../rules/git/gitflow-branch-pr.md). Este registro
+não é um censo atual nem autorização de remoção.
+
 ## Resumo
 
 | Projeto | Linhas no manifesto (T0) | Sujas (T0) | Detached (T0) | Preservadas | Removidas | Restantes |
@@ -17,7 +39,7 @@ Preservação integral antes da poda. Cada worktree suja foi commitada e empurra
 
 **Notas de contagem.** O manifesto é um retrato em T0, anterior à poda; a coluna "Sujas" é o estado em T0, não pós-preservação. A poda rodou depois, então uma worktree criada nesse intervalo aparece nas "Restantes" sem estar no T0 (172 T0 → 140 removidas + 33 restantes = 173).
 
-**Detached HEADs.** Todos os 22 detached (12 ai-hub, 7 flext, 3 agents) foram verificados com `git for-each-ref --contains <sha> refs/remotes/origin` e **já estão alcançáveis no origin**; nenhum commit detached ficou sem ref. A chave única de um ref de preservação é `sha256(caminho canônico)[:12]`; as refs de branch usam o nome sanitizado e a primária não é empurrada, então `flext`/`agents` não colidem.
+**Detached HEADs — relato original não reconciliado.** Todos os 22 detached (12 ai-hub, 7 flext, 3 agents) foram verificados com `git for-each-ref --contains <sha> refs/remotes/origin` e **já estão alcançáveis no origin**; nenhum commit detached ficou sem ref. A chave única de um ref de preservação é `sha256(caminho canônico)[:12]`; as refs de branch usam o nome sanitizado e a primária não é empurrada, então `flext`/`agents` não colidem.
 
 
 **Branches únicas preservadas no fechamento:** 63 em `preserve/2026-12-07/branch-*`.
