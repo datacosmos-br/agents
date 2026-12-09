@@ -1,6 +1,6 @@
 ---
 name: prompt-safety
-description: "Revisa prompts quanto a injeção, privacidade e execução governada. USE FOR: pedirem revisão de segurança de um prompt ou instrução antes do deploy. DO NOT USE FOR: edição de texto."
+description: "Revisa prompts quanto a injeção, privacidade e execução governada. USE FOR: revisão solicitada desses riscos em um prompt, inclusive sua edição. DO NOT USE FOR: edição de texto cuja semântica aprovada deve permanecer inalterada."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:prompt-safety-review","usage:on-demand"]'
 ---
