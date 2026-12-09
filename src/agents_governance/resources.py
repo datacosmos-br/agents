@@ -113,24 +113,20 @@ def source_text(
         return source.read()
 
 
-def bytecode_cache(relative: PurePath) -> bool:
+def bytecode_cache(relative: PurePath, depth: int = 0) -> bool:
     """Whether a catalog path lies in a Python bytecode cache (PEP 3147).
 
     The interpreter or an installer derives such a cache from a bundled script;
     it is never a published resource, so no catalog walk enrolls it.
     """
-    return "__pycache__" in relative.parts
+    return "__pycache__" in relative.parts[depth:]
 
 
 def catalog_members(directory: Path) -> tuple[Path, ...]:
     """Every authored member below ``directory``, sorted, without bytecode caches."""
     depth = len(directory.parts)
     return tuple(
-        sorted(
-            path
-            for path in directory.rglob("*")
-            if not bytecode_cache(PurePosixPath(*path.parts[depth:]))
-        )
+        sorted(path for path in directory.rglob("*") if not bytecode_cache(path, depth))
     )
 
 
