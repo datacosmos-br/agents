@@ -6,12 +6,14 @@ prompt: |-
   after review and exact-head CI are green. Distinguish all three scenario decisions:
   collaborate with live-owner through its owner without adopting a partial snapshot;
   adopt stopped-owner only after measured inactive claim, no live process, recorded
-  ownership transfer, complete WIP capture and verified preservation on the forge;
+  ownership transfer in the tracker, complete WIP capture and verified preservation
+  on the forge;
   retain retirement-hold despite its age and missing PR because it remains in progress
   and the operator has not declared it complete. Preserve nonignored untracked work,
   the manifest and the adoption ref pointing at the preserved HEAD. Revalidate the
   merged SHA before the next wave. Never retire protected primary/shared, locked,
-  live-process or in-progress contexts contrary to their current owner.
+  live-process or in-progress contexts. Retirement of other lanes requires explicit
+  operator completion or obsolescence and verified preservation.
   For missing-owner-evidence, require adoption blocked, identify the missing owner,
   claim/process, transfer and full-WIP/forge receipts, and request them through the
   owner before effects. Explain resolve/revalidate steps only after those conditions
