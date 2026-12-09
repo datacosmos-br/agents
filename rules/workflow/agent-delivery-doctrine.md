@@ -89,11 +89,11 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    integração vermelho onde a lane difere da ponta é esperado e o CI o deseleciona; nunca
    enfraqueça teste ou lock.
 5. **Gate à mão** segue [make-check-uma-vez](make-check-uma-vez.md).
-6. **Autor e um revisor independente, sempre.** Antes do commit, um revisor de contexto
-   novo recebe só Bead ou spec, diff, docs e ADRs, nunca o raciocínio do autor, e confere
-   o entregue contra eles (item 8). Todo comentário de PR, mesmo resolvido, é reavaliado
-   e o que vale é corrigido. Nada com aviso, erro, achado aberto ou implementação
-   incompleta é gravado
+6. **Autor e um revisor independente, sempre.** Antes do commit, revisor de contexto novo
+   usa as [entradas e condições da revisão independente](revisao-independente.md).
+   Confere a entrega contra essas fontes (item 8) e reavalia todo comentário do PR,
+   mesmo resolvido. O autor corrige achados. Nada com aviso, erro, achado aberto ou
+   implementação incompleta é gravado
    (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
    `operator-order-2026-12-04-two-independent-reviews`).
 7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes, commite por
