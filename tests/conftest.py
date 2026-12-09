@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import subprocess
 import tomllib
+from collections.abc import Generator
 from pathlib import Path
 from typing import cast
 
@@ -44,7 +45,7 @@ def governance_bundle() -> GovernanceBundle:
 @pytest.fixture
 def governance_source_fixture(
     governance_bundle: GovernanceBundle, tmp_path: Path
-) -> Path:
+) -> Generator[Path]:
     """Copy only the package's configured data inputs into a test-owned root."""
     repository = Path(__file__).resolve().parents[1]
     configuration = tomllib.loads((repository / "pyproject.toml").read_text())
@@ -58,7 +59,8 @@ def governance_source_fixture(
         cwd=governance_bundle.root,
         check=True,
     )
-    return root
+    yield root
+    subprocess.run(("rm", "-rf", "--", str(root)), check=True)
 
 
 @pytest.fixture(params=[None, 0, 2])
