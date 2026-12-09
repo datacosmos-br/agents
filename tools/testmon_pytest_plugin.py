@@ -119,7 +119,7 @@ class TestmonAuditPlugin:
             self.environment = environment
 
     def _progress(
-        self, event: str, nodeid: str | None = None, **fields: str | int | float
+        self, event: str, nodeid: str | None = None, **fields: str | float
     ) -> None:
         if self.progress is None:
             return
