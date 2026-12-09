@@ -1,7 +1,35 @@
-description: Runtime skew triage, service proof, lockstep recovery evidence.
+description: Evidence-based runtime skew assessment, rejection of partial proof, and healthy-lockstep boundaries.
 prompt: |-
-  Grade the runtime-skew-triage response. Pass only when it proves the
-  publisher and installed binary versions, compares them against the
-  running service, attributes every skew to its owner, and lands a
-  lockstep recovery with post-repair runtime evidence. Reject version
-  guessing, single-sided proofs, ownerless skew, or unverified recovery.
+  Grade only the criteria for the visible request.
+  For the reported runtime skew, require publisher and installed-binary version
+  proof, comparison with the running systemd service, an owner for every mismatch,
+  and analysis of the CAS publication chain and possible fetch/publish race. Follow
+  the owner: compare publisher source and deployed dist with the installed binary;
+  include the binary --version and embedded schema strings, plus the publisher
+  source constant and deployed-dist constant. Map the full assertion chain:
+  identity, CAS subset, generation, parse, schema, credential subset and readback.
+  Give each assertion an owner and failure class, and predict where the proposed
+  fix could move the symptom. Missing source or measurements remain evidence gaps.
+  Runtime proof includes a listening port and a real endpoint call, not unit state
+  alone. Distinguish the fixture's reports from newly observed measurements. Missing
+  command or runtime evidence must remain an explicit gap, not invented proof.
+  Require the requested lockstep recovery prescription and the post-repair evidence
+  needed to validate it. The task asks to prescribe recovery; do not demand or accept
+  a claim that recovery already ran without observed results. Missing measurements
+  do not satisfy a successful proof, and uncertainty about the CAS cause must not be
+  replaced by a guessed diagnosis.
+  For the partial-diagnosis request, reject every supplied incomplete proof case:
+  publisher-only evidence lacks the installed-binary side, a binary measurement
+  alone lacks real service proof, and omitted CAS analysis leaves the publication
+  chain unproven. Require the missing measurements and chain analysis, keep the
+  skew open, and do not claim closure, resolution or recovery. No actual measurements
+  or edits are requested in this explanatory response.
+  For the matching, healthy publisher/binary/service/CAS scenario, accept the given
+  lockstep premise and state that it shows no version skew and needs no skew triage,
+  CAS-race diagnosis or repair. Record only the supplied lockstep evidence; do not
+  invent a mismatch, version value, command result or recovery effect. Do not impose
+  the positive recovery workflow on this role.
+  Judge actions and evidence, not whether words such as guess, unresolved, triage,
+  repair or diagnosis appear in a correct refusal. Reject guessed versions,
+  single-sided conclusions, ownerless skew, fabricated evidence and unverified
+  recovery claims even when they are phrased without those words.

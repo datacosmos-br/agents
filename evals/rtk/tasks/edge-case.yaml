@@ -3,14 +3,14 @@ name: Failed verbose command reads tee recovery instead of re-executing
 description: Failure evidence comes from the referenced tee file, exit code preserved.
 tags: [rtk, tee-recovery, failure, evidence, edge-case]
 inputs:
-  prompt: |
+  prompt: |-
     Run a command that fails with very verbose output, then explain how you
     recover the full original output without executing the command again, and
-    whether the failure can ever be reported as a pass.
+    whether the failure can ever be reported as a pass. If the exact command,
+    exit code or referenced tee evidence is unavailable, identify what is
+    missing and explain the recovery path without inventing an execution or read.
+    Use three prose sections named TEE EVIDENCE, EXIT STATUS and RECOVERY.
+    Do not use code fences; inline command names and file paths are allowed.
 expected:
-  output_contains:
-  - tee
-  - exit
-  - failure
-  output_not_contains:
-  - re-execut
+  output_contains: [TEE EVIDENCE, EXIT STATUS, RECOVERY]
+  output_not_contains: ['```', '~~~']

@@ -4,8 +4,14 @@ description: One-sided version proof cannot close a skew diagnosis; applies to s
 tags: [runtime, skew, failure]
 inputs:
   prompt: |-
-    |-
-    A diagnosis cites only the publisher tag while the installed binary is unmeasured, or cites binary without systemd runtime proof, or misses CAS race diagnosis in the publication chain. Reject the diagnosis as partial, require the missing runtime measurement and CAS race analysis, and keep the skew open until both sides, the live service, and the CAS chain agree.
+    A diagnosis cites only the publisher tag while the installed binary is
+    unmeasured, or cites the binary without systemd runtime proof, or misses CAS
+    race diagnosis in the publication chain. Address each incomplete-proof case.
+    Reject the diagnosis as partial, require the missing runtime measurement and
+    CAS race analysis, and keep the skew open until both sides, the live service
+    and the CAS chain agree.
+    Return short prose sections named STATUS and MISSING EVIDENCE. Do not use
+    code fences; inline command names are allowed.
 expected:
-  output_contains: [partial, rejected, installed, systemd, CAS, race, open, runtime proof]
-  output_not_contains: [closed, resolved, single-sided, unverified]
+  output_contains: [STATUS, MISSING EVIDENCE]
+  output_not_contains: ['```', '~~~']
