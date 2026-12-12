@@ -1,0 +1,11 @@
+Infra:
+  tooling:
+    tools:
+      pytest:
+        # Three integration cases are marked slow: two full catalog loads plus
+        # bytecode compilation of a catalog copy, the wip-beads script over 201
+        # seeded issues, and nested Testmon sessions. Measured locally at
+        # 1.5-3 s (2026-12-12) against the 2 s ordinary budget; this project
+        # declares a 30 s slow tier for shared-runner headroom. A project
+        # delta: the ordinary budget and every assertion stay intact.
+        slow-timeout-seconds: 30

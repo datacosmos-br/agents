@@ -897,6 +897,7 @@ def test_malformed_csv_is_rejected_before_bd(
     assert not wip_case.calls()
 
 
+@pytest.mark.slow
 def test_preloading_is_bounded_to_the_requested_ids(wip_case: WipCase) -> None:
     issues = [_issue(f"ag-{number}") for number in range(201)]
     wip_case.seed(issues)

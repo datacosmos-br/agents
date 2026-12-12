@@ -142,29 +142,54 @@ def _history_pathspec(identity: str) -> str:
     raise ValueError(f"unsupported artifact identity: {identity!r}")
 
 
-def _require_historical_identity(root: Path, identity: str, source: Path) -> None:
+def _historical_paths(root: Path, identities: tuple[str, ...]) -> frozenset[str]:
+    """Return every path HEAD's history recorded under the identities' pathspecs.
+
+    One ``git log`` answers all superseded identities at once; a process per
+    identity made this proof half of every bundle load.
+    """
+    if not identities:
+        return frozenset()
     result = subprocess.run(
         (
             "git",
             "-C",
             str(root),
             "log",
-            "--format=%H",
-            "-n",
-            "1",
+            "--format=",
+            "--name-only",
+            "--no-renames",
             "HEAD",
             "--",
-            _history_pathspec(identity),
+            *sorted({_history_pathspec(identity) for identity in identities}),
         ),
         check=True,
         capture_output=True,
         text=True,
     )
-    if not result.stdout.strip():
-        raise ValueError(
-            f"{source}: supersedes {identity!r}, which does not resolve through "
-            "Git history"
-        )
+    return frozenset(line for line in result.stdout.splitlines() if line)
+
+
+def _historical_match(identity: str, path: str) -> bool:
+    """Apply ``_history_pathspec`` to one historical path.
+
+    Returns:
+        Whether the path is a historical location of the identity.
+
+    Raises:
+        ValueError: If the identity kind has no history pathspec.
+
+    """
+    kind, name = identity.split(":", 1)
+    parts = path.split("/")
+    if kind == "rule":
+        return path == f"rules/{name}.md"
+    if kind == "skill":
+        return path.startswith("skills/") and path.endswith(f"/{name}/SKILL.md")
+    if kind == "command":
+        return parts[0] == "commands" and parts[-1] == f"{name}.md"
+    message = f"unsupported artifact identity: {identity!r}"
+    raise ValueError(message)
 
 
 def _history_available(root: Path) -> bool:
@@ -217,7 +242,7 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
             if sum(one.identity == identity for one in artifacts) > 1
         )
         raise ValueError(f"duplicate artifact identity: {duplicated[0]}")
-    history = _history_available(root)
+    superseded_by: list[tuple[str, Path]] = []
     for artifact in sorted(artifacts, key=lambda one: one.identity):
         for tag in artifact.tags:
             if not tag.startswith("supersedes:"):
@@ -231,8 +256,19 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
                     f"{artifact.source}: supersedes {identity!r}, which is still "
                     f"active at {superseded.source}; retire it in this change"
                 )
-            if history:
-                _require_historical_identity(root, identity, artifact.source)
+            superseded_by.append((identity, artifact.source))
+    if not superseded_by or not _history_available(root):
+        return
+    historical = _historical_paths(
+        root, tuple(identity for identity, _ in superseded_by)
+    )
+    for identity, source in superseded_by:
+        if not any(_historical_match(identity, path) for path in historical):
+            message = (
+                f"{source}: supersedes {identity!r}, which does not resolve through "
+                "Git history"
+            )
+            raise ValueError(message)
 
 
 def core_tags(tags: tuple[str, ...]) -> tuple[str, ...]:

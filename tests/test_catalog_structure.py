@@ -10,6 +10,8 @@ from __future__ import annotations
 import compileall
 from pathlib import Path
 
+import pytest
+
 from agents_governance import GovernanceBundle
 
 
@@ -65,6 +67,7 @@ def test_bundle_facade_records_match_physical_catalog(
         assert (skill.directory / "SKILL.md").is_file()
 
 
+@pytest.mark.slow
 def test_bytecode_caches_beside_packaged_scripts_are_not_catalog_members(
     governance_source_fixture: Path,
 ) -> None:

@@ -14,9 +14,12 @@ from contextlib import closing
 from pathlib import Path
 from time import monotonic
 
+import pytest
+
 from agents_governance import GovernanceBundle
 
 
+@pytest.mark.slow
 def test_catalog_change_reselects_a_warm_bash_consumer(
     governance_bundle: GovernanceBundle, governance_source_fixture: Path
 ) -> None:
