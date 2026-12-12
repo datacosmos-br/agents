@@ -9,8 +9,8 @@ from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import Literal
 
-from .frontmatter import cast_mapping, require_exact_fields
-from .resources import CatalogResource, source_bytes
+from agents_governance.frontmatter import cast_mapping, require_exact_fields
+from agents_governance.resources import CatalogResource, source_bytes
 
 
 @dataclass(frozen=True)

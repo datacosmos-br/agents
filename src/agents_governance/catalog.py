@@ -13,11 +13,18 @@ from enum import StrEnum
 from pathlib import Path, PurePosixPath
 from typing import cast
 
-from .approvals import APPROVAL_NAMESPACES, resolve_approval_tags
-from .frontmatter import cast_mapping, parse_frontmatter, require_exact_fields
-from .markdown_references import local_reference_targets, resolve_physical_reference
-from .resources import CatalogResource, catalog_members, source_text
-from .skill_resources import ResourcePolicy, SkillResource
+from agents_governance.approvals import APPROVAL_NAMESPACES, resolve_approval_tags
+from agents_governance.frontmatter import (
+    cast_mapping,
+    parse_frontmatter,
+    require_exact_fields,
+)
+from agents_governance.markdown_references import (
+    local_reference_targets,
+    resolve_physical_reference,
+)
+from agents_governance.resources import CatalogResource, catalog_members, source_text
+from agents_governance.skill_resources import ResourcePolicy, SkillResource
 
 NON_PORTABLE_PROJECT_REFERENCE = re.compile(
     r"(?:"

@@ -12,8 +12,8 @@ from typing import cast
 import yaml
 from yaml.nodes import MappingNode, Node, ScalarNode, SequenceNode
 
-from .frontmatter import cast_mapping
-from .resources import CatalogResource, source_text
+from agents_governance.frontmatter import cast_mapping
+from agents_governance.resources import CatalogResource, source_text
 
 _TOP_LEVEL_FIELDS = frozenset({"dependencies", "interface", "policy"})
 _LEGACY_TOP_LEVEL_FIELDS = frozenset({"description", "model", "name", "tools"})

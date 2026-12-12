@@ -10,10 +10,10 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import cast
 
-from .approvals import APPROVAL_NAMESPACES, resolve_approval_tags
-from .catalog import NON_PORTABLE_PROJECT_REFERENCE
-from .frontmatter import parse_frontmatter
-from .resources import CatalogResource, source_text
+from agents_governance.approvals import APPROVAL_NAMESPACES, resolve_approval_tags
+from agents_governance.catalog import NON_PORTABLE_PROJECT_REFERENCE
+from agents_governance.frontmatter import parse_frontmatter
+from agents_governance.resources import CatalogResource, source_text
 
 _DISTRIBUTIONS = frozenset({"agent-wide", "project-wide"})
 _ACTIVATIONS = frozenset(

@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from .resources import CatalogResource, source_text
+from agents_governance.resources import CatalogResource, source_text
 
 PRELUDE_START = "<!-- AIHUB-INVIOLABLE-LAW-PRELUDE v1 -->"
 PRELUDE_END = "<!-- /AIHUB-INVIOLABLE-LAW-PRELUDE -->"
