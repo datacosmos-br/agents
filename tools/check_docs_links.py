@@ -6,7 +6,9 @@ project provisioning. It proves two linking contracts:
 
 1. The ``docs/adr/README.md`` index table is a bijection with the physical
    ``docs/adr/ADR-NNNN-*.md`` files: every file has exactly one row and every
-   row resolves to exactly one file.
+   row resolves to exactly one file. Rows under the ``## Deleted records``
+   heading record superseded ADRs whose files were deleted; each must have no
+   file and must not also appear in the active table.
 2. Every relative Markdown link inside ``docs/**/*.md`` resolves to a
    physical file in this repository.
 
@@ -19,6 +21,7 @@ import re
 from pathlib import Path
 
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
+_DELETED_HEADING = "\n## Deleted records\n"
 _ADR_FILE = re.compile(r"(ADR-\d{4})-.*\.md\Z")
 _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
@@ -27,7 +30,16 @@ def _adr_bijection(root: Path) -> list[str]:
     defects: list[str] = []
     adr_dir = root / "docs" / "adr"
     readme = adr_dir / "README.md"
-    indexed = _ADR_ROW.findall(readme.read_text(encoding="utf-8"))
+    active_text, _, deleted_text = readme.read_text(encoding="utf-8").partition(
+        _DELETED_HEADING
+    )
+    indexed = _ADR_ROW.findall(active_text)
+    deleted = _ADR_ROW.findall(deleted_text)
+    for number in sorted(set(indexed) & set(deleted)):
+        defects.append(f"ADR both indexed and recorded as deleted: {number}")
+    if len(deleted) != len(set(deleted)):
+        duplicated = sorted(one for one in set(deleted) if deleted.count(one) > 1)
+        defects.append(f"ADR deleted-record duplicates: {', '.join(duplicated)}")
     if len(indexed) != len(set(indexed)):
         duplicated = sorted(one for one in set(indexed) if indexed.count(one) > 1)
         defects.append(f"ADR index duplicates: {', '.join(duplicated)}")
@@ -42,6 +54,8 @@ def _adr_bijection(root: Path) -> list[str]:
         defects.append(f"ADR index row without file: {number}")
     for number in sorted(set(files) - set(indexed)):
         defects.append(f"ADR file without index row: {files[number].name}")
+    for number in sorted(set(deleted) & set(files)):
+        defects.append(f"ADR recorded as deleted still has a file: {files[number].name}")
     return defects
 
 
