@@ -15,9 +15,9 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import cast
 
-from .catalog import SkillRecord
-from .law_surface import LawSurface
-from .rules import RuleSpec
+from agents_governance.catalog import SkillRecord
+from agents_governance.law_surface import LawSurface
+from agents_governance.rules import RuleSpec
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _PAYLOAD = re.compile(rf"payload:{_SLUG.pattern}")

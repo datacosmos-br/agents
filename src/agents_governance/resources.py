@@ -18,12 +18,12 @@ from io import BytesIO, TextIOWrapper
 from pathlib import Path, PurePath, PurePosixPath
 from typing import TYPE_CHECKING
 
-from .capsule import render_capsule
-from .catalog_paths import CATALOG_PATHS
-from .provenance import source_root
+from agents_governance.capsule import render_capsule
+from agents_governance.frontmatter import cast_mapping
+from agents_governance.provenance import source_root
 
 if TYPE_CHECKING:
-    from .bundle import GovernanceBundle
+    from agents_governance.bundle import GovernanceBundle
 
 
 @dataclass(frozen=True)
