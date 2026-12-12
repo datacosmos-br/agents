@@ -131,6 +131,7 @@ def _database_state(path: Path, environment: tuple[str, int] | None) -> Database
         if not _DATABASE_TABLES <= tables:
             raise ValueError(
                 f"testmon database tables missing: {sorted(_DATABASE_TABLES - tables)}"
+                f" (present: {sorted(tables)})"
             )
         duplicate = connection.execute(
             "SELECT environment_id, test_name FROM test_execution "
