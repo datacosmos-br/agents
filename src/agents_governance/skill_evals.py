@@ -11,14 +11,14 @@ from pathlib import Path
 import yaml
 from yaml.nodes import MappingNode
 
-from .catalog import SkillRecord
-from .frontmatter import (
+from agents_governance.catalog import SkillRecord
+from agents_governance.frontmatter import (
     cast_mapping,
     detect_duplicate_key,
     require_exact_fields,
     string_array,
 )
-from .resources import CatalogResource, catalog_members, source_text
+from agents_governance.resources import CatalogResource, catalog_members, source_text
 
 _EVAL_FIELDS = frozenset({"description", "prompt", "version"})
 _REQUIRED_EVAL_FIELDS = frozenset({"description", "prompt"})

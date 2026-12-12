@@ -6,28 +6,28 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
 
-from .agent_profiles import AgentProfile, audit_agent_profiles
-from .approvals import ApprovedArtifact, audit_precedence
-from .catalog import Catalog, SkillRecord
-from .commands import CommandSpec, audit_command_specs
-from .delivery import DeliverySnapshot, audit_delivery
-from .governance_config import (
+from agents_governance.agent_profiles import AgentProfile, audit_agent_profiles
+from agents_governance.approvals import ApprovedArtifact, audit_precedence
+from agents_governance.catalog import Catalog, SkillRecord
+from agents_governance.commands import CommandSpec, audit_command_specs
+from agents_governance.delivery import DeliverySnapshot, audit_delivery
+from agents_governance.governance_config import (
     GovernanceConfig,
     audit_governance_config,
     load_governance_config,
 )
-from .law_surface import LawSurface
-from .provenance import published_sha as _published_sha
-from .provenance import version as distribution_version
-from .resources import (
+from agents_governance.law_surface import LawSurface
+from agents_governance.provenance import published_sha as _published_sha
+from agents_governance.provenance import version as distribution_version
+from agents_governance.resources import (
     CatalogResource,
     capture_resources,
     resource_root,
 )
-from .rules import RuleSpec, audit_rule_specs
-from .skill_evals import EvalPolicy, audit_skill_evals
-from .skill_metadata import SkillMetadata
-from .skill_metadata import validate as validate_skill_metadata
+from agents_governance.rules import RuleSpec, audit_rule_specs
+from agents_governance.skill_evals import EvalPolicy, audit_skill_evals
+from agents_governance.skill_metadata import SkillMetadata
+from agents_governance.skill_metadata import validate as validate_skill_metadata
 
 BUNDLE_SCHEMA_VERSION = 1
 

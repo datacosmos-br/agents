@@ -13,9 +13,9 @@ from enum import StrEnum
 from pathlib import Path
 from typing import cast
 
-from .approvals import core_tags, resolve_approval_tags
-from .frontmatter import cast_mapping, parse_frontmatter
-from .resources import CatalogResource, source_text
+from agents_governance.approvals import core_tags, resolve_approval_tags
+from agents_governance.frontmatter import cast_mapping, parse_frontmatter
+from agents_governance.resources import CatalogResource, source_text
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _DESCRIPTION_LIMIT = 160
