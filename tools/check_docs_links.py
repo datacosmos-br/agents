@@ -55,7 +55,9 @@ def _adr_bijection(root: Path) -> list[str]:
     for number in sorted(set(files) - set(indexed)):
         defects.append(f"ADR file without index row: {files[number].name}")
     for number in sorted(set(deleted) & set(files)):
-        defects.append(f"ADR recorded as deleted still has a file: {files[number].name}")
+        defects.append(
+            f"ADR recorded as deleted still has a file: {files[number].name}"
+        )
     return defects
 
 

@@ -48,7 +48,10 @@ def _index(active: str, deleted: str) -> str:
 def test_deleted_records_without_files_keep_the_gate_green(tmp_path: Path) -> None:
     root = _root(
         tmp_path,
-        _index("| `ADR-0002` | d | Accepted | x |\n", "| `ADR-0001` | d | Superseded | y |\n"),
+        _index(
+            "| `ADR-0002` | d | Accepted | x |\n",
+            "| `ADR-0001` | d | Superseded | y |\n",
+        ),
         ("ADR-0002-kept.md",),
     )
     result = _run(root)
@@ -59,7 +62,10 @@ def test_deleted_records_without_files_keep_the_gate_green(tmp_path: Path) -> No
 def test_deleted_record_that_still_has_a_file_is_red(tmp_path: Path) -> None:
     root = _root(
         tmp_path,
-        _index("| `ADR-0002` | d | Accepted | x |\n", "| `ADR-0001` | d | Superseded | y |\n"),
+        _index(
+            "| `ADR-0002` | d | Accepted | x |\n",
+            "| `ADR-0001` | d | Superseded | y |\n",
+        ),
         ("ADR-0002-kept.md", "ADR-0001-gone.md"),
     )
     result = _run(root)
@@ -70,7 +76,10 @@ def test_deleted_record_that_still_has_a_file_is_red(tmp_path: Path) -> None:
 def test_id_both_active_and_deleted_is_red(tmp_path: Path) -> None:
     root = _root(
         tmp_path,
-        _index("| `ADR-0002` | d | Accepted | x |\n", "| `ADR-0002` | d | Superseded | y |\n"),
+        _index(
+            "| `ADR-0002` | d | Accepted | x |\n",
+            "| `ADR-0002` | d | Superseded | y |\n",
+        ),
         ("ADR-0002-kept.md",),
     )
     result = _run(root)
