@@ -63,3 +63,52 @@ The hand-written `Makefile`, `.mise.toml` entries, `go` toolchain and npm `jscpd
 removed in the same cutover. Until it lands, local runs need the three manual
 adjustments above and are not canonical evidence; CI remains the canonical run.
 ADR-0042's gate semantics are unchanged; only the ownership of the files moves.
+
+## Offender inventory (2026-12-12)
+
+Operator order: "Esses adrs de agents tem que ser corrigidos e todo o resto como ofensor
+aos padrões flext strict". A read-only audit of `origin/dev` at `c8521a10` against the
+FLEXT root `AGENTS.md`, its ADRs and the flext-infra `tooling.yaml` found the classes
+below. Counts are `git grep` line counts; each class is corrected at its owner in its
+own pull request.
+
+Build and tooling, removed by this ADR's cutover:
+
+- No `[tool.ruff]` section (Ruff runs its default preset); hand-written pytest,
+  coverage and pyrefly tables; `.jscpd.json` ignores beyond the license-header axiom.
+- 23 public verbs instead of the approved common interface; a hard-coded 118 s bound on
+  every verb, tests included, repeated in seven CI lines; `test-full` without Testmon;
+  convergence up to five passes instead of one pass plus a no-op proof.
+- Dependabot writes `uv.lock` and `bun.lock` (only `make upg` writes locks);
+  `astral-sh/setup-uv` beside the Mise `uv`; `.python-version` beside `.mise.toml`;
+  `ast-grep`, `gitleaks` and `snyk` declared without a consumer; long inline
+  `python -c` programs in recipes.
+
+Decisions in force that contradict FLEXT law, each corrected by amendment:
+
+- ADR-0040: the session waits with a queued heavy verb (FLEXT: only the verb queues);
+  superseded clauses remain beside three amendments.
+- ADR-0042: five convergence passes; the hook-is-the-check amendment predates the
+  receipt-per-tree contract (FLEXT ADR-037/038).
+- ADR-0015 places the tag grammar in `config/skills.json`, but the closed namespace set
+  is a literal `frozenset` in `catalog.py`.
+- ADR-0006 and ADR-0024 point at rules that no longer exist; the link gate ignores
+  paths in code spans. The index is hand-kept and out of order, with three header
+  formats.
+- ADR-0043 is written in Portuguese and carries a personal e-mail address.
+
+Python (`src/`, `tools/`, `tests/`):
+
+- 28 `@dataclass` contracts and no Pydantic model; no `c/t/p/m/u` facades although
+  `flext-core` is a dependency; 70 `object` annotations; 412 bare `raise` of
+  built-in exceptions and 10 `except Exception` instead of `r` railway results.
+- 90 module-level functions in `src`, 11 files with several top-level classes; a
+  hand-written eager `__init__.py`; `yaml`, `subprocess` and `argparse` imported outside
+  facades; 30 direct `os.environ` reads without a typed settings owner; 49 module-level
+  literal sets; one `# noqa`.
+- Tests import submodule paths, embed code in strings with `sys.path.insert`, and
+  hard-code timeouts.
+
+Open for the operator: whether English-only (FLEXT) applies to governance prose here,
+which is Portuguese in 41 files including `rules/law.md`; and whether superseded ADRs
+are deleted (ADR-0006) or kept (ADR-0039), since they ship in the wheel.
