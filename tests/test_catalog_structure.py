@@ -10,8 +10,6 @@ from __future__ import annotations
 import compileall
 from pathlib import Path
 
-import pytest
-
 from agents_governance import GovernanceBundle
 
 
@@ -67,21 +65,42 @@ def test_bundle_facade_records_match_physical_catalog(
         assert (skill.directory / "SKILL.md").is_file()
 
 
-@pytest.mark.slow
 def test_bytecode_caches_beside_packaged_scripts_are_not_catalog_members(
+    governance_bundle: GovernanceBundle,
     governance_source_fixture: Path,
 ) -> None:
     """An installer that compiles packaged scripts leaves the catalog unchanged.
 
     ``uv sync --compile-bytecode`` and every import of a packaged script write
     ``__pycache__`` beside it; those caches have no author, so loading the
-    catalog neither reads them as text nor publishes them as resources.
+    catalog neither reads them as text nor publishes them as resources. The
+    fixture copies the session bundle's catalog bytes, so the compiled copy
+    must publish exactly the session bundle's skill inventory.
     """
 
-    pristine = GovernanceBundle.load(governance_source_fixture)
+    def inventory(
+        bundle: GovernanceBundle,
+    ) -> tuple[tuple[str, tuple[tuple[str, str, bool, int, str], ...]], ...]:
+        return tuple(
+            (
+                skill.name,
+                tuple(
+                    (
+                        resource.path.relative_to(bundle.root).as_posix(),
+                        resource.format,
+                        resource.executable,
+                        resource.mode,
+                        resource.sha256,
+                    )
+                    for resource in skill.resources
+                ),
+            )
+            for skill in bundle.skills
+        )
+
     scripts = tuple(governance_source_fixture.rglob("*.py"))
     assert scripts, "catalog ships no Python resource to compile"
     assert compileall.compile_dir(governance_source_fixture, quiet=1, force=True)
     assert any(governance_source_fixture.rglob("__pycache__/*.pyc"))
     compiled = GovernanceBundle.load(governance_source_fixture)
-    assert compiled.skills == pristine.skills
+    assert inventory(compiled) == inventory(governance_bundle)
