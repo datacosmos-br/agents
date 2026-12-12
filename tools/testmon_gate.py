@@ -176,6 +176,29 @@ def _database_state(path: Path, environment: tuple[str, int] | None) -> Database
 
 
 def _validate_sidecars(path: Path) -> None:
+    """Checkpoint a live WAL, then sweep only genuine orphan sidecars.
+
+    testmon runs SQLite in WAL mode, so a ``-wal`` file can hold committed
+    pages an immutable read never sees; unlinking it first would discard
+    them. A present WAL is checkpointed into the database with the same
+    native operation ``_repair`` uses, and only the sidecars that remain
+    are orphans.
+
+    Raises:
+        ValueError: If a sidecar is not a physical file.
+        RuntimeError: If the native checkpoint cannot complete.
+
+    """
+    wal = Path(f"{path}-wal")
+    if path.exists() and (wal.exists() or wal.is_symlink()):
+        if wal.is_symlink() or not wal.is_file():
+            raise ValueError(f"testmon SQLite sidecar must be physical: {wal}")
+        with closing(sqlite3.connect(path, timeout=0)) as connection:
+            checkpoint = connection.execute(
+                "PRAGMA wal_checkpoint(TRUNCATE)"
+            ).fetchone()
+        if checkpoint != (0, 0, 0):
+            raise RuntimeError(f"testmon WAL checkpoint failed: {checkpoint}")
     for suffix in _SIDECAR_SUFFIXES:
         sidecar = Path(f"{path}{suffix}")
         if sidecar.exists() or sidecar.is_symlink():
