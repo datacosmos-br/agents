@@ -197,7 +197,9 @@ def _validate_sidecars(path: Path) -> None:
             checkpoint = connection.execute(
                 "PRAGMA wal_checkpoint(TRUNCATE)"
             ).fetchone()
-        if checkpoint != (0, 0, 0):
+        # busy is the first column; log/checkpointed are -1 when the database
+        # is no longer in WAL mode, which leaves the stale sidecar to the sweep.
+        if checkpoint[0] != 0:
             raise RuntimeError(f"testmon WAL checkpoint failed: {checkpoint}")
     for suffix in _SIDECAR_SUFFIXES:
         sidecar = Path(f"{path}{suffix}")
