@@ -1,25 +1,73 @@
+# @flext-generated: continuous
+# @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
+# @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
+# @flext-regenerate: make check
+# @flext-rendered-by: flext-infra 0.12.3
 [project]
 name = "agents-governance"
 version = "0.7.1"
 description = "Provider-neutral semantic governance bundle"
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
-  "PyYAML>=6.0.2,<7",
   "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
+  "PyYAML>=6.0.2,<7",
 ]
 
 [dependency-groups]
 dev = [
+  "actionlint-py>=1.7.12.24",
+  "deptry",
+  "bandit>=1.9.4",
+  "properdocs>=1.6.7",
+  "mkdocs-autorefs",
+  "mkdocs-exclude>=1.0.2",
+  "mkdocs-git-revision-date-localized-plugin>=1.5.4",
+  "mkdocs-material>=9.7.7",
+  "mkdocs-mermaid2-plugin>=1.2.3",
+  "mkdocs-minify-plugin>=0.8.0",
+  "mkdocs-redirects>=1.2.3",
+  "mkdocs-section-index>=0.3.12",
+  "mkdocstrings>=1.0.6",
+  "mkdocstrings-python>=2.0.9",
+  "editables>=0.6",
+  "pymdown-extensions",
+  "pyrefly>=1.5.0,<1.6",
+  "pytest>=9.1.1",
+  "hypothesis",
+  "pytest-asyncio",
+  "pytest-benchmark",
+  "pytest-cov",
+  "pytest-markdown-docs",
+  "pytest-randomly>=4.1.0",
+  "pytest-reportlog",
+  "pytest-timeout",
+  "pytest-xdist",
+  "platformdirs>=4.12.0",
+  "types-defusedxml>=0.7.0.20260504",
+  "types-docker>=7.2.0.20260827",
+  "types-grpcio",
+  "types-jsonschema>=4.26.0.20260518",
+  "types-ldap3>=2.9.13.20260827",
+  "types-networkx",
+  "msgpack-types",
+  "types-protobuf>=7.35.1.20260827",
+  "types-psutil>=7.2.2.20260827",
+  "types-psycopg2>=2.9.21.20260724",
+  "types-pyyaml>=6.0.12.20260815",
+  "types-requests>=2.33.0.20260712",
+  "types-openpyxl>=3.1.5.20260827",
+  "ruff>=0.16.5",
+  "rumdl>=0.2.62",
+  "vulture>=2.16",
+  "yamlfix>=1.19.1",
+  "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
+  "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
   "anthropic>=0.39.0,<3",
   "mcp>=1.1.0,<3",
   "playwright>=1,<2",
-  "pyrefly>=1.3.0",
-  "pytest>=8.3,<10",
   "pytest-testmon>=2.0,<3",
-  "ruff>=0.12,<1",
-  "rumdl>=0.2.73",
-  "types-PyYAML>=6.0.12,<7",
 ]
+codegen = []
 
 [build-system]
 requires = ["hatchling"]
@@ -29,85 +77,144 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agents_governance"]
+only-include = ["src/agents_governance"]
 
-[tool.hatch.build.targets.wheel.force-include]
-"config" = "agents_governance/_data/config"
-"skills" = "agents_governance/_data/skills"
-"rules" = "agents_governance/_data/rules"
-"commands" = "agents_governance/_data/commands"
-"evals" = "agents_governance/_data/evals"
-"agents" = "agents_governance/_data/agents"
-"docs/adr" = "agents_governance/_data/docs/adr"
-"docs/research" = "agents_governance/_data/docs/research"
-"AGENTS.md" = "agents_governance/_data/AGENTS.md"
-"README.md" = "agents_governance/_data/README.md"
-"docs/security" = "agents_governance/_data/docs/security"
-"pyproject.toml" = "agents_governance/_data/pyproject.toml"
+[tool.hatch.build.targets.wheel.sources]
+"src/agents_governance" = "agents_governance"
 
+[tool.hatch.build.targets.wheel.extra-metadata]
+"pyproject.toml" = "pyproject.toml"
 [tool.hatch.build.targets.sdist]
-only-include = [
-  "AGENTS.md",
-  "Makefile",
-  "README.md",
-  ".jscpd.json",
-  ".mise.toml",
-  ".waza.yaml",
-  "agents",
-  "commands",
-  "config",
-  ".github/workflows/eval.yml",
-  ".github/workflows/release.yml",
-  "docs/adr",
-  "docs/research",
-  "docs/security",
-  "evals",
-  "bun.lock",
-  "bunfig.toml",
-  "mise.lock",
-  "package.json",
-  "pyproject.toml",
-  "rules",
-  "skills",
-  "src",
-  "tests",
-  "tools",
-  "uv.lock",
-]
+only-include = ["src/agents_governance"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"pyproject.toml" = "pyproject.toml"
+"src/agents_governance/_hatch_build.py" = "src/agents_governance/_hatch_build.py"
+[tool.hatch.build.hooks.custom]
+path = "src/agents_governance/_hatch_build.py"
 
 [tool.pytest.ini_options]
-addopts = "-p no:cacheprovider --strict-config --strict-markers"
-pythonpath = ["tools"]
+addopts = [
+  "--benchmark-disable",
+  "--strict-markers",
+  "--markdown-docs",
+  "--durations=10",
+  "--ignore=tests/fixtures",
+]
 testpaths = ["tests"]
-tmp_path_retention_policy = "none"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error", "once::pytest.PytestAssertRewriteWarning"]
+flext_fixture_trees_root = "tests/fixtures"
+flext_make_ci_value = "Y"
+flext_make_ci_variable = "CI"
+flext_slow_timeout_seconds = "20"
+markers = [
+  "smoke: public-interface smoke tests",
+  "unit: unit tests",
+  "integration: integration tests",
+  "functional: functional behavior tests",
+  "performance: performance and benchmark tests",
+  "slow: slow-running tests",
+  "docker: tests requiring Docker",
+  "oracle: tests requiring the shared Oracle database",
+  "ldap: tests requiring the shared LDAP service",
+  "remote: tests requiring remote/external network services",
+  "e2e: end-to-end integration tests",
+  "edge_cases: edge case tests",
+  "stress: stress tests",
+  "resilience: resilience tests",
+  "discovery: catalog and stream discovery tests",
+  "singer: Singer protocol contract tests",
+  "requires_engine: native check engine required by this test",
+]
+minversion = "8.0"
+python_classes = ["Test*"]
+python_files = ["*_test.py", "*_tests.py", "test_*.py"]
+timeout = 20
+timeout_method = "signal"
 
 [tool.coverage.run]
-core = "ctrace"
+omit = [
+  "*/dependency_injector/providers.pyx",
+  "*/protocols.py",
+  "*/_protocols/*",
+]
+source = ["src"]
+
+[tool.coverage.report]
+exclude_also = [
+  "if _t.TYPE_CHECKING:",
+  "if TYPE_CHECKING:",
+  "if typing.TYPE_CHECKING:",
+]
+precision = 2
+show_missing = true
+skip_covered = false
 
 [tool.pyrefly]
 disable-project-excludes-heuristics = true
 project-excludes = [
-  "**/*_pb2*.py",
-  "**/*_pb2_grpc*.py",
+  "**/*.bak",
+  "**/*.bkp",
+  "**/*.bkp.*",
+  "**/*.egg-info/**",
+  "**/*.orig",
+  "**/*.rej",
+  "**/*.swp",
+  "**/.agents-sync-home/**",
+  "**/.agents/**",
+  "**/.archive/**",
+  "**/.beads/**",
+  "**/.benchmarks/**",
+  "**/.bkp/**",
+  "**/.cache/**",
+  "**/.claude/**",
+  "**/.codex/**",
+  "**/.cursor/**",
+  "**/.gemini/**",
+  "**/.git/**",
+  "**/.hypothesis/**",
+  "**/.kilo/**",
+  "**/.omo/**",
+  "**/.opencode/**",
+  "**/.pylance_cache/**",
+  "**/.pyrefly_cache/**",
+  "**/.pytest_cache/**",
+  "**/.reports/**",
+  "**/.ruff_cache/**",
+  "**/.serena/**",
+  "**/.snapshots/**",
+  "**/.test-tmp/**",
+  "**/.tmp/**",
+  "**/.tox/**",
+  "**/.venv.*/**",
   "**/.venv/**",
-  "**/__pycache__",
+  "**/.vscode/**",
+  "**/.worktrees/**",
+  "**/__pycache__/**",
   "**/__pyrefly_virtual__/**",
-  "**/node_modules",
+  "**/_tmp_*/**",
+  "**/build/**",
+  "**/dist-packages/**",
+  "**/dist/**",
+  "**/htmlcov/**",
+  "**/incoming/**",
+  "**/legado/**",
+  "**/node_modules/**",
+  "**/reports/**",
   "**/site-packages/**",
-  "**/typings/**",
-  "**/vendor/**",
+  "**/site/**",
+  "**/target/**",
+  "**/tests/fixtures/**",
   "**/venv/**",
-  ".venv/**",
-  "typings/**",
-  "vendor/**",
+  ".github/agents/**",
+  ".github/hooks/**",
+  ".github/instructions/**",
+  ".github/skills/**",
 ]
-project-includes = [
-  "tests/**/*.py*",
-  "tools/**/*.py*",
-  "src/**/*.py*",
-]
+project-includes = ["src/**/*.py*", "tests/**/*.py*"]
 python-version = "3.13"
-search-path = ["src", "tools", "."]
+search-path = ["src", "."]
 use-ignore-files = false
 
 [tool.pyrefly.errors]
@@ -191,3 +298,236 @@ untyped-import = "error"
 unused-coroutine = "error"
 unused-ignore = "error"
 variance-mismatch = "error"
+bad-override = "ignore"
+implicit-any-type-argument = "ignore"
+
+[tool.flext.docs]
+package_name = "agents_governance"
+
+[tool.flext.namespace]
+scan_dirs = ["src", "tests", "tools"]
+
+[tool.codespell]
+check-filenames = true
+ignore-words-list = "crate,nd"
+
+[tool.deptry]
+known_first_party = ["agents_governance"]
+optional_dependencies_dev_groups = []
+
+[tool.ruff]
+extend-exclude = [
+  "**/*.bak",
+  "**/*.bkp",
+  "**/*.bkp.*",
+  "**/*.egg-info/**",
+  "**/*.orig",
+  "**/*.rej",
+  "**/*.swp",
+  "**/.agents-sync-home/**",
+  "**/.agents/**",
+  "**/.archive/**",
+  "**/.beads/**",
+  "**/.benchmarks/**",
+  "**/.bkp/**",
+  "**/.cache/**",
+  "**/.claude/**",
+  "**/.codex/**",
+  "**/.cursor/**",
+  "**/.gemini/**",
+  "**/.git/**",
+  "**/.hypothesis/**",
+  "**/.kilo/**",
+  "**/.omo/**",
+  "**/.opencode/**",
+  "**/.pylance_cache/**",
+  "**/.pyrefly_cache/**",
+  "**/.pytest_cache/**",
+  "**/.reports/**",
+  "**/.ruff_cache/**",
+  "**/.serena/**",
+  "**/.snapshots/**",
+  "**/.test-tmp/**",
+  "**/.tmp/**",
+  "**/.tox/**",
+  "**/.venv.*/**",
+  "**/.venv/**",
+  "**/.vscode/**",
+  "**/.worktrees/**",
+  "**/__pycache__/**",
+  "**/__pyrefly_virtual__/**",
+  "**/_tmp_*/**",
+  "**/build/**",
+  "**/dist-packages/**",
+  "**/dist/**",
+  "**/htmlcov/**",
+  "**/incoming/**",
+  "**/legado/**",
+  "**/node_modules/**",
+  "**/reports/**",
+  "**/site-packages/**",
+  "**/site/**",
+  "**/target/**",
+  "**/tests/fixtures/**",
+  "**/venv/**",
+  ".github/agents/**",
+  ".github/hooks/**",
+  ".github/instructions/**",
+  ".github/skills/**",
+]
+fix = false
+line-length = 88
+namespace-packages = ["examples", "scripts", "tests"]
+preview = true
+respect-gitignore = true
+show-fixes = true
+src = ["src", "tests"]
+target-version = "py313"
+
+[tool.ruff.format]
+docstring-code-format = true
+indent-style = "space"
+line-ending = "lf"
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+extend-safe-fixes = ["relative-imports", "camelcase-imported-as-lowercase"]
+extend-select = ["missing-blank-line-after-last-section"]
+ignore = [
+  "TC",
+  "missing-trailing-comma",
+  "non-empty-init-module",
+  "non-pep695-type-alias",
+]
+select = ["ALL"]
+unfixable = [
+  "multi-value-repeated-key-literal",
+  "multi-value-repeated-key-variable",
+  "non-pep695-type-alias",
+  "p-print",
+  "print",
+  "pytest-duplicate-parametrize-test-cases",
+]
+
+[tool.ruff.lint.flake8-copyright]
+notice-rgx = "Copyright \\(c\\) \\d{4} \\S[^\\n]*\\. All rights reserved\\."
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api.argparse]
+msg = "Use cli.register_result_command + Pydantic model from flext_cli."
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api.click]
+msg = "Use flext_cli.cli application, registration, execution, and invocation methods."
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api.rich]
+msg = "Use cli.print / cli.display_message / cli.render_panel / cli.render_table."
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api.tabulate]
+msg = "Use cli.render_table from flext_cli."
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api.typer]
+msg = "Use cli.create_app_with_common_params / cli.register_command from flext_cli."
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-single-line = false
+known-first-party = ["agents_governance"]
+split-on-trailing-comma = false
+
+[tool.ruff.lint.per-file-ignores]
+"**/_protocols/**" = ["invalid-function-name", "too-many-public-methods"]
+"**/_protocols/pydantic.py" = ["too-many-arguments"]
+"scripts/**/*.py" = [
+  "commented-out-code",
+  "invalid-module-name",
+  "line-too-long",
+]
+"tests/**/*.py" = ["assert"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pylint]
+allow-dunder-method-names = [
+  "__base__",
+  "__bases__",
+  "__get_pydantic_core_schema__",
+  "__get_pydantic_json_schema__",
+]
+
+[tool.tomlsort]
+all = true
+in_place = true
+sort_first = ["project", "build-system", "tool", "dependency-groups"]
+
+[tool.vulture]
+exclude = ["*/_protocols/*"]
+min_confidence = 100
+paths = ["src"]
+verbose = false
+
+[tool.yamlfix]
+explicit_start = false
+line_length = 88
+preserve_quotes = true
+section_whitelines = 1
+whitelines = 1
+
+[tool.uv]
+link-mode = "copy"
+override-dependencies = [
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@29730e558b185e4db44216ba43f0270547906e8b",
+  "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
+  "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
+  "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
+]
+constraint-dependencies = [
+  "pillow>=13.0.0",
+  "soupsieve>=4.0.0",
+  "certifi>=2026.10.19",
+  "setuptools>=84.1.0",
+  "virtualenv>=21.14.13",
+  "filelock>=4.2.1",
+  "uv>=0.13.4",
+]
+exclude-newer = "P10D"
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+
+[[tool.uv.cache-keys]]
+file = "pyproject.toml"
+
+[[tool.uv.cache-keys]]
+file = "setup.py"
+
+[[tool.uv.cache-keys]]
+file = "setup.cfg"
+
+[[tool.uv.cache-keys]]
+file = "src/**"
+
+[[tool.uv.cache-keys]]
+file = "src/agents_governance/_hatch_build.py"
+
+[[tool.uv.exclude-dependencies]]
+dependencies = ["agents-governance"]
+
+[tool.uv.exclude-dependencies.package]
+name = "flext-core"
+
+[[tool.uv.exclude-dependencies]]
+dependencies = ["agents-governance"]
+
+[tool.uv.exclude-dependencies.package]
+name = "flext-infra"
+
+[[tool.uv.exclude-dependencies]]
+dependencies = ["agents-governance"]
+
+[tool.uv.exclude-dependencies.package]
+name = "flext-tests"
+
+[tool.uv.exclude-newer-package]
+soupsieve = false

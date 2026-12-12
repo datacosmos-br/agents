@@ -21,22 +21,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .testmondata
-          key: release-testmon-${{ runner.os }}-${{ hashFiles('uv.lock') }}-${{ github.sha }}
-          restore-keys: |
-            release-testmon-${{ runner.os }}-${{ hashFiles('uv.lock') }}-
-            release-testmon-${{ runner.os }}-
+      # The generated Makefile acquires Mise and installs the locked toolchain
+      # itself (ADR-0044); no pre-provisioning action runs here.
       - name: Provision declared tools and environment
-        run: timeout --signal=TERM --kill-after=2s 118s make setup
+        run: make setup
       - name: Run the verify-only check gate
-        run: timeout --signal=TERM --kill-after=2s 118s make check
-      - name: Run make test
-        run: timeout --signal=TERM --kill-after=2s 118s make test
+        run: make check
+      - name: Run the tests
+        run: make tests
       - name: Publish validated immutable release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: timeout --signal=TERM --kill-after=2s 118s make publish
+        run: make publish

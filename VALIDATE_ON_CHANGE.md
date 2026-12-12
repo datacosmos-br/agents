@@ -12,17 +12,18 @@ test selection and phase closure; this guide does not restate them.
 | Documentation | `make docs` | Catalog validation, ADR identities and relative links |
 | Semantic suite structure | `make waza` | A second generation that changes nothing, token budgets and every suite's specification coverage |
 | Complete non-test acceptance (the commit hook's single run, [check once](rules/workflow/make-check-uma-vez.md)) | `make check` | Documentation, code/resources, structural rules, workflows, duplication and isolated artifacts |
-| Incremental tests | `make test` | Native testmon selection or integrity-checked cache-hit accounting |
-| Complete tests (explicit operator order only) | `make test-full` | Entire suite without testmon; existing testmon database preserved |
-| Semantic gate profile | `make profile-waza`, `make profile-waza-report` | Coordinator cProfile and total wall time; child code is not instrumented |
+| Incremental tests | `make tests` | Native testmon selection or integrity-checked cache-hit accounting |
+| Complete tests (explicit operator order only) | `make tests-full` | Entire suite without testmon; existing testmon database preserved |
 
-Inspect `make help` before invoking an operation. Use an existing, valid environment;
-setup provisions when required and exclusive ownership is proved.
+Inspect `make help` before invoking an operation. The verbs are flext-infra
+projections ([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)); this
+repository's own verbs and gates are declared in `config/codegen.yaml` and implemented
+in `custom.mk`. `make setup` acquires Mise itself and reuses a valid `.venv`.
 
-Known defect until the [ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)
-cutover lands: on a fresh checkout `make setup` needs a host `mise`, `make check` needs
-the full Git history, and a deprecated `UV_NATIVE_TLS` in the environment fails the
-artifact gate. A local run that works around them is not canonical evidence; CI is.
+Known defects until their owners correct them: `make check` needs the full Git history
+(CI checks out `fetch-depth: 0`), and a deprecated `UV_NATIVE_TLS` exported by the
+container fails the artifact gate. A local run that works around them is not canonical
+evidence; CI is.
 
 Specification coverage and artifact installation validate the package contract.
 They do not prove that AI Hub published a provider surface, withdrew its old copy,

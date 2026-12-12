@@ -13,15 +13,18 @@ import yaml
 
 
 class TestsBeadsActivation:
-    def test_cli_generates_and_repairs_both_portable_outputs(
+    def test_cli_generates_and_repairs_the_portable_metadata(
         self, tmp_path: Path
     ) -> None:
-        """A new checkout receives the configured store and stable identity."""
+        """A new checkout receives the configured store and stable identity.
+
+        The generated ``.envrc`` belongs to flext-infra codegen (ADR-0044); this
+        projection never writes it.
+        """
 
         source = Path(__file__).resolve().parents[1]
         (tmp_path / "config").mkdir()
         (tmp_path / ".beads").mkdir()
-        (tmp_path / "tools/templates").mkdir(parents=True)
         database = f"test_{uuid4().hex}"
         project_id = uuid4()
         workspace = yaml.safe_load(
@@ -38,9 +41,6 @@ class TestsBeadsActivation:
         (tmp_path / ".beads/identity.toml").write_text(
             f'[project]\nid = "{project_id}"\n', encoding="utf-8"
         )
-        template = tmp_path / "tools/templates/agents.envrc"
-        shutil.copyfile(source / "tools/templates/agents.envrc", template)
-        assert (source / ".envrc").read_bytes() == template.read_bytes()
         command = (
             sys.executable,
             str(source / "tools/sync_beads_activation.py"),
@@ -60,19 +60,15 @@ class TestsBeadsActivation:
         assert metadata["dolt_mode"] == protocol["dolt_mode"]
         assert metadata["dolt_database"] == database
         assert metadata["project_id"] == str(project_id)
-        assert envrc_path.read_bytes() == template.read_bytes()
+        assert not envrc_path.exists()
 
         metadata_path.write_text("stale\n", encoding="utf-8")
-        envrc_path.write_text("stale\n", encoding="utf-8")
         subprocess.run(command, check=True, capture_output=True, text=True)
         assert json.loads(metadata_path.read_text(encoding="utf-8")) == metadata
-        assert envrc_path.read_bytes() == template.read_bytes()
-        before = (metadata_path.stat().st_mtime_ns, envrc_path.stat().st_mtime_ns)
+        before = metadata_path.stat().st_mtime_ns
         subprocess.run(command, check=True, capture_output=True, text=True)
-        assert (
-            metadata_path.stat().st_mtime_ns,
-            envrc_path.stat().st_mtime_ns,
-        ) == before
+        assert metadata_path.stat().st_mtime_ns == before
+        assert not envrc_path.exists()
 
     def test_cli_rejects_invalid_identity_without_publishing(
         self, tmp_path: Path

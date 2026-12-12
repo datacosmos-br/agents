@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-import testmon_pytest_plugin
+from tools import testmon_pytest_plugin
 
 
 def test_incremental_deselection_counts_items_and_placeholders(

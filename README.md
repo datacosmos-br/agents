@@ -73,40 +73,23 @@ outputs were revoked on 2026-12-01 (see
 alone adapts and delivers provider surfaces.
 
 That step projects the portable `.beads/metadata.json` from
-`config/beads.yaml`, `config/beads-activation.yaml`, and `.beads/identity.toml`,
-and the tracked `.envrc` from `tools/templates/agents.envrc`. Both files are
-committed. AI Hub's host connection owner binds each checkout to its existing
+`config/beads.yaml`, `config/beads-activation.yaml`, and `.beads/identity.toml`.
+The tracked `.envrc`, like `Makefile`, `.mise.toml` and the workflows, is a
+flext-infra projection ([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)). AI Hub's host connection owner binds each checkout to its existing
 Beads database. The host direnv integration loads its live endpoint; this repository
 never recomputes or overrides that endpoint. Local Dolt data remains ignored.
 
-```text
-make help
-make setup
-make upg
-make audit
-make check
-make runtime
-make crg-check
-make waza
-make lint
-make static
-make conform
-make mod-check
-make mod
-make shell
-make duplication
-make build
-make validate-artifacts
-make test
-make test-full
-```
+`make help` lists the generated verbs (`setup`, `upg`, `check`, `lints`, `mod`,
+`tests`, `tests-full`, `build`, `clean`, ...) and this repository's own verbs, which
+`config/codegen.yaml` declares and `custom.mk` implements: `audit`, `docs`, `waza`,
+`shell`, `runtime`, `publish` and `crg-check`. `make check` runs the generated gates
+and then this repository's bundle, documentation, Waza, shell and artifact gates.
 
-The development toolchain is supported on Linux x64, the platform declared in
-`.mise.toml` and resolved in `mise.lock`. The one JavaScript tool (`jscpd`) is a Bun
-project: declared in `package.json`, resolved in `bun.lock` under the `bunfig.toml`
-seven-day release cooldown, installed frozen by `make setup`, and refreshed by
-`make upg`. The published Python sdist and wheel remain platform-neutral and are
-validated as installed artifacts by `make runtime`.
+`make setup` acquires Mise itself, installs the toolchain locked in `mise.lock` (the
+flext-infra base toolchain, `waza` and `jscpd` included as prebuilt releases, plus
+the additions in `config/codegen.yaml`) and synchronizes the existing `.venv` with
+`uv.lock`. Only `make upg` writes locks. The published Python sdist and wheel remain
+platform-neutral and are validated as installed artifacts by `make runtime`.
 
 The test verbs' Testmon contract is declared in
 [`rules/workflow/canonical-commands.md`](rules/workflow/canonical-commands.md). CI runs
