@@ -15,7 +15,7 @@ pre-check:
 # post-check composes the repository's gates once, through the same handlers
 # as their public verbs.
 post-check:
-	+@$(MAKE) --no-print-directory _custom-docs _custom-python-resources _custom-waza _custom-shell _custom-runtime
+	+@$(SELF_MAKE) _custom-docs _custom-python-resources _custom-waza _custom-shell _custom-runtime
 
 _custom-waza: export WAZA_STATE_ROOT := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/agents-governance/waza
 _custom-runtime: export ARTIFACT_STATE_ROOT := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/agents-governance/artifacts
@@ -58,7 +58,7 @@ _custom-tests: export TESTMON_MODE := incremental
 _custom-tests-full: export TESTMON_MODE := full
 
 _custom-tests:
-	@$(MAKE) --no-print-directory _builtin-tests
+	+@$(SELF_MAKE) _builtin-tests
 
 _custom-tests-full:
-	@$(MAKE) --no-print-directory _builtin-tests-full
+	+@$(SELF_MAKE) _builtin-tests-full
