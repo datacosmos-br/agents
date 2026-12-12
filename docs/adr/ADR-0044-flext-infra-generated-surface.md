@@ -56,6 +56,12 @@ projections of `Infra.codegen.toolchain` and its own `config/codegen.yaml` addit
 - The canonical verbs work directly on a fresh checkout. The generated setup acquires
   Mise itself; CI runs the same verbs without pre-provisioning steps. The history the
   `supersedes` gate needs is stated and provided by its owner, never by a manual fetch.
+- The generated setup installs the committed locks with `uv sync --locked` into the
+  existing `.venv` and never recreates a valid environment (`uv venv --clear` goes).
+- `UV_NATIVE_TLS` is not set by any source here: Claude Code cloud containers export it
+  from their proxy profile (`/etc/profile.d/ccr-agent-proxy-ca.sh`). The warning-strict
+  artifact gate keeps rejecting the resulting `uv` warning; nothing in this repository
+  unsets, translates or filters it. The origin is reported to the platform owner.
 
 ## Consequences
 
