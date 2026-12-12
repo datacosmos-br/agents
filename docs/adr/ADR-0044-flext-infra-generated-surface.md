@@ -107,7 +107,8 @@ Python (`src/`, `tools/`, `tests/`):
 
 - 28 `@dataclass` contracts and no Pydantic model; no `c/t/p/m/u` facades although
   `flext-core` is a dependency; 70 `object` annotations; 412 bare `raise` of
-  built-in exceptions and 10 `except Exception` instead of `r` railway results.
+  built-in exceptions; 10 broad catches (1 `except Exception`, 9 `except BaseException`)
+  instead of `r` railway results.
 - 90 module-level functions in `src`, 11 files with several top-level classes; a
   hand-written eager `__init__.py`; `yaml`, `subprocess` and `argparse` imported outside
   facades; 30 direct `os.environ` reads without a typed settings owner; 49 module-level
@@ -116,5 +117,7 @@ Python (`src/`, `tools/`, `tests/`):
   hard-code timeouts.
 
 Open for the operator: whether English-only (FLEXT) applies to governance prose here,
-which is Portuguese in 41 files including `rules/law.md`; and whether superseded ADRs
-are deleted (ADR-0006) or kept (ADR-0039), since they ship in the wheel.
+which is Portuguese in 41 files including `rules/law.md`; and what happens to superseded
+ADRs, which ship in the wheel: ADR-0006 says the superseded source corpus is deleted,
+not archived, while the active ADR-0039 (decision 3) says superseded ADRs are not
+rewritten.
