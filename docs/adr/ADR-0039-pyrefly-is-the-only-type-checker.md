@@ -24,7 +24,8 @@ and added a gate each to every check.
    keeps their rules, each project keeps the projected tables, and the axioms stay, for
    local compatibility only; nothing depends on them.
 3. Active governance text and project documentation name a retired checker only to
-   discourage its use. Superseded ADRs and dated plans are not rewritten.
+   discourage its use. Dated plans are not rewritten; superseded ADR files are deleted
+   and the index keeps their one-line record (operator ruling 2026-12-12, as ADR-0006).
 4. The restoration clause of ADR-0037 stands on its own in
    [the law](../../rules/law.md) 11: a proven regression is corrected by new fix-forward
    commits restricted to its causal hunks.
