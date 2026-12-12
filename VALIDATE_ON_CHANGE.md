@@ -19,6 +19,11 @@ test selection and phase closure; this guide does not restate them.
 Inspect `make help` before invoking an operation. Use an existing, valid environment;
 setup provisions when required and exclusive ownership is proved.
 
+Known defect until the [ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)
+cutover lands: on a fresh checkout `make setup` needs a host `mise`, `make check` needs
+the full Git history, and a deprecated `UV_NATIVE_TLS` in the environment fails the
+artifact gate. A local run that works around them is not canonical evidence; CI is.
+
 Specification coverage and artifact installation validate the package contract.
 They do not prove that AI Hub published a provider surface, withdrew its old copy,
 or that a native agent loaded it. Those receipts belong to AI Hub's delivery owner.
