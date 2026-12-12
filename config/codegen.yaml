@@ -1,0 +1,122 @@
+Infra:
+  codegen:
+    # ADR-0044: flext-infra generates Makefile, .mise.toml and the workflows of
+    # this repository. This file is the only place they are reparametrized.
+    branch_policy:
+      integration_branch: 0.12.0-dev
+    toolchain:
+      # Additions to the flext-infra base toolchain (uv, direnv, taplo,
+      # ast-grep, gitleaks, scc, qlty, jscpd, waza, prek, gh, bd, rtk), each
+      # with its consumer here. The base already provides waza and jscpd as
+      # prebuilt releases; no second source exists for them.
+      tools:
+        # `make shell` lints the GitHub workflows.
+        - name: actionlint
+          version: latest
+          version_probe:
+            binary: actionlint
+            arguments: [ -version ]
+            pattern: "^{version}$"
+        # `make shell` lints the repository's POSIX hook and skill scripts.
+        - name: shellcheck
+          version: latest
+          version_probe:
+            binary: shellcheck
+            arguments: [ --version ]
+            pattern: "^version: {version}$"
+    layout:
+      project_overrides:
+        agents-governance:
+          gitignore_additions:
+            # AI Hub owns provider/runtime materialization (ADR-0015); these
+            # paths are never semantic package input. Later rules win, so they
+            # re-ignore what the shared projection whitelists.
+            - /.agents/
+            - /.claude/
+            - /.codex/
+            - /.cursor/
+            - /.gemini/
+            - /.opencode/
+            - /.github/agents/
+            - /.github/hooks/
+            - /.github/instructions/
+            - /.github/skills/
+            - /GEMINI.md
+            # Banned residue: deploy-transaction prior state and backups.
+            - "*aihub-prior*"
+            - "*aihub-txn*"
+            - "*.pre-fleet-*"
+            - /backup/
+            # Gas City and the selected tracker own their suspended state.
+            - /crew/
+            - /polecats/
+            # Tool and operator-local state.
+            - .env.local
+            - .envrc.ai-hub
+            - .waza-cache/
+            - /results/
+            - .gqlout.json
+            - .poolside/
+            - /.cto-toolkit/learning/
+            - /.harnesskit/session-logs/
+            # Hooks are installed by the generated setup; none is tracked.
+            - /.githooks/
+            # Evaluation fixtures are authored inputs, logs included; the
+            # shared `**/*.log` rule targets generated logs only.
+            - "!/evals/*/fixtures/**/*.log"
+    templates:
+      entries:
+        # This repository publishes its immutable GitHub release from a tag
+        # through its own artifact gate (`make publish`), not the FLEXT release
+        # protocol; the workflow stays an authored seed.
+        .github/workflows/release.yml:
+          ownership: null
+    repository:
+      project:
+        package_name: agents_governance
+        flext_source: "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev"
+        class_stem: AgentsGovernance
+        namespace: AgentsGovernance
+        constant_name: agents-governance
+        namespace_attribute: agents_governance
+        alias: agents_governance
+        environment_prefix: AGENTS_GOVERNANCE_
+        description: Provider-neutral semantic governance bundle
+        license: MIT
+        author_name: FLEXT Team
+        author_email: team@flext.dev
+        upstream: flext_core
+        # The hook ships the catalog GovernanceBundle.load() reads, declared
+        # once in agents_governance.catalog_paths, with the built wheel and
+        # sdist. `packaged_data_paths` would render prefix-changing wheel
+        # sources, which Hatchling refuses for the editable setup install.
+        hatch_build_hook_path: src/agents_governance/_hatch_build.py
+        namespace_scan_dirs:
+          - src
+          - tests
+          - tools
+        homepage: https://github.com/datacosmos-br/agents
+        documentation: https://github.com/datacosmos-br/agents/blob/dev/README.md
+        repository_root_rel: .
+        year: 2026
+      integration:
+        provider: datacosmos-br
+        branch: dev
+      # Repository-owned operations (ADR-0044). Each is a whole-verb handler in
+      # custom.mk, the generator's only extension surface.
+      extra_verbs:
+        - name: docs
+          description: Validate documentation links through the public bundle contract.
+        - name: audit
+          description: Print the complete public semantic inventory (GovernanceBundle.load).
+        - name: waza
+          description: Validate provider-neutral skill suites with Waza.
+        - name: shell
+          description: Validate shell scripts and GitHub workflows.
+        - name: runtime
+          description: Build, install and load the public wheel in isolation.
+        - name: publish
+          description: Publish the validated tag artifacts as an immutable GitHub release.
+        # ADR-0010: host CRG convergence is a separate installed-integration step.
+        - name: crg-check
+          description: Verify CRG policy convergence across governed workspaces (ai-hub sync-crg-workspaces --check).

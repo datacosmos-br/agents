@@ -1,4 +1,4 @@
-"""Project this repository's portable Beads identity and direnv activation."""
+"""Project this repository's portable Beads identity."""
 
 from __future__ import annotations
 
@@ -76,16 +76,13 @@ def project(root: Path) -> None:
         dolt_mode=activation.dolt_mode,
         project_id=str(identity.project.id),
     )
-    outputs = {
-        root / ".beads/metadata.json": metadata.model_dump_json(indent=2) + "\n",
-        root / ".envrc": (root / "tools/templates/agents.envrc").read_text(
-            encoding="utf-8"
-        ),
-    }
-    for path, content in outputs.items():
-        if not path.is_file() or path.read_text(encoding="utf-8") != content:
-            path.write_text(content, encoding="utf-8")
-    print("Beads activation projected: metadata + direnv")
+    # The generated .envrc belongs to flext-infra codegen (ADR-0044); this
+    # projection owns only the portable Beads metadata.
+    path = root / ".beads/metadata.json"
+    content = metadata.model_dump_json(indent=2) + "\n"
+    if not path.is_file() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8")
+    print("Beads activation projected: metadata")
 
 
 def main() -> None:

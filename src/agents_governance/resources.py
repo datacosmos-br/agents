@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import stat
-import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass
 from io import BytesIO, TextIOWrapper
@@ -20,7 +19,7 @@ from pathlib import Path, PurePath, PurePosixPath
 from typing import TYPE_CHECKING
 
 from .capsule import render_capsule
-from .frontmatter import cast_mapping
+from .catalog_paths import CATALOG_PATHS
 from .provenance import source_root
 
 if TYPE_CHECKING:
@@ -131,15 +130,12 @@ def catalog_members(directory: Path) -> tuple[Path, ...]:
     )
 
 
-def _catalog_files(
-    root: Path, manifest: CatalogResource
-) -> tuple[tuple[Path, str], ...]:
-    """Use the existing artifact enrollment, never scan the checkout root."""
-    document = tomllib.loads(manifest.content.decode("utf-8"))
-    enrollment = cast_mapping(
-        document["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"],
-        "wheel force-include",
-    )
+def _catalog_files(root: Path) -> tuple[tuple[Path, str], ...]:
+    """Use the declared catalog enrollment, never scan the checkout root.
+
+    ``CATALOG_PATHS`` is the one declaration the build hook ships with the
+    artifacts (ADR-0044), so source and wheel enroll the same identities.
+    """
     files: dict[Path, str] = {}
 
     def collect(path: Path, relative: PurePosixPath) -> None:
@@ -158,12 +154,8 @@ def _catalog_files(
         else:
             raise ValueError(f"unsupported catalog resource type: {path}")
 
-    for source, destination in sorted(enrollment.items()):
-        relative = _relative_path(source)
-        expected = f"agents_governance/_data/{relative.as_posix()}"
-        if destination != expected:
-            raise ValueError(f"catalog enrollment must preserve identity: {source}")
-        path = _physical_path(root, relative)
+    for source in sorted(CATALOG_PATHS):
+        path = _physical_path(root, _relative_path(source))
         collect(path, PurePosixPath(path.relative_to(root).as_posix()))
     return tuple(sorted(files.items(), key=lambda item: item[1]))
 
@@ -186,7 +178,7 @@ def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
         hashlib.sha256(manifest_content).hexdigest(),
     )
     captured: list[CatalogResource] = []
-    for path, identity in _catalog_files(root, manifest):
+    for path, identity in _catalog_files(root):
         if identity == manifest.relative_path:
             captured.append(manifest)
             continue

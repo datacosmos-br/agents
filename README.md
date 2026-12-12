@@ -73,40 +73,23 @@ outputs were revoked on 2026-12-01 (see
 alone adapts and delivers provider surfaces.
 
 That step projects the portable `.beads/metadata.json` from
-`config/beads.yaml`, `config/beads-activation.yaml`, and `.beads/identity.toml`,
-and the tracked `.envrc` from `tools/templates/agents.envrc`. Both files are
-committed. AI Hub's host connection owner binds each checkout to its existing
+`config/beads.yaml`, `config/beads-activation.yaml`, and `.beads/identity.toml`.
+The tracked `.envrc`, like `Makefile`, `.mise.toml` and the workflows, is a
+flext-infra projection ([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)). AI Hub's host connection owner binds each checkout to its existing
 Beads database. The host direnv integration loads its live endpoint; this repository
 never recomputes or overrides that endpoint. Local Dolt data remains ignored.
 
-```text
-make help
-make setup
-make upg
-make audit
-make check
-make runtime
-make crg-check
-make waza
-make lint
-make static
-make conform
-make mod-check
-make mod
-make shell
-make duplication
-make build
-make validate-artifacts
-make test
-make test-full
-```
+`make help` lists the generated verbs (`setup`, `upg`, `check`, `lints`, `mod`,
+`tests`, `tests-full`, `build`, `clean`, ...) and this repository's own verbs, which
+`config/codegen.yaml` declares and `custom.mk` implements: `audit`, `docs`, `waza`,
+`shell`, `runtime`, `publish` and `crg-check`. `make check` runs the generated gates
+and then this repository's bundle, documentation, Waza, shell and artifact gates.
 
-The development toolchain is supported on Linux x64, the platform declared in
-`.mise.toml` and resolved in `mise.lock`. The one JavaScript tool (`jscpd`) is a Bun
-project: declared in `package.json`, resolved in `bun.lock` under the `bunfig.toml`
-seven-day release cooldown, installed frozen by `make setup`, and refreshed by
-`make upg`. The published Python sdist and wheel remain platform-neutral and are
-validated as installed artifacts by `make runtime`.
+`make setup` acquires Mise itself, installs the toolchain locked in `mise.lock` (the
+flext-infra base toolchain, `waza` and `jscpd` included as prebuilt releases, plus
+the additions in `config/codegen.yaml`) and synchronizes the existing `.venv` with
+`uv.lock`. Only `make upg` writes locks. The published Python sdist and wheel remain
+platform-neutral and are validated as installed artifacts by `make runtime`.
 
 The test verbs' Testmon contract is declared in
 [`rules/workflow/canonical-commands.md`](rules/workflow/canonical-commands.md). CI runs
@@ -116,7 +99,7 @@ gate proves the projected suite schema,
 every skill/evaluation reference, the exact spec threshold, and token ceilings; model
 execution belongs to a selected AI Hub runtime and is not claimed by this package.
 
-`make check` and `make test` validate the immutable package without requiring the host's
+`make check` and `make tests` validate the immutable package without requiring the host's
 AI Hub runtime. Under [ADR-0010](docs/adr/ADR-0010-optional-host-runtime-boundary.md),
 host CRG convergence is a separate, mandatory installed-integration acceptance step:
 run `make crg-check` alongside the package gates on the selected host. That explicit
@@ -132,7 +115,7 @@ Skill resources expose their format, SHA-256 and configured publication mode thr
 `GovernanceBundle`. `make runtime` attests the exact resource inventory, bytes and
 physical modes after installing both artifacts. It also exercises the public catalog
 API and compares its paths, bytes, modes and digests with the source snapshot.
-`make static` includes every Python resource selected from that inventory, with SDK
+`make check` type-checks every Python resource selected from that inventory, with SDK
 dependencies owned by the development dependency group.
 
 `ARTIFACT_PROFILE=1 make check` (or `make runtime`) adds cProfile captures under

@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import os
 import subprocess
-import tomllib
 from collections.abc import Generator
 from pathlib import Path
 from typing import cast
@@ -14,19 +13,20 @@ from typing import cast
 import pytest
 
 from agents_governance import GovernanceBundle
+from agents_governance.catalog_paths import CATALOG_PATHS
 
 
 def pytest_configure(config: pytest.Config) -> None:
     """Reject every pytest path outside the root test verbs.
 
-    ``make test`` runs with testmon against its default database;
-    ``make test-full`` disables its plugin, so the optional plugin flag is absent.
+    ``make tests`` runs with testmon against its default database;
+    ``make tests-full`` disables its plugin, so the optional plugin flag is absent.
     """
 
     mode = os.environ.get("TESTMON_MODE")
     if mode not in {"full", "incremental"}:
         raise pytest.UsageError(
-            "tests must run through `make test` or `make test-full`"
+            "tests must run through `make tests` or `make tests-full`"
         )
     incremental = mode == "incremental"
     if config.pluginmanager.hasplugin("pytest-testmon") is not incremental:
@@ -47,15 +47,10 @@ def governance_source_fixture(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> Generator[Path]:
     """Copy only the package's configured data inputs into a test-owned root."""
-    repository = Path(__file__).resolve().parents[1]
-    configuration = tomllib.loads((repository / "pyproject.toml").read_text())
-    inputs = configuration["tool"]["hatch"]["build"]["targets"]["wheel"][
-        "force-include"
-    ]
     root = tmp_path / "bundle"
     root.mkdir()
     subprocess.run(
-        ("cp", "-a", "--reflink=auto", "--parents", "--", *inputs, str(root)),
+        ("cp", "-a", "--reflink=auto", "--parents", "--", *CATALOG_PATHS, str(root)),
         cwd=governance_bundle.root,
         check=True,
     )
