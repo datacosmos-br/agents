@@ -10,9 +10,9 @@ Só seleção explícita de projeto ou operador ativa Beads, nunca um diretório
 binário ou endpoint; nada sonda, inicializa ou escreve um tracker não selecionado, e um
 suspenso não recebe comando nem substituto. `bd` instalado pelo setup não seleciona
 nada. Sem seleção — sessão em nuvem, CI, clone avulso, máquina sem cidade Gas City —
-`bd` e `ai-hub` não são exigidos: nada de `bd init`, banco embutido ou endpoint
-adivinhado; as demais regras seguem, e o PR carrega intenção, escopo, bead existente,
-evidência dos gates e bloqueios, que a sessão Gas City que retomar registra
+`bd` não é exigido nem usado: nada de `bd init`, banco embutido ou endpoint adivinhado;
+as demais regras seguem, e o PR carrega intenção, escopo, bead existente, evidência dos
+gates e bloqueios, que a sessão Gas City que retomar registra
 (`operator-order-2026-12-12-beads-only-where-selected`). Cada mudança de bead é checada
 contra estado registrado, histórico de integração, realidade medida e código integrado;
 a bead, nunca a realidade, é corrigida, e uma premissa aposentada fecha como obsoleta.

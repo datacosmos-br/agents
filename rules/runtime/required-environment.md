@@ -30,9 +30,10 @@ não pode restaurar um valor mais antigo. Um keyring trancado deixa a sincroniza
 sem prompt de um daemon.
 
 Todos os agentes em toda sessão e projeto usam o AI Hub de sistema instalado na ponta de
-integração atual para todas as operações. Onde não há AI Hub (sessão em nuvem, CI, clone
-avulso), roda-se o comando nativo que ele chamaria (`git`, `gh`, verbo Make) sob as
-mesmas regras ([rastreabilidade](../workflow/beads-traceability.md)). O operador concede
+integração atual para todas as operações. Onde o AI Hub não está instalado (sessão em
+nuvem, CI, clone avulso, máquina sem cidade Gas City), roda-se o verbo nativo que ele
+chamaria ([comandos canônicos](../workflow/canonical-commands.md)), e o tracker segue a
+[rastreabilidade de Beads](../workflow/beads-traceability.md). O operador concede
 autorização permanente para operações através do AI Hub. Todo daemon e spawner deve
 rodar o binário integrado mais recente do AI Hub. O AI Hub propaga gatilhos e acesso MCP
 de CRG e OpenViking a todo agente, repositório e worktree configurado. Verifique a
