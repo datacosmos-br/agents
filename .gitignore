@@ -413,3 +413,4 @@ CLAUDE.local.md
 /.cto-toolkit/learning/
 /.harnesskit/session-logs/
 /.githooks/
+!/evals/*/fixtures/**/*.log

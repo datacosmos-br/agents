@@ -16,20 +16,25 @@ jobs:
   release:
     name: Validate and publish package
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # The generated Makefile acquires Mise and installs the locked toolchain
-      # itself (ADR-0044); no pre-provisioning action runs here.
+      # itself (ADR-0044); no pre-provisioning action runs here. Each verb has
+      # its own native step deadline, so one stalled verb cannot consume the job.
       - name: Provision declared tools and environment
+        timeout-minutes: 5
         run: make setup
       - name: Run the verify-only check gate
+        timeout-minutes: 10
         run: make check
       - name: Run the tests
+        timeout-minutes: 10
         run: make tests
       - name: Publish validated immutable release
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
         run: make publish

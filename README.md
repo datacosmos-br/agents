@@ -99,7 +99,7 @@ gate proves the projected suite schema,
 every skill/evaluation reference, the exact spec threshold, and token ceilings; model
 execution belongs to a selected AI Hub runtime and is not claimed by this package.
 
-`make check` and `make test` validate the immutable package without requiring the host's
+`make check` and `make tests` validate the immutable package without requiring the host's
 AI Hub runtime. Under [ADR-0010](docs/adr/ADR-0010-optional-host-runtime-boundary.md),
 host CRG convergence is a separate, mandatory installed-integration acceptance step:
 run `make crg-check` alongside the package gates on the selected host. That explicit
@@ -115,7 +115,7 @@ Skill resources expose their format, SHA-256 and configured publication mode thr
 `GovernanceBundle`. `make runtime` attests the exact resource inventory, bytes and
 physical modes after installing both artifacts. It also exercises the public catalog
 API and compares its paths, bytes, modes and digests with the source snapshot.
-`make static` includes every Python resource selected from that inventory, with SDK
+`make check` type-checks every Python resource selected from that inventory, with SDK
 dependencies owned by the development dependency group.
 
 `ARTIFACT_PROFILE=1 make check` (or `make runtime`) adds cProfile captures under

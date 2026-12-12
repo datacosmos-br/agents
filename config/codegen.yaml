@@ -61,6 +61,9 @@ Infra:
             - /.harnesskit/session-logs/
             # Hooks are installed by the generated setup; none is tracked.
             - /.githooks/
+            # Evaluation fixtures are authored inputs, logs included; the
+            # shared `**/*.log` rule targets generated logs only.
+            - "!/evals/*/fixtures/**/*.log"
     templates:
       entries:
         # This repository publishes its immutable GitHub release from a tag

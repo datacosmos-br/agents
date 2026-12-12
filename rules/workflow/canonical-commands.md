@@ -20,7 +20,8 @@ um agente roda um gate à mão só para diagnosticar vermelho. Check full, teste
 `make mod` exigem ordem explícita do operador ou do plano; não existe `make ci`. Nos nossos
 repositórios `make setup` deixa o checkout utilizável e nunca atualiza: todo lock, pin e
 versão muda só no `make upg`. Nos repos não-FLEXT as linhas são `make setup`, `make check`,
-`make test`. Para projetos FLEXT ADR-038, ambos rodam `make setup`, `make check`,
+`make test`. Para projetos FLEXT ADR-038 e para o agents, projetado por flext-infra
+(ADR-0044), ambos rodam `make setup`, `make check`,
 `make tests`. Ambos bloqueiam em geração, formato, fix, lint, tipos e testes incrementais;
 o CI verifica o candidato commitado. Um projeto adiciona seus verbos e ações pre/post dos verbos comuns no
 `custom.mk`, com valores das suas sobrescritas de config. Um fork externo mantém verbos e hooks
