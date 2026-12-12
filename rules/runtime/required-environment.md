@@ -30,12 +30,14 @@ não pode restaurar um valor mais antigo. Um keyring trancado deixa a sincroniza
 sem prompt de um daemon.
 
 Todos os agentes em toda sessão e projeto usam o AI Hub de sistema instalado na ponta de
-integração atual para todas as operações. O operador concede autorização permanente para
-operações através do AI Hub. Todo daemon e spawner deve rodar o binário integrado mais
-recente do AI Hub. O AI Hub propaga gatilhos e acesso MCP de CRG e OpenViking a todo
-agente, repositório e worktree configurado. Verifique a revisão que serve, cada evento de
-hook e cada MCP no seu consumidor real. Falha de runtime, hook ou MCP bloqueia
-trabalho dependente até ser reparada no seu dono.
+integração atual para todas as operações. Onde não há AI Hub (sessão em nuvem, CI, clone
+avulso), roda-se o comando nativo que ele chamaria (`git`, `gh`, verbo Make) sob as
+mesmas regras ([rastreabilidade](../workflow/beads-traceability.md)). O operador concede
+autorização permanente para operações através do AI Hub. Todo daemon e spawner deve
+rodar o binário integrado mais recente do AI Hub. O AI Hub propaga gatilhos e acesso MCP
+de CRG e OpenViking a todo agente, repositório e worktree configurado. Verifique a
+revisão que serve, cada evento de hook e cada MCP no seu consumidor real. Falha de
+runtime, hook ou MCP bloqueia trabalho dependente até ser reparada no seu dono.
 
 O único proxy de modelos é o CLIProxyAPI, rodado pelo serviço de proxy do AI Hub a partir
 do seu binário lançado mais novo instalado pelo mise; o proxy CCS, seu CLI, perfis e skills são
