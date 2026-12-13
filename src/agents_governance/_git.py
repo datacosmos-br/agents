@@ -32,8 +32,10 @@ def read_git(root: Path, *args: str) -> tuple[int, str, str]:
 
     """
     try:
-        asyncio.get_running_loop()
+        loop = asyncio.get_running_loop()
     except RuntimeError:
+        loop = None
+    if loop is None:
         return asyncio.run(_read(root, args))
     # Bundle loading is synchronous even when called from an async provider.
     # A nested event loop on the current thread would raise before running Git.

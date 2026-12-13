@@ -88,8 +88,10 @@ def capture_strict(
 
     """
     try:
-        asyncio.get_running_loop()
+        loop = asyncio.get_running_loop()
     except RuntimeError:
+        loop = None
+    if loop is None:
         stdout, stderr = asyncio.run(_capture(command, cwd, environment))
     else:
         with ThreadPoolExecutor(max_workers=1) as pool:

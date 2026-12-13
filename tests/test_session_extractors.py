@@ -79,6 +79,32 @@ def _script(bundle: GovernanceBundle) -> str:
     return str(scripts[0])
 
 
+def test_inventory_rejects_session_id_before_reading_private_input(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Reject conflicting CLI options before decoding a private envelope."""
+    result = u.Cli.run(
+        (
+            *_command(governance_bundle, "claude", str(tmp_path)),
+            "inventory",
+            "--session-id",
+            "selected",
+        ),
+        m.Cli.RunRequest(
+            cwd=tmp_path,
+            env={"POSIXLY_CORRECT": "1"},
+            input_data=b"malformed-private-record",
+            check=False,
+            output=c.Cli.ProcessOutputMode.BYTES,
+        ),
+    ).unwrap()
+    usage_error = 2
+    assert result.exit_code == usage_error
+    assert not result.stdout_bytes
+    assert b"inventory does not accept --session-id" in result.stderr_bytes
+    assert b"malformed-private-record" not in result.stderr_bytes
+
+
 @pytest.mark.parametrize("provider", ["claude", "poolside"])
 def test_complete_private_evidence_and_references_without_effects(
     governance_bundle: GovernanceBundle, tmp_path: Path, provider: str

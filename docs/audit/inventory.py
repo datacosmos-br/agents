@@ -74,8 +74,10 @@ def _capture(base: Path, tool: Literal["git", "bd"], *args: str) -> str:
         return output.decode("utf-8")
 
     try:
-        asyncio.get_running_loop()
+        loop = asyncio.get_running_loop()
     except RuntimeError:
+        loop = None
+    if loop is None:
         return asyncio.run(read_output())
     with ThreadPoolExecutor(max_workers=1) as pool:
         return pool.submit(asyncio.run, read_output()).result()

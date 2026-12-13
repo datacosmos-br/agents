@@ -12,7 +12,9 @@ from uuid import uuid4
 
 import pytest
 import yaml
-from flext_infra import m, u
+from flext_infra import u
+from tools.strict_subprocess import run_main
+from tools.sync_beads_activation import main
 
 
 class TestsBeadsActivation:
@@ -75,7 +77,9 @@ class TestsBeadsActivation:
         assert not envrc_path.exists()
 
     @staticmethod
-    def test_cli_rejects_invalid_identity_without_publishing(tmp_path: Path) -> None:
+    def test_cli_rejects_invalid_identity_without_publishing(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         """An invalid tracked owner leaves no apparently usable activation."""
         source = Path(__file__).resolve().parents[1]
         (tmp_path / "config").mkdir()
@@ -88,16 +92,9 @@ class TestsBeadsActivation:
         (tmp_path / ".beads/identity.toml").write_text(
             '[project]\nid = "invalid"\n', encoding="utf-8"
         )
-        completed = u.Cli.run(
-            (
-                sys.executable,
-                str(source / "tools/sync_beads_activation.py"),
-                "--root",
-                str(tmp_path),
-            ),
-            m.Cli.RunRequest(check=False),
-        ).unwrap()
-        assert completed.exit_code != 0
-        assert "ValidationError" in completed.stderr
+        with pytest.raises(SystemExit) as failure:
+            run_main(lambda: main(("--root", str(tmp_path))))
+        assert failure.value.code == 1
+        assert "ValidationError" in capsys.readouterr().err
         assert not (tmp_path / ".beads/metadata.json").exists()
         assert not (tmp_path / ".envrc").exists()

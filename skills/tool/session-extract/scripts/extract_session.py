@@ -137,6 +137,8 @@ def _events(
 def _envelope(parser: OptionParser, args: Values, action: str) -> object:
     if args.workspace is None:
         parser.error(f"{args.provider} requires --workspace")
+    if action == "inventory" and args.session_id is not None:
+        parser.error("inventory does not accept --session-id")
     record = _ENVELOPE_RECORDS[args.provider]
     workspaces: dict[str, set[str]] = {}
     events: list[Reference] = []
@@ -165,8 +167,6 @@ def _envelope(parser: OptionParser, args: Values, action: str) -> object:
         session for session, values in workspaces.items() if args.workspace in values
     )
     if action == "inventory":
-        if args.session_id is not None:
-            parser.error("inventory does not accept --session-id")
         return {
             "schema_version": 1,
             "provider": args.provider,

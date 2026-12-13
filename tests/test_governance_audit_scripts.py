@@ -6,6 +6,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import shutil
@@ -13,7 +14,10 @@ import sys
 from pathlib import Path
 
 import pytest
+from docs.audit.inventory import get_git_info, source_revision
 from flext_infra import c, m, p, u
+
+from agents_governance import ApprovedArtifact, audit_precedence
 
 
 @pytest.fixture
@@ -119,6 +123,32 @@ def _inventory(root: Path, environment: dict[str, str]) -> Path:
     result = _run("inventory.py", root, environment)
     assert result.exit_code == 0, result.stderr
     return root / ".reports" / "governance-audit" / "inventory.json"
+
+
+@pytest.mark.asyncio
+async def test_inventory_from_running_loop(
+    audit_checkout: tuple[Path, dict[str, str]],
+) -> None:
+    """Read the same committed revision with and without a running loop."""
+    root, _ = audit_checkout
+    revision = await asyncio.to_thread(source_revision, root)
+    assert source_revision(root) == revision
+    assert get_git_info(root / "docs/guide.md", root)["commit"] == revision
+
+
+@pytest.mark.asyncio
+async def test_history_proof_from_running_loop(
+    audit_checkout: tuple[Path, dict[str, str]],
+) -> None:
+    """Require real Git history for a predecessor even in async providers."""
+    root, _ = audit_checkout
+    source = root / "skills/beta/SKILL.md"
+    known = ApprovedArtifact("skill:beta", ("supersedes:skill:alpha",), source)
+    missing = ApprovedArtifact("skill:beta", ("supersedes:skill:missing",), source)
+    await asyncio.to_thread(audit_precedence, root, (known,))
+    audit_precedence(root, (known,))
+    with pytest.raises(ValueError, match="does not resolve through Git history"):
+        audit_precedence(root, (missing,))
 
 
 def test_inventory_is_portable_and_retains_scoped_home_records(

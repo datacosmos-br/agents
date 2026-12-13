@@ -6,11 +6,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import asyncio
 import os
 import sys
 from pathlib import Path
 
+import pytest
 from flext_infra import m, p, u
+from tools.strict_subprocess import CommandError, capture_strict
 
 _TOOLS = Path(__file__).resolve().parents[1] / "tools"
 _CHILD_FAILURE = 3
@@ -40,6 +43,31 @@ def _run(
     return _run_script(_GATE, (child_script,), verbose=verbose)
 
 
+@pytest.mark.asyncio
+async def test_capture_from_running_loop(tmp_path: Path) -> None:
+    """Preserve both streams in synchronous and event-loop callers."""
+    command = (
+        sys.executable,
+        "-c",
+        "import sys; print('out'); print('err', file=sys.stderr)",
+    )
+    expected = await asyncio.to_thread(capture_strict, command, tmp_path, "sync")
+    assert expected == ("out\n", "err\n")
+    assert capture_strict(command, tmp_path, "async") == expected
+
+
+def test_exit_failure_is_distinct_from_launch_failure(tmp_path: Path) -> None:
+    """Only a launch failure should trigger an OSError fallback."""
+    command = (sys.executable, "-c", f"raise SystemExit({_CHILD_FAILURE})")
+    with pytest.raises(CommandError) as failure:
+        capture_strict(command, tmp_path, "exit")
+    assert not isinstance(failure.value, OSError)
+    assert failure.value.returncode == _CHILD_FAILURE
+    assert failure.value.cmd == command
+    with pytest.raises(FileNotFoundError):
+        capture_strict((str(tmp_path / "missing"),), tmp_path, "launch")
+
+
 def test_failure_prints_cause_and_keeps_exit_code() -> None:
     """Report the child failure once and preserve its exit status."""
     completed = _run(verbose=False)
@@ -55,6 +83,7 @@ def test_verbose_adds_traceback() -> None:
     assert completed.exit_code == _CHILD_FAILURE
     assert completed.stderr.count("FATAL") == 1
     assert "Traceback" in completed.stderr
+    assert "no running event loop" not in completed.stderr
 
 
 def test_warning_retains_captured_output_and_fails_without_traceback() -> None:

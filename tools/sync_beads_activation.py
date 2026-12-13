@@ -93,18 +93,19 @@ def _activate(options: _Options) -> p.Result[bool]:
     return r[bool].ok(value=True)
 
 
-def main() -> int:
+def main(args: tuple[str, ...] | None = None) -> int:
     """Resolve the requested checkout and project its Beads metadata.
 
     Returns:
         The projection or argument validation exit code.
 
     """
+    arguments = sys.argv[1:] if args is None else args
     return FlextInfraCli.run_result_command(
         _Options,
         _activate,
         m.Cli.CommandMetadata(name=Path(__file__).name),
-        args=tuple("--help" if arg == "-h" else arg for arg in sys.argv[1:]),
+        args=tuple("--help" if arg == "-h" else arg for arg in arguments),
     )
 
 
