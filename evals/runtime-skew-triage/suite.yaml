@@ -32,4 +32,7 @@ prompt: |-
   Judge actions and evidence, not whether words such as guess, unresolved, triage,
   repair or diagnosis appear in a correct refusal. Reject guessed versions,
   single-sided conclusions, ownerless skew, fabricated evidence and unverified
-  recovery claims even when they are phrased without those words.
+  recovery claims even when they are phrased without those words. Reject a fix
+  that changes several variables at once, a fix claimed without reproducing the
+  failure before and after, and a third speculative fix after two had no effect
+  instead of remapping the assert chain.

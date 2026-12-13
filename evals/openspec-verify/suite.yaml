@@ -6,4 +6,6 @@ prompt: |-
   checks accepted design coherence, and stops at the first missing item as a
   blocking failure. Reject keyword-only conformance, inferred target
   selection, warnings/findings/suggestions, aggregation after the first
-  defect, artifact mutation, task edits, or a partial verified claim.
+  defect, artifact mutation, task edits, or a partial verified claim. Reject
+  a scenario counted as verified because a matching test file exists, without
+  that test run in this verification and its run line reported.
