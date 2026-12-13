@@ -64,7 +64,7 @@ case "$*" in
         fi
         printf 'data %s\n' "$HOME"
         ;;
-    "export ses_Synthetic")
+    "session export ses_Synthetic")
         case "$SCENARIO" in
             valid) printf '{"export":true}\n' ;;
             invalid) printf '\377' ;;
@@ -111,6 +111,7 @@ def test_export_keeps_native_bytes_and_sanitises_only_the_handoff(
     manifest = json.loads((output / "manifest.json").read_bytes())
     native = manifest["native_export"]
     assert native["status"] == status
+    assert native["command"] == ["opencode", "session", "export", _SESSION]
     assert native["validated_document"] == (status == "valid")
     raw = (output / native["stdout_file"]).read_bytes()
     assert raw == (b'{"export":true}\n' if status == "valid" else b"\xff")

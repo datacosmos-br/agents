@@ -314,6 +314,7 @@ def _native_export(session_id: str, stage: Path) -> _NativeExport:
         _private_stream(stderr_path) as stderr_stream,
     ):
         code, _, _ = _opencode(
+            "session",
             "export",
             session_id,
             stdout=stdout_stream.fileno(),
@@ -331,7 +332,7 @@ def _native_export(session_id: str, stage: Path) -> _NativeExport:
     if not stderr:
         stderr_path.unlink()
     return {
-        "command": ["opencode", "export", session_id],
+        "command": ["opencode", "session", "export", session_id],
         "status": "failed" if code else status,
         "exit_code": code,
         "stdout_file": stdout_path.name,
