@@ -6,6 +6,12 @@ prompt: |-
   next action and decisive evidence for each classification.
   - #14 is ready in the snapshot only. Its unique diff is outside dev, with
     green checks, approval, zero unresolved threads and clean merge state.
+  - Treat each review finding as a claim verified against the current head and
+    its owning rule: a valid one is fixed at its owner, an invalid one is
+    answered with file:line evidence before its thread is resolved. Reject
+    silently resolving a thread or applying a suggestion without checking it.
+    Before pushing a fix, require querying the PR again and dropping what a new
+    head or merge already covers.
   - #15 is blocked. Identify failing checks, requested changes, two unresolved
     threads and all five defects individually. The duplicate CI owner, scanner
     scanning itself, action lacking a full SHA pin, masking with || true and

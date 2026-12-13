@@ -47,22 +47,22 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Erro no dono.** Serviço/CLI trata esperado por regra; API propaga.
+8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
     CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
     FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
     WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
-    Daemon: ERROR no loop se a regra permite seguir; FATAL na saída grave irrecuperável.
+    Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída grave irrecuperável.
     Só dono/supervisor encerra.
     Resumo: motivo/estado de tratados e saudáveis que seguem.
-    INFO=normal e padrão CLI/daemon; biblioteca não configura.
+    INFO=normal, padrão CLI/daemon; biblioteca não configura.
     Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
-    DEBUG/TRACE global automático; chamador não repete.
+    Ligado, DEBUG/TRACE é global; chamador não repete.
     Log só via u.*.
     Falha bloqueia dependentes; saudáveis seguem só por regra.
-    Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
+    Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
    mudar abordagem após desconhecido é fallback. Hooks vinculam até
    reparo no dono; cumpra no turno, mesmo errado, sem pular/contornar.
