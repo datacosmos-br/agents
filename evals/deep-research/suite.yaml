@@ -6,3 +6,5 @@ prompt: |-
   from evidence, acknowledges gaps, and reports a reproducible methodology.
   Reject provider switching, reduced search after a selected tool fails,
   network calls before the question contract is complete, or partial reports.
+  Require independent searches issued together, per-source extraction
+  returning claims with URLs, and one synthesis over the merged summaries.

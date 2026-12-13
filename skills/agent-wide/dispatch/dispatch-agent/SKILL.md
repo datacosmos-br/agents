@@ -40,6 +40,13 @@ teste ganha o gate negativo (aparte a correção como patch contra a base, o tes
 restaure). O último gate do worker é o teste estreito da mudança; a suíte longa fica para
 uma execução única do pai no fecho. Um gate que não pode falhar não prova nada.
 
+Escolha o tier mais barato que consegue o resultado: localizar e extrair vão ao tier de
+leitura, edição mecânica totalmente especificada ao tier médio, e desenho, segurança,
+ciclo de vida de processo e o que aparta ou restaura trabalho ficam no topo; um maker
+barato ainda recebe revisor de topo. Não delegue abaixo da linha de overhead: mudança
+menor que o prompt necessário para entregá-la é feita direto. Leituras e checagens
+independentes saem juntas numa resposta.
+
 Makers paralelos nunca compartilham checkout. Revisão vai a um agente de contexto limpo
 que recebe só a especificação e o diff, nunca o plano ou o raciocínio do maker. Um worker
 que falha seus gates duas vezes não é treinado nem retomado: a tarefa vai a um agente novo

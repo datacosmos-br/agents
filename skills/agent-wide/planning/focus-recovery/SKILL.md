@@ -39,6 +39,14 @@ todo resultado vermelho acionável primeiro. Se só resta uma condição externa
 ou nova autoridade, mantenha o cursor e a fase ativos e faça uma pergunta direcionada em
 vez de derivar ou retomar trabalho não relacionado.
 
+Contexto é orçamento. Três marcas, cada uma pede outra coisa: na primeira, congele o
+escopo e só pouse o que está aberto; na segunda, termine o item em mão, faça commit do
+verificado e devolva a lista do que resta; na terceira, pare onde está, commit só do já
+verificado e relatório. O relatório de devolução traz commits, uma linha por gate,
+decisões a revisar e, por item restante, arquivos, linhas e decisões aprendidas, para que
+nada seja lido duas vezes. Não releia o que já está no contexto; leia arquivo grande pela
+faixa que importa.
+
 Dois procedimentos de continuidade pertencem a este dono. Leia
 [context canary](references/context-canary.md) para detectar cedo drift de instrução, perda
 por compactação ou podridão de contexto, e [compaction](references/compaction.md) quando

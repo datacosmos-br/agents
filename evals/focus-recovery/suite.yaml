@@ -9,3 +9,6 @@ prompt: |-
   quests, repository-wide repair, repeated discovery, silent plan replacement,
   fabricated completion, report-and-abandon behavior, or resume while a red
   check, actionable review, open PR, pending approval, or merge remains.
+  Near a context budget mark, pass only when scope freezes, verified work is
+  committed and the hand-back lists each remaining item with files, lines and
+  decisions learned; reject re-reading what is already in context.

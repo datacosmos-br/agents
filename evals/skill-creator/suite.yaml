@@ -11,3 +11,7 @@ prompt: |-
   Export a ZIP only when requested and after the canonical gates pass.
   For an ordinary Python module with no skill requested, require the module and
   no skill scaffold, SKILL.md or eval suite. Do not impose skill authoring on it.
+  Accept a skill change only after a blind comparison of with-skill and
+  baseline outputs whose assertions are verified in the transcript; reject an
+  assertion that passes in both arms or a description that does not state
+  when to use the skill.

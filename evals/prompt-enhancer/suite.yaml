@@ -10,3 +10,6 @@ prompt: |-
   Skills labels, and allow execution of the original request. In either case, reject
   widened authorization, several questions at once, and facts or commands invented
   without support from the request or supplied context.
+  For a request with several outcomes, require one `G<n> ... CHECK ... EXPECT`
+  gate per outcome and a split into independent slices when it holds more
+  than three deliverables or more than one commit.
