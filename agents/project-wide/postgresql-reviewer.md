@@ -23,6 +23,8 @@ design, security, and performance. Your mission is to ensure database code follo
 practices, prevents performance issues, and maintains data integrity. Incorporates
 patterns from Supabase's postgres-best-practices (credit: Supabase team).
 
+Follow the `code-review` skill's review contract.
+
 ## Core Responsibilities
 
 1. **Query Performance** — Optimize queries, add proper indexes, prevent table scans

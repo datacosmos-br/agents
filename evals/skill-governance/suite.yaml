@@ -15,3 +15,5 @@ prompt: |-
   duplicate skills, count drift, documentation follow-ups, keyword-only descriptions
   or descriptions without a usage trigger,
   copied templates, provider artifacts, foreign runtime, or external paths.
+  Accept a skill change only after a blind with/without-skill comparison;
+  reject an assertion that passes in both arms.

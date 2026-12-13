@@ -13,3 +13,6 @@ documentation-first and runtime-first rule owners before effects. Implement and 
 the actual behavior before changing tests; this procedure has no test-first branch.
 Do not add tests for a prose-only or configuration-preserving edit with no behavior
 boundary.
+
+A regression for a non-trivial fix proves it pins the fix through the $verification-loop
+negative gate.

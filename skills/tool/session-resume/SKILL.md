@@ -31,3 +31,7 @@ Continue only from the first unfinished step after the cross-check passes and on
 within the operator's execution authorization. Preserve an explicit approval pause.
 Missing session evidence means no execution effect; a provider failure remains failed
 without substitution or reconstruction from memory.
+
+When the previous session left a $focus-recovery hand-back report, start from it: quote
+its remaining items into the next step without repeating still-valid discovery. The
+report stays a lead until the cross-check above confirms it.

@@ -27,7 +27,9 @@ actions.
 1. Start loop from explicit pattern and mode.
 2. Track progress checkpoints.
 3. Detect stalls and retry storms.
-4. Pause and reduce scope when failure repeats.
+4. Pause and reduce scope when failure repeats; after two failed rounds on one item,
+   hand it to a fresh agent one tier up with what the failed rounds learned
+   (`dispatch-agent` skill), never resume the same worker.
 5. Resume only after verification passes.
 
 ## Required Checks

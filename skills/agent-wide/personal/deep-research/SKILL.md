@@ -9,5 +9,7 @@ metadata:
 
 Produza relatórios de pesquisa completos e citados, de múltiplas fontes web, usando as
 ferramentas MCP firecrawl e exa. Siga o `router procedure` completo (arquivo do projeto) e
-preserve seus donos, contratos de evidência, propagação de falha e padrão de saída
-exigido.
+dispare as buscas independentes juntas; com dispatch autorizado ($dispatch-agent), a
+extração por fonte vai a um leitor barato que devolve afirmações com URL, e uma única
+síntese roda sobre os resumos mesclados. Preserve seus donos, contratos de evidência,
+propagação de falha e padrão de saída exigido.

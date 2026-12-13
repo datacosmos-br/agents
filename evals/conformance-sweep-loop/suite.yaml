@@ -7,3 +7,5 @@ prompt: |-
   findings. Reject raw-tool proof kits, mandatory unavailable CRG, blanket
   exclusion of tests/scripts, unmeasured cache deletion, unowned repairs and
   unvalidated slices. A parent program stays active until all slices land.
+  Parallel repair passes only with one class per agent, disjoint owners and
+  write paths, and never two writers on one owner.

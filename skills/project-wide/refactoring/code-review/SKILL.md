@@ -15,3 +15,9 @@ Read the `review procedure` (skill file). Review is read-only unless the user se
 authorizes implementation. Missing review targets, owners, or required context stop
 before a verdict; never invent findings, approve by default, or substitute another
 range.
+
+Review runs in a fresh context: the reviewer receives only the specification and the
+diff, never the author's plan or reasoning. Every finding carries `file:line`, severity
+and a concrete failure scenario, most severe first; a finding without a reproducible
+scenario is dropped. Verify a bot's finding in the code before acting on it. Each new
+round uses a new reviewer.

@@ -40,7 +40,9 @@ retome a etapa que precisa mudar e preserve suas capacidades.
    [quick_validate.py](scripts/quick_validate.py) para a checagem rápida dos metadados.
    Quando houver pedido de ZIP, use [package_skill.py](scripts/package_skill.py), que
    valida antes de exportar. Corrija a causa de qualquer recusa antes de repetir.
-6. Use a skill em tarefas reais. Observe dificuldades, ajuste instruções ou recursos
+6. Meça antes de aceitar pela comparação cega de $skill-governance. A `description` é o gatilho:
+   diga quando usar e quando não, em termos do pedido do operador.
+7. Use a skill em tarefas reais. Observe dificuldades, ajuste instruções ou recursos
    e valide novamente. Os [exemplos de autoria](references/authoring-examples.md)
    preservam os critérios detalhados de edição e iteração.
 

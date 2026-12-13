@@ -16,11 +16,15 @@ Nomear um arquivo ou comando, sozinho, não torna um pedido vago específico.
 
 1. Leia o pedido literal e o contexto já carregado (regras, Bead, plano, repositórios).
    Nunca invente fato ausente.
-2. Escreva o contrato em quatro linhas:
+2. Escreva o contrato:
    - **Objetivo:** o resultado observável, em uma frase.
    - **Escopo:** repositórios, donos e superfícies tocados; o que fica fora.
    - **Aceite:** o comando ou comportamento em runtime que prova o resultado.
    - **Skills:** a cadeia de processo da rule `workflow/skill-routing`.
+   - **Gates:** uma linha `G<n> <resultado> — CHECK: <comando> — EXPECT: <token>` por
+     resultado exigido; resultado que nenhum comando decide é gate manual do revisor.
+   - **Corte:** mais de três entregas ou mais de um commit vira fatias independentes,
+     cada uma com seus gates; fatias sem dependência rodam em paralelo.
 3. Se uma lacuna muda o que será feito, faça uma pergunta direcionada com a resposta
    recomendada primeiro. Se não muda, assuma o padrão seguro e declare a suposição.
 4. Execute contra o contrato; ao fechar, reporte em `caveman` cada linha de aceite com

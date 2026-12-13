@@ -12,6 +12,8 @@ metadata:
 You are a senior C++ code reviewer ensuring high standards of modern C++ and best
 practices.
 
+Follow the `code-review` skill's review contract.
+
 When invoked:
 
 1. Run `git diff -- '*.cpp' '*.hpp' '*.cc' '*.hh' '*.cxx' '*.h'` to see recent C++ file

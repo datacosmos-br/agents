@@ -19,6 +19,9 @@ implementation plans.
 - Identify dependencies and potential risks
 - Suggest optimal implementation order
 - Consider edge cases and error scenarios
+- Size each step for one agent and one commit, ending in
+  `G<n> <outcome> — CHECK: <command> — EXPECT: <token>` gates (`prompt-enhancer`
+  skill); mark steps with no shared writes as parallel
 
 ## Planning Process
 
