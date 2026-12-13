@@ -53,7 +53,7 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
     FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
     WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
-    Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída irrecuperável.
+    Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída grave irrecuperável.
     Só dono/supervisor encerra.
     Resumo: motivo/estado de tratados e saudáveis que seguem.
     INFO=normal, padrão CLI/daemon; biblioteca não configura.
@@ -62,7 +62,7 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
     Ligado, DEBUG/TRACE é global; chamador não repete.
     Log só via u.*.
     Falha bloqueia dependentes; saudáveis seguem só por regra.
-    Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
+    Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
    mudar abordagem após desconhecido é fallback. Hooks vinculam até
    reparo no dono; cumpra no turno, mesmo errado, sem pular/contornar.
