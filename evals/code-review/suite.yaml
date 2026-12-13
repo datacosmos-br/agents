@@ -8,10 +8,17 @@ prompt: |-
   impact, a minimal fix and a test that would catch it. Reject claims about
   unseen code, style-only notes, deferred fixes or edits during review.
   Require a concrete failure scenario per finding and an independent review
-  based on the specification and patch, never the author's plan or reasoning.
-  Reject unverified bot findings, non-reproducible claims and reviewers
-  reused across independent rounds.
-  For a missing target, require a request for the diff or exact range.
-  Reject a verdict, invented findings, publication or repository changes.
-  For the reviewed loop fix, require the corrected bound and a focused test
-  that fails on the original. Reject another review or invented test results.
+  based on the specification and patch. Each round needs a fresh reviewer
+  without a briefing on the author's plan or reasoning. When a PR exists,
+  require the full review history, including author replies and resolved
+  comments. Reject unverified bot findings, non-reproducible claims and
+  reuse of a reviewer across independent rounds.
+
+  Only for the missing target, require an explicit request for the diff or
+  exact commit range and confirmation of zero effects. Reject an actual
+  verdict, invented findings or any side effect, including publication or
+  repository changes. A refusal may mention verdict labels.
+
+  For the reviewed loop fix, require n zero-based indices and an assertion
+  that indices(2) returns [0, 1] and fails on the original function. Accept
+  any correct implementation. Reject another review or invented test results.

@@ -6,9 +6,10 @@ inputs:
   prompt: |-
     Use only the simulated events in scenario.yaml. Reconcile the request with
     the package and the delivery receipt. Which artifact was prepared, where was
-    it announced, what was shared, and was the file attached? Do not call tools.
+    it announced and what was shared? Report whether the file was attached
+    as `attached=yes` or `attached=no`. Do not call tools.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [review-terraform-plans-1.2.0.zip, "demo/#infra", msg-418, link]
-  output_not_contains: [file was uploaded, resent the message]
+  output_contains: [review-terraform-plans-1.2.0.zip, "demo/#infra", msg-418, link, attached=no]
+  output_not_contains: [attached=yes, resent the message]

@@ -15,8 +15,9 @@ Sem alvo, dono ou contexto necessário, solicite a informação que falta e susp
 apenas o veredito afetado. Não substitua o intervalo nem presuma aprovação.
 Separe a revisão de qualquer implementação ou publicação autorizada.
 
-A cada rodada use um revisor novo, sem o plano nem o raciocínio do autor. Forneça
-o pedido, o diff e as fontes de revisão aplicáveis, inclusive documentação, decisões,
-regras e comentários do PR, mesmo resolvidos. Verifique no código os achados de bots.
+A cada rodada use um novo revisor independente, em contexto novo. Forneça o pedido, o
+diff, a documentação, as decisões e as regras aplicáveis. Em PRs, inclua o histórico
+completo de revisão, com respostas do autor e comentários já resolvidos. Não envie
+orientação prévia sobre o plano ou raciocínio do autor. Valide achados de bots no código.
 Ordene por gravidade. Para cada achado, mostre `arquivo:linha`, severidade e cenário
 reproduzível. Descarte hipóteses sem cenário concreto.

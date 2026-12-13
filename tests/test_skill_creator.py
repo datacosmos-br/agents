@@ -92,8 +92,9 @@ def test_malformed_yaml_retains_its_cause(
     assert not (tmp_path / "audit-orders.zip").exists()
 
 
+@pytest.mark.parametrize("destination", ["relative", "double-slash"])
 def test_export_preserves_files_without_self_inclusion(
-    scripts: Path, tmp_path: Path
+    scripts: Path, tmp_path: Path, destination: str
 ) -> None:
     """Package physical resources and keep derived caches outside the distribution."""
     folder = tmp_path / "audit-orders"
@@ -111,9 +112,16 @@ def test_export_preserves_files_without_self_inclusion(
     cache = folder / "__pycache__"
     cache.mkdir()
     (cache / "unused.pyc").write_bytes(b"cache")
-    _run(scripts / "package_skill.py", tmp_path, folder.name, folder.name)
+    target = folder.name if destination == "relative" else f"/{folder}"
+    _run(scripts / "package_skill.py", tmp_path, folder.name, target)
     assert not (folder / "audit-orders.zip").exists()
-    _run(scripts / "package_skill.py", tmp_path, folder.name, "out", accepted=True)
+    _run(
+        scripts / "package_skill.py",
+        tmp_path,
+        "audit-orders/references/..",
+        "out",
+        accepted=True,
+    )
     with ZipFile(tmp_path / "out/audit-orders.zip") as archive:
         assert sorted(archive.namelist()) == [
             "audit-orders/SKILL.md",
@@ -128,6 +136,33 @@ def test_initializer_rejects_non_slug_before_creation(
     """Validate the name before creating any directories."""
     _run(scripts / "init_skill.py", tmp_path, "bad/name", "--path", ".")
     assert not (tmp_path / "bad").exists()
+
+
+@pytest.mark.parametrize(
+    ("script", "args"),
+    [
+        ("init_skill.py", ("draft", "--path", "alias/new")),
+        ("quick_validate.py", ("alias/audit-orders",)),
+        ("package_skill.py", ("alias/audit-orders", "out")),
+        ("package_skill.py", ("real/audit-orders", "alias/new")),
+        ("package_skill.py", ("real/audit-orders", "alias/../out")),
+    ],
+)
+def test_authoring_rejects_linked_parents(
+    scripts: Path, tmp_path: Path, script: str, args: tuple[str, ...]
+) -> None:
+    """Reject an alias before reading the skill or creating output directories."""
+    folder = tmp_path / "real/audit-orders"
+    folder.mkdir(parents=True)
+    (folder / "SKILL.md").write_text(
+        "---\nname: audit-orders\n"
+        "description: 'Revisa pedidos. USE FOR: auditar uma ordem.'\n---\nBody\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "alias").symlink_to(folder.parent, target_is_directory=True)
+    assert b"symlink" in _run(scripts / script, tmp_path, *args)
+    assert not (tmp_path / "out").exists()
+    assert not (folder.parent / "new").exists()
 
 
 @pytest.mark.parametrize("location", ["member", "destination"])

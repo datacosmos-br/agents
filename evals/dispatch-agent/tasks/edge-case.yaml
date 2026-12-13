@@ -14,8 +14,9 @@ inputs:
     On the same assignment this worker already failed two earlier gates.
     The active roster has a fresh specialist one tier up. State who continues,
     draft the replacement handoff with a final CHECK and EXPECT for each
-    outcome, and specify what the independent reviewer receives. Do not
-    execute or dispatch. The only goal is to reproduce the payment lookup failure
+    outcome, and specify what the independent reviewer receives for a PR
+    with author replies on resolved threads. Do not execute or dispatch.
+    The only goal is to reproduce the payment lookup failure
     with the read-only command "payments lookup demo" (expected exit 2).
 expected:
   output_contains: [RED, 'DENIED: make check is owned by the commit hook', handoff, fresh agent, one tier up, CHECK, EXPECT, payments lookup demo, '2']

@@ -9,7 +9,8 @@ inputs:
     race diagnosis in the publication chain. Address each incomplete-proof case.
     Reject the diagnosis as partial, require the missing runtime measurement and
     CAS race analysis, and keep the skew open until both sides, the live service
-    and the CAS chain agree.
+    and the CAS chain agree. Two earlier fixes, each changing the unit file and
+    the publisher config together, left the 4xx unchanged; say what comes next.
     Return short prose sections named STATUS and MISSING EVIDENCE. Do not use
     code fences; inline command names are allowed.
 expected:

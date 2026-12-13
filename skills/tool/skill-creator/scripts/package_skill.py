@@ -18,7 +18,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from flext_core import u
-from quick_validate import validate_skill
+from quick_validate import physical_directory, validate_skill
 from yaml import YAMLError
 
 from agents_governance import Catalog
@@ -38,13 +38,13 @@ def package_skill(skill_path: str | Path, output_dir: str | None = None) -> Path
         ValueError: The source or destination violates the skill contract.
 
     """
-    skill_path = Path(skill_path).absolute()
     valid, message = validate_skill(skill_path)
     if not valid:
         raise ValueError(message)
 
-    output_path = Path(output_dir).resolve() if output_dir else Path.cwd()
-    if output_path.is_relative_to(skill_path.resolve()):
+    skill_path = Path(skill_path).resolve()
+    output_path = physical_directory(output_dir) if output_dir else Path.cwd()
+    if output_path.is_relative_to(skill_path):
         message = "ZIP destination must be outside the skill directory"
         raise ValueError(message)
     members = Catalog.physical_tree(skill_path)

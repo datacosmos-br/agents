@@ -14,6 +14,26 @@ from agents_governance import Catalog
 _EXPECTED_ARGC = 2
 
 
+def physical_directory(path: str | Path) -> Path:
+    """Normalize an authoring path without following links.
+
+    Returns:
+        An absolute directory path that may still need to be created.
+
+    Raises:
+        ValueError: A path component is a symlink.
+
+    """
+    absolute = Path(path).absolute()
+    cursor = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        cursor = cursor.parent if part == ".." else cursor / part
+        if cursor.is_symlink():
+            msg = f"Skill path traverses symlink: {cursor}"
+            raise ValueError(msg)
+    return cursor.resolve()
+
+
 def validate_skill(skill_path: str | Path) -> tuple[bool, str]:
     """Check the skill file and its required frontmatter.
 
@@ -22,12 +42,12 @@ def validate_skill(skill_path: str | Path) -> tuple[bool, str]:
         header errors to the caller with their original type and traceback.
 
     """
-    directory = Path(skill_path).absolute()
+    directory = physical_directory(skill_path)
     skill_md = directory / "SKILL.md"
+    if skill_md.is_symlink():
+        return False, "SKILL.md must be physical"
     if not skill_md.is_file():
         return False, "SKILL.md not found"
-    if directory.is_symlink() or skill_md.is_symlink():
-        return False, "The skill and SKILL.md must be physical"
     header = Catalog.read_skill_header(skill_md)
     description = str(header["description"])
     if "<" in description or ">" in description:

@@ -6,7 +6,8 @@ Use o Python provisionado por `make setup` e a versão correspondente de
 ## Inicialização
 
 Somente para uma skill nova, escolha o nome em kebab-case e o diretório pai aprovado.
-O inicializador preserva diretórios já existentes.
+O inicializador reutiliza o diretório pai. Se o diretório da skill já existir,
+a CLI encerra com código 1 sem alterar seu conteúdo.
 
 ```bash
 scripts/init_skill.py <skill-name> --path <output-directory>
@@ -23,7 +24,10 @@ antes de apresentar a skill como pronta.
 scripts/quick_validate.py <path/to/skill-folder>
 ```
 
-A checagem rápida lê o YAML pelo catálogo, confere nome, diretório e descrição.
+A checagem rápida usa o leitor YAML do catálogo para conferir nome, diretório e
+estrutura da descrição. Revise o idioma do texto separadamente. Um marcador em inglês
+pode introduzir conteúdo em português. A criação, a validação e a exportação recusam
+links simbólicos também nos diretórios ancestrais dos caminhos informados.
 Aplique os gates completos de `$skill-governance` para validar tags, hierarquia,
 arquivos, referências, avaliações e orçamentos.
 

@@ -37,8 +37,10 @@ retome a etapa que precisa mudar e preserve suas capacidades.
    ligue diretamente cada recurso. Ajuste exemplos e remova apenas os placeholders
    gerados que não serão utilizados.
 5. Execute [quick_validate.py](scripts/quick_validate.py) no diretório editado. Um
-   rascunho não comprova a skill. Valide o conjunto pelo contrato de $skill-governance
-   e pelos gates do projeto.
+   rascunho não comprova a skill. Confira na revisão se a prosa da descrição está em
+   português, inclusive após `Use when`. A checagem sintática aceita esse marcador e
+   não determina o idioma. Recuse prosa inteira em inglês. Aplique $skill-governance
+   e os gates do projeto.
    Quando houver pedido de ZIP, use [package_skill.py](scripts/package_skill.py), que
    valida antes de exportar. Corrija a causa de qualquer recusa antes de repetir.
 6. Meça antes de aceitar pela comparação cega de $skill-governance. A `description` é o gatilho:

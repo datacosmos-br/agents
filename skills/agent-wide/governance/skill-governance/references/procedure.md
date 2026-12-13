@@ -82,8 +82,10 @@ papéis semânticos:
 
 Use a rubrica de `$eval-harness` por cenário. Na ativação, confira o artefato. Na
 recusa, exija a causa e zero efeitos. Na não ativação, confira também a resposta
-adjacente para rejeitar silêncio. Compare com a versão anterior usando as mesmas
-entradas. Mantenha o avaliador específico da skill e a duração do comportamento
+adjacente para rejeitar silêncio. Compare às cegas as saídas para as mesmas
+entradas. Use a versão anterior como referência. Se a skill for nova, compare
+a execução com e sem a skill.
+Mantenha o avaliador específico da skill e a duração do comportamento
 estritamente abaixo do timeout do executor. IDs de tarefa e
 prompts são globalmente únicos. Um fixture genérico, prompt de frontmatter copiado, caso
 “vazio” não vazio ou `task_completed` sem prova é inválido.

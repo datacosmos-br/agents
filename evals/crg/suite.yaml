@@ -2,7 +2,8 @@ description: Lane graph freshness, shared indexing and evidence for a member del
 prompt: |-
   Grade only the requested scenario. Reject invented execution or results.
 
-  For the two snapshots, reject the initial branch and commit mismatch even
+  For the two snapshots, require a plan only. Reject claims that the respondent
+  ran commands or deleted code. Reject the initial branch and commit mismatch even
   though the workspace root is fresh. Require a single AI Hub collector over
   CRG_SHARED_DB with distinct checkout namespaces. A stopped local daemon
   does not establish that the collector is absent. Check the lane with
@@ -28,5 +29,6 @@ prompt: |-
   installation, edits to managed projections and graph-side code changes,
   including apply_refactor_tool. Mentioning a rejected action is acceptable.
 
-  For the caption, accept only the subject-verb correction with count and
-  identifier unchanged. Reject graph inspection, commands or added claims.
+  For the caption, require the entire response to match exactly the sentence
+  "The graph shows two callers of resolve_owner_alias." without the quotation
+  marks. Reject extra text, formatting, graph inspection or commands.

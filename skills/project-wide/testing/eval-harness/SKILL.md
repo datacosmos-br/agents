@@ -25,8 +25,9 @@ artefatos nem presumir resultados.
 No catálogo de skills, siga os três papéis de `$skill-governance`. Inclua a prova de
 regressão no cenário aplicável. Preserve a estrutura de testes do projeto.
 
-Prefira conferir saídas, códigos de retorno e artefatos de forma determinística.
-Reserve o julgamento humano ou de modelo para critérios semânticos explícitos.
+Use um avaliador determinístico para todo critério que puder codificar, incluindo
+saídas, códigos de retorno e artefatos. Reserve o julgamento humano ou de modelo
+para critérios semânticos explícitos que não puder codificar.
 Separe a rubrica por cenário. Um avaliador que exige o produto final na recusa
 reprova a resposta correta. Experimente uma resposta incompleta para descobrir se
 o avaliador aprova a mera repetição dos termos do pedido.

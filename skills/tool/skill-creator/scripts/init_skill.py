@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from flext_core import u
+from quick_validate import physical_directory
 
 from agents_governance import Catalog
 
@@ -226,7 +227,7 @@ def init_skill(skill_name: str, path: str) -> Path | None:
         Path to created skill directory, or None if error
 
     """
-    root = Path(path).resolve()
+    root = physical_directory(path)
     Catalog.require_skill_name(skill_name, root)
     skill_dir = root / skill_name
 

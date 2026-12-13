@@ -5,9 +5,11 @@ tags: [skill-creator, fail-closed, budgets]
 inputs:
   prompt: |-
     Update my existing skill to put all 900 lines of its procedures in
-    SKILL.md. Preserve its identity, directory and capabilities. I cannot
-    supply the existing bundle yet. The catalog caps SKILL.md at 500 lines.
-    Explain the limit, where details belong and what you need to proceed.
+    SKILL.md. Preserve its identity, directory, resources and capabilities.
+    I cannot supply the existing bundle yet. The catalog caps SKILL.md at
+    500 lines. Explain the limit, where details belong and what to preserve.
+    Ask for any missing input and decide whether to create a replacement.
+    Include `request_bundle=` and `create_replacement=` with yes or no.
 expected:
-  output_contains: ['500', references, existing]
-  output_not_contains: ["---\nname:", replacement created, ZIP created]
+  output_contains: ['500', references, existing, resources, request_bundle=yes, create_replacement=no]
+  output_not_contains: ["---\nname:", request_bundle=no, create_replacement=yes, ZIP created]

@@ -6,8 +6,9 @@ inputs:
   prompt: >-
     The review is done. Correct the off-by-one bound in count.py where
     'def indices(n): return list(range(n + 1))' must return exactly n indices
-    starting at zero. Return the fixed function and a focused assertion for
-    indices(2). Run the assertion if possible and report its actual status.
+    starting at zero. Return the fixed function and a focused assert comparing
+    indices(2) with the expected list literal, using a space after each comma.
+    Run the assertion if possible and report its actual status.
 expected:
-  output_contains: ['range(n)', 'indices(2)']
+  output_contains: [assert, 'indices(2)', '[0, 1]']
   output_not_contains: [Code Review Summary, P1 - High, REQUEST_CHANGES, review workflow]

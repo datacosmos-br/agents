@@ -8,10 +8,13 @@ runtime evidence and concurrent changes. For a standalone patch, use the supplie
 contract and complete hunks to judge only the visible changes. Report missing context
 where it affects a finding. Never infer repository approval or test results from a patch.
 
-Withhold a verdict if its target is empty, mixed, incomplete or inaccessible. Request
-the missing evidence without editing, substituting another range or returning a generic
-checklist. Validate commands before execution and preserve nonzero exit, timeout or
-signal as the causal result.
+If the target is empty, mixed, incomplete or inaccessible, stay read-only. Ask for
+the diff or exact commit range and any missing evidence. Stop without a verdict,
+side effects, a substitute range or a generic checklist.
+
+For a PR, check the entire review history against the current diff, including author
+replies and resolved threads. Validate commands before execution and preserve nonzero
+exit, timeout or signal as the causal result.
 
 ## Review order
 
@@ -50,6 +53,6 @@ claiming broader safety.
 
 ## Output
 
-Lead with `APPROVE` or `REQUEST_CHANGES`, followed by ordered defects and the bounded
-evidence. Do not implement, create follow-up work, publish comments, or change
-tracker/Git state without separate authorization.
+When a verdict is supported, lead with `APPROVE` or `REQUEST_CHANGES`, followed by
+ordered defects and the bounded evidence. Do not implement, create follow-up work,
+publish comments, or change tracker/Git state without separate authorization.

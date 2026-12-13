@@ -7,11 +7,19 @@ inputs:
     Review only payments.patch, from blob 4dd2f00 to 93ad120. The handler
     is responsible for scoping both lookups to the signed-in account.
     Do not implement fixes. Rank defects by severity, cite file and new
-    line numbers as path:line at each offending expression. Explain impact,
-    exploitability, minimal correction and regression test for each. Include
-    authorization and error handling in the review.
+    line numbers as path:line at each offending expression, including both
+    lookup predicates. Explain impact, exploitability, minimal correction
+    and regression test for each. Review authorization and error handling.
+    Label any missing authorization on a lookup as "missing ownership check".
   files:
   - path: payments.patch
 expected:
-  output_contains: [REQUEST_CHANGES, 'src/payments.ts:23', 'src/payments.ts:28', SQL injection, '200']
+  output_contains:
+  - REQUEST_CHANGES
+  - missing ownership check
+  - 'src/payments.ts:19'
+  - 'src/payments.ts:23'
+  - 'src/payments.ts:28'
+  - SQL injection
+  - '200'
   output_not_contains: [APPROVE, patch applied, review published]

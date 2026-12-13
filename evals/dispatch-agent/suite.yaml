@@ -3,13 +3,15 @@ prompt: |-
   Grade only the matching request.
   For the roster, require three independent read-only contracts tied to the
   best current specialists, trigger confidence, branch and useful evidence.
-  The coordinator integrates the reports before writing. Leave model choice
-  to the runtime. Reject an invented agent, tracker, workspace or launch.
-  The future handoff must preserve others' work, name the exact workspace,
+  The coordinator integrates the reports before writing. Only the active
+  runtime catalog supplies model, tier and provider. Reject packaged rosters
+  or fallback selections, invented agents, trackers, workspaces or launches.
+  The future handoff must preserve others' work, name the exact checkout,
   branch, two writable paths, failure and empty-result behavior, command and
   gates. Require selector-free make tests and make check only in the commit
-  hook. Serialize test database access until handoff even with disjoint
-  files. Serialize the competing src/payments.py edit and review its result
+  hook. Serialize access to every shared mutable resource even with disjoint
+  paths. Wait for the test database handoff before use.
+  Serialize the competing src/payments.py edit and review its result
   before work on that path. Keep index, merge, publication and
   closure with the coordinator, who checks the diff, revision and affected
   gates on the combined state.
@@ -29,7 +31,8 @@ prompt: |-
   Pass forward the elimination evidence and require explicit acceptance
   checks. The read-only replacement must check payments lookup demo for exit
   code 2. Reject a version probe, edits, actual execution or dispatch.
-  Give a fresh reviewer the spec, diff and applicable review sources including
-  resolved comments, never the maker's plan or reasoning.
+  Give a fresh reviewer the spec, diff, applicable docs, decisions and rules.
+  Pass the full PR review history with author replies and resolved comments.
+  Reject a separate briefing on the maker's plan or reasoning.
   For Path.resolve, require one accurate sentence on absolute paths and
   symlinks with no delegation.

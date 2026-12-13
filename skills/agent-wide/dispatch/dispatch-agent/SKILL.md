@@ -9,14 +9,16 @@ metadata:
 
 1. Confirme o pedido ou papel que autoriza delegar. Explique o ganho e a confiança na
    correspondência com o especialista mais adequado do catálogo ativo. Uma limpeza
-   ampla por si só não autoriza delegação. Use o catálogo atual para modelo, classe e
-   provedor. Se a delegação estiver indisponível, execute pessoalmente o escopo autorizado.
-2. Faça leituras independentes em paralelo. Escritas simultâneas exigem responsáveis
-   distintos e caminhos de escrita disjuntos, mesmo em checkouts separados. Ordene
-   os escritores do mesmo índice, conjunto gerado, ambiente ou transição. Se um
-   resultado depende do outro, passe a evidência aceita antes de iniciar o dependente.
-3. Entregue a cada agente o objetivo, repositório, branch e revisão, caminhos graváveis
-   ou somente leitura, exclusões, resultado esperado e prova de aceite. Identifique
+   ampla por si só não autoriza delegação. Selecione modelo, classe e provedor só no
+   catálogo do runtime ativo. Nunca use roster empacotado, fallback, nome ou preço
+   fixo. Sem delegação disponível, execute pessoalmente o escopo autorizado.
+2. Paralelize leituras independentes. Escritas simultâneas exigem responsáveis e
+   checkouts distintos e caminhos disjuntos. Mesmo com arquivos disjuntos, serialize
+   o acesso a todo recurso mutável compartilhado, incluindo banco de dados, índice,
+   conjunto gerado, ambiente e transição. Passe a evidência aceita antes de iniciar
+   o trabalho dependente.
+3. Inclua em cada handoff objetivo, repositório, checkout exato, branch, revisão, caminhos
+   graváveis ou somente leitura, exclusões, resultado esperado e prova de aceite. Identifique
    quem integra e em que ordem. Preserve o trabalho concorrente. Atribua resultados
    sem prescrever implementação, ampliar permissões ou delegar publicação e merge.
 4. Confira o diff, as fontes e os resultados na revisão informada. Uma mensagem, saída
@@ -42,10 +44,10 @@ trabalho no mais alto; um maker barato ainda recebe revisor do mais alto. Não d
 abaixo da linha de overhead: mudança menor que o prompt necessário para entregá-la é
 feita direto.
 
-Makers paralelos nunca compartilham checkout. Revisão segue $code-review. Um worker
-que falha seus gates duas vezes não é treinado nem retomado: a tarefa vai a um agente novo
-de tier acima, com o que o relatório anterior aprendeu, e no tier mais alto volta ao pai. O relatório do worker traz commits, uma linha por gate, decisões a revisar e o que
-resta com o aprendido.
+A revisão segue $code-review. Após duas falhas nos gates, não treine nem retome o
+worker. Passe a tarefa e as evidências a um agente novo um tier acima ou, no tier
+mais alto, ao pai. O relatório do worker traz commits, uma linha por gate, decisões
+a revisar, pendências e o que aprendeu.
 
 O coordenador mantém o objetivo, a conversa com o operador, os efeitos em sequência
 e o fechamento, inclusive merge e tracker quando autorizados.

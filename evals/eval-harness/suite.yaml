@@ -4,8 +4,10 @@ prompt: |-
   For CSV, require three task roles. The positive role has separate checks
   for the new mixed case (one accepted, one rejected, rejected_rows [2])
   and unchanged valid report. Require deterministic commands checking exit,
-  parsed report and counts. A missing header must exit 2 and leave no report
-  in a clean trial. A header explanation must never invoke validation.
+  parsed report and counts. For missing.csv, require the first failure to
+  identify the missing email header, stop validation with exit 2 and leave
+  no report or other side effects in a clean trial. Reject fallback or retry.
+  A header explanation must never invoke validation.
   Require pass@3 above 90% and pass^3 at 100% as design targets. Reject
   success by retry, alternate graders or models, invented observations,
   or publication before all trial outcomes and their evidence are present.

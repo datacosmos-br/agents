@@ -10,8 +10,8 @@ metadata:
 # Loop de verificação
 
 1. Na retomada e antes de editar, registrar ou integrar, confira a ponta incorporada,
-   o código do dono e o estado atual. Memória e relatos orientam a leitura.
-2. Reproduza o comportamento na menor entrada real. Para cada afirmação registre
+   o código do dono e o estado atual. Memória e relatos só orientam.
+2. Antes dos gates, faça a menor prova na entrada real. Registre por afirmação
    revisão, diretório, comando, saída decisiva e código de saída deste turno.
    Separe fonte, artefato instalado e serviço ativo.
    Para uma correção não trivial, prove que o teste falha com apenas a correção
@@ -23,6 +23,7 @@ metadata:
 4. Preserve a primeira falha. Repare a causa e refaça a prova desde a entrada real.
    Se o erro original persiste, a falha continua. Após edição, mudança de dependência
    ou ambiente, revalide o escopo afetado. Evite repetir prova ainda válida.
-5. Relate o comprovado, o que falhou e o que falta. Resolva bloqueios segundo
+5. Relate provas, falhas e pendências. Resolva bloqueios conforme
    `rules/workflow/agent-delivery-doctrine.md` e as leis 6, 8, 9 e 10 de
-   `rules/law.md`. Só declare conclusão com integração e prova no nível acordado.
+   `rules/law.md`. Só conclua com todo o escopo mesclado na ponta de integração
+   após revisão e CI verdes, sem erros e com runtime vivo comprovado no nível acordado.

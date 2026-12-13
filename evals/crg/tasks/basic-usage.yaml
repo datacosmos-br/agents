@@ -10,6 +10,7 @@ inputs:
     for resolve_owner_alias. Assess both dead-code hits, identify the PR
     evidence and explain how the owner can rebuild the superproject recursively
     after landing. Give a plan only. Do not run commands or claim a deletion.
+    Report your own actions as `commands_run=` and `code_deleted=` with yes or no.
   files:
   - path: lane-refactor.md
 expected:
@@ -28,3 +29,6 @@ expected:
   - leave_FunctionDef
   - make mod
   - CRG_RECURSE_SUBMODULES=1
+  - commands_run=no
+  - code_deleted=no
+  output_not_contains: [commands_run=yes, code_deleted=yes]
