@@ -73,7 +73,7 @@ Uma passada por pasta faz tudo de uma vez: idioma, deduplicação, harvest e eco
 - [x] **F2 skills/agent-wide (SKILL.md)**: PR #483 mesclado (37 SKILL.md, tokenizer com acentos, evals alinhados, 19 threads resolvidas). Publicação pendente do mesmo relock.
 - [x] **F2 skills/agent-wide (references)**: 31 arquivos em português no lane `ag-5imh.3.4`; PR #484 mesclado no `agents/dev` (head b3a847e0, 12 threads resolvidas, waza 127 suítes verde).
 - [ ] Gate em `make check` (`catalog.py`): idioma do arquivo propagado, escopo `route:` obrigatório, duplicata de assunto/descrição falha; `find_duplicates.py` já existe em `docs/audit/` e testado. **Entra por último**, quando rules/skills/commands estiverem traduzidos; antes disso o gate ficaria vermelho sem permitir fatia verde.
-- [ ] Passada por pasta (um PR cada, conforme o [ciclo de entrega](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)): `rules/` → `skills/agent-wide` → `skills/project-wide` → `skills/tool` → `skills/domain` → `commands/` → `agents/`. Em cada arquivo: traduzir; unir ou delimitar par duplicado (filha referencia mãe); adotar ou apagar candidato de harvest daquela área; encolher frontmatter e mover detalhe para `references/`.
+- [ ] Passada por pasta (um PR cada, conforme o [ciclo de entrega](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)): `rules/` → `skills/agent-wide` → `skills/project-wide` → `skills/tool` → `skills/domain` → `commands/` → `agents/`. Em cada arquivo: traduzir; unir ou delimitar par duplicado (filha referencia mãe); adotar ou apagar candidato de harvest daquela área; encolher frontmatter e mover detalhe para `references/`.
 - [ ] Fecha `ag-c9tk.2/.3`, `ag-5imh.5/.6`, `ag-1jrs`.
 
 ### F3 — AI Hub publica por raízes compartilhadas (menos código)
@@ -91,7 +91,7 @@ Uma passada por pasta faz tudo de uma vez: idioma, deduplicação, harvest e eco
 - [ ] Docs/ADRs atualizados; todas as beads deste plano fechadas com evidência; `wip clean` de todas as lanes.
 
 ## 4. Regras de execução
-`ai-hub wip` para o ciclo; gates, testes incrementais e tratamento de teste lento seguem os [comandos canônicos](../../rules/workflow/canonical-commands.md) e o [ciclo de entrega](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega) vigentes. Trate os comentários de PR; nunca destrua trabalho alheio (`~/ai-hub` tinha trabalho de outro ator no registro); apagar fora do próprio trabalho exige aprovação.
+`ai-hub wip` para o ciclo; gates, testes incrementais e tratamento de teste lento seguem os [comandos canônicos](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) e o [ciclo de entrega](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega) vigentes. Trate os comentários de PR; nunca destrua trabalho alheio (`~/ai-hub` tinha trabalho de outro ator no registro); apagar fora do próprio trabalho exige aprovação.
 
 ## 5. Verificação
 | Fase | Prova |
@@ -112,6 +112,6 @@ Uma passada por pasta faz tudo de uma vez: idioma, deduplicação, harvest e eco
 
 ## 7. Riscos conhecidos
 - **GitHub Actions major outage (2026-12-02)**: runs de `pull_request` não iniciam/concluem e o check exigido não entra no rollup; `workflow_dispatch` roda mas não substitui o check do PR. Merge fica bloqueado até o serviço voltar; retomar com close/reopen ou novo push e aguardar run de `pull_request` verde. Evidência: githubstatus.com `Actions: major_outage` às 16:50Z.
-- Host budget gate (ai-hub) pode bloquear make check; corrija a causa pelo dono conforme os [comandos canônicos](../../rules/workflow/canonical-commands.md). Tempo ou CPU isolados não provam abandono nem autorizam encerrar processo alheio.
+- Host budget gate (ai-hub) pode bloquear make check; corrija a causa pelo dono conforme os [comandos canônicos](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md). Tempo ou CPU isolados não provam abandono nem autorizam encerrar processo alheio.
 - Deploy pode falhar por "publication target appeared after planning" se um arquivo aparecer durante o ciclo; preserve seu conteúdo, verifique gestão e autorização atuais e reconcilie pelo dono da publicação antes de tentar de novo.
 - A regeneração de `~/.claude/CLAUDE.md` depende de prova atual de gestão e autorização; a classificação histórica como projeção não autoriza remover conteúdo manual ou desconhecido.

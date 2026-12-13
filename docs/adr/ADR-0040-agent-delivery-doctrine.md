@@ -1,7 +1,7 @@
 # ADR-0040 - Agent delivery doctrine
 
 **Status:** Accepted (Decision 5 and Consequence 1 superseded by
-[the delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega);
+[the delivery cycle](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega);
 amended 2026-12-04 and 2026-12-05) **Date:** 2026-11-23 **Scope:** every rule, skill, command and
 session, in every project
 
@@ -72,7 +72,7 @@ The operator decided on 2026-11-25 that the cycle of FLEXT #2791 prevails: `make
 is the only gate, followed by the runtime proof and the project's test verb last; `gen`,
 `fix` and `fmt` are no longer separate cycle steps, and adoption is by
 `git cherry-pick -x`. Decision 5 and the first consequence above are superseded by
-[the delivery cycle](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega).
+[the delivery cycle](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega).
 
 ## Amendment 2026-11-27
 

@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import shutil
 import sys
+import tomllib
 from pathlib import Path
 
+import yaml
 from flext_infra import m, p, u
 
 _REPOSITORY = Path(__file__).resolve().parents[1]
@@ -43,6 +45,20 @@ def _index(active: str, deleted: str) -> str:
         + _HEADER
         + deleted
     )
+
+
+def test_site_and_distribution_use_the_declared_project_urls() -> None:
+    """Keep published package metadata and canonical site links in sync."""
+    project = u.Infra.load_codegen_inputs(_REPOSITORY).unwrap().spec.repository.project
+    assert project is not None
+    metadata = tomllib.loads(
+        (_REPOSITORY / "pyproject.toml").read_text(encoding="utf-8")
+    )
+    urls = metadata["project"]["urls"]
+    site = yaml.safe_load((_REPOSITORY / "mkdocs.yml").read_text(encoding="utf-8"))
+    assert site["site_url"] == urls["Documentation"] == project.documentation
+    assert site["repo_url"] == urls["Repository"] == project.homepage
+    assert urls["Homepage"] == project.homepage
 
 
 def test_deleted_records_without_files_keep_the_gate_green(tmp_path: Path) -> None:
@@ -88,3 +104,20 @@ def test_id_both_active_and_deleted_is_red(tmp_path: Path) -> None:
     result = _run(root)
     assert result.exit_code != 0
     assert "ADR both indexed and recorded as deleted: ADR-0002" in result.stdout
+
+
+def test_published_repository_links_are_checked_locally(tmp_path: Path) -> None:
+    """A site link outside docs must still fail when its tracked target vanishes."""
+    root = _root(
+        tmp_path, _index("| `ADR-0001` | d | Accepted | x |\n", ""), ("ADR-0001-x.md",)
+    )
+    rule = root / "rules/law.md"
+    rule.parent.mkdir()
+    rule.write_text("# Law\n", encoding="utf-8")
+    target = "https://github.com/datacosmos-br/agents/blob/dev/rules/law.md#law"
+    (root / "docs/index.md").write_text(f"[law]({target})\n", encoding="utf-8")
+    assert _run(root).exit_code == 0
+    rule.unlink()
+    result = _run(root)
+    assert result.exit_code != 0
+    assert f"broken link -> {target}" in result.stdout

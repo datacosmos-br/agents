@@ -11,8 +11,8 @@ project provisioning. It proves two linking contracts:
    row resolves to exactly one file. Rows under the ``## Deleted records``
    heading record superseded ADRs whose files were deleted; each must have no
    file and must not also appear in the active table.
-2. Every relative Markdown link inside ``docs/**/*.md`` resolves to a
-   physical file in this repository.
+2. Relative links and links to this repository's integration branch in
+   ``docs/**/*.md`` resolve to physical files in the checkout.
 
 Any defect exits non-zero with the full defect list; silence proves green.
 """
@@ -32,6 +32,7 @@ else:
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
 _DELETED_HEADING = "\n## Deleted records\n"
 _ADR_FILE = re.compile(r"(ADR-\d{4})-.*\.md\Z")
+_DEV_BLOB = "https://github.com/datacosmos-br/agents/blob/dev/"
 _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
@@ -87,13 +88,16 @@ def _relative_links(root: Path) -> list[str]:
             if in_fence:
                 continue
             for target in _LINK.findall(line):
-                if target.startswith(("http://", "https://", "mailto:", "#")):
+                if target.startswith(_DEV_BLOB):
+                    base = root
+                    candidate = target.removeprefix(_DEV_BLOB)
+                elif target.startswith(("http://", "https://", "mailto:", "#")):
                     continue
-                candidate = target.split("#", 1)[0]
-                if not candidate:
-                    continue
-                resolved = (path.parent / candidate).resolve()
-                if not resolved.is_file():
+                else:
+                    base = path.parent
+                    candidate = target
+                resolved = (base / candidate.partition("#")[0]).resolve()
+                if root not in resolved.parents or not resolved.is_file():
                     defects.append(f"{path.relative_to(root)}: broken link -> {target}")
     return defects
 

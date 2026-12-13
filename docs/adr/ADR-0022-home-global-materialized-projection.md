@@ -107,7 +107,7 @@ The owning rules are
 [`atomic-effects`](https://github.com/datacosmos-br/agents/blob/f9161bfb/rules/runtime/atomic-effects.md) and
 [`distribution-routing`](https://github.com/datacosmos-br/agents/blob/f9161bfb/rules/coordination/distribution-routing.md).
 The conditional recovery procedure is
-[`runtime-heal`](../../skills/domain/runtime-heal/references/procedure.md).
+[`runtime-heal`](https://github.com/datacosmos-br/agents/blob/dev/skills/domain/runtime-heal/references/procedure.md).
 Provider eligibility and concrete native selectors remain consumer policy; they are
 not copied into this package or inferred by an adapter.
 

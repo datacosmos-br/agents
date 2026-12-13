@@ -13,7 +13,7 @@
 The remaining enforcement, migration and convergence requirements keep their existing
 `flext-vjj1s.*` owners. Their live state is not established by this document.
 [ADR-0042](../adr/ADR-0042-single-check-gate.md) and
-[canonical commands](../../rules/workflow/canonical-commands.md) supersede the old
+[canonical commands](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) supersede the old
 lock-removal procedure: setup consumes committed locks; only `make upg` changes them.
 Follow the active operator's cycle and each repository's declared native verbs.
 The September receipts below are historical evidence, not current tool versions,

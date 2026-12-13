@@ -21,7 +21,7 @@ coleta e da verificação de refs, a diferença de três detached permanece não
 Ela não demonstra perda de commits nem permite substituir o T0 declarado por 19.
 A afirmação de alcance no `origin` pertence ao relato original; não foi reexecutada nesta
 revisão. Antes de qualquer retirada, o dono deve reconciliar o recibo e provar cada HEAD
-contra refs atuais, conforme [gitflow](../../rules/git/gitflow-branch-pr.md). Este registro
+contra refs atuais, conforme [gitflow](https://github.com/datacosmos-br/agents/blob/dev/rules/git/gitflow-branch-pr.md). Este registro
 não é um censo atual nem autorização de remoção.
 
 ## Resumo

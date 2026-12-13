@@ -86,8 +86,8 @@ proofs; this amendment does not assert their convergence.
 
 The operator assigns shared artifact storage and executable test ownership to
 distinct populations. The normative contract is
-[`testing/observable-runtime`](../../rules/testing/observable-runtime.md#artifact-only-fixture-storage-operator-ruling-2026-10-26);
-the [behavioral regression procedure](../../skills/project-wide/testing/tdd-workflow/references/procedure.md#test-selection)
+[`testing/observable-runtime`](https://github.com/datacosmos-br/agents/blob/dev/rules/testing/observable-runtime.md#testes-observáveis);
+the [behavioral regression procedure](https://github.com/datacosmos-br/agents/blob/dev/skills/project-wide/testing/tdd-workflow/references/procedure.md#test-selection)
 consumes it. The shared enforcement implementation and its project projections must
 follow that owner without interpreting artifact bytes. This amendment records
 source authority, not published propagation or installed acceptance.
