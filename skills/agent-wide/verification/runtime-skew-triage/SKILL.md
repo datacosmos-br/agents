@@ -43,6 +43,10 @@ mas mortos".
 6. **Feche com evidência na bead**: comandos exatos, exit codes, e o mapa da cadeia
    atualizado com qual assert falha agora (ou nenhum).
 
+Uma hipótese por vez, mudando uma variável e reproduzindo a falha antes e depois. Duas
+correções sem efeito voltam ao passo 3: o mapa da cadeia está errado, não o próximo
+palpite.
+
 ## Anti-padrões
 
 - Redeployar dist da fonte sem comprovar de novo a compatibilidade do binário.

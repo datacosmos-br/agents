@@ -21,6 +21,9 @@ a diagnosis that ends in a verified-healthy service is complete, never a mandate
 reconfigure; and an operator-declared repository monopoly binds only the session the
 operator names.
 
+Remaining work leaves reconciliation as steps sized to one agent and one commit, each
+ending in `G<n>` gates as $prompt-enhancer writes them.
+
 The outcomes are in [the procedure](references/procedure.md). Execution state lives only
 in the selected Beads owner (`rules/workflow/beads-traceability.md`). Adapters,
 destinations and the home projection come from the active configuration and AI Hub's
