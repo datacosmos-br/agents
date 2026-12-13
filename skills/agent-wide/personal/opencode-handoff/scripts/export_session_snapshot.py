@@ -111,7 +111,7 @@ def _data_root() -> Path:
         msg = f"opencode debug paths exited with status {code}"
         if diagnostic:
             detail = diagnostic.decode(errors="replace").strip()
-            msg += f": {detail}"
+            msg += f": {_clip(detail)}"
         raise ChildProcessError(msg)
     for line in output.decode().splitlines():
         label, separator, value = line.partition(" ")

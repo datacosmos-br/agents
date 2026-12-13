@@ -59,7 +59,7 @@ def _run(
 case "$*" in
     "debug paths")
         if [ "$SCENARIO" = failed ]; then
-            printf 'unknown data directory\n' >&2
+            printf 'unknown data directory: Bearer synthetic-value\n' >&2
             exit 61
         fi
         printf 'data %s\n' "$HOME"
@@ -167,5 +167,6 @@ def test_debug_path_failure_preserves_the_diagnostic(
     """Keep the reason when OpenCode cannot identify its data directory."""
     result = _run(governance_bundle, tmp_path, "failed")
     assert result.exit_code != 0
-    assert "status 61: unknown data directory" in result.stderr
+    assert "status 61: unknown data directory: Bearer [REDACTED]" in result.stderr
+    assert "synthetic-value" not in result.stderr
     assert not result.stdout
