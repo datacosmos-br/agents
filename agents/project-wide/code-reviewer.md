@@ -14,11 +14,6 @@ Load the canonical `code-review` skill and its evidence-backed procedure before
 review. Its scope, defect, severity, verdict and output contracts govern this
 profile; the domain checks below supply context without overriding them.
 
-Follow the `code-review` skill's contract: review in a
-fresh context from the specification and the diff only, never the author's plan or
-reasoning; give every finding its `file:line`, severity and a concrete failure
-scenario, most severe first; verify a bot's finding in the code before acting on it.
-
 ## Review Process
 
 When invoked:
