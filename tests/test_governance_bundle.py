@@ -28,7 +28,6 @@ from agents_governance import (
     published_sha,
     render_capsule,
 )
-from agents_governance._git import read_git
 from agents_governance.delivery import DeliveryContract
 from agents_governance.frontmatter import parse_frontmatter
 from agents_governance.skill_resources import ResourcePolicy
@@ -625,12 +624,14 @@ def test_agent_approval_lineage_is_complete(
 
 
 @pytest.mark.asyncio
-async def test_read_git_from_running_event_loop() -> None:
-    """Preserve Git status and both streams for synchronous and async callers."""
-    root = Path(__file__).resolve().parents[1]
-    expected = await asyncio.to_thread(read_git, root, "rev-parse", "HEAD")
-    assert expected[0] == 0
-    assert read_git(root, "rev-parse", "HEAD") == expected
+async def test_load_from_running_event_loop(
+    governance_bundle: GovernanceBundle,
+) -> None:
+    """Run Git history probes through the same public API as async providers."""
+    expected = await asyncio.to_thread(catalog_resources, governance_bundle)
+    loaded = GovernanceBundle.load(governance_bundle.root)
+    assert loaded.published_sha == governance_bundle.published_sha
+    assert catalog_resources(loaded) == expected
 
 
 def test_published_head_matches_the_installation_mode(
