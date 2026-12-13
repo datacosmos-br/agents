@@ -33,11 +33,15 @@ _PROMPT_DEFENSE_IDENTITY = "security/prompt-defense"
 
 
 class RuleActivation(StrEnum):
+    """When a rule applies to the current project."""
+
     ALWAYS = "always"
     PATH_SCOPED = "path-scoped"
 
 
 class RuleDistribution(StrEnum):
+    """Target scope of a canonical rule."""
+
     PERSONAL = "personal"
     PROJECT = "project"
     BOTH = "both"
@@ -48,6 +52,8 @@ _ROUTES = frozenset(f"route:{distribution.value}" for distribution in RuleDistri
 
 @dataclasses.dataclass(frozen=True)
 class RuleSpec:
+    """An immutable rule with resolved identity, references and routing."""
+
     path: Path
     identity: str
     description: str | None
@@ -66,15 +72,18 @@ class RuleSpec:
     """
 
     def __post_init__(self) -> None:
+        """Validate the contract before exposing the immutable record."""
         _validate_spec(self)
 
     @property
     def category(self) -> str:
+        """The category derived from the canonical rule path."""
         parts = PurePosixPath(self.identity).parts
         return parts[0] if len(parts) > 1 else "root"
 
     @property
     def distribution(self) -> RuleDistribution:
+        """Distribution scope selected by the route tag."""
         routes = tuple(tag for tag in self.tags if tag.startswith("route:"))
         return (
             RuleDistribution(routes[0].removeprefix("route:"))
@@ -106,10 +115,7 @@ def _validate_glob(value: str) -> None:
         raise ValueError(msg)
     if (
         value.startswith(("/", "~"))
-        or "\\" in value
-        or "//" in value
-        or "$" in value
-        or "\x00" in value
+        or any(token in value for token in ("\\", "//", "$", "\x00"))
         or _SCHEME.match(value)
         or any(part in {"", ".", ".."} for part in PurePosixPath(value).parts)
     ):
@@ -130,6 +136,11 @@ def _validate_spec(spec: RuleSpec) -> None:
     if not spec.body.strip():
         msg = "rule body must be non-empty"
         raise ValueError(msg)
+    _validate_activation(spec)
+    _validate_links_and_tags(spec)
+
+
+def _validate_activation(spec: RuleSpec) -> None:
     if len(spec.globs) != len(set(spec.globs)):
         msg = "rule path scopes must be unique"
         raise ValueError(msg)
@@ -141,6 +152,9 @@ def _validate_spec(spec: RuleSpec) -> None:
     if spec.activation is not expected_activation:
         msg = "rule activation must be derived from path scopes"
         raise ValueError(msg)
+
+
+def _validate_links_and_tags(spec: RuleSpec) -> None:
     if tuple(sorted(set(spec.references))) != spec.references:
         msg = "rule references must be unique and sorted"
         raise ValueError(msg)
@@ -159,37 +173,7 @@ def _validate_spec(spec: RuleSpec) -> None:
         raise ValueError(msg)
 
 
-def _metadata(
-    path: Path, raw: dict[str, object] | None
-) -> tuple[str | None, tuple[str, ...], tuple[str, ...], str | None]:
-    if raw is None:
-        return None, (), (), None
-    unknown = frozenset(raw) - _FRONTMATTER_FIELDS
-    if unknown:
-        msg = f"{path}: unknown rule fields: {', '.join(sorted(unknown))}"
-        raise ValueError(msg)
-    description: str | None = None
-    if "description" in raw:
-        value = raw["description"]
-        if not isinstance(value, str):
-            msg = f"{path}: description must be one non-empty trimmed line"
-            raise ValueError(msg)
-        description = value
-    globs: tuple[str, ...] = ()
-    if "globs" in raw:
-        raw_globs = raw["globs"]
-        if isinstance(raw_globs, str):
-            globs = (raw_globs,)
-        elif isinstance(raw_globs, list) and all(
-            isinstance(item, str) for item in raw_globs
-        ):
-            globs = tuple(cast(list[str], raw_globs))
-        else:
-            msg = f"{path}: globs must be a string or string array"
-            raise TypeError(msg)
-        if not globs:
-            msg = f"{path}: globs must not be empty"
-            raise ValueError(msg)
+def _rule_tags(path: Path, raw: dict[str, object]) -> tuple[str, ...]:
     tags: tuple[str, ...] = ()
     if "metadata" in raw:
         metadata = raw["metadata"]
@@ -217,6 +201,46 @@ def _metadata(
         ):
             msg = f"{path}: rule tags support only route and approval tags"
             raise ValueError(msg)
+    return tags
+
+
+def _rule_globs(path: Path, raw: dict[str, object]) -> tuple[str, ...]:
+    globs: tuple[str, ...] = ()
+    if "globs" in raw:
+        raw_globs = raw["globs"]
+        if isinstance(raw_globs, str):
+            globs = (raw_globs,)
+        elif isinstance(raw_globs, list) and all(
+            isinstance(item, str) for item in raw_globs
+        ):
+            globs = tuple(cast(list[str], raw_globs))
+        else:
+            msg = f"{path}: globs must be a string or string array"
+            raise TypeError(msg)
+        if not globs:
+            msg = f"{path}: globs must not be empty"
+            raise ValueError(msg)
+    return globs
+
+
+def _metadata(
+    path: Path, raw: dict[str, object] | None
+) -> tuple[str | None, tuple[str, ...], tuple[str, ...], str | None]:
+    if raw is None:
+        return None, (), (), None
+    unknown = frozenset(raw) - _FRONTMATTER_FIELDS
+    if unknown:
+        msg = f"{path}: unknown rule fields: {', '.join(sorted(unknown))}"
+        raise ValueError(msg)
+    description: str | None = None
+    if "description" in raw:
+        value = raw["description"]
+        if not isinstance(value, str):
+            msg = f"{path}: description must be one non-empty trimmed line"
+            raise ValueError(msg)
+        description = value
+    globs = _rule_globs(path, raw)
+    tags = _rule_tags(path, raw)
     summary: str | None = None
     if "capsule_summary" in raw:
         value = raw["capsule_summary"]
@@ -266,10 +290,23 @@ def _walk(directory: Path) -> tuple[Path, ...]:
     return tuple(files)
 
 
+def _register_body(path: Path, body: str, bodies: set[str]) -> None:
+    normalized = body.strip()
+    if normalized in bodies:
+        msg = f"rule body duplicates another canonical source: {path}"
+        raise ValueError(msg)
+    bodies.add(normalized)
+
+
 def audit_rule_specs(
     root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
 ) -> tuple[RuleSpec, ...]:
-    """Return every valid rule or raise on the first source defect."""
+    """Return every valid rule or raise on the first source defect.
+
+    Raises:
+        ValueError: The rule tree, body or case-insensitive identity is invalid.
+
+    """
     repository = root.resolve(strict=True)
     rules = repository / "rules"
     if rules.is_symlink() or not rules.is_dir():
@@ -291,32 +328,34 @@ def audit_rule_specs(
         description, globs, tags, capsule_summary = _metadata(path, raw)
         resolve_approval_tags(repository, tags, path)
         references = _references(repository, rules, path, body)
-        normalized_body = body.strip()
-        if normalized_body in bodies:
-            msg = f"rule body duplicates another canonical source: {path}"
-            raise ValueError(msg)
-        bodies.add(normalized_body)
+        _register_body(path, body, bodies)
         try:
-            spec = RuleSpec(
-                path,
-                identity,
-                description,
-                RuleActivation.PATH_SCOPED if globs else RuleActivation.ALWAYS,
-                globs,
-                references,
-                body,
-                tags,
-                capsule_summary,
+            specs.append(
+                RuleSpec(
+                    path,
+                    identity,
+                    description,
+                    RuleActivation.PATH_SCOPED if globs else RuleActivation.ALWAYS,
+                    globs,
+                    references,
+                    body,
+                    tags,
+                    capsule_summary,
+                )
             )
         except ValueError as failure:
             msg = f"{path}: {failure}"
             raise ValueError(msg) from failure
-        specs.append(spec)
     return tuple(sorted(specs, key=lambda spec: spec.identity))
 
 
 def prompt_defense_body(rules: tuple[RuleSpec, ...]) -> str:
-    """Return the prompt-defense rule body or raise on the first contract defect."""
+    """Return the prompt-defense rule body or raise on the first contract defect.
+
+    Raises:
+        ValueError: The prompt defense owner cannot be uniquely resolved.
+
+    """
     for rule in rules:
         if rule.identity == _PROMPT_DEFENSE_IDENTITY:
             return rule.body

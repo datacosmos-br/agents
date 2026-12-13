@@ -67,6 +67,9 @@ _BUDGET_FIELDS = frozenset({
     "on_demand_tokens",
     "max_lines",
 })
+_POLICY_VERSION = 3
+_DETECTOR_FIELDS = 3
+_DEPENDENCY_FIELDS = 4
 _DESCRIPTION_LIMITS = (40, 320)
 _DESCRIPTION_TRIGGER = re.compile(
     r"\bDO\s+NOT\s+USE FOR:.*?(?=$|[.!?]\s|;)|"
@@ -88,6 +91,7 @@ class SkillCategory(StrEnum):
 
     @property
     def conditional(self) -> bool:
+        """Whether this category requires explicit routing and activation."""
         return self not in {self.AGENT_WIDE, self.PROJECT_WIDE}
 
 
@@ -115,6 +119,7 @@ class Catalog:
     def __init__(
         self, root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
     ) -> None:
+        """Load the catalog and verify ownership of all resources."""
         self.root = root.resolve(strict=True)
         self._captured = captured
         policy_path = self.root / "config" / "skills.json"
@@ -153,8 +158,8 @@ class Catalog:
             frozenset({"version", "budgets", "resources", "vocabulary"}),
             str(path),
         )
-        if loaded["version"] != 3:
-            msg = f"skills policy version must be 3: {path}"
+        if loaded["version"] != _POLICY_VERSION:
+            msg = f"skills policy version must be {_POLICY_VERSION}: {path}"
             raise ValueError(msg)
         budgets = cast_mapping(loaded["budgets"], f"{path}: budgets")
         require_exact_fields(budgets, _BUDGET_FIELDS, f"{path}: budgets")
@@ -169,7 +174,12 @@ class Catalog:
     def _load_vocabulary(
         value: object, context: str
     ) -> tuple[frozenset[str], frozenset[str], frozenset[str], frozenset[str]]:
-        """Parse the config-owned closed tag vocabularies or raise on defect."""
+        """Parse the config-owned closed tag vocabularies or raise on defect.
+
+        Returns:
+            Allowed usage, routing, activation and subject tags in policy order.
+
+        """
         mapping = cast_mapping(value, context)
         require_exact_fields(
             mapping,
@@ -327,30 +337,34 @@ class Catalog:
             record.directory.resolve(strict=True) for record in self._records
         )
         for category_root in sorted(category_roots):
-            if category_root.is_symlink() or not category_root.is_dir():
-                msg = f"skill category must be physical: {category_root}"
-                raise ValueError(msg)
-            for path in catalog_members(category_root):
-                mode = path.lstat().st_mode
-                if stat.S_ISLNK(mode):
-                    msg = f"symlink forbidden in skills tree: {path}"
-                    raise ValueError(msg)
-                if stat.S_ISDIR(mode):
-                    if not any(path.iterdir()):
-                        msg = f"empty skill directory is forbidden: {path}"
-                        raise ValueError(msg)
-                    continue
-                if not stat.S_ISREG(mode):
-                    msg = f"unsupported skill resource type: {path}"
-                    raise ValueError(msg)
-                resolved = path.resolve(strict=True)
-                if resolved not in owners and not any(
-                    parent in owners for parent in resolved.parents
-                ):
-                    msg = f"orphan skill resource has no SKILL.md owner: {path}"
-                    raise ValueError(msg)
+            self._validate_category(category_root, owners)
         for record in self._records:
             self._validate_record(record)
+
+    @staticmethod
+    def _validate_category(category_root: Path, owners: frozenset[Path]) -> None:
+        if category_root.is_symlink() or not category_root.is_dir():
+            msg = f"skill category must be physical: {category_root}"
+            raise ValueError(msg)
+        for path in catalog_members(category_root):
+            mode = path.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                msg = f"symlink forbidden in skills tree: {path}"
+                raise ValueError(msg)
+            if stat.S_ISDIR(mode):
+                if not any(path.iterdir()):
+                    msg = f"empty skill directory is forbidden: {path}"
+                    raise ValueError(msg)
+                continue
+            if not stat.S_ISREG(mode):
+                msg = f"unsupported skill resource type: {path}"
+                raise ValueError(msg)
+            resolved = path.resolve(strict=True)
+            if resolved not in owners and not any(
+                parent in owners for parent in resolved.parents
+            ):
+                msg = f"orphan skill resource has no SKILL.md owner: {path}"
+                raise ValueError(msg)
 
     @staticmethod
     def _one_tag(
@@ -368,7 +382,7 @@ class Catalog:
     @staticmethod
     def _validate_detector(path: Path, tag: str) -> None:
         parts = tag.split(":", 3)
-        if len(parts) < 3:
+        if len(parts) < _DETECTOR_FIELDS:
             msg = f"{path}: invalid detector tag: {tag}"
             raise ValueError(msg)
         kind = parts[1]
@@ -384,7 +398,7 @@ class Catalog:
                 raise ValueError(msg)
             return
         if kind == "dependency":
-            if len(parts) != 4 or not parts[2] or not parts[3]:
+            if len(parts) != _DEPENDENCY_FIELDS or not parts[2] or not parts[3]:
                 msg = f"{path}: dependency detector requires ecosystem and name: {tag}"
                 raise ValueError(msg)
             return
@@ -397,10 +411,10 @@ class Catalog:
             msg = f"{path}: unsupported detector tag: {tag}"
             raise ValueError(msg)
 
-    def _record(
-        self, skill_file: Path, category: SkillCategory, slug: str
-    ) -> SkillRecord:
-        frontmatter = self._frontmatter(skill_file, self._captured)
+    @staticmethod
+    def _skill_tags(
+        skill_file: Path, slug: str, frontmatter: Mapping[str, object]
+    ) -> tuple[str, ...]:
         if "name" not in frontmatter:
             msg = f"{skill_file}: name is required"
             raise ValueError(msg)
@@ -429,6 +443,11 @@ class Catalog:
             msg = f"{skill_file}: metadata.aihub.tags must encode strings"
             raise TypeError(msg)
         tags = tuple(cast(list[str], decoded))
+        Catalog._validate_tag_names(skill_file, tags)
+        return tags
+
+    @staticmethod
+    def _validate_tag_names(skill_file: Path, tags: tuple[str, ...]) -> None:
         if len(tags) != len(set(tags)):
             msg = f"{skill_file}: tags must be unique"
             raise ValueError(msg)
@@ -443,20 +462,29 @@ class Catalog:
                 msg = f"{skill_file}: unsupported tag namespace: {tag}"
                 raise ValueError(msg)
 
-        usage = self._one_tag(skill_file, tags, "usage", self._usage_tags)
+    def _validate_activation(
+        self, skill_file: Path, activation: str, detectors: tuple[str, ...]
+    ) -> None:
+        requires_runtime = activation in {"detected", "detected-or-opt-in"}
+        if requires_runtime and not any(
+            not tag.startswith("detect:opt-in:") for tag in detectors
+        ):
+            msg = f"{skill_file}: activation:{activation} requires runtime detector"
+            raise ValueError(msg)
+        if activation in {"opt-in", "detected-or-opt-in"} and not any(
+            tag.startswith("detect:opt-in:") for tag in detectors
+        ):
+            msg = f"{skill_file}: activation:{activation} requires opt-in detector"
+            raise ValueError(msg)
+        for detector in detectors:
+            self._validate_detector(skill_file, detector)
 
+    def _routing(
+        self, skill_file: Path, category: SkillCategory, tags: tuple[str, ...]
+    ) -> tuple[tuple[str, ...], str | None, tuple[str, ...], tuple[str, ...]]:
         route_tags = tuple(tag for tag in tags if tag.startswith("route:"))
         activation_tags = tuple(tag for tag in tags if tag.startswith("activation:"))
         detectors = tuple(tag for tag in tags if tag.startswith("detect:"))
-        parents = tuple(
-            tag.split(":", 1)[1] for tag in tags if tag.startswith("extends:")
-        )
-        if any(_NAME.fullmatch(parent) is None for parent in parents):
-            msg = f"{skill_file}: invalid extends:* skill name"
-            raise ValueError(msg)
-        if name in parents:
-            msg = f"{skill_file}: a skill cannot extend itself"
-            raise ValueError(msg)
         subjects = tuple(
             tag.split(":", 1)[1] for tag in tags if tag.startswith("subject:")
         )
@@ -486,23 +514,32 @@ class Catalog:
                     f"{skill_file}: unsupported subjects: "
                     + ", ".join(sorted(unknown_subjects))
                 )
-            requires_runtime = activation in {"detected", "detected-or-opt-in"}
-            if requires_runtime and not any(
-                not tag.startswith("detect:opt-in:") for tag in detectors
-            ):
-                msg = f"{skill_file}: activation:{activation} requires runtime detector"
-                raise ValueError(msg)
-            if activation in {"opt-in", "detected-or-opt-in"} and not any(
-                tag.startswith("detect:opt-in:") for tag in detectors
-            ):
-                msg = f"{skill_file}: activation:{activation} requires opt-in detector"
-                raise ValueError(msg)
-            for detector in detectors:
-                self._validate_detector(skill_file, detector)
+            self._validate_activation(skill_file, activation, detectors)
         elif route_tags or activation_tags or detectors or subjects:
             msg = f"{skill_file}: {category.value} distribution is path-owned"
             raise ValueError(msg)
 
+        return routes, activation, subjects, detectors
+
+    def _record(
+        self, skill_file: Path, category: SkillCategory, slug: str
+    ) -> SkillRecord:
+        frontmatter = self._frontmatter(skill_file, self._captured)
+        tags = self._skill_tags(skill_file, slug, frontmatter)
+        usage = self._one_tag(skill_file, tags, "usage", self._usage_tags)
+
+        parents = tuple(
+            tag.split(":", 1)[1] for tag in tags if tag.startswith("extends:")
+        )
+        if any(_NAME.fullmatch(parent) is None for parent in parents):
+            msg = f"{skill_file}: invalid extends:* skill name"
+            raise ValueError(msg)
+        if slug in parents:
+            msg = f"{skill_file}: a skill cannot extend itself"
+            raise ValueError(msg)
+        routes, activation, subjects, detectors = self._routing(
+            skill_file, category, tags
+        )
         return SkillRecord(
             slug,
             category,
@@ -536,12 +573,12 @@ class Catalog:
         for skill_file in skill_files:
             relative = skill_file.relative_to(skills_root)
             if len(relative.parts) not in {3, 4}:
-                msg = f"{skill_file}: skill path must be <category>/<slug>/SKILL.md or <category>/<subcategory>/<slug>/SKILL.md"
+                msg = (
+                    f"{skill_file}: skill path must be <category>/<slug>/SKILL.md "
+                    "or <category>/<subcategory>/<slug>/SKILL.md"
+                )
                 raise ValueError(msg)
-            if len(relative.parts) == 3:
-                raw_category, slug, filename = relative.parts
-            else:
-                raw_category, _subcategory, slug, filename = relative.parts
+            raw_category, *_, slug, filename = relative.parts
             if filename != "SKILL.md" or skill_file.is_symlink():
                 msg = f"{skill_file}: skill source must be physical SKILL.md"
                 raise ValueError(msg)
@@ -555,7 +592,12 @@ class Catalog:
         return tuple(sorted(records, key=lambda record: record.name))
 
     def _validate_hierarchy(self) -> None:
-        """Validate the explicit general-to-specialized skill dependency DAG."""
+        """Validate the explicit general-to-specialized skill dependency DAG.
+
+        Raises:
+            ValueError: If a parent is missing, too specific or absent from the router.
+
+        """
         by_name = {record.name: record for record in self._records}
         ranks = {
             SkillCategory.AGENT_WIDE: 0,
@@ -570,7 +612,10 @@ class Catalog:
             for parent_name in record.parents:
                 parent = by_name.get(parent_name)
                 if parent is None:
-                    msg = f"{record.directory / 'SKILL.md'}: unknown parent skill: {parent_name}"
+                    msg = (
+                        f"{record.directory / 'SKILL.md'}: unknown parent skill: "
+                        f"{parent_name}"
+                    )
                     raise ValueError(msg)
                 if ranks[parent.category] > ranks[record.category]:
                     msg = (
@@ -585,6 +630,10 @@ class Catalog:
                     )
                     raise ValueError(msg)
 
+        self._validate_cycles(by_name)
+
+    @staticmethod
+    def _validate_cycles(by_name: Mapping[str, SkillRecord]) -> None:
         visited: set[str] = set()
         active: list[str] = []
 
@@ -606,6 +655,7 @@ class Catalog:
             visit(name)
 
     def records(self) -> tuple[SkillRecord, ...]:
+        """Return the validated inventory in name order."""
         return self._records
 
 

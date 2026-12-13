@@ -72,6 +72,14 @@ def parse_frontmatter(
     lacks a frontmatter block.  When False, return ``(None, full_text)``.
     Duplicate keys, non-string keys, and non-mapping frontmatter all raise
     loudly.
+
+    Returns:
+        The metadata and body, with absent optional metadata reported as None.
+
+    Raises:
+        TypeError: Frontmatter does not decode to a mapping.
+        ValueError: The delimiters or metadata violate the document contract.
+
     """
     if text is None:
         text = path.read_text(encoding="utf-8")
@@ -113,7 +121,15 @@ def parse_frontmatter(
 
 
 def cast_mapping(value: object, context: str) -> dict[str, object]:
-    """Validate that *value* is a dict with string keys, returning it typed."""
+    """Validate that *value* is a dict with string keys, returning it typed.
+
+    Returns:
+        The input with string keys verified.
+
+    Raises:
+        TypeError: The value is not a mapping with string keys.
+
+    """
     if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
         msg = f"{context} must be an object with string keys"
         raise TypeError(msg)
@@ -127,7 +143,13 @@ def string_array(
     require_unique: bool = True,
     require_sorted: bool = False,
 ) -> tuple[str, ...]:
-    """Return one non-empty array of trimmed strings under explicit invariants."""
+    """Return one non-empty array of trimmed strings under explicit invariants.
+
+    Raises:
+        TypeError: The input is not an array of strings.
+        ValueError: Entries fail the requested order or uniqueness checks.
+
+    """
     if (
         not isinstance(value, list)
         or not value
@@ -150,7 +172,12 @@ def string_array(
 def require_exact_fields(
     value: dict[str, object], fields: frozenset[str], context: str
 ) -> None:
-    """Raise if *value* does not contain exactly the set *fields*."""
+    """Raise if *value* does not contain exactly the set *fields*.
+
+    Raises:
+        ValueError: The mapping has unknown or missing keys.
+
+    """
     if frozenset(value) != fields:
         msg = (
             f"{context} fields must equal {', '.join(sorted(fields))}; "

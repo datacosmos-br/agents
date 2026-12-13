@@ -304,7 +304,12 @@ def _load(
 def validate(
     root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
 ) -> tuple[SkillMetadata, ...]:
-    """Return all optional metadata documents or raise on the first defect."""
+    """Return all optional metadata documents or raise on the first defect.
+
+    Raises:
+        ValueError: The metadata tree or an enrolled document violates the schema.
+
+    """
     canonical_root = root.resolve(strict=True)
     skills_root = canonical_root / "skills"
     if skills_root.is_symlink() or not skills_root.is_dir():

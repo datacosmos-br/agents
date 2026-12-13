@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Datacosmos (modifications). All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+"""Discover controls and capture the current page."""
+
+from pathlib import Path
+from tempfile import gettempdir
+
 from playwright.sync_api import sync_playwright
 
 # Example: Discovering buttons and other elements on a page
@@ -32,6 +39,6 @@ with sync_playwright() as p:
         input_type = input_elem.get_attribute("type") or "text"
 
     # Take screenshot for visual reference
-    page.screenshot(path="/tmp/page_discovery.png", full_page=True)
+    page.screenshot(path=Path(gettempdir()) / "page_discovery.png", full_page=True)
 
     browser.close()

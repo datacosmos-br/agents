@@ -21,12 +21,12 @@ A malformed, impossible, future-dated, or unresolvable reference fails loud.
 
 from __future__ import annotations
 
-import os
 import re
-import subprocess
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+
+from agents_governance._git import checked_git, read_git
 
 _EFFECTIVE_TAG = re.compile(r"effective:(\d{4})-(\d{2})-(\d{2})\Z")
 _DECISION_TAG = re.compile(r"decision:(.+)\Z")
@@ -56,7 +56,12 @@ def _reference(tag: str, kind: str, pattern: re.Pattern[str]) -> str:
 
 
 def validate_effective_tag(tag: str) -> None:
-    """Validate one effective tag as a non-future UTC calendar date."""
+    """Validate one effective tag as a non-future UTC calendar date.
+
+    Raises:
+        ValueError: The tag is malformed or its date is invalid or in the future.
+
+    """
     match = _EFFECTIVE_TAG.fullmatch(tag)
     if match is None:
         msg = f"malformed effective tag: {tag!r}"
@@ -69,11 +74,22 @@ def validate_effective_tag(tag: str) -> None:
 
 
 def validate_decision_tag(tag: str) -> str:
+    """Return the approved decision identifier encoded by the tag.
+
+    Returns:
+        The reference without its namespace.
+
+    """
     return _reference(tag, "decision", _DECISION_TAG)
 
 
 def supersedes_identity(tag: str) -> str | None:
-    """Return the artifact identity a supersedes tag names, or None for lineage."""
+    """Return the artifact identity a supersedes tag names, or None for lineage.
+
+    Raises:
+        ValueError: The tag does not declare a predecessor.
+
+    """
     match = _SUPERSEDES_TAG.fullmatch(tag)
     if match is None:
         msg = f"malformed supersedes tag: {tag!r}"
@@ -85,7 +101,12 @@ def supersedes_identity(tag: str) -> str | None:
 
 
 def validate_supersedes_tag(tag: str) -> str:
-    """Validate a supersedes tag in either the identity or the lineage form."""
+    """Validate a supersedes tag in either the identity or the lineage form.
+
+    Returns:
+        The predecessor identity or approval reference.
+
+    """
     identity = supersedes_identity(tag)
     if identity is not None:
         return identity
@@ -93,7 +114,15 @@ def validate_supersedes_tag(tag: str) -> str:
 
 
 def resolve_reference(root: Path, reference: str) -> Path:
-    """Resolve one approval reference to exactly one physical docs/ document."""
+    """Resolve one approval reference to exactly one physical docs/ document.
+
+    Returns:
+        The sole matching document path.
+
+    Raises:
+        ValueError: The reference has no match or is ambiguous.
+
+    """
     directory = _ADR_DIRECTORY
     pattern = f"{reference}-*.md"
     matches = tuple(sorted((root / directory).glob(pattern)))
@@ -107,7 +136,12 @@ def resolve_reference(root: Path, reference: str) -> Path:
 
 
 def resolve_approval_tags(root: Path, tags: tuple[str, ...], source: Path) -> None:
-    """Validate format and resolution of every approval tag or raise loud."""
+    """Validate format and resolution of every approval tag or raise loud.
+
+    Raises:
+        ValueError: A required approval tag is missing or repeated.
+
+    """
     for kind in ("decision", "effective"):
         matching = tuple(tag for tag in tags if tag.startswith(f"{kind}:"))
         if len(matching) != 1:
@@ -153,24 +187,17 @@ def _historical_paths(root: Path, identities: tuple[str, ...]) -> frozenset[str]
     """
     if not identities:
         return frozenset()
-    result = subprocess.run(
-        (
-            "git",
-            "-C",
-            str(root),
-            "log",
-            "--format=",
-            "--name-only",
-            "--no-renames",
-            "HEAD",
-            "--",
-            *sorted({_history_pathspec(identity) for identity in identities}),
-        ),
-        check=True,
-        capture_output=True,
-        text=True,
+    paths = checked_git(
+        root,
+        "log",
+        "--format=",
+        "--name-only",
+        "--no-renames",
+        "HEAD",
+        "--",
+        *sorted({_history_pathspec(identity) for identity in identities}),
     )
-    return frozenset(line for line in result.stdout.splitlines() if line)
+    return frozenset(line for line in paths.splitlines() if line)
 
 
 def _historical_match(identity: str, path: str) -> bool:
@@ -210,19 +237,17 @@ def _history_available(root: Path) -> bool:
     failure, so the exit code alone cannot carry the absence contract. The
     probe therefore pins ``LC_ALL=C``: Git's message catalog is bypassed and
     the absence diagnostic is the same under every operator locale.
+
+    Raises:
+        ValueError: Git cannot inspect the checkout for a reason other than absence.
+
     """
-    probe = subprocess.run(
-        ("git", "-C", str(root), "rev-parse", "--show-toplevel"),
-        check=False,
-        capture_output=True,
-        text=True,
-        env={**os.environ, "LC_ALL": "C"},
-    )
-    if probe.returncode == 0:
-        return Path(probe.stdout.strip()).resolve() == root.resolve()
-    if "not a git repository" in probe.stderr:
+    status, stdout, stderr = read_git(root, "rev-parse", "--show-toplevel")
+    if status == 0:
+        return Path(stdout.strip()).resolve() == root.resolve()
+    if "not a git repository" in stderr:
         return False
-    msg = f"git history probe failed for {root}: {probe.stderr.strip()}"
+    msg = f"git history probe failed for {root}: {stderr.strip()}"
     raise ValueError(msg)
 
 
@@ -235,6 +260,10 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
     the recency law forbids, so it raises instead of being ordered silently.
     Inside the authored work tree the named artifact must additionally resolve
     through Git history; the packaged snapshot carries no history (ADR-0006).
+
+    Raises:
+        ValueError: An identity is duplicated or its declared predecessor is invalid.
+
     """
     active = {artifact.identity: artifact for artifact in artifacts}
     if len(active) != len(artifacts):

@@ -46,6 +46,8 @@ _INPUT_FILE_FIELDS = frozenset({"path"})
 _METRIC_FIELDS = frozenset({"description", "name", "threshold", "weight"})
 _EXPECTED_FIELDS = frozenset({"output_contains", "output_not_contains"})
 _TASK_FIELDS = frozenset({"description", "expected", "id", "inputs", "name", "tags"})
+_VERSION_FIELDS = 2
+_MAX_TIMEOUT_SECONDS = 60
 _TASK_ROLES = {
     "fail_closed": "tasks/edge-case.yaml",
     "happy_path": "tasks/basic-usage.yaml",
@@ -103,7 +105,7 @@ class EvalPolicy:
 
     @property
     def task_suffix(self) -> str:
-        """Return the validated common task suffix."""
+        """The file extension shared by all validated tasks."""
         return Path(self.tasks[0][1]).suffix
 
 
@@ -236,29 +238,34 @@ def _audit_expected(path: Path, value: object, role: str) -> None:
         string_array(expected[field], f"{path}: expected.{field}")
 
 
+@dataclass
+class _SeenTasks:
+    identifiers: set[str]
+    prompts: set[str]
+
+
 def _audit_task(
     path: Path,
     role: str,
-    identifiers: set[str],
-    prompts: set[str],
+    seen: _SeenTasks,
     fixtures: set[Path],
     captured: Mapping[Path, CatalogResource] | None = None,
 ) -> None:
     task = _mapping(path, captured)
     require_exact_fields(task, _TASK_FIELDS, str(path))
     identifier = _trimmed_text(task["id"], f"{path}: id")
-    if identifier in identifiers:
+    if identifier in seen.identifiers:
         msg = f"evaluation task id is duplicated: {identifier}"
         raise ValueError(msg)
-    identifiers.add(identifier)
+    seen.identifiers.add(identifier)
     for field in ("name", "description"):
         _trimmed_text(task[field], f"{path}: {field}")
     string_array(task["tags"], f"{path}: tags")
     prompt = _audit_inputs(path, task["inputs"], role, fixtures)
-    if prompt in prompts:
+    if prompt in seen.prompts:
         msg = f"{path}: evaluation prompt is duplicated"
         raise ValueError(msg)
-    prompts.add(prompt)
+    seen.prompts.add(prompt)
     _audit_expected(path, task["expected"], role)
 
 
@@ -266,13 +273,52 @@ def _suite_version(value: object, context: str) -> str:
     version = _trimmed_text(value, context)
     parts = version.split(".")
     if (
-        len(parts) != 2
+        len(parts) != _VERSION_FIELDS
         or not all(part.isdigit() for part in parts)
         or int(parts[0]) < 1
     ):
         msg = f"{context} must be a positive major.minor value"
         raise ValueError(msg)
     return version
+
+
+def _execution_timeout(path: Path, defaults: Mapping[str, object]) -> int:
+    execution = cast_mapping(defaults["execution"], f"{path}: execution")
+    require_exact_fields(execution, _EXECUTION_FIELDS, f"{path}: execution")
+    if execution["trials_per_task"] != 1:
+        msg = f"{path}: trials_per_task must equal 1"
+        raise ValueError(msg)
+    timeout_seconds = execution["timeout_seconds"]
+    if (
+        type(timeout_seconds) is not int
+        or not 0 < timeout_seconds <= _MAX_TIMEOUT_SECONDS
+    ):
+        msg = f"{path}: timeout_seconds must be in 1..{_MAX_TIMEOUT_SECONDS}"
+        raise ValueError(msg)
+    if execution["retry_attempts"] != 0:
+        msg = f"{path}: retry_attempts must equal 0"
+        raise ValueError(msg)
+    if execution["parallel"] is not False or execution["fail_fast"] is not True:
+        msg = f"{path}: execution must be serial and fail fast"
+        raise ValueError(msg)
+    return timeout_seconds
+
+
+def _metric_description(path: Path, defaults: Mapping[str, object]) -> str:
+    metric = cast_mapping(defaults["metric"], f"{path}: metric")
+    require_exact_fields(metric, _METRIC_FIELDS, f"{path}: metric")
+    if metric["name"] != "behavior_quality":
+        msg = f"{path}: metric must equal behavior_quality"
+        raise ValueError(msg)
+    for field in ("weight", "threshold"):
+        value = metric[field]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            msg = f"{path}: metric {field} must be numeric"
+            raise TypeError(msg)
+        if not math.isclose(value, 1.0, rel_tol=0.0, abs_tol=0.0):
+            msg = f"{path}: metric weight and threshold must equal 1.0"
+            raise ValueError(msg)
+    return _trimmed_text(metric["description"], f"{path}: metric.description")
 
 
 def _audit_defaults(
@@ -292,37 +338,8 @@ def _audit_defaults(
     if waza_schema_version != "1.2":
         msg = f"{path}: waza_schema_version must equal 1.2"
         raise ValueError(msg)
-    execution = cast_mapping(defaults["execution"], f"{path}: execution")
-    require_exact_fields(execution, _EXECUTION_FIELDS, f"{path}: execution")
-    if execution["trials_per_task"] != 1:
-        msg = f"{path}: trials_per_task must equal 1"
-        raise ValueError(msg)
-    timeout_seconds = execution["timeout_seconds"]
-    if type(timeout_seconds) is not int or not 0 < timeout_seconds <= 60:
-        msg = f"{path}: timeout_seconds must be in 1..60"
-        raise ValueError(msg)
-    if execution["retry_attempts"] != 0:
-        msg = f"{path}: retry_attempts must equal 0"
-        raise ValueError(msg)
-    if execution["parallel"] is not False or execution["fail_fast"] is not True:
-        msg = f"{path}: execution must be serial and fail fast"
-        raise ValueError(msg)
-    metric = cast_mapping(defaults["metric"], f"{path}: metric")
-    require_exact_fields(metric, _METRIC_FIELDS, f"{path}: metric")
-    if metric["name"] != "behavior_quality":
-        msg = f"{path}: metric must equal behavior_quality"
-        raise ValueError(msg)
-    for field in ("weight", "threshold"):
-        value = metric[field]
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            msg = f"{path}: metric {field} must be numeric"
-            raise TypeError(msg)
-        if not math.isclose(value, 1.0, rel_tol=0.0, abs_tol=0.0):
-            msg = f"{path}: metric weight and threshold must equal 1.0"
-            raise ValueError(msg)
-    metric_description = _trimmed_text(
-        metric["description"], f"{path}: metric.description"
-    )
+    timeout_seconds = _execution_timeout(path, defaults)
+    metric_description = _metric_description(path, defaults)
     behavior = cast_mapping(defaults["behavior_grader"], f"{path}: behavior_grader")
     require_exact_fields(behavior, _GRADER_FIELDS, f"{path}: behavior_grader")
     if behavior["type"] != "behavior" or behavior["name"] != "bounded_execution":
@@ -384,8 +401,7 @@ def _audit_defaults(
 
 def _audit_suite(
     suite: Path,
-    identifiers: set[str],
-    prompts: set[str],
+    seen: _SeenTasks,
     policy: EvalPolicy,
     captured: Mapping[Path, CatalogResource] | None = None,
 ) -> None:
@@ -414,7 +430,7 @@ def _audit_suite(
         raise ValueError(msg)
     fixtures: set[Path] = set()
     for task, role in _task_files(suite, policy.tasks):
-        _audit_task(task, role, identifiers, prompts, fixtures, captured)
+        _audit_task(task, role, seen, fixtures, captured)
     fixture_root = suite / "fixtures"
     physical_fixtures = (
         {
@@ -436,7 +452,15 @@ def audit_skill_evals(
     *,
     captured: Mapping[Path, CatalogResource] | None = None,
 ) -> EvalPolicy:
-    """Require one complete physical semantic evaluation suite per skill."""
+    """Require one complete physical semantic evaluation suite per skill.
+
+    Returns:
+        The evaluation policy shared by the validated suites.
+
+    Raises:
+        ValueError: The suite layout does not match the skill inventory.
+
+    """
     repository = root.resolve(strict=True)
     policy = _audit_defaults(repository / "config" / "evals.json", captured)
     eval_root = repository / "evals"
@@ -451,10 +475,9 @@ def audit_skill_evals(
     if {path.name for path in entries} != skill_names:
         msg = "skill evaluation suites must exactly equal the skill inventory"
         raise ValueError(msg)
-    identifiers: set[str] = set()
-    prompts: set[str] = set()
+    seen = _SeenTasks(set(), set())
     for suite in entries:
-        _audit_suite(suite, identifiers, prompts, policy, captured)
+        _audit_suite(suite, seen, policy, captured)
     return policy
 
 

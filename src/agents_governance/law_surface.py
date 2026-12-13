@@ -26,6 +26,15 @@ class LawSurface:
     def load(
         cls, root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
     ) -> LawSurface:
+        """Load the canonical law prelude and calculate its digest.
+
+        Returns:
+            The exact prelude and its SHA-256 digest.
+
+        Raises:
+            ValueError: The prelude markers or following blank line are invalid.
+
+        """
         source = root / "AGENTS.md"
         content = source_text(source, captured)
         if not content.startswith(PRELUDE_START + "\n"):

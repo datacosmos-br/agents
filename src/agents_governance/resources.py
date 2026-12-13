@@ -38,6 +38,13 @@ class CatalogResource:
     sha256: str
 
     def __post_init__(self) -> None:
+        """Validate the contract before exposing the immutable record.
+
+        Raises:
+            TypeError: The identifier or content has an invalid type.
+            ValueError: The relative path, permissions or digest are invalid.
+
+        """
         if not isinstance(self.relative_path, str):
             msg = "catalog resource identity must be text"
             raise TypeError(msg)
@@ -83,8 +90,7 @@ def _relative_path(value: str, *, parsed: PurePosixPath | None = None) -> PurePo
         or path.as_posix() != value
         or ".." in path.parts
         or value == "."
-        or "\\" in value
-        or "\x00" in value
+        or any(char in value for char in ("\\", "\x00"))
     ):
         msg = f"catalog path must be portable and relative: {value!r}"
         raise ValueError(msg)
@@ -105,14 +111,24 @@ def _physical_path(root: Path, relative: PurePosixPath) -> Path:
 def source_bytes(
     path: Path, captured: Mapping[Path, CatalogResource] | None = None
 ) -> bytes:
-    """Read the captured source, or the physical input of an isolated reader."""
+    """Read the captured source, or the physical input of an isolated reader.
+
+    Returns:
+        The immutable input bytes for this path.
+
+    """
     return path.read_bytes() if captured is None else captured[path].content
 
 
 def source_text(
     path: Path, captured: Mapping[Path, CatalogResource] | None = None
 ) -> str:
-    """Decode source with the same universal-newline behavior as Path.read_text."""
+    """Decode source with the same universal-newline behavior as Path.read_text.
+
+    Returns:
+        The UTF-8 source with line endings normalized.
+
+    """
     content = source_bytes(path, captured)
     if type(content) is bytes:
         return content.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
@@ -125,12 +141,21 @@ def bytecode_cache(relative: PurePath, depth: int = 0) -> bool:
 
     The interpreter or an installer derives such a cache from a bundled script;
     it is never a published resource, so no catalog walk enrolls it.
+
+    Returns:
+        True for paths under a Python bytecode cache.
+
     """
     return "__pycache__" in relative.parts[depth:]
 
 
 def catalog_members(directory: Path) -> tuple[Path, ...]:
-    """Every authored member below ``directory``, sorted, without bytecode caches."""
+    """Every authored member below ``directory``, sorted, without bytecode caches.
+
+    Returns:
+        Physical entries in traversal order, excluding bytecode caches.
+
+    """
     depth = len(directory.parts)
     return tuple(
         sorted(path for path in directory.rglob("*") if not bytecode_cache(path, depth))
@@ -142,6 +167,10 @@ def _catalog_files(root: Path) -> tuple[tuple[Path, str], ...]:
 
     ``CATALOG_PATHS`` is the one declaration the build hook ships with the
     artifacts (ADR-0044), so source and wheel enroll the same identities.
+
+    Returns:
+        Physical paths paired with their catalog identities.
+
     """
     files: dict[Path, str] = {}
 
@@ -175,6 +204,13 @@ def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
     Regular hardlinks retain their distinct path identities, as in the skill
     resource owner. Symlinks and unsupported entries fail before content is read.
     No publication, filesystem writes or consumer-specific adaptation occurs.
+
+    Returns:
+        The contents, modes and digests of enrolled files.
+
+    Raises:
+        ValueError: An enrolled path or its metadata is invalid.
+
     """
     if root.is_symlink() or not root.is_dir() or root != root.resolve(strict=True):
         msg = f"catalog root must be a resolved physical directory: {root}"
@@ -205,18 +241,20 @@ def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
 
 
 def catalog_resources(bundle: GovernanceBundle) -> tuple[CatalogResource, ...]:
-    """Return the frozen public catalog, never reread its mutable source checkout."""
+    """Return the frozen public catalog, never reread its mutable source checkout.
+
+    Raises:
+        ValueError: A file is unsafe, changed or missing from the captured inventory.
+
+    """
     skill_resources = {
         resource.path: resource
         for skill in bundle.skills
         for resource in skill.resources
     }
     captured: list[CatalogResource] = []
-    for original in bundle._catalog_resources:
+    for original in bundle.catalog_inputs:
         identity = original.relative_path
-        # These captured inputs serve SDK loading, not the central catalog.
-        if identity == "pyproject.toml" or PurePosixPath(identity).parts[0] == "config":
-            continue
         path = bundle.root / identity
         resource = skill_resources.get(path)
         # Execute bits are legitimate only where a skill declares the mode.

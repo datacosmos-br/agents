@@ -17,6 +17,7 @@ from agents_governance.catalog import NON_PORTABLE_PROJECT_REFERENCE
 from agents_governance.frontmatter import parse_frontmatter
 from agents_governance.resources import CatalogResource, source_text
 
+_DETECTOR_FIELDS = 3
 _DISTRIBUTIONS = frozenset({"agent-wide", "project-wide"})
 _ACTIVATIONS = frozenset({
     "activation:always",
@@ -50,6 +51,8 @@ _CANONICAL_CAPABILITIES = frozenset({
 
 @dataclass(frozen=True)
 class AgentProfile:
+    """Provider-neutral instructions, activation metadata and capabilities."""
+
     path: Path
     name: str
     description: str
@@ -125,7 +128,7 @@ def _one_tag(
 def _validate_detector(path: Path, detector: str) -> None:
     parts = detector.split(":", 2)
     if (
-        len(parts) != 3
+        len(parts) != _DETECTOR_FIELDS
         or parts[1] not in {"dependency", "extension", "marker"}
         or not parts[2]
     ):
@@ -231,10 +234,58 @@ def _candidate_paths(agents: Path) -> tuple[Path, ...]:
     return tuple(candidates)
 
 
+def _profile(
+    repository: Path, path: Path, metadata: dict[str, object], instructions: str
+) -> AgentProfile:
+    if "description" not in metadata:
+        msg = f"{path}: description is required"
+        raise ValueError(msg)
+    description = metadata["description"]
+    if (
+        not isinstance(description, str)
+        or not description
+        or description != description.strip()
+    ):
+        msg = f"{path}: description must be non-empty and trimmed"
+        raise ValueError(msg)
+    if "model" in metadata:
+        msg = f"{path}: provider-neutral agents must not declare model"
+        raise ValueError(msg)
+    distribution = path.parent.name
+    if distribution == "project-wide" and NON_PORTABLE_PROJECT_REFERENCE.search(
+        f"{description}\n{instructions}"
+    ):
+        msg = f"{path}: project-wide profile is not portable"
+        raise ValueError(msg)
+    if _INLINE_PROMPT_DEFENSE in instructions:
+        msg = f"{path}: prompt defense must be composed from its owner"
+        raise ValueError(msg)
+    tags = _tag_values(path, metadata)
+    activation, mode, detectors = _validate_tags(repository, path, distribution, tags)
+    return AgentProfile(
+        path,
+        path.stem,
+        description,
+        distribution,
+        tags,
+        (_PROMPT_DEFENSE_RULE,),
+        _tools(path, metadata.get("tools")),
+        activation,
+        mode,
+        detectors,
+        instructions,
+    )
+
+
 def audit_agent_profiles(
     root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
 ) -> tuple[AgentProfile, ...]:
-    """Return every agent profile or raise on the first contract defect."""
+    """Return every agent profile or raise on the first contract defect.
+
+    Raises:
+        ValueError: If the source, defense rule or a profile identity is invalid.
+
+    """
     repository = root.resolve(strict=True)
     agents = repository / "agents"
     if agents.is_symlink() or not agents.is_dir():
@@ -259,52 +310,7 @@ def audit_agent_profiles(
             msg = f"{path}: duplicate agent profile name: {name}"
             raise ValueError(msg)
         names.add(name)
-        if "description" not in metadata:
-            msg = f"{path}: description is required"
-            raise ValueError(msg)
-        description = metadata["description"]
-        if (
-            not isinstance(description, str)
-            or not description
-            or description != description.strip()
-        ):
-            msg = f"{path}: description must be non-empty and trimmed"
-            raise ValueError(msg)
-        if "model" in metadata:
-            msg = f"{path}: provider-neutral agents must not declare model"
-            raise ValueError(msg)
-        distribution = path.parent.name
-        if distribution == "project-wide" and NON_PORTABLE_PROJECT_REFERENCE.search(
-            f"{description}\n{instructions}"
-        ):
-            msg = f"{path}: project-wide profile is not portable"
-            raise ValueError(msg)
-        if _INLINE_PROMPT_DEFENSE in instructions:
-            msg = f"{path}: prompt defense must be composed from its owner"
-            raise ValueError(msg)
-        tags = _tag_values(path, metadata)
-        activation, mode, detectors = _validate_tags(
-            repository, path, distribution, tags
-        )
-        raw_tools: object = None
-        if "tools" in metadata:
-            raw_tools = metadata["tools"]
-        tools = _tools(path, raw_tools)
-        profiles.append(
-            AgentProfile(
-                path,
-                name,
-                description,
-                distribution,
-                tags,
-                (_PROMPT_DEFENSE_RULE,),
-                tools,
-                activation,
-                mode,
-                detectors,
-                instructions,
-            )
-        )
+        profiles.append(_profile(repository, path, metadata, instructions))
     return tuple(profiles)
 
 

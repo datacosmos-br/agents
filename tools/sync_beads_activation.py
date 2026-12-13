@@ -4,13 +4,28 @@
 
 from __future__ import annotations
 
+import sys
 import tomllib
-from argparse import ArgumentParser
 from pathlib import Path
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 import yaml
-from flext_infra import m
+from flext_cli import cli
+from flext_infra import m, p, r
+
+if TYPE_CHECKING or __package__:
+    from tools.strict_subprocess import run_main
+else:
+    from strict_subprocess import run_main
+
+
+class _Options(m.FrozenModel):
+    """Project this repository's portable Beads identity."""
+
+    root: Path = m.Field(
+        default=Path(__file__).resolve().parents[1], description="Repository root"
+    )
 
 
 class BeadsActivation(m.FrozenModel):
@@ -71,19 +86,28 @@ def project(root: Path) -> None:
     content = metadata.model_dump_json(indent=2) + "\n"
     if not path.is_file() or path.read_text(encoding="utf-8") != content:
         path.write_text(content, encoding="utf-8")
-    print("Beads activation projected: metadata")
+    sys.stdout.write("Beads activation projected: metadata\n")
 
 
-def main() -> None:
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parents[1]
+def _activate(options: _Options) -> p.Result[bool]:
+    project(options.root)
+    return r[bool].ok(value=True)
+
+
+def main() -> int:
+    """Resolve the requested checkout and project its Beads metadata.
+
+    Returns:
+        The projection or argument validation exit code.
+
+    """
+    return cli.run_result_command(
+        _Options,
+        _activate,
+        m.Cli.CommandMetadata(name=Path(__file__).name),
+        args=tuple("--help" if arg == "-h" else arg for arg in sys.argv[1:]),
     )
-    arguments = parser.parse_args()
-    project(arguments.root)
 
 
 if __name__ == "__main__":
-    from strict_subprocess import run_main
-
     run_main(main)

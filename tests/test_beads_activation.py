@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from uuid import uuid4
 
+import pytest
 import yaml
 from flext_infra import m, u
 
@@ -18,6 +19,7 @@ class TestsBeadsActivation:
     """Verify that only portable metadata is projected into each worktree."""
 
     @staticmethod
+    @pytest.mark.slow
     def test_cli_generates_and_repairs_the_portable_metadata(tmp_path: Path) -> None:
         """A new checkout receives the configured store and stable identity.
 

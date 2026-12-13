@@ -24,7 +24,12 @@ def _link_target(raw: str) -> str:
 
 
 def local_reference_targets(source: Path, markdown: str) -> tuple[str, ...]:
-    """Return decoded local targets and reject non-portable URI forms."""
+    """Return decoded local targets and reject non-portable URI forms.
+
+    Raises:
+        ValueError: A reference is a file URI or is not portable.
+
+    """
     targets: list[str] = []
     body = _FENCED_CODE.sub("", markdown)
     for match in _LINK.finditer(body):
@@ -49,7 +54,15 @@ def local_reference_targets(source: Path, markdown: str) -> tuple[str, ...]:
 
 
 def resolve_physical_reference(boundary: Path, source: Path, target: str) -> Path:
-    """Resolve one target inside its physical owner boundary."""
+    """Resolve one target inside its physical owner boundary.
+
+    Returns:
+        The physical path inside the declared boundary.
+
+    Raises:
+        ValueError: The path contains a symlink or escapes its boundary.
+
+    """
     owner = boundary.resolve(strict=True)
     local = Path(os.path.normpath(source.parent.joinpath(*PurePosixPath(target).parts)))
     lexical_parts = local.relative_to(owner).parts

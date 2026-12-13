@@ -20,7 +20,14 @@ Any defect exits non-zero with the full defect list; silence proves green.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING or __package__:
+    from tools.strict_subprocess import run_main
+else:
+    from strict_subprocess import run_main
 
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
 _DELETED_HEADING = "\n## Deleted records\n"
@@ -36,7 +43,10 @@ def _adr_bijection(root: Path) -> list[str]:
     )
     indexed = _ADR_ROW.findall(active_text)
     deleted = _ADR_ROW.findall(deleted_text)
-    defects: list[str] = [f"ADR both indexed and recorded as deleted: {number}" for number in sorted(set(indexed) & set(deleted))]
+    defects: list[str] = [
+        f"ADR both indexed and recorded as deleted: {number}"
+        for number in sorted(set(indexed) & set(deleted))
+    ]
     if len(deleted) != len(set(deleted)):
         duplicated = sorted(one for one in set(deleted) if deleted.count(one) > 1)
         defects.append(f"ADR deleted-record duplicates: {', '.join(duplicated)}")
@@ -50,9 +60,18 @@ def _adr_bijection(root: Path) -> list[str]:
             defects.append(f"ADR file name does not carry an ADR number: {path.name}")
             continue
         files[match.group(1)] = path
-    defects.extend(f"ADR index row without file: {number}" for number in sorted(set(indexed) - set(files)))
-    defects.extend(f"ADR file without index row: {files[number].name}" for number in sorted(set(files) - set(indexed)))
-    defects.extend(f"ADR recorded as deleted still has a file: {files[number].name}" for number in sorted(set(deleted) & set(files)))
+    defects.extend(
+        f"ADR index row without file: {number}"
+        for number in sorted(set(indexed) - set(files))
+    )
+    defects.extend(
+        f"ADR file without index row: {files[number].name}"
+        for number in sorted(set(files) - set(indexed))
+    )
+    defects.extend(
+        f"ADR recorded as deleted still has a file: {files[number].name}"
+        for number in sorted(set(deleted) & set(files))
+    )
     return defects
 
 
@@ -80,21 +99,26 @@ def _relative_links(root: Path) -> list[str]:
 
 
 def main() -> int:
+    """Report every broken ADR or link.
+
+    Returns:
+        Zero for a clean index and links, one if any defect was found.
+
+    """
     root = Path(__file__).resolve().parent.parent
     defects = _adr_bijection(root) + _relative_links(root)
     if defects:
-        print("DOCS LINK GATE RED:")
+        sys.stdout.write("DOCS LINK GATE RED:\n")
         for defect in defects:
-            print(f"  - {defect}")
+            sys.stdout.write(f"  - {defect}\n")
         return 1
     adr_count = len(tuple((root / "docs" / "adr").glob("ADR-*.md")))
-    print(
-        f"DOCS LINK GATE OK: ADR bijection holds ({adr_count} files), relative links resolve"
+    sys.stdout.write(
+        f"DOCS LINK GATE OK: ADR bijection holds ({adr_count} files), "
+        "relative links resolve\n"
     )
     return 0
 
 
 if __name__ == "__main__":
-    from strict_subprocess import run_main
-
     run_main(main)

@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 
 from agents_governance.agent_profiles import AgentProfile, audit_agent_profiles
@@ -57,9 +57,24 @@ class GovernanceBundle:
     published_sha: str | None
     _catalog_resources: tuple[CatalogResource, ...] = field(repr=False)
 
+    @property
+    def catalog_inputs(self) -> tuple[CatalogResource, ...]:
+        """Public catalog inputs, excluding private configuration and packaging."""
+        return tuple(
+            item
+            for item in self._catalog_resources
+            if item.relative_path != "pyproject.toml"
+            and PurePosixPath(item.relative_path).parts[0] != "config"
+        )
+
     @classmethod
     def load(cls, root: Path | None = None) -> GovernanceBundle:
-        """Load and audit one complete snapshot or raise on its first defect."""
+        """Load and audit one complete snapshot or raise on its first defect.
+
+        Returns:
+            A snapshot backed by the validated catalog bytes.
+
+        """
         source = (resource_root() if root is None else root).resolve(strict=True)
         captured = capture_resources(source)
         inputs = MappingProxyType({
@@ -78,14 +93,7 @@ class GovernanceBundle:
         audit_precedence(source, _approved_artifacts(skills, commands, rules, agents))
         metadata = validate_skill_metadata(source, captured=inputs)
         law = LawSurface.load(source, captured=inputs)
-        delivery = audit_delivery(
-            config.delivery,
-            law,
-            rules,
-            skills,
-            config.bootstrap_rules,
-            config.bootstrap_skills,
-        )
+        delivery = audit_delivery(config, law, rules, skills)
         return cls(
             source,
             BUNDLE_SCHEMA_VERSION,

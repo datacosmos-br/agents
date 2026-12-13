@@ -1,0 +1,158 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
+"""Exercise the public OpenCode exporter with an isolated executable and SQLite."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+import stat
+import sys
+from contextlib import closing
+from pathlib import Path
+
+import pytest
+from flext_infra import m, p, u
+
+from agents_governance import GovernanceBundle
+
+_SESSION = "ses_Synthetic"
+_PRIVATE_FILE = 0o600
+_PRIVATE_DIRECTORY = 0o700
+
+
+def _create_database(path: Path) -> None:
+    with closing(sqlite3.connect(path)) as database:
+        database.executescript("""
+            CREATE TABLE session(id, project_id, parent_id, directory, title,
+                                 version, agent, model, time_created, time_updated);
+            CREATE TABLE todo(session_id, position, status, priority, content,
+                              time_created, time_updated);
+            CREATE TABLE message(id, session_id, time_created, time_updated, data);
+            CREATE TABLE part(id, message_id, session_id, time_created,
+                              time_updated, data);
+            INSERT INTO session VALUES('ses_Synthetic', 'demo', NULL, 'work',
+                                       'title', '1', 'agent', 'model', 1, 2);
+            INSERT INTO todo VALUES('ses_Synthetic', 1, 'todo', 'high', 'task', 1, 2);
+            INSERT INTO message VALUES('m', 'ses_Synthetic', 1, 2,
+                                       '{"text":"ação","token":"synthetic-value"}');
+            INSERT INTO part VALUES('p', 'm', 'ses_Synthetic', 1, 2,
+                                    '{"text":"Bearer synthetic-value"}');
+            INSERT INTO message VALUES('other', 'ses_Other', 1, 2,
+                                       '{"text":"unrelated"}');
+        """)
+
+
+def _run(
+    bundle: GovernanceBundle, home: Path, scenario: str, *args: str
+) -> p.Cli.CommandOutput:
+    skill = next(item for item in bundle.skills if item.name == "opencode-handoff")
+    script = next(
+        item.path
+        for item in skill.resources
+        if item.path.name == "export_session_snapshot.py"
+    )
+    executable = home / "opencode"
+    executable.write_text(
+        r"""#!/bin/sh
+case "$*" in
+    "debug paths")
+        [ "$SCENARIO" != failed ] || exit 61
+        printf 'data %s\n' "$HOME"
+        ;;
+    "export ses_Synthetic")
+        case "$SCENARIO" in
+            valid) printf '{"export":true}\n' ;;
+            invalid) printf '\377' ;;
+            failed) printf 'native error\n' >&2; exit 17 ;;
+            *) exit 62 ;;
+        esac
+        ;;
+    *) exit 63 ;;
+esac
+""",
+        encoding="utf-8",
+    )
+    executable.chmod(_PRIVATE_DIRECTORY)
+    return u.Cli.run(
+        (sys.executable, "-S", str(script), _SESSION, *args),
+        m.Cli.RunRequest(
+            cwd=home,
+            env={"PATH": str(home), "HOME": str(home), "SCENARIO": scenario},
+            inherit_environment=False,
+            check=False,
+        ),
+    ).unwrap()
+
+
+@pytest.mark.parametrize(("status", "code"), [("valid", 0), ("invalid", 2)])
+def test_export_keeps_native_bytes_and_sanitises_only_the_handoff(
+    governance_bundle: GovernanceBundle, tmp_path: Path, status: str, code: int
+) -> None:
+    """Keep native evidence private and select the requested session only."""
+    database = tmp_path / "opencode.db"
+    _create_database(database)
+    before = database.read_bytes()
+    output = tmp_path / "exports" / _SESSION
+    output.parent.mkdir()
+    result = _run(governance_bundle, tmp_path, status)
+    assert result.exit_code == code, result.stderr
+    assert not result.stderr
+    assert json.loads(result.stdout)["native_status"] == status
+    assert "synthetic-value" not in result.stdout
+    assert database.read_bytes() == before
+    assert stat.S_IMODE(output.stat().st_mode) == _PRIVATE_DIRECTORY
+    for path in output.iterdir():
+        assert stat.S_IMODE(path.stat().st_mode) == _PRIVATE_FILE
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    native = manifest["native_export"]
+    assert native["status"] == status
+    assert native["validated_document"] == (status == "valid")
+    raw = (output / native["stdout_file"]).read_bytes()
+    assert raw == (b'{"export":true}\n' if status == "valid" else b"\xff")
+    assert native["stdout_sha256"] == hashlib.sha256(raw).hexdigest()
+    private = (output / manifest["database_snapshot"]["file"]).read_bytes()
+    assert (
+        manifest["database_snapshot"]["sha256"] == hashlib.sha256(private).hexdigest()
+    )
+    assert b"synthetic-value" in private
+    assert b"unrelated" not in private
+    clean = (output / manifest["sanitised_handoff"]["file"]).read_bytes()
+    assert manifest["sanitised_handoff"]["sha256"] == hashlib.sha256(clean).hexdigest()
+    assert b"synthetic-value" not in clean
+    assert b"[REDACTED]" in clean
+
+
+def test_nonzero_native_export_preserves_diagnostics_without_database_access(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Return the native failure code and publish only the private diagnostics."""
+    output = tmp_path / "result"
+    result = _run(governance_bundle, tmp_path, "failed", "--output-dir", str(output))
+    expected_exit = 17
+    assert result.exit_code == expected_exit, result.stderr
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    native = manifest["native_export"]
+    assert native["exit_code"] == expected_exit
+    assert native["status"] == "failed"
+    assert manifest["database_snapshot"] is None
+    assert manifest["sanitised_handoff"] is None
+    stderr = (output / native["stderr_file"]).read_bytes()
+    assert stderr == b"native error\n"
+    assert native["stderr_sha256"] == hashlib.sha256(stderr).hexdigest()
+    assert "native error" not in result.stdout + result.stderr
+
+
+def test_symlink_parent_is_rejected_before_export(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Reject destination aliases without publishing through the symlink."""
+    alias = tmp_path / "alias"
+    alias.symlink_to(tmp_path, target_is_directory=True)
+    result = _run(
+        governance_bundle, tmp_path, "failed", "--output-dir", str(alias / "new")
+    )
+    assert result.exit_code != 0
+    assert "must be physical" in result.stderr
+    assert not (tmp_path / "new").exists()

@@ -6,11 +6,23 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING or __package__:
+    from tools.strict_subprocess import run_main
+else:
+    from strict_subprocess import run_main
 
 _MODES = frozenset({"apply", "check"})
 
 
 def main() -> None:
+    """Check or apply the canonical trailing newline on evaluation files.
+
+    Raises:
+        ValueError: A mode, input path or checked document is invalid.
+
+    """
     mode = os.environ.get("EVAL_YAML_MODE", "apply")
     if mode not in _MODES:
         msg = "EVAL_YAML_MODE must equal apply or check"
@@ -33,6 +45,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    from strict_subprocess import run_main
-
     run_main(main)

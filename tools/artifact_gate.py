@@ -22,13 +22,25 @@ from contextlib import nullcontext
 from pathlib import Path
 from textwrap import indent
 from types import FrameType, TracebackType
-from typing import Literal, Self, cast
-
-from strict_subprocess import run_strict
+from typing import TYPE_CHECKING, Literal, NamedTuple, Self, cast
 
 from agents_governance import GovernanceBundle, catalog_resources
 
+if TYPE_CHECKING or __package__:
+    from tools.strict_subprocess import run_main, run_strict
+else:
+    from strict_subprocess import run_main, run_strict
+
 _IGNORED_DIST_FILES = frozenset({".gitignore"})
+_DISTRIBUTION_COUNT = 2
+
+
+class _ArtifactExpectations(NamedTuple):
+    """One source inventory shared by the wheel and source distribution."""
+
+    version: str
+    resources: Mapping[str, tuple[str, int, str]]
+    catalog: Mapping[str, tuple[str, int]]
 
 
 class _ArtifactProfile:
@@ -46,12 +58,11 @@ class _ArtifactProfile:
         self.handler: Callable[[int, FrameType | None], None] = self._on_signal
 
     def __enter__(self) -> Self:
-        print(
+        sys.stderr.write(
             f"ARTIFACT profile start={self.output} epoch={time.time():.6f} "
-            f"pid={os.getpid()}",
-            file=sys.stderr,
-            flush=True,
+            f"pid={os.getpid()}\n",
         )
+        sys.stderr.flush()
         signal.signal(signal.SIGTERM, self.handler)
         try:
             self.profile.enable()
@@ -92,49 +103,50 @@ class _ArtifactProfile:
         self.captured = True
         try:
             self.profile.disable()
-            descriptor, temporary = tempfile.mkstemp(
-                prefix=".profile-", dir=self.output.parent
-            )
-            os.close(descriptor)
-            staged = Path(temporary)
-            try:
-                self.profile.dump_stats(str(staged))
-                with staged.open("rb") as stream:
-                    os.fsync(stream.fileno())
-                os.link(staged, self.output)
-            except BaseException as capture_failure:
-                try:
-                    staged.unlink()
-                except BaseException as cleanup_failure:
-                    capture_failure.add_note(
-                        f"profile staging cleanup failed: {cleanup_failure!r}"
-                    )
-                    raise capture_failure from cleanup_failure
-                raise
-            staged.unlink()
-            reason = "termination" if termination else "completed"
-            if primary is not None and not termination:
-                reason = "exception"
-            report_path = self.output.with_suffix(".pstats.txt")
-            with report_path.open("x", encoding="utf-8") as report:
-                report.write(
-                    f"Native artifact profile: pid={os.getpid()} "
-                    f"executable={sys.executable}\n"
-                    f"capture={reason}\n"
-                    "Parent profiles measure coordination/waits; isolated public-load "
-                    "profiles measure their own package import and contract.\n\n"
-                )
-                stats = pstats.Stats(str(self.output), stream=report)
-                stats.sort_stats("cumtime").print_stats()
-            print(
-                f"ARTIFACT profile {self.output} pid={os.getpid()}",
-                file=sys.stderr,
-                flush=True,
-            )
+            self._persist()
+            reason = "completed" if primary is None else "exception"
+            self._report("termination" if termination else reason)
         except BaseException as capture_failure:
             if primary is None:
                 raise
             primary.add_note(f"artifact profile capture failed: {capture_failure!r}")
+
+    def _persist(self) -> None:
+        descriptor, temporary = tempfile.mkstemp(
+            prefix=".profile-", dir=self.output.parent
+        )
+        os.close(descriptor)
+        staged = Path(temporary)
+        try:
+            self.profile.dump_stats(str(staged))
+            with staged.open("rb") as stream:
+                os.fsync(stream.fileno())
+            os.link(staged, self.output)
+        except BaseException as capture_failure:
+            try:
+                staged.unlink()
+            except BaseException as cleanup_failure:
+                capture_failure.add_note(
+                    f"profile staging cleanup failed: {cleanup_failure!r}"
+                )
+                raise capture_failure from cleanup_failure
+            raise
+        staged.unlink()
+
+    def _report(self, reason: str) -> None:
+        report_path = self.output.with_suffix(".pstats.txt")
+        with report_path.open("x", encoding="utf-8") as report:
+            report.write(
+                f"Native artifact profile: pid={os.getpid()} "
+                f"executable={sys.executable}\n"
+                f"capture={reason}\n"
+                "Parent profiles measure coordination/waits; isolated public-load "
+                "profiles measure their own package import and contract.\n\n"
+            )
+            stats = pstats.Stats(str(self.output), stream=report)
+            stats.sort_stats("cumtime").print_stats()
+        sys.stderr.write(f"ARTIFACT profile {self.output} pid={os.getpid()}\n")
+        sys.stderr.flush()
 
     def _on_signal(self, signum: int, frame: FrameType | None) -> None:
         try:
@@ -158,7 +170,12 @@ class _ArtifactProfile:
 
 
 def _profiled_proof(proof: str, output: Path) -> str:
-    """Use this same capture owner inside the isolated public-load process."""
+    """Use this same capture owner inside the isolated public-load process.
+
+    Returns:
+        An executable script containing the profiler and the original proof.
+
+    """
     imports = (
         "from __future__ import annotations\n"
         "import cProfile, os, pstats, signal, sys, tempfile, time, traceback\n"
@@ -210,7 +227,7 @@ def _artifacts(dist: Path) -> tuple[Path, Path]:
     )
     wheels = tuple(entry for entry in unexpected if entry.suffix == ".whl")
     sdists = tuple(entry for entry in unexpected if entry.name.endswith(".tar.gz"))
-    if len(unexpected) != 2 or len(wheels) != 1 or len(sdists) != 1:
+    if len(unexpected) != _DISTRIBUTION_COUNT or len(wheels) != 1 or len(sdists) != 1:
         msg = (
             "dist must contain exactly one wheel and one sdist: "
             f"{[entry.name for entry in unexpected]}"
@@ -247,12 +264,11 @@ def _smoke_environment() -> dict[str, str]:
 def _smoke(
     artifact: Path,
     cache_root: Path,
-    version: str,
-    resources: Mapping[str, tuple[str, int, str]],
-    catalog: Mapping[str, tuple[str, int]],
+    expected: _ArtifactExpectations,
     *,
     profile_root: Path | None = None,
 ) -> None:
+    version, resources, catalog = expected
     environment = _smoke_environment()
     environment["ARTIFACT_RESOURCE_EXPECTATIONS"] = json.dumps(resources)
     with tempfile.TemporaryDirectory(
@@ -285,7 +301,10 @@ def _smoke(
             timing=profile_root is not None,
         )
         proof = "\n".join((
-            "from agents_governance import GovernanceBundle, catalog_resources, __version__",
+            (
+                "from agents_governance import GovernanceBundle, "
+                "catalog_resources, __version__"
+            ),
             "from importlib.resources import files",
             "from pathlib import Path",
             "import hashlib, json, os, stat",
@@ -295,7 +314,10 @@ def _smoke(
             "bundle = GovernanceBundle.load()",
             "if __version__ != expected or bundle.distribution_version != expected:",
             "    raise ValueError('installed version mismatch')",
-            "expected_resources = json.loads(os.environ['ARTIFACT_RESOURCE_EXPECTATIONS'])",
+            (
+                "expected_resources = "
+                "json.loads(os.environ['ARTIFACT_RESOURCE_EXPECTATIONS'])"
+            ),
             "actual_resources = {}",
             "for skill in bundle.skills:",
             "    for resource in skill.resources:",
@@ -304,18 +326,37 @@ def _smoke(
             "            hashlib.sha256(resource.path.read_bytes()).hexdigest(),",
             "            stat.S_IMODE(resource.path.stat().st_mode), resource.format]",
             "if actual_resources != expected_resources:",
-            "    raise ValueError('installed resource inventory, bytes, mode or format mismatch')",
-            "print('ARTIFACT resources', len(actual_resources), 'exact bytes/modes/formats')",
-            "expected_catalog = json.loads(Path(os.environ['ARTIFACT_CATALOG_EXPECTATIONS']).read_text(encoding='utf-8'))",
+            (
+                "    raise ValueError('installed resource inventory, "
+                "bytes, mode or format mismatch')"
+            ),
+            (
+                "print('ARTIFACT resources', len(actual_resources), "
+                "'exact bytes/modes/formats')"
+            ),
+            (
+                "expected_catalog = json.loads("
+                "Path(os.environ['ARTIFACT_CATALOG_EXPECTATIONS'])"
+                ".read_text(encoding='utf-8'))"
+            ),
             "actual_catalog = {}",
             "for resource in catalog_resources(bundle):",
             "    digest = hashlib.sha256(resource.content).hexdigest()",
             "    if digest != resource.sha256:",
-            "        raise ValueError('installed catalog digest disagrees with its bytes')",
+            (
+                "        raise ValueError("
+                "'installed catalog digest disagrees with its bytes')"
+            ),
             "    actual_catalog[resource.relative_path] = [digest, resource.mode]",
             "if actual_catalog != expected_catalog:",
-            "    raise ValueError('installed neutral catalog inventory, bytes or mode mismatch')",
-            "print('ARTIFACT neutral catalog', len(actual_catalog), 'exact bytes/modes/digests')",
+            (
+                "    raise ValueError('installed neutral catalog inventory, "
+                "bytes or mode mismatch')"
+            ),
+            (
+                "print('ARTIFACT neutral catalog', len(actual_catalog), "
+                "'exact bytes/modes/digests')"
+            ),
             "print('ARTIFACT', __version__, bundle.schema_version, len(bundle.skills))",
         ))
         if profile_root is not None:
@@ -331,7 +372,8 @@ def _smoke(
         )
         typed_imports = smoke / "typed_public_imports.py"
         typed_imports.write_text(
-            "from agents_governance import GovernanceBundle, CatalogResource, catalog_resources\n"
+            "from agents_governance import GovernanceBundle, CatalogResource, "
+            "catalog_resources\n"
             "from agents_governance import agent_profiles, catalog, commands, rules\n"
             "\n"
             "bundle: GovernanceBundle = GovernanceBundle.load()\n"
@@ -386,10 +428,9 @@ def _validate(
         for skill in bundle.skills
         for resource in skill.resources
     }
+    expected = _ArtifactExpectations(version, resources, catalog)
     for artifact in artifacts:
-        _smoke(
-            artifact, cache_root, version, resources, catalog, profile_root=profile_root
-        )
+        _smoke(artifact, cache_root, expected, profile_root=profile_root)
     return artifacts
 
 
@@ -464,6 +505,12 @@ def _execute(
 
 
 def main() -> None:
+    """Validate the execution mode and lock the selected artifact operation.
+
+    Raises:
+        ValueError: The requested mode, profile or state directory is invalid.
+
+    """
     mode = os.environ.get("ARTIFACT_MODE")
     if mode not in {"build", "publish", "runtime", "validate"}:
         msg = "ARTIFACT_MODE must select build, publish, runtime, or validate"
@@ -500,7 +547,8 @@ def main() -> None:
         else None
     )
     if profile_root is not None:
-        print(f"ARTIFACT profiling root={profile_root}", flush=True)
+        sys.stdout.write(f"ARTIFACT profiling root={profile_root}\n")
+        sys.stdout.flush()
     with (
         (
             _ArtifactProfile(profile_root / "parent.pstats")
@@ -514,6 +562,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    from strict_subprocess import run_main
-
     run_main(main)

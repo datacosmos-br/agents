@@ -54,15 +54,25 @@ class Capsule:
 
     @property
     def header(self) -> str:
+        """The capsule marker and digest as an HTML comment."""
         return f"<!-- {CAPSULE_MARKER} sha256:{self.digest} -->"
 
     @property
     def opencode_digest(self) -> str:
+        """SHA-256 of the exact UTF-8 text delivered to OpenCode."""
         return hashlib.sha256(self.text.encode("utf-8")).hexdigest()
 
 
 def render_capsule(bundle: GovernanceBundle) -> Capsule:
-    """Render the session capsule from the validated governance bundle."""
+    """Render the session capsule from the validated governance bundle.
+
+    Returns:
+        The composed session text with its integrity digest.
+
+    Raises:
+        ValueError: A bootstrap rule lacks its required summary.
+
+    """
     by_identity = {rule.identity: rule for rule in bundle.rules}
     lines: list[str] = [
         "# Generated session governance capsule",

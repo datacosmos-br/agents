@@ -10,10 +10,11 @@ as a ``file://`` URL with ``dir_info.editable = true``.
 from __future__ import annotations
 
 import json
-import subprocess
 from importlib.metadata import distribution
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+
+from agents_governance._git import checked_git
 
 _PACKAGE = "agents-governance"
 
@@ -30,6 +31,10 @@ def source_root() -> Path:
     returns the bundled ``_data`` directory first.  This function is only the
     explicit editable-install path, where ``direct_url.json`` must record a
     ``file://`` source with ``dir_info.editable = true``.
+
+    Raises:
+        ValueError: The installation metadata does not identify a local source tree.
+
     """
     direct_url_text = distribution(_PACKAGE).read_text("direct_url.json")
     if direct_url_text is None:
@@ -60,6 +65,10 @@ def published_sha() -> str | None:
     archive or VCS source, is not editable and returns ``None``. Unreadable or
     malformed metadata and every failure of an editable install escape with
     their cause.
+
+    Raises:
+        TypeError: The PEP 610 directory flags have invalid types.
+
     """
     record = next(
         (
@@ -84,13 +93,7 @@ def published_sha() -> str | None:
         raise TypeError(msg)
     if not editable:
         return None
-    result = subprocess.run(
-        ["git", "-C", str(source_root()), "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip()
+    return checked_git(source_root(), "rev-parse", "HEAD").strip()
 
 
 __version__ = version()

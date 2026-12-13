@@ -26,12 +26,16 @@ _ARGUMENTS = "$ARGUMENTS"
 
 
 class CommandRoute(StrEnum):
+    """Supported routing destinations for a command."""
+
     AGENT = "agent"
     PROJECT = "project"
 
 
 @dataclass(frozen=True)
 class CommandSpec:
+    """A parsed command and the constraints declared in its source."""
+
     path: Path
     name: str
     description: str
@@ -41,10 +45,12 @@ class CommandSpec:
     body: str
 
     def __post_init__(self) -> None:
+        """Validate the contract before exposing the immutable record."""
         _validate_spec(self)
 
     @property
     def uses_arguments(self) -> bool:
+        """Whether the command body expands its argument placeholder."""
         return _ARGUMENTS in self.body
 
 
@@ -171,7 +177,12 @@ def audit_command_specs(
     *,
     captured: Mapping[Path, CatalogResource] | None = None,
 ) -> tuple[CommandSpec, ...]:
-    """Return all commands or raise on the first source/layout/collision defect."""
+    """Return all commands or raise on the first source/layout/collision defect.
+
+    Raises:
+        ValueError: The command inventory has an invalid layout or name collision.
+
+    """
     command_root = root / "commands"
     if command_root.is_symlink() or not command_root.is_dir():
         msg = f"command root must be a physical directory: {command_root}"
