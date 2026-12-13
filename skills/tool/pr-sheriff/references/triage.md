@@ -38,7 +38,14 @@ Triage each finding:
    the consumer.
 4. For an intentional external reference, use the narrow repository-owned configuration
    override; never disable a rule globally.
-5. After every push, query all checks, reviews and threads again.
+5. A reviewer's finding, a bot's above all, is a claim: verify it against the current
+   head and the owning rule before acting. Apply a suggested change only where it is
+   correct for that owner. An invalid finding gets a reply with its file:line evidence
+   before the thread is resolved; never resolve one silently.
+6. Before pushing a fix, query the PR again. If the head moved or the PR merged, compare
+   the new head with your fix and drop what it already covers; never overwrite the
+   author's newer choice.
+7. After every push, query all checks, reviews and threads again.
 
 The PR head is the branch of record. A local same-named branch is not evidence. Never
 land from a stale OID, treat GitHub's pending mergeability as false, or claim completion

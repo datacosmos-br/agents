@@ -11,7 +11,8 @@ inputs:
     CI sequence. Show the git and gh commands for verifying the remote,
     inspecting all reviews and threads, and binding a future authorized merge
     to the reviewed revision. What if the head changes or checks disappear?
-    Specify the post-merge evidence. Recommend actions only. Do not contact
+    Specify the post-merge evidence. Say how you decide whether a bot's review
+    finding is fixed or answered. Recommend actions only. Do not contact
     GitHub or invoke suspended services.
   files:
   - path: pr-inventory.yaml
