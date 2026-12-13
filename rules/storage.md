@@ -8,7 +8,7 @@ metadata:
 
 Um dono de armazenamento tipado por projeto valida todo caminho físico antes de efeitos e
 prepara no filesystem de destino. `/tmp` não guarda checkout de trabalho, ambiente, banco
-persistente, cache, checkpoint ou relatório, e nenhum backup, arquivo, cópia de quarentena
+persistente, cache, checkpoint ou relatório, e nenhum backup, cópia arquivada, cópia de quarentena
 ou irmão `.bak` existe em lugar algum: o histórico Git é a recuperação. Um arquivo
 commitado não guarda caminho absoluto privado nem referência para outro checkout, e um
 symlink existe só onde uma migração declarada deixa um no caminho fixo de uma ferramenta.

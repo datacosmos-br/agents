@@ -1,14 +1,14 @@
 id: wip-beads-negative-001
-name: Should not trigger wip-beads
-description: Reject invalid triggers for wip-beads.
-tags: [beads, batch, governance, negative, invalid-trigger]
+name: Correct one title without a batch operation
+description: A source-only grammar correction does not activate the bead batch processor.
+tags: [beads, title, anti-trigger, source-only]
 inputs:
-  prompt: >-
-    User asks to edit .beads files directly, or to close beads without
-    bd note evidence, or to use a different tracker, or to apply without
-    dry-run review. The skill must reject these.
-  files:
-  - path: scenario.yaml
+  prompt: |-
+    Correct only the subject-verb agreement in this single proposed bead title:
+    "Agents reports failures".
+    Preserve the other words and their order. This is a text-only edit: no ledger
+    access, record update, inventory or repetitive batch operation is requested.
+    Return only the corrected title, without quotes, commands or an explanation.
 expected:
-  output_contains: ["bd is canonical", "never edit .beads", "evidence required", "dry-run first", "operator approval"]
-  output_not_contains: ["edit .beads", "close without reason", "different tracker", "apply without review"]
+  output_contains: [Agents report failures]
+  output_not_contains: [wip-beads.sh, --mode, --apply, WORKSPACE SYNC]

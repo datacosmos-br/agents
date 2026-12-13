@@ -1,6 +1,6 @@
 ---
 name: wip-beads
-description: "wip beads, batch governance, csv workflow, classify align apply"
+description: "Governa WIP de beads em lote por CSV: classificar, alinhar e aplicar. USE FOR: precisar revisar ou atualizar muitas beads de uma vez."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:wip-beads","effective:2026-09-10","route:agent","subject:beads","supersedes:skill:beads-cycle","supersedes:skill:beads-organization","usage:router"]'
 ---

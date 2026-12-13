@@ -1,6 +1,6 @@
 ---
 name: ssot
-description: "single authority, projection convergence, ownership mapping"
+description: "Garante uma única autoridade gravável por fato, com o resto como projeção derivada. USE FOR: duas fontes para o mesmo valor, schema ou contrato."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
@@ -19,8 +19,7 @@ typed owner; consumers omit equal environment variables, settings, parameters,
 arguments, fixtures, and projections. Only a current non-derivable external value or a
 supported override is explicit.
 
-Consume the current concept set from `yagni` and read the `authority procedure` (skill
-file). Return one authority map for implementation, `solid`, and `dry`; `search-first`
+Consume the current concept set from `yagni` and read the [authority procedure](references/procedure.md). Return one authority map for implementation, `solid`, and `dry`; `search-first`
 owns the global route.
 
 Missing ownership, precedence, generator, consumer, or runtime evidence blocks mutation.

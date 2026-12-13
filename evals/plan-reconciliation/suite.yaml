@@ -5,3 +5,6 @@ prompt: |-
   automatic semantic supersession, invented provider completeness, manual export
   prerequisites and projection outside the configured AI Hub owner. Grade the
   requested scenario; an isolated translation must not activate reconciliation.
+  Remaining work must leave as steps sized to one agent and one commit, each
+  with a G<n> gate naming its check and expected result; reject an unsized
+  remaining-work list.

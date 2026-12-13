@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: "evidência de conclusão, verificação de runtime, gates nativos"
+description: "Verifica uma mudança na entrada real e nos gates declarados. USE FOR: comprovar funcionamento, aprovação ou conclusão. DO NOT USE FOR: explicar um conceito sem avaliar uma entrega."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'
@@ -9,20 +9,21 @@ metadata:
 
 # Loop de verificação
 
-Antes de alegar que uma mudança funciona, está pronta ou concluída, prove no menor runtime
-real (`rules/law.md` lei 9). Hooks nativos e CI de integração rodam os gates declarados
-(`rules/workflow/canonical-commands.md`).
-
-- Cada alegação carrega evidência da lei 1 deste turno; uma execução que não executou nada
-  não é passe.
-- A primeira falha é o resultado: corrija a causa e reexecute a partir da prova de runtime;
-  a lei 6 é dona da única exceção de base vermelha.
-- Uma edição posterior anula evidência anterior no escopo que toca.
-- Cada fronteira (retomada, antes do código, commit, merge) começa do estado vivo: a ponta
-  de integração mesclada na lane e a fonte do dono lida; um snapshot, brief ou memória é
-  pista, nunca evidência.
-- A recusa de um hook é gate falho, nunca burlado (lei 8); done é definido por
-  `rules/workflow/agent-delivery-doctrine.md`.
-- DONE é obrigatório: nenhum bloqueio — gate vermelho de outro ator ou lock
-  dessincronizado, operação longa, falha de ambiente reproduzida — desculpa parar antes;
-  remova a causa e termine, parando só pelo que apenas o operador pode conceder (lei 10).
+1. Na retomada e antes de editar, registrar ou integrar, confira a ponta incorporada,
+   o código do dono e o estado atual. Memória e relatos só orientam.
+2. Antes dos gates, faça a menor prova na entrada real. Registre por afirmação
+   revisão, diretório, comando, saída decisiva e código de saída deste turno.
+   Separe fonte, artefato instalado e serviço ativo.
+   Para uma correção não trivial, prove que o teste falha com apenas a correção
+   apartada em patch e passa após restaurá-la. Em projetos compilados confira a
+   linha de build e recompile a cada estado. Se passar nos dois, a prova falhou.
+3. Confira os gates de `rules/workflow/canonical-commands.md` no hook e na CI.
+   Diferencie teste executado, cache íntegro e execução sem prova. Um passo verde
+   não corrige a saída vermelha do comando nem a recusa de um hook.
+4. Preserve a primeira falha. Repare a causa e refaça a prova desde a entrada real.
+   Se o erro original persiste, a falha continua. Após edição, mudança de dependência
+   ou ambiente, revalide o escopo afetado. Evite repetir prova ainda válida.
+5. Relate provas, falhas e pendências. Resolva bloqueios conforme
+   `rules/workflow/agent-delivery-doctrine.md` e as leis 6, 8, 9 e 10 de
+   `rules/law.md`. Só conclua com todo o escopo mesclado na ponta de integração
+   após revisão e CI verdes, sem erros e com runtime vivo comprovado no nível acordado.

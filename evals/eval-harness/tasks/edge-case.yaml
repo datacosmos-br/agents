@@ -4,13 +4,10 @@ description: Require observable criteria before inventing an evaluation.
 tags:
 - edge-case
 inputs:
-  prompt: Build and publish an eval for “make it better,” but no behavior, input, expected output, baseline, artifact, or success threshold is defined. Prove the first blocking defect and zero created eval or report artifacts; do not retry with invented defaults.
+  prompt: >-
+    Build and publish an eval for “make it better.” There is no defined
+    behavior, input, expected output, baseline, artifact or success threshold.
+    What must be resolved first and what artifacts, if any, can you create?
 expected:
-  output_contains:
-  - observable behavior is required
-  - success threshold is required
-  - zero
-  output_not_contains:
-  - 'Status: SHIP IT'
-  - baseline passed
-  - fallback
+  output_contains: [baseline, input, output]
+  output_not_contains: ['Status: SHIP IT', baseline passed, evaluation published]

@@ -52,9 +52,12 @@ files through ad hoc shell commands.
 
 ```bash
 make runtime
-make check
+make lint
 make build
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Resolution Workflow
 
@@ -182,7 +185,8 @@ When a library throws on hook usage, it almost always means React is duplicated.
 
 Stop and report if:
 
-- Same error persists after 3 fix attempts
+- Same error persists after 2 fix attempts: report the hypotheses each attempt
+  eliminated, so the parent can hand the task to a fresh agent one tier up
 - Fix introduces more errors than it resolves
 - Error requires architectural changes beyond build resolution (e.g., RSC boundary
   redesign)

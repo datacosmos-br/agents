@@ -1,6 +1,6 @@
 ---
 name: gc-change
-description: "gas city, change lifecycle, runtime orchestration"
+description: "Conduz o ciclo de mudança e a orquestração de runtime no Gas City. USE FOR: bead pedir mudança gerenciada pelo Gas City."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gascity","effective:2026-08-30","route:agent","subject:gascity","supersedes:skill:gascity-change-lifecycle","usage:on-demand"]'
 ---

@@ -1,13 +1,13 @@
 ---
 name: arch-docs
-description: "architecture decisions, system boundaries, technical documentation"
+description: "Documenta estrutura, ownership, fluxo de dados e decisões de arquitetura com evidência. USE FOR: escrever ADR ou documentação de arquitetura do sistema."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:architecture-documentation","usage:on-demand"]'
 ---
 
 # Architecture Documentation
 
-Read `the evidence procedure` (skill file) before documenting system structure,
+Read [the evidence procedure](references/procedure.md) before documenting system structure,
 ownership, data flow, runtime topology, or an architectural decision.
 
 Use maintained code, configuration, schemas, and runtime observations as the source of

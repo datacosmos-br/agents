@@ -1,7 +1,6 @@
 ---
 name: dry-refactoring
-description:
-  "jscpd clones, copy-paste duplication, extract function, refactoring workflow"
+description: "Guia a eliminação de duplicação copy-paste detectada pelo jscpd. USE FOR: jscpd reportar clones."
 allowed-tools: "Bash(make duplication)"
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:dry-refactoring","effective:2026-09-03","route:agent","route:project","subject:dry","usage:on-demand"]'
@@ -29,7 +28,7 @@ baseline suppression contract.
 3. Read both fragments; classify semantic duplication, canonical projection,
    generated/historical evidence, distinct fixture, or tokenizer false positive. Textual
    similarity alone authorizes no edit.
-4. Remediate only confirmed semantic duplication (`references/procedure.md`).
+4. Remediate only confirmed semantic duplication ([procedure](references/procedure.md)).
 5. Require zero clones, then prove the merged integration commit, command, working
    directory, exit code, before/after counts, and runtime.
 

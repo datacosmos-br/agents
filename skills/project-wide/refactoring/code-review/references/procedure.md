@@ -2,13 +2,19 @@
 
 ## Preflight
 
-Load the exact review target, base and head identities, repository law, affected owners,
-public contracts, callers, tests, generated surfaces, runtime evidence, and concurrent
-changes before issuing a verdict. Validate every command before execution and preserve
-its nonzero exit, timeout, or signal as the causal result.
+Identify the requested target and affected owner. For a repository verdict, inspect
+the exact base and head, project rules, contracts, callers, tests, generated surfaces,
+runtime evidence and concurrent changes. For a standalone patch, use the supplied
+contract and complete hunks to judge only the visible changes. Report missing context
+where it affects a finding. Never infer repository approval or test results from a patch.
 
-An empty, incomplete, mixed, or inaccessible target blocks review with zero repository
-effects and no approval, generic checklist, or alternate range.
+If the target is empty, mixed, incomplete or inaccessible, stay read-only. Ask for
+the diff or exact commit range and any missing evidence. Stop without a verdict,
+side effects, a substitute range or a generic checklist.
+
+For a PR, check the entire review history against the current diff, including author
+replies and resolved threads. Validate commands before execution and preserve nonzero
+exit, timeout or signal as the causal result.
 
 ## Review order
 
@@ -47,6 +53,6 @@ claiming broader safety.
 
 ## Output
 
-Lead with `APPROVE` or `REQUEST_CHANGES`, followed by ordered defects and the bounded
-evidence. Do not implement, create follow-up work, publish comments, or change
-tracker/Git state without separate authorization.
+When a verdict is supported, lead with `APPROVE` or `REQUEST_CHANGES`, followed by
+ordered defects and the bounded evidence. Do not implement, create follow-up work,
+publish comments, or change tracker/Git state without separate authorization.

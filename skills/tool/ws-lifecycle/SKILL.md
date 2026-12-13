@@ -1,6 +1,6 @@
 ---
 name: ws-lifecycle
-description: "gas city, workspace lifecycle, runtime orchestration"
+description: "Conduz o ciclo de vida de workspaces no Gas City. USE FOR: criar, usar ou aposentar um workspace gerenciado."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gascity","effective:2026-08-30","route:agent","subject:gascity","supersedes:skill:gascity-workspace-lifecycle","usage:on-demand"]'
 ---
@@ -21,7 +21,7 @@ workspace or runtime effect. A missing or conflicting declaration is the first c
 not invent a path, use a loose clone, worktree, temporary or cross-repository location,
 translate another runtime's command, or substitute a provider.
 
-Before effects read `execution modes`; never mix modes or use `make work`.
+Before effects read [execution modes](references/execution-modes.md); never mix modes or use `make work`.
 
 After explicit restoration, validate the complete placement graph, current owner
 interface, authority, and non-derivable current-process credentials before creation or

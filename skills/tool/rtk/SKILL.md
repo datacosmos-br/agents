@@ -1,6 +1,6 @@
 ---
 name: rtk
-description: "rtk token economy, command output filtering, fleet routing"
+description: "Usa rtk para economizar contexto com saída filtrada e observabilidade. USE FOR: configurar ou depurar roteamento, analisar saídas/logs, auditar ambiente/dependências ou medir economia de tokens. DO NOT USE FOR: substituir verbos canônicos, prefixar Git ou ocultar falhas."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0016","detect:opt-in:rtk","effective:2026-09-16","route:agent","subject:mcp","usage:on-demand"]'
 ---

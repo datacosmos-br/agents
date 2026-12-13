@@ -1,7 +1,6 @@
 ---
 name: cosmos-gitops
-description:
-  "cosmos gitops, helm delivery, argocd reconciliation, environment promotion"
+description: "Opera charts Cosmos, Argo CD, reconciliação GitOps, segredos e promoção de ambiente. USE FOR: projeto declarar cosmos-gitops e a tarefa tocar esses artefatos ou seus gitlinks. DO NOT USE FOR: deploy genérico ou tratar autorização do repositório como permissão para mutar cluster."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:cosmos-gitops","effective:2026-08-29","route:project","subject:argocd","subject:cosmos-gitops","subject:helm","usage:router"]'
 ---
@@ -13,7 +12,7 @@ Argo CD declarations, GitOps reconciliation, secret delivery, environment promot
 their gitlinks. Do not activate for generic deployment work or treat repository
 authorization as permission to mutate a cluster.
 
-Read the `delivery procedure` (skill file). Resolve the independent repository owner,
+Read the [delivery procedure](references/procedure.md). Resolve the independent repository owner,
 exact staged revision, declared environment, required review, credentials, native gates,
 and live-action authority before effects. Prefer declarative owners and upstream
 controllers, keep Cosmos-specific policy thin, serialize Helm, keep secrets opaque, and

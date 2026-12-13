@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: "grilling, entendimento compartilhado, resposta recomendada, plano"
+description: "Interroga o operador uma pergunta por vez, com resposta recomendada, até haver entendimento compartilhado. USE FOR: requisitos de um plano ou design estiverem ambíguos."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

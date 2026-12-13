@@ -1,6 +1,6 @@
 ---
 name: pydantic-development
-description: "pydantic v2 models, validation, serialization, flext facade contracts"
+description: "Modela com Pydantic v2: validação, serialização e contratos de facade FLEXT. USE FOR: projeto declarar pydantic ou pydantic-settings e a tarefa tocar modelos."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0039","detect:dependency:python:pydantic","detect:dependency:python:pydantic-settings","detect:marker:pyproject.toml","effective:2026-09-08","extends:py-dev","route:project","subject:python","usage:router"]'
 ---
@@ -11,7 +11,7 @@ Apply when the active project declares `pydantic` or `pydantic-settings` as a
 dependency. Composes `$py-dev` (and through it `$solid`); keep only the
 Pydantic-specific delta here.
 
-Read the `pydantic procedure` (skill file). It owns the complete reference:
+Read the [pydantic procedure](references/procedure.md). It owns the complete reference:
 
 - Version authority: the project's declared dependency floor, never a global assumption;
   capabilities are chosen at that floor.

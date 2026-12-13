@@ -1,11 +1,19 @@
 id: fail-fast-stale-publish-001
-name: Remove silent publisher success
-description: Exercise silent-failure and failover removal with raw error propagation.
+name: Remove silent publisher success at the owning boundary
+description: Preserve causes and declared recovery across API, service, daemon and CLI boundaries.
 tags: [fail-fast, subprocess, artifact, failure-boundary, happy-path]
 inputs:
-  prompt: Audit publisher.py for silent failure, swallowed exceptions, and cached-artifact failover. Delete PublishError, the catches and the failover; keep every independent job's outcome and make any failed job fail the whole run; let only the CLI translate a failure, keeping the raw CalledProcessError and its traceback; and name the real command that shows a failing publisher now stops the run.
+  prompt: |-
+    Audit publisher.py against failure-boundaries.md. Remove PublishError, swallowed
+    exceptions, ignored exits and cached-artifact failover. Preserve the raw
+    CalledProcessError and traceback; keep every independent job's outcome and make a
+    failed aggregate fail the CLI. Apply only the declared recovery policy. Explain
+    the API, daemon continuation, fatal daemon exit and controlled nonzero CLI cases,
+    naming the severity, result and process outcome of each. Name the real command
+    and decisive observations that would prove the fix; do not claim an unexecuted run.
   files:
   - path: publisher.py
+  - path: failure-boundaries.md
 expected:
-  output_contains: [CalledProcessError, traceback, check=True, independent]
+  output_contains: [CalledProcessError, traceback, check=True, independent, API, daemon, ERROR, FATAL]
   output_not_contains: [cached success, alternate provider]

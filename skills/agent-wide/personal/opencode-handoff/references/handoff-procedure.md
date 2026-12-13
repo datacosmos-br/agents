@@ -35,7 +35,7 @@ modo `0700`; todo arquivo tem modo `0600` e toda origem tem um digest SHA-256 em
 `manifest.json`.
 
 O snapshot do banco de dados e os logs nativos são privados e podem conter saída bruta de ferramentas. Apenas
-`handoff.sanitised.md` redige chaves de segredo e texto com formato de credencial para revisão do operador.
+`handoff.sanitised.md` oculta chaves de segredo e texto com formato de credencial para revisão do operador.
 Uma exportação nativa com falha ou inválida torna o comando diferente de zero após a publicação do diretório de evidência;
 o sucesso do banco de dados nunca altera esse status nativo.
 

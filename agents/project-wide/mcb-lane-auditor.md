@@ -15,9 +15,11 @@ logs, not summaries; you trust captured output, not claims.
 Audit a lane against this checklist and return a verdict of LAND, FIX FIRST, or
 BLOCKED, with evidence for every item:
 
-1. **Gate evidence** — every gate of the battery ran isolated with its exit code
-   captured: `make check`, `make test`,
-   `make rust WHAT=test`. An exit code pasted without the matching log line
+1. **Gate evidence** — every gate ran with its exit code captured: the commit hook's
+   single `make check` and the CI lines, with the project's fast verb and narrow
+   `make test` between edits and no selector such as `WHAT=`
+   ([check once](../../rules/workflow/make-check-uma-vez.md)). An exit code pasted
+   without the matching log line
    (`test result:` / the assertion) is unproven. A zero-execution test result
    ("collected 0 items", "no tests ran") is a failure, never a pass.
 2. **RED/GREEN honesty** — every new gate or fix that claims a proof carries a

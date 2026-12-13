@@ -1,6 +1,6 @@
 ---
 name: make-check
-description: "native gates, root make verbs, runtime-first validation"
+description: "Seleciona e roda a validação nativa do repositório pelos verbos do Make raiz. USE FOR: precisar validar uma mudança."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'
@@ -18,15 +18,9 @@ verbs, deadlines, profiling, locks and test selection.
 - Follow the project's declared hook and CI rows and the delivery cycle in
   `rules/workflow/agent-delivery-doctrine.md`. Use `make setup` to install the
   committed locks and `make upg` to update them.
-- Context contract (ADR-0042 agents; FLEXT ADR-038):
-  - agents (non-FLEXT): hook = `make check`; CI = `make setup` + `make check` + `make test`.
-  - FLEXT projects: hook and CI = `make setup` + `make check` + `make tests` (same rows).
-  - Local convergence and coverage are defined by each project's accepted gate contract.
-- O hook de commit já é o `make check` da fatia (operador, 04/12/2026,
-  `operator-order-2026-12-04-hook-is-the-check`). todo commit dispara o hook;
-  rodar `make check` à mão antes de salvar, commitar ou `wip check` antes do save é checagem
-  duplicada e proibida. Entre edições use o verbo de lint rápido declarado do projeto; o hook só vale como prova de fecho com tudo staged (valida a árvore de trabalho; edição não staged fica fora do commit); falha do hook se corrige na causa e
-  salva de novo.
+- Hook and CI rows: see `rules/workflow/make-check-uma-vez.md` (sole owner).
+- Validation follows `rules/workflow/make-check-uma-vez.md`
+  (`operator-order-2026-12-04-hook-is-the-check`).
 - Record each run's command, directory, exit and decisive output for its scope.
   Compare native timing receipts for the same workload and verify behavior and coverage.
 

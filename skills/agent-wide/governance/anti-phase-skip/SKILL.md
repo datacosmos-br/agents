@@ -1,6 +1,6 @@
 ---
 name: anti-phase-skip
-description: "ciclo de fase, validação de runtime, fechamento de integração"
+description: "Impede fechar uma fase sem o ciclo completo: runtime, gates, merge e prova pós-merge. USE FOR: declarar fase, slice ou tarefa como DONE ou avançar para a próxima."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
@@ -14,7 +14,7 @@ comportamento não mesclado, validação estagnada, estado de tracker aberto, WI
 e falhas de runtime que testes unitários verdes não expõem.
 
 Ative antes de mudar tarefas, avançar uma fase do plano, fazer handoff ou alegar
-conclusão. Leia o `complete procedure` (arquivo da skill).
+conclusão. Leia o [procedimento completo](references/procedure.md).
 
 Uma fase só é DONE quando o item 10 de `rules/law.md` vale com evidência fresca: runtime
 real, gates nativos, PR revisado mesclado na branch de integração, runtime pós-merge, zero

@@ -1,19 +1,21 @@
 """Observable contract tests for the public semantic bundle facade."""
 
-# Copyright 2026 Datacosmos. SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import stat
-import subprocess
 import sys
 from dataclasses import replace
 from importlib.metadata import distribution
 from pathlib import Path
 
 import pytest
+from flext_infra import c, m, u
 
 from agents_governance import (
     BUNDLE_SCHEMA_VERSION,
@@ -28,12 +30,14 @@ from agents_governance import (
 )
 from agents_governance.delivery import DeliveryContract
 from agents_governance.frontmatter import parse_frontmatter
+from agents_governance.resources import bytecode_cache
 from agents_governance.skill_resources import ResourcePolicy
 
 
 def test_public_bundle_is_complete_and_versioned(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Expose the installed version and every required catalog section."""
     assert governance_bundle.schema_version == BUNDLE_SCHEMA_VERSION
     assert governance_bundle.distribution_version == __version__
     assert isinstance(governance_bundle.eval_policy, EvalPolicy)
@@ -49,6 +53,7 @@ def test_public_bundle_is_complete_and_versioned(
 def test_public_capsule_is_content_addressed(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Bind the capsule header to the exact body and enrolled rules."""
     capsule = render_capsule(governance_bundle)
 
     assert capsule.header == f"<!-- {CAPSULE_MARKER} sha256:{capsule.digest} -->"
@@ -62,6 +67,7 @@ def test_public_capsule_is_content_addressed(
 def test_public_inventories_have_unique_physical_owners(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Require distinct physical paths for every declared owner."""
     skills = {skill.name: skill.directory for skill in governance_bundle.skills}
     commands = {command.name: command.path for command in governance_bundle.commands}
     agents = {agent.name: agent.path for agent in governance_bundle.agents}
@@ -78,6 +84,7 @@ def test_public_inventories_have_unique_physical_owners(
 
 
 def test_distribution_exposes_no_runtime_executable() -> None:
+    """Keep runtime entry points outside the governance package."""
     metadata = distribution("agents-governance")
     assert not metadata.entry_points
 
@@ -85,6 +92,7 @@ def test_distribution_exposes_no_runtime_executable() -> None:
 def test_neutral_catalog_excludes_repository_local_instructions(
     governance_source_fixture: Path,
 ) -> None:
+    """Publish only the neutral prelude and capsule in AGENTS.md."""
     root = governance_source_fixture
     instructions = root / "AGENTS.md"
     local_instruction = "Repository-local instruction: do not publish this sentence."
@@ -94,6 +102,7 @@ def test_neutral_catalog_excludes_repository_local_instructions(
     )
     bundle = GovernanceBundle.load(root)
     resources = catalog_resources(bundle)
+    assert bundle.catalog_inputs == resources
     identities = [resource.relative_path for resource in resources]
     assert identities == sorted(set(identities))
     neutral = next(
@@ -107,6 +116,7 @@ def test_neutral_catalog_excludes_repository_local_instructions(
 def test_catalog_retains_bootstrap_rule_bytes_and_mode_after_source_edit(
     governance_source_fixture: Path,
 ) -> None:
+    """Retain the loaded rule snapshot until the next explicit reload."""
     root = governance_source_fixture
     bundle = GovernanceBundle.load(root)
     original = catalog_resources(bundle)
@@ -141,6 +151,7 @@ def test_catalog_retains_bootstrap_rule_bytes_and_mode_after_source_edit(
 def test_catalog_retains_inventory_when_a_skill_resource_is_added_after_load(
     governance_source_fixture: Path,
 ) -> None:
+    """Enroll files added after loading only in the next snapshot."""
     root = governance_source_fixture
     bundle = GovernanceBundle.load(root)
     original = catalog_resources(bundle)
@@ -169,12 +180,10 @@ def test_catalog_ignores_python_bytecode_caches_in_skill_bundles(
 ) -> None:
     """An installer that compiles bundled scripts adds no catalog resource."""
     root = governance_source_fixture
-    original = catalog_resources(GovernanceBundle.load(root))
+    bundle = GovernanceBundle.load(root)
+    original = catalog_resources(bundle)
     cache = (
-        GovernanceBundle.load(root).skills[0].directory
-        / "scripts"
-        / "__pycache__"
-        / "probe.cpython-313.pyc"
+        bundle.skills[0].directory / "scripts" / "__pycache__" / "probe.cpython-313.pyc"
     )
     cache.parent.mkdir(parents=True)
     # The CPython 3.13 bytecode magic: not UTF-8, as in an installed wheel.
@@ -191,8 +200,9 @@ def test_public_catalog_record_rejects_invalid_identity(
     governance_bundle: GovernanceBundle,
     identity: str,
 ) -> None:
+    """Reject absolute paths and paths that escape the catalog root."""
     original: CatalogResource = catalog_resources(governance_bundle)[0]
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="catalog path must be portable and relative"):
         replace(original, relative_path=identity)
 
 
@@ -201,20 +211,23 @@ def test_public_catalog_record_rejects_invalid_mode(
     governance_bundle: GovernanceBundle,
     mode: int,
 ) -> None:
+    """Require integer permission bits without file-type flags."""
     original = catalog_resources(governance_bundle)[0]
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="mode must contain permission bits only"):
         replace(original, mode=mode)
 
 
 def test_public_catalog_record_rejects_inconsistent_digest(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Verify the digest against the exact immutable payload."""
     original = catalog_resources(governance_bundle)[0]
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="digest must match its immutable bytes"):
         replace(original, sha256="inconsistent digest")
 
 
 def test_untyped_python_consumer_cannot_supply_mutable_catalog_bytes() -> None:
+    """Reject mutable bytes even when a caller bypasses static typing."""
     consumer = (
         "from agents_governance import CatalogResource\n"
         "from hashlib import sha256\n"
@@ -222,15 +235,20 @@ def test_untyped_python_consumer_cannot_supply_mutable_catalog_bytes() -> None:
         "from unittest import TestCase\n"
         "payload = bytearray(b'mutable content')\n"
         "with TestCase().assertRaises(TypeError):\n"
-        "    CatalogResource('entry.md', payload, S_IRUSR, sha256(payload).hexdigest())\n"
+        "    CatalogResource('entry.md', payload, S_IRUSR, "
+        "sha256(payload).hexdigest())\n"
     )
-    subprocess.run([sys.executable, "-I", "-c", consumer], check=True)
+    u.Cli.run(
+        [sys.executable, "-I", "-c", consumer],
+        m.Cli.RunRequest(output=c.Cli.ProcessOutputMode.INHERIT),
+    ).unwrap()
 
 
 def test_catalog_rejects_a_real_symlink_substitution(
     governance_source_fixture: Path,
     tmp_path: Path,
 ) -> None:
+    """Preserve the snapshot and reject a symlink on the next load."""
     bundle = GovernanceBundle.load(governance_source_fixture)
     original = catalog_resources(bundle)
     foreign = tmp_path / "foreign.md"
@@ -250,6 +268,7 @@ def test_catalog_rejects_an_unsafe_file_mode(
     governance_source_fixture: Path,
     unsafe_bits: int,
 ) -> None:
+    """Reject unsafe permissions at the publication boundary."""
     enrolled = governance_source_fixture / "README.md"
     enrolled.chmod(stat.S_IMODE(enrolled.stat().st_mode) | unsafe_bits)
     bundle = GovernanceBundle.load(governance_source_fixture)
@@ -260,6 +279,7 @@ def test_catalog_rejects_an_unsafe_file_mode(
 def test_resources_preserve_declared_policy_and_content(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Check every bundled file against its declared policy and digest."""
     document = json.loads((governance_bundle.root / "config/skills.json").read_text())
     policy = ResourcePolicy.parse(document["resources"])
     for skill in governance_bundle.skills:
@@ -267,7 +287,9 @@ def test_resources_preserve_declared_policy_and_content(
         expected = {
             path
             for path in skill.directory.rglob("*")
-            if path.is_file() and path.name != "SKILL.md"
+            if path.is_file()
+            and path.name != "SKILL.md"
+            and not bytecode_cache(path.relative_to(skill.directory))
         }
         assert paths == expected
         for resource in skill.resources:
@@ -282,6 +304,7 @@ def test_resources_preserve_declared_policy_and_content(
 def test_binary_policy_is_explicit_and_unknown_override_fails(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Require an explicit owner and format for binary assets."""
     document = json.loads((governance_bundle.root / "config/skills.json").read_text())
     section = document["resources"]
     identity = "tool/probe/assets/data.bin"
@@ -304,6 +327,7 @@ def test_binary_policy_is_explicit_and_unknown_override_fails(
 def test_public_bundle_preserves_non_utf8_resource_and_policy(
     governance_source_fixture: Path, governance_bundle: GovernanceBundle
 ) -> None:
+    """Keep the binary payload and executable mode through a full load."""
     root = governance_source_fixture
     skill = governance_bundle.skills[0]
     relative = skill.directory.relative_to(governance_bundle.root)
@@ -342,6 +366,7 @@ def test_public_bundle_preserves_non_utf8_resource_and_policy(
 def test_resource_policy_owns_an_immutable_copy(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Isolate parsed overrides from mutations to the input mapping."""
     document = json.loads((governance_bundle.root / "config/skills.json").read_text())
     section = document["resources"]
     policy = ResourcePolicy.parse(section)
@@ -354,6 +379,7 @@ def test_resource_policy_owns_an_immutable_copy(
 def test_delivery_budget_holds_with_measured_composition(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Account for the prelude, rules and index before reserving space."""
     delivery = governance_bundle.delivery
     contract = delivery.contract
 
@@ -373,6 +399,7 @@ def test_delivery_budget_holds_with_measured_composition(
 def test_coordination_policy_is_a_positive_configured_threshold(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Require a positive abandonment interval in whole minutes."""
     threshold = governance_bundle.config.coordination.abandonment_threshold_minutes
 
     assert isinstance(threshold, int)
@@ -397,6 +424,7 @@ def test_coordination_policy_rejects_values_outside_its_contract(
     coordination: dict[str, object],
     message: str,
 ) -> None:
+    """Reject invalid minutes and conflicting coordination keys."""
     config_path = governance_source_fixture / "config/governance.json"
     document = json.loads(config_path.read_text())
     document["coordination"] = coordination
@@ -409,6 +437,7 @@ def test_coordination_policy_rejects_values_outside_its_contract(
 def test_gate_policy_is_a_positive_configured_pr_budget(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Read the PR budget as a positive integer number of minutes."""
     budget = governance_bundle.config.gates.pr_budget_minutes
 
     assert isinstance(budget, int)
@@ -431,6 +460,7 @@ def test_gate_policy_rejects_values_outside_its_contract(
     gates: dict[str, object],
     message: str,
 ) -> None:
+    """Reject malformed or conflicting PR budget declarations."""
     config_path = governance_source_fixture / "config/governance.json"
     document = json.loads(config_path.read_text())
     document["gates"] = gates
@@ -443,6 +473,7 @@ def test_gate_policy_rejects_values_outside_its_contract(
 def test_governance_config_requires_the_gates_section(
     governance_source_fixture: Path,
 ) -> None:
+    """Fail loading if the governance configuration omits its gates."""
     config_path = governance_source_fixture / "config/governance.json"
     document = json.loads(config_path.read_text())
     del document["gates"]
@@ -455,6 +486,7 @@ def test_governance_config_requires_the_gates_section(
 def test_command_category_outside_the_declared_taxonomy_is_rejected(
     governance_source_fixture: Path,
 ) -> None:
+    """Reject a command moved into an undeclared category."""
     source = governance_source_fixture / "commands/inspection/pr-list.md"
     target = governance_source_fixture / "commands/flext/pr-list.md"
     target.parent.mkdir()
@@ -462,6 +494,22 @@ def test_command_category_outside_the_declared_taxonomy_is_rejected(
 
     with pytest.raises(ValueError, match="command category is undeclared or unused"):
         GovernanceBundle.load(governance_source_fixture)
+
+
+@pytest.fixture
+def artifact_source(
+    governance_bundle: GovernanceBundle,
+    governance_source_fixture: Path,
+    artifact: str,
+) -> tuple[Path, tuple[str, ...]]:
+    """Return the editable path and original tags for the selected artifact."""
+    record = (
+        governance_bundle.commands[0]
+        if artifact == "command"
+        else next(rule for rule in governance_bundle.rules if rule.tags)
+    )
+    path = governance_source_fixture / record.path.relative_to(governance_bundle.root)
+    return path, record.tags
 
 
 @pytest.mark.parametrize(
@@ -500,19 +548,14 @@ def test_command_category_outside_the_declared_taxonomy_is_rejected(
     ],
 )
 def test_command_and_rule_invariants_are_enforced_by_public_loading(
-    governance_bundle: GovernanceBundle,
+    artifact_source: tuple[Path, tuple[str, ...]],
     governance_source_fixture: Path,
-    artifact: str,
     field: str,
     value: str | int | list[str] | None,
     message: str,
 ) -> None:
-    record = (
-        governance_bundle.commands[0]
-        if artifact == "command"
-        else next(rule for rule in governance_bundle.rules if rule.tags)
-    )
-    path = governance_source_fixture / record.path.relative_to(governance_bundle.root)
+    """Validate the edited artifact through the public bundle loader."""
+    path, original_tags = artifact_source
     metadata, body = parse_frontmatter(path)
     if field == "body":
         assert isinstance(value, str)
@@ -521,7 +564,7 @@ def test_command_and_rule_invariants_are_enforced_by_public_loading(
     elif field == "tags":
         assert isinstance(value, list)
         tags = sorted(
-            [tag for tag in record.tags if not tag.startswith("route:")] + value
+            [tag for tag in original_tags if not tag.startswith("route:")] + value
         )
         if message == "sorted":
             tags.reverse()
@@ -535,6 +578,7 @@ def test_command_and_rule_invariants_are_enforced_by_public_loading(
 
 
 def test_delivery_contract_rejects_payload_outside_grammar() -> None:
+    """Restrict event entries to the declared payload grammar."""
     with pytest.raises(ValueError, match="payload:<slug>"):
         DeliveryContract.from_mapping(
             {
@@ -554,6 +598,7 @@ def test_delivery_contract_rejects_payload_outside_grammar() -> None:
 
 
 def test_delivery_contract_rejects_unsorted_events() -> None:
+    """Require deterministic ordering of delivery events."""
     with pytest.raises(ValueError, match="events must be sorted"):
         DeliveryContract.from_mapping(
             {
@@ -575,21 +620,62 @@ def test_delivery_contract_rejects_unsorted_events() -> None:
 def test_agent_approval_lineage_is_complete(
     governance_bundle: GovernanceBundle,
 ) -> None:
+    """Require decision and effective-date tags for each approved agent."""
     for agent in governance_bundle.agents:
         namespaces = {tag.split(":", 1)[0] for tag in agent.tags}
         assert {"decision", "effective"} <= namespaces
 
 
-def test_editable_install_publishes_the_checkout_head(
+@pytest.mark.asyncio
+async def test_load_from_running_event_loop(
     governance_bundle: GovernanceBundle,
 ) -> None:
-    """An editable install binds acceptance to the source checkout HEAD."""
+    """Run Git history probes through the same public API as async providers."""
+    expected = await asyncio.to_thread(catalog_resources, governance_bundle)
+    loaded = GovernanceBundle.load(governance_bundle.root)
+    assert loaded.published_sha == governance_bundle.published_sha
+    assert catalog_resources(loaded) == expected
+
+
+def test_published_head_matches_the_installation_mode(
+    governance_bundle: GovernanceBundle,
+) -> None:
+    """Only editable installations publish the source checkout's HEAD."""
     root = Path(__file__).resolve().parents[1]
-    head = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
+    metadata = distribution("agents-governance").read_text("direct_url.json")
+    assert metadata is not None
+    origin = json.loads(metadata)
+    assert origin["url"].rstrip("/") == root.as_uri()
+    head = None
+    if origin["dir_info"].get("editable", False):
+        command = ["git", "-C", str(root), "rev-parse", "HEAD"]
+        head = u.Cli.run(command).unwrap().stdout.strip()
     assert published_sha() == head
     assert governance_bundle.published_sha == head
+
+
+def test_skill_description_activation_is_enforced_by_public_loading(
+    governance_bundle: GovernanceBundle,
+    governance_source_fixture: Path,
+    skill_description_case: tuple[str, bool],
+) -> None:
+    """Preserve valid triggers and reject incomplete activation clauses."""
+    description, accepted = skill_description_case
+    record = governance_bundle.skills[0]
+    path = (
+        governance_source_fixture
+        / record.directory.relative_to(governance_bundle.root)
+        / "SKILL.md"
+    )
+    metadata, body = parse_frontmatter(path)
+    metadata["description"] = description
+    path.write_text(f"---\n{json.dumps(metadata)}\n---\n{body}", encoding="utf-8")
+
+    if not accepted:
+        with pytest.raises(ValueError, match="description must state"):
+            GovernanceBundle.load(governance_source_fixture)
+        return
+
+    loaded = GovernanceBundle.load(governance_source_fixture)
+    skill = next(skill for skill in loaded.skills if skill.name == record.name)
+    assert skill.description == description

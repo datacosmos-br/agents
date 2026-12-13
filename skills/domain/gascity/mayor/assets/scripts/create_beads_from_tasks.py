@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
+"""Create Gas City beads and convoys from an approved task plan.
+
+Copyright (c) 2026 Datacosmos. All rights reserved.
+SPDX-License-Identifier: MIT
+"""
+
 from __future__ import annotations
 
-import argparse
+import asyncio
+import getopt
 import json
 import re
-import subprocess
+import shlex
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import TypeAlias
 
+PayloadValue: TypeAlias = str | list["PayloadValue"] | dict[str, "PayloadValue"] | None
+_QUOTE_PAIR_LENGTH = 2
+_LEGACY_COLUMNS = 2
+_CREATED_COLUMNS = 4
 EXTERNAL_EXECUTABLES = frozenset({"gc"})
 
 
@@ -32,7 +43,7 @@ LEGACY_WORK_OPTION_METADATA = {
 
 
 class PlanError(Exception):
-    pass
+    """Report an invalid task plan or a failed Gas City command."""
 
 
 def _strip_comment(text: str) -> str:
@@ -51,7 +62,7 @@ def _strip_comment(text: str) -> str:
             elif quote == '"' and char == "\\":
                 index += 2
                 continue
-        elif char in ("'", '"'):
+        elif char in {"'", '"'}:
             quote = char
         elif char == "#" and (index == 0 or text[index - 1] in " \t"):
             return text[:index].rstrip()
@@ -60,24 +71,27 @@ def _strip_comment(text: str) -> str:
 
 
 def _unquote(text: str) -> str:
-    if len(text) >= 2 and text[0] == text[-1] == "'":
+    if len(text) >= _QUOTE_PAIR_LENGTH and text[0] == text[-1] == "'":
         return text[1:-1].replace("''", "'")
-    if len(text) >= 2 and text[0] == text[-1] == '"':
+    if len(text) >= _QUOTE_PAIR_LENGTH and text[0] == text[-1] == '"':
         try:
             return json.loads(text)
         except json.JSONDecodeError as exc:
-            raise PlanError(f"invalid quoted scalar {text!r}: {exc}") from exc
+            message = f"invalid quoted scalar {text!r}: {exc}"
+            raise PlanError(message) from exc
     return text
 
 
-def _parse_scalar(raw: str) -> Any:
+def _parse_scalar(raw: str) -> str | None:
     text = raw.strip()
     if not text:
         return None
     if text[0] in "[{":
-        raise PlanError(f"flow collections are not supported: {text!r}")
+        message = f"flow collections are not supported: {text!r}"
+        raise PlanError(message)
     if text[0] in "&*!|>":
-        raise PlanError(f"unsupported YAML syntax: {text!r}")
+        message = f"unsupported YAML syntax: {text!r}"
+        raise PlanError(message)
     return _unquote(text)
 
 
@@ -87,7 +101,7 @@ def _split_pair(content: str) -> tuple[str, str] | None:
         if quote:
             if (quote == "'" and char == "'") or (quote == '"' and char == '"'):
                 quote = ""
-        elif char in ("'", '"'):
+        elif char in {"'", '"'}:
             quote = char
         elif char == ":" and (index + 1 == len(content) or content[index + 1] in " \t"):
             return _unquote(content[:index].strip()), content[index + 1 :].strip()
@@ -99,14 +113,17 @@ def _payload_lines(text: str) -> list[tuple[int, str]]:
     for raw in text.splitlines():
         leading = raw[: len(raw) - len(raw.lstrip())]
         if "\t" in leading:
-            raise PlanError("tab indentation is not supported in YAML payloads")
+            message = "tab indentation is not supported in YAML payloads"
+            raise PlanError(message)
         content = _strip_comment(raw[len(leading) :])
         if content:
             lines.append((len(leading), content))
     return lines
 
 
-def _parse_node(lines: list[tuple[int, str]], pos: int, indent: int) -> tuple[Any, int]:
+def _parse_node(
+    lines: list[tuple[int, str]], pos: int, indent: int
+) -> tuple[PayloadValue, int]:
     content = lines[pos][1]
     if content == "-" or content.startswith("- "):
         return _parse_sequence(lines, pos, indent)
@@ -115,22 +132,25 @@ def _parse_node(lines: list[tuple[int, str]], pos: int, indent: int) -> tuple[An
 
 def _parse_mapping(
     lines: list[tuple[int, str]], pos: int, indent: int
-) -> tuple[dict[str, Any], int]:
-    result: dict[str, Any] = {}
+) -> tuple[dict[str, PayloadValue], int]:
+    result: dict[str, PayloadValue] = {}
     while pos < len(lines):
         block_indent, content = lines[pos]
         if block_indent < indent:
             break
         if block_indent > indent:
-            raise PlanError(f"unexpected indentation: {content!r}")
+            message = f"unexpected indentation: {content!r}"
+            raise PlanError(message)
         if content == "-" or content.startswith("- "):
             break
         pair = _split_pair(content)
         if pair is None:
-            raise PlanError(f"expected 'key: value' mapping entry: {content!r}")
+            message = f"expected 'key: value' mapping entry: {content!r}"
+            raise PlanError(message)
         key, rest = pair
         if key in result:
-            raise PlanError(f"duplicate mapping key: {key!r}")
+            message = f"duplicate mapping key: {key!r}"
+            raise PlanError(message)
         pos += 1
         if rest:
             result[key] = _parse_scalar(rest)
@@ -149,20 +169,22 @@ def _parse_mapping(
 
 def _parse_sequence(
     lines: list[tuple[int, str]], pos: int, indent: int
-) -> tuple[list[Any], int]:
-    items: list[Any] = []
+) -> tuple[list[PayloadValue], int]:
+    items: list[PayloadValue] = []
     while pos < len(lines):
         block_indent, content = lines[pos]
         if block_indent != indent or not (content == "-" or content.startswith("- ")):
             if block_indent > indent:
-                raise PlanError(f"unexpected indentation: {content!r}")
+                message = f"unexpected indentation: {content!r}"
+                raise PlanError(message)
             break
         if content == "-":
             pos += 1
             if pos < len(lines) and lines[pos][0] > indent:
                 value, pos = _parse_node(lines, pos, lines[pos][0])
             else:
-                raise PlanError("sequence item requires a nested block")
+                message = "sequence item requires a nested block"
+                raise PlanError(message)
             items.append(value)
             continue
         inline = content[2:].strip()
@@ -176,17 +198,20 @@ def _parse_sequence(
     return items, pos
 
 
-def _parse_document(text: str) -> dict[str, Any]:
+def _parse_document(text: str) -> dict[str, PayloadValue]:
     lines = _payload_lines(text)
     if not lines:
         return {}
     if lines[0][0] != 0:
-        raise PlanError("YAML document must start at column zero")
+        message = "YAML document must start at column zero"
+        raise PlanError(message)
     value, pos = _parse_node(lines, 0, 0)
     if pos != len(lines):
-        raise PlanError(f"unsupported YAML structure at: {lines[pos][1]!r}")
+        message = f"unsupported YAML structure at: {lines[pos][1]!r}"
+        raise PlanError(message)
     if not isinstance(value, dict):
-        raise PlanError("YAML document must be a mapping")
+        message = "YAML document must be a mapping"
+        raise PlanError(message)
     return value
 
 
@@ -196,6 +221,8 @@ def _dump_mapping(data: dict[str, str]) -> str:
 
 @dataclass
 class Runnable:
+    """A single executable work item with local dependency keys."""
+
     key: str
     title: str
     type: str
@@ -212,6 +239,8 @@ class Runnable:
 
 @dataclass
 class Convoy:
+    """A named group of work items and nested convoys."""
+
     key: str
     title: str
     description: str
@@ -226,6 +255,8 @@ class Convoy:
 
 @dataclass
 class Plan:
+    """The validated work graph for one target rig."""
+
     target_rig: str
     labels: list[str]
     convoys: list[Convoy]
@@ -233,17 +264,21 @@ class Plan:
 
     @property
     def items(self) -> list[Convoy | Runnable]:
+        """The convoys followed by their runnable work items."""
         return [*self.convoys, *self.runnables]
 
 
+@dataclass
 class Runner:
-    def __init__(self, city: str | None, rig: str, dry_run: bool) -> None:
-        self.city = city
-        self.rig = rig
-        self.dry_run = dry_run
-        self.seeded_convoy_members: dict[str, str] = {}
+    """Run declared Gas City commands or preview their shell-quoted arguments."""
+
+    city: str | None
+    rig: str
+    dry_run: bool
+    seeded_convoy_members: dict[str, str] = field(default_factory=dict, init=False)
 
     def bd_base(self) -> list[str]:
+        """Return the Gas City Beads prefix for this city and rig."""
         cmd = ["gc", "bd"]
         if self.city:
             cmd.extend(["--city", self.city])
@@ -251,6 +286,7 @@ class Runner:
         return cmd
 
     def convoy_base(self) -> list[str]:
+        """Return the Gas City convoy prefix for this city and rig."""
         cmd = ["gc", "convoy"]
         if self.city:
             cmd.extend(["--city", self.city])
@@ -258,68 +294,137 @@ class Runner:
         return cmd
 
     def run_bd(self, args: list[str]) -> str:
+        """Run a Beads subcommand in this rig.
+
+        Returns:
+            Command output or an empty string during a preview.
+
+        """
         return self.run([*self.bd_base(), *args])
 
     def run_convoy(self, args: list[str]) -> str:
+        """Run a convoy subcommand in this rig.
+
+        Returns:
+            Command output or an empty string during a preview.
+
+        """
         return self.run([*self.convoy_base(), *args])
 
     def run(self, cmd: list[str]) -> str:
+        """Validate the executable before running or previewing a command.
+
+        Returns:
+            Standard output or an empty string during a preview.
+
+        Raises:
+            PlanError: The executable is undeclared or the command fails.
+
+        """
         if not cmd or cmd[0] not in EXTERNAL_EXECUTABLES:
             declared = ", ".join(sorted(EXTERNAL_EXECUTABLES))
-            raise PlanError(
+            message = (
                 f"external executable is not declared: {cmd[0] if cmd else ''!r} "
                 f"(declared: {declared})"
             )
+            raise PlanError(message)
         if self.dry_run:
-            print(shell_join(cmd))
+            sys.stdout.write(f"{shell_join(cmd)}\n")
             return ""
-        proc = subprocess.run(cmd, text=True, capture_output=True, check=False)
+        return asyncio.run(self._execute(cmd))
+
+    @staticmethod
+    async def _execute(cmd: list[str]) -> str:
+        proc = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        stdout, stderr = await proc.communicate()
         if proc.returncode != 0:
-            stderr = proc.stderr.strip()
-            raise PlanError(
-                f"command failed ({proc.returncode}): {shell_join(cmd)}\n{stderr}"
+            message = (
+                f"command failed ({proc.returncode}): {shell_join(cmd)}\n"
+                f"{stderr.decode().strip()}"
             )
-        return proc.stdout
+            raise PlanError(message)
+        return stdout.decode()
 
 
 def shell_join(args: list[str]) -> str:
-    import shlex
+    """Quote each argument for a reproducible shell preview.
 
-    return " ".join(shlex.quote(arg) for arg in args)
+    Returns:
+        A command line safe to display with argument boundaries intact.
+
+    """
+    return shlex.join(args)
 
 
-def extract_payload(markdown: str) -> dict[str, Any]:
+def extract_payload(markdown: str) -> dict[str, PayloadValue]:
+    """Read the fenced YAML payload from a task document.
+
+    Returns:
+        The top-level mapping of the creation request.
+
+    Raises:
+        PlanError: The payload is missing or is not a supported YAML mapping.
+
+    """
     match = PAYLOAD_RE.search(markdown)
     if not match:
-        raise PlanError("missing ## Bead Creation Payload fenced yaml block")
+        message = "missing ## Bead Creation Payload fenced yaml block"
+        raise PlanError(message)
     payload = _parse_document(match.group("body"))
     if not isinstance(payload, dict):
-        raise PlanError("bead creation payload must be a YAML mapping")
+        message = "bead creation payload must be a YAML mapping"
+        raise PlanError(message)
     return payload
 
 
-def string_list(value: Any, field_name: str) -> list[str]:
+def string_list(value: PayloadValue, field_name: str) -> list[str]:
+    """Normalize an optional sequence of nonempty strings.
+
+    Returns:
+        Trimmed strings in input order or an empty list for missing data.
+
+    Raises:
+        PlanError: The input is not a list of nonempty strings.
+
+    """
     if value is None:
         return []
     if not isinstance(value, list):
-        raise PlanError(f"{field_name} must be a list")
+        message = f"{field_name} must be a list"
+        raise PlanError(message)
     out: list[str] = []
     for item in value:
         if not isinstance(item, str) or not item.strip():
-            raise PlanError(f"{field_name} must contain only non-empty strings")
+            message = f"{field_name} must contain only non-empty strings"
+            raise PlanError(message)
         out.append(item.strip())
     return out
 
 
-def metadata_map(value: Any, field_name: str) -> dict[str, str]:
+def metadata_map(value: PayloadValue, field_name: str) -> dict[str, str]:
+    """Normalize metadata keys and give current work options precedence.
+
+    Returns:
+        Canonical keys and their textual values.
+
+    Raises:
+        PlanError: The input is not a mapping with nonempty string keys.
+
+    """
     if value is None:
         return {}
     if not isinstance(value, dict):
-        raise PlanError(f"{field_name} must be a mapping")
+        message = f"{field_name} must be a mapping"
+        raise PlanError(message)
     out: dict[str, str] = {}
     for key, val in value.items():
         if not isinstance(key, str) or not key.strip():
-            raise PlanError(f"{field_name} keys must be non-empty strings")
+            message = f"{field_name} keys must be non-empty strings"
+            raise PlanError(message)
         raw_key = key.strip()
         normalized_key = LEGACY_WORK_OPTION_METADATA.get(raw_key, raw_key)
         if raw_key in LEGACY_WORK_OPTION_METADATA and normalized_key in out:
@@ -328,31 +433,55 @@ def metadata_map(value: Any, field_name: str) -> dict[str, str]:
     return out
 
 
-def required_string(raw: dict[str, Any], field_name: str, item_name: str) -> str:
+def required_string(
+    raw: dict[str, PayloadValue], field_name: str, item_name: str
+) -> str:
+    """Read a mandatory nonempty text field.
+
+    Returns:
+        The field value without surrounding whitespace.
+
+    Raises:
+        PlanError: The field is absent, blank or not text.
+
+    """
     value = raw.get(field_name)
     if not isinstance(value, str) or not value.strip():
-        raise PlanError(f"{item_name}: missing required string field {field_name}")
+        message = f"{item_name}: missing required string field {field_name}"
+        raise PlanError(message)
     return value.strip()
 
 
 def parse_runnable(
-    raw: Any,
+    raw: PayloadValue,
     index: int,
     *,
     parent_convoy: str,
     inherited_labels: list[str],
     inherited_metadata: dict[str, str],
 ) -> Runnable:
+    """Read a runnable task with its inherited labels and metadata.
+
+    Returns:
+        A task ready for graph validation.
+
+    Raises:
+        PlanError: The task fields, type or priority are invalid.
+
+    """
     name = f"beads[{index}]"
     if not isinstance(raw, dict):
-        raise PlanError(f"{name} must be a mapping")
+        message = f"{name} must be a mapping"
+        raise PlanError(message)
     key = required_string(raw, "key", name)
     item_type = str(raw.get("type", "")).strip()
     if item_type not in VALID_TYPES:
-        raise PlanError(f"{key}: unsupported type {item_type!r}")
+        message = f"{key}: unsupported type {item_type!r}"
+        raise PlanError(message)
     priority = str(raw.get("priority", "2")).strip()
     if priority not in VALID_PRIORITIES:
-        raise PlanError(f"{key}: priority must be 0-4 or P0-P4")
+        message = f"{key}: priority must be 0-4 or P0-P4"
+        raise PlanError(message)
     metadata = {
         **inherited_metadata,
         **metadata_map(raw.get("metadata"), f"{key}.metadata"),
@@ -376,30 +505,35 @@ def parse_runnable(
 
 
 def parse_convoy(
-    raw: Any,
+    raw: PayloadValue,
     index: int,
     *,
-    parent_convoy: str,
     plan: Plan,
-    inherited_labels: list[str],
-    inherited_metadata: dict[str, str],
-    inherited_target: str,
+    parent: Convoy | None = None,
 ) -> None:
+    """Add a convoy and its descendants to the plan in declaration order.
+
+    Raises:
+        PlanError: A group or member declaration is malformed.
+
+    """
     name = f"convoys[{index}]"
     if not isinstance(raw, dict):
-        raise PlanError(f"{name} must be a mapping")
+        message = f"{name} must be a mapping"
+        raise PlanError(message)
     key = required_string(raw, "key", name)
+    inherited_labels = parent.labels if parent else plan.labels
     labels = [*inherited_labels, *string_list(raw.get("labels"), f"{key}.labels")]
     metadata = {
-        **inherited_metadata,
+        **(parent.metadata if parent else {}),
         **metadata_map(raw.get("metadata"), f"{key}.metadata"),
     }
-    target = str(raw.get("target", inherited_target)).strip()
+    target = str(raw.get("target", parent.target if parent else "")).strip()
     convoy = Convoy(
         key=key,
         title=required_string(raw, "title", key),
         description=required_string(raw, "description", key),
-        parent_convoy=parent_convoy,
+        parent_convoy=parent.key if parent else "",
         dependencies=string_list(raw.get("dependencies"), f"{key}.dependencies"),
         labels=labels,
         metadata=metadata,
@@ -407,24 +541,22 @@ def parse_convoy(
     )
     plan.convoys.append(convoy)
 
-    for child_index, child in enumerate(raw.get("convoys") or []):
+    children = raw.get("convoys") or []
+    if not isinstance(children, list):
+        message = f"{key}.convoys must be a list"
+        raise PlanError(message)
+    for child_index, child in enumerate(children):
         if not isinstance(child, dict):
-            raise PlanError(f"{key}.convoys[{child_index}] must be a mapping")
+            message = f"{key}.convoys[{child_index}] must be a mapping"
+            raise PlanError(message)
         child_key = required_string(child, "key", f"{key}.convoys[{child_index}]")
-        parse_convoy(
-            child,
-            child_index,
-            parent_convoy=key,
-            plan=plan,
-            inherited_labels=labels,
-            inherited_metadata=metadata,
-            inherited_target=target,
-        )
+        parse_convoy(child, child_index, plan=plan, parent=convoy)
         convoy.convoy_keys.append(child_key)
 
     raw_beads = raw.get("beads") or []
     if not isinstance(raw_beads, list):
-        raise PlanError(f"{key}.beads must be a list")
+        message = f"{key}.beads must be a list"
+        raise PlanError(message)
     for bead_index, bead in enumerate(raw_beads):
         runnable = parse_runnable(
             bead,
@@ -437,18 +569,31 @@ def parse_convoy(
         convoy.bead_keys.append(runnable.key)
 
 
-def parse_plan(payload: dict[str, Any]) -> Plan:
+def parse_plan(payload: dict[str, PayloadValue]) -> Plan:
+    """Build and validate the work graph for a task document.
+
+    Returns:
+        The complete plan with resolved inheritance.
+
+    Raises:
+        PlanError: The payload is incomplete or its work graph is invalid.
+
+    """
     target_rig = str(payload.get("target_rig", "")).strip()
     if not target_rig:
-        raise PlanError("target_rig is required")
+        message = "target_rig is required"
+        raise PlanError(message)
     if "epics" in payload:
-        raise PlanError("epics[] is not supported; use nested convoys[]")
+        message = "epics[] is not supported; use nested convoys[]"
+        raise PlanError(message)
     raw_convoys = payload.get("convoys") or []
     raw_beads = payload.get("beads") or []
     if not isinstance(raw_convoys, list):
-        raise PlanError("convoys must be a list")
+        message = "convoys must be a list"
+        raise PlanError(message)
     if not isinstance(raw_beads, list):
-        raise PlanError("beads must be a list")
+        message = "beads must be a list"
+        raise PlanError(message)
     plan = Plan(
         target_rig=target_rig,
         labels=string_list(payload.get("labels"), "labels"),
@@ -456,15 +601,7 @@ def parse_plan(payload: dict[str, Any]) -> Plan:
         runnables=[],
     )
     for index, raw in enumerate(raw_convoys):
-        parse_convoy(
-            raw,
-            index,
-            parent_convoy="",
-            plan=plan,
-            inherited_labels=plan.labels,
-            inherited_metadata={},
-            inherited_target="",
-        )
+        parse_convoy(raw, index, plan=plan)
     for index, raw in enumerate(raw_beads):
         plan.runnables.append(
             parse_runnable(
@@ -476,32 +613,48 @@ def parse_plan(payload: dict[str, Any]) -> Plan:
             )
         )
     if not plan.runnables:
-        raise PlanError(
+        message = (
             "beads must contain at least one runnable item, directly or inside convoys"
         )
+        raise PlanError(message)
     validate_plan(plan)
     return plan
 
 
 def validate_plan(plan: Plan) -> None:
+    """Require unique keys, valid dependencies, nonempty convoys and no cycles.
+
+    Raises:
+        PlanError: A key, relationship or convoy violates the plan contract.
+
+    """
     by_key: dict[str, Convoy | Runnable] = {}
     for item in plan.items:
         if item.key in by_key:
-            raise PlanError(f"duplicate key {item.key!r}")
+            message = f"duplicate key {item.key!r}"
+            raise PlanError(message)
         by_key[item.key] = item
     for item in plan.items:
         for dep in item.dependencies:
             if dep not in by_key:
-                raise PlanError(f"{item.key}: unknown dependency {dep!r}")
+                message = f"{item.key}: unknown dependency {dep!r}"
+                raise PlanError(message)
     for convoy in plan.convoys:
         if not convoy.convoy_keys and not convoy.bead_keys:
-            raise PlanError(
+            message = (
                 f"{convoy.key}: convoy must contain at least one bead or nested convoy"
             )
+            raise PlanError(message)
     topo_order(plan.runnables, expanded_dependency_edges(plan))
 
 
 def descendants(plan: Plan, convoy_key: str) -> set[str]:
+    """Collect every item key nested under a convoy.
+
+    Returns:
+        All nested convoy keys and their task keys.
+
+    """
     result: set[str] = set()
     for convoy in plan.convoys:
         if convoy.parent_convoy == convoy_key:
@@ -514,6 +667,12 @@ def descendants(plan: Plan, convoy_key: str) -> set[str]:
 
 
 def runnable_descendants(plan: Plan, key: str) -> list[str]:
+    """Resolve a key to its runnable tasks in plan order.
+
+    Returns:
+        The task itself or the tasks grouped under the given convoy.
+
+    """
     item = item_map(plan)[key]
     if isinstance(item, Runnable):
         return [key]
@@ -522,6 +681,12 @@ def runnable_descendants(plan: Plan, key: str) -> list[str]:
 
 
 def root_runnables(plan: Plan, key: str) -> list[str]:
+    """Find tasks with no prerequisite inside the selected group.
+
+    Returns:
+        Entry points for dependencies on another group.
+
+    """
     runnable_keys = set(runnable_descendants(plan, key))
     edges = explicit_runnable_edges(plan)
     blocked = {
@@ -535,6 +700,12 @@ def root_runnables(plan: Plan, key: str) -> list[str]:
 
 
 def terminal_runnables(plan: Plan, key: str) -> list[str]:
+    """Find tasks with no dependent inside the selected group.
+
+    Returns:
+        Tasks whose completion unblocks dependents of the group.
+
+    """
     runnable_keys = set(runnable_descendants(plan, key))
     edges = explicit_runnable_edges(plan)
     predecessors = {
@@ -548,10 +719,22 @@ def terminal_runnables(plan: Plan, key: str) -> list[str]:
 
 
 def item_map(plan: Plan) -> dict[str, Convoy | Runnable]:
+    """Index every convoy and runnable by its local key.
+
+    Returns:
+        The mapping from a local key to its work item.
+
+    """
     return {item.key: item for item in plan.items}
 
 
 def explicit_runnable_edges(plan: Plan) -> set[tuple[str, str]]:
+    """Collect direct dependencies between runnable tasks.
+
+    Returns:
+        Pairs of dependent and prerequisite task keys.
+
+    """
     by_key = item_map(plan)
     edges: set[tuple[str, str]] = set()
     for runnable in plan.runnables:
@@ -563,6 +746,12 @@ def explicit_runnable_edges(plan: Plan) -> set[tuple[str, str]]:
 
 
 def expanded_dependency_edges(plan: Plan) -> set[tuple[str, str]]:
+    """Expand convoy dependencies from group roots to terminal tasks.
+
+    Returns:
+        The deduplicated set of directed task dependencies.
+
+    """
     by_key = item_map(plan)
     edges = explicit_runnable_edges(plan)
 
@@ -593,6 +782,12 @@ def expanded_dependency_edges(plan: Plan) -> set[tuple[str, str]]:
 def topo_order(
     items: list[Runnable], edges: set[tuple[str, str]] | None = None
 ) -> list[Runnable]:
+    """Order tasks after their dependencies and reject cycles.
+
+    Returns:
+        A stable, prerequisite-first ordering of the runnable tasks.
+
+    """
     by_key = {item.key: item for item in items}
     ordered: list[Runnable] = []
     temporary: set[str] = set()
@@ -603,7 +798,8 @@ def topo_order(
         if key in permanent:
             return
         if key in temporary:
-            raise PlanError(f"dependency cycle involving {key!r}")
+            message = f"dependency cycle involving {key!r}"
+            raise PlanError(message)
         temporary.add(key)
         for child, dep in sorted(edges):
             if child == key and dep in by_key:
@@ -618,6 +814,12 @@ def topo_order(
 
 
 def explicit_edges_for_items(items: list[Runnable]) -> set[tuple[str, str]]:
+    """Collect explicit dependencies within the supplied task list.
+
+    Returns:
+        Pairs whose endpoints both belong to the supplied tasks.
+
+    """
     keys = {item.key for item in items}
     return {
         (item.key, dep) for item in items for dep in item.dependencies if dep in keys
@@ -625,6 +827,12 @@ def explicit_edges_for_items(items: list[Runnable]) -> set[tuple[str, str]]:
 
 
 def front_matter_status(markdown: str) -> str:
+    """Read the current creation status from the task document.
+
+    Returns:
+        The trimmed status or an empty string when absent.
+
+    """
     match = FRONT_MATTER_RE.match(markdown)
     if not match:
         return ""
@@ -633,6 +841,12 @@ def front_matter_status(markdown: str) -> str:
 
 
 def update_front_matter(markdown: str, updates: dict[str, str]) -> str:
+    """Merge status fields into existing YAML front matter.
+
+    Returns:
+        The updated document or the original if it has no front matter.
+
+    """
     match = FRONT_MATTER_RE.match(markdown)
     if not match:
         return markdown
@@ -645,6 +859,12 @@ def update_front_matter(markdown: str, updates: dict[str, str]) -> str:
 
 
 def parse_created_mappings(markdown: str) -> dict[str, str]:
+    """Read current and legacy tables of previously created Beads.
+
+    Returns:
+        Existing identifiers keyed by their original plan keys.
+
+    """
     match = CREATED_RE.search(markdown)
     if not match:
         return {}
@@ -653,16 +873,22 @@ def parse_created_mappings(markdown: str) -> dict[str, str]:
         if not line.startswith("|"):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) < 2 or cells[0] in {"Key", "---"}:
+        if len(cells) < _LEGACY_COLUMNS or cells[0] in {"Key", "---"}:
             continue
-        if len(cells) >= 4 and cells[0] and cells[2]:
+        if len(cells) >= _CREATED_COLUMNS and cells[0] and cells[2]:
             mappings[cells[0]] = cells[2]
-        elif len(cells) >= 2 and cells[0] and cells[1]:
+        elif cells[0] and cells[1]:
             mappings[cells[0]] = cells[1]
     return mappings
 
 
 def render_created_section(plan: Plan, mappings: dict[str, str]) -> str:
+    """Render the created identifiers in plan order.
+
+    Returns:
+        A Markdown section listing each mapped work item.
+
+    """
     titles = {item.key: item.title for item in plan.items}
     kinds = {convoy.key: "convoy" for convoy in plan.convoys}
     kinds.update({runnable.key: "bead" for runnable in plan.runnables})
@@ -673,16 +899,22 @@ def render_created_section(plan: Plan, mappings: dict[str, str]) -> str:
         "| Key | Kind | Bead ID | Title |",
         "|---|---|---|---|",
     ]
-    for key in ordered_keys:
-        lines.append(
-            f"| {key} | {kinds[key]} | {mappings[key]} | {titles.get(key, '')} |"
-        )
+    lines.extend(
+        f"| {key} | {kinds[key]} | {mappings[key]} | {titles.get(key, '')} |"
+        for key in ordered_keys
+    )
     return "\n".join(lines) + "\n"
 
 
 def update_created_section(
     markdown: str, plan: Plan, mappings: dict[str, str], status: str
 ) -> str:
+    """Record the completed work and its UTC timestamp in the task document.
+
+    Returns:
+        The document with its new status and identifier table.
+
+    """
     section = render_created_section(plan, mappings)
     if CREATED_RE.search(markdown):
         markdown = CREATED_RE.sub(section, markdown)
@@ -696,6 +928,12 @@ def update_created_section(
 
 
 def build_description(item: Runnable) -> str:
+    """Include suggested files and verification steps in the task description.
+
+    Returns:
+        The command description, preserving the original task text.
+
+    """
     parts = [item.description]
     if item.files:
         parts.append(
@@ -709,26 +947,43 @@ def build_description(item: Runnable) -> str:
 
 
 def parse_create_output(output: str) -> str:
+    """Extract the identifier from a Gas City creation response.
+
+    Returns:
+        The Bead or convoy identifier.
+
+    Raises:
+        PlanError: The response lacks a valid JSON object or identifier.
+
+    """
     start = output.find("{")
     if start < 0:
-        raise PlanError(f"create output did not contain JSON: {output!r}")
+        message = f"create output did not contain JSON: {output!r}"
+        raise PlanError(message)
     try:
         data, _ = json.JSONDecoder().raw_decode(output[start:])
     except json.JSONDecodeError as exc:
-        raise PlanError(
-            f"create output did not contain valid JSON: {output!r}"
-        ) from exc
+        message = f"create output did not contain valid JSON: {output!r}"
+        raise PlanError(message) from exc
     if not isinstance(data, dict):
-        raise PlanError(f"create JSON was not an object: {output!r}")
+        message = f"create JSON was not an object: {output!r}"
+        raise PlanError(message)
     bead_id = str(
         data.get("id") or data.get("bead_id") or data.get("convoy_id") or ""
     ).strip()
     if not bead_id:
-        raise PlanError(f"create JSON missing id: {output!r}")
+        message = f"create JSON missing id: {output!r}"
+        raise PlanError(message)
     return bead_id
 
 
 def create_runnable(runner: Runner, item: Runnable, mappings: dict[str, str]) -> str:
+    """Verify an existing Bead or create the declared task.
+
+    Returns:
+        An existing, newly created or preview identifier.
+
+    """
     if item.key in mappings:
         runner.run_bd(["show", mappings[item.key], "--json"])
         return mappings[item.key]
@@ -762,6 +1017,15 @@ def create_runnable(runner: Runner, item: Runnable, mappings: dict[str, str]) ->
 
 
 def create_convoy(runner: Runner, convoy: Convoy, mappings: dict[str, str]) -> str:
+    """Verify or create a convoy and record its first member.
+
+    Returns:
+        An existing, newly created or preview convoy identifier.
+
+    Raises:
+        PlanError: The convoy has no member to seed it.
+
+    """
     member_keys = [*convoy.convoy_keys, *convoy.bead_keys]
     if convoy.key in mappings:
         runner.run_bd(["show", mappings[convoy.key], "--json"])
@@ -770,9 +1034,10 @@ def create_convoy(runner: Runner, convoy: Convoy, mappings: dict[str, str]) -> s
         update_convoy_metadata(runner, convoy, mappings[convoy.key])
         return mappings[convoy.key]
     if not member_keys:
-        raise PlanError(
+        message = (
             f"{convoy.key}: convoy must contain at least one bead or nested convoy"
         )
+        raise PlanError(message)
     args = ["create", "--json"]
     if convoy.target:
         args.extend(["--target", convoy.target])
@@ -788,6 +1053,7 @@ def create_convoy(runner: Runner, convoy: Convoy, mappings: dict[str, str]) -> s
 
 
 def update_convoy_metadata(runner: Runner, convoy: Convoy, convoy_id: str) -> None:
+    """Attach the local plan identity and inherited metadata to a convoy."""
     metadata = {
         "gc.plan.key": convoy.key,
         "gc.plan.kind": "convoy",
@@ -795,12 +1061,16 @@ def update_convoy_metadata(runner: Runner, convoy: Convoy, convoy_id: str) -> No
     }
     if convoy.parent_convoy:
         metadata["gc.plan.parent_convoy"] = convoy.parent_convoy
-    runner.run_bd(
-        ["update", convoy_id, "--metadata", json.dumps(metadata, sort_keys=True)]
-    )
+    runner.run_bd([
+        "update",
+        convoy_id,
+        "--metadata",
+        json.dumps(metadata, sort_keys=True),
+    ])
 
 
 def link_memberships(runner: Runner, plan: Plan, mappings: dict[str, str]) -> None:
+    """Link each missing member to its owning convoy exactly once."""
     for convoy in plan.convoys:
         convoy_id = mappings[convoy.key]
         seeded_key = runner.seeded_convoy_members.get(convoy.key)
@@ -816,6 +1086,12 @@ def link_memberships(runner: Runner, plan: Plan, mappings: dict[str, str]) -> No
 
 
 def existing_convoy_members(runner: Runner, convoy_id: str) -> set[str]:
+    """Collect existing membership identifiers from tracking dependencies.
+
+    Returns:
+        Identifiers currently tracked by the convoy.
+
+    """
     if runner.dry_run:
         return set()
     output = runner.run_bd(["dep", "list", convoy_id, "--type", "tracks", "--json"])
@@ -847,6 +1123,12 @@ def existing_convoy_members(runner: Runner, convoy_id: str) -> set[str]:
 
 
 def dependency_exists(runner: Runner, issue_id: str, depends_on_id: str) -> bool:
+    """Check whether the prerequisite already blocks the issue.
+
+    Returns:
+        Whether a matching blocking relationship was found.
+
+    """
     output = runner.run_bd(["dep", "list", issue_id, "--json"])
     if runner.dry_run:
         return False
@@ -869,6 +1151,7 @@ def dependency_exists(runner: Runner, issue_id: str, depends_on_id: str) -> bool
 
 
 def add_dependencies(runner: Runner, plan: Plan, mappings: dict[str, str]) -> None:
+    """Add missing blocking relationships after expanding convoy edges."""
     for child_key, dep_key in sorted(expanded_dependency_edges(plan)):
         issue_id = mappings[child_key]
         depends_on_id = mappings[dep_key]
@@ -880,16 +1163,26 @@ def add_dependencies(runner: Runner, plan: Plan, mappings: dict[str, str]) -> No
 def create_from_tasks(
     path: Path, *, city: str | None, dry_run: bool, force: bool
 ) -> int:
+    """Execute the plan and preserve created identifiers on partial failure.
+
+    Returns:
+        Zero after a completed creation or preview.
+
+    Raises:
+        PlanError: The plan is invalid, already complete or fails during creation.
+
+    """
     markdown = path.read_text(encoding="utf-8")
     if front_matter_status(markdown) == "created" and not force:
-        raise PlanError("tasks.md already has status: created; pass --force to rerun")
+        message = "tasks.md already has status: created; pass --force to rerun"
+        raise PlanError(message)
     plan = parse_plan(extract_payload(markdown))
     ordered_runnables = topo_order(plan.runnables, expanded_dependency_edges(plan))
     mappings = parse_created_mappings(markdown)
     runner = Runner(city, plan.target_rig, dry_run)
 
     if dry_run:
-        print(f"# target rig: {plan.target_rig}")
+        sys.stdout.write(f"# target rig: {plan.target_rig}\n")
     try:
         for item in ordered_runnables:
             mappings.setdefault(item.key, create_runnable(runner, item, mappings))
@@ -913,29 +1206,77 @@ def create_from_tasks(
     return 0
 
 
+def _parse_options(arguments: list[str]) -> tuple[dict[str, str], list[str]]:
+    # getopt accepts an option as a value. A missing city must never
+    # consume --dry-run and turn a preview into a write.
+    for index, argument in enumerate(arguments[:-1]):
+        if argument == "--":
+            break
+        if argument.startswith("--") and "--city".startswith(argument):
+            value = arguments[index + 1]
+            if value.startswith("-") and value != "-" and not value[1:].isdigit():
+                message = "argument --city: expected one argument"
+                raise getopt.GetoptError(message, "city")
+    options, paths = getopt.gnu_getopt(
+        arguments, "h", ["help", "city=", "dry-run", "force"]
+    )
+    return dict(options), paths
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Create Gas City beads and convoys from a gc mayor tasks.md file"
+    """Parse the CLI options and run or preview the requested task plan.
+
+    Returns:
+        Zero on success, one for a plan error or two for invalid usage.
+
+    """
+    program = Path(sys.argv[0]).name
+    usage = (
+        f"usage: {program} [-h] [--city CITY] [--dry-run] [--force]\n"
+        f"{' ' * (len(program) + len('usage:  '))}tasks_md\n"
     )
-    parser.add_argument("tasks_md", help="Path to tasks.md")
-    parser.add_argument("--city", help="Optional city path/name passed through to gc")
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Validate and print gc commands without creating beads",
-    )
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Allow rerun when tasks.md status is created",
-    )
-    args = parser.parse_args(argv)
+    arguments = sys.argv[1:] if argv is None else argv
+    try:
+        flags, paths = _parse_options(arguments)
+    except getopt.GetoptError as exc:
+        detail = str(exc)
+        if exc.opt == "city":
+            detail = "argument --city: expected one argument"
+        elif detail.endswith(" not recognized"):
+            option = exc.opt if len(exc.opt) == 1 else f"-{exc.opt}"
+            detail = f"unrecognized arguments: -{option}"
+        sys.stderr.write(f"{usage}{program}: error: {detail}\n")
+        return 2
+    if "-h" in flags or "--help" in flags:
+        sys.stdout.write(
+            f"{usage}\n"
+            "Create Gas City beads and convoys from a gc mayor tasks.md file\n\n"
+            "positional arguments:\n"
+            "  tasks_md     Path to tasks.md\n\n"
+            "options:\n"
+            "  -h, --help   show this help message and exit\n"
+            "  --city CITY  Optional city path/name passed through to gc\n"
+            "  --dry-run    Validate and print gc commands without creating beads\n"
+            "  --force      Allow rerun when tasks.md status is created\n"
+        )
+        return 0
+    if len(paths) != 1:
+        error = (
+            f"unrecognized arguments: {' '.join(paths[1:])}"
+            if paths
+            else "the following arguments are required: tasks_md"
+        )
+        sys.stderr.write(f"{usage}{program}: error: {error}\n")
+        return 2
     try:
         return create_from_tasks(
-            Path(args.tasks_md), city=args.city, dry_run=args.dry_run, force=args.force
+            Path(paths[0]),
+            city=flags.get("--city"),
+            dry_run="--dry-run" in flags,
+            force="--force" in flags,
         )
     except PlanError as exc:
-        print(f"create_beads_from_tasks: {exc}", file=sys.stderr)
+        sys.stderr.write(f"create_beads_from_tasks: {exc}\n")
         return 1
 
 

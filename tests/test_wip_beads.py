@@ -1,4 +1,5 @@
-# Copyright (c) 2026 Datacosmos.
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 # Author: Marlon Costa <marlon.costa@datacosmos.com.br>
 """Exercise the packaged WIP processor without a production Beads store.
 
@@ -12,12 +13,12 @@ import csv
 import io
 import json
 import os
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
+from flext_infra import c, m, p, u
 
 from agents_governance import GovernanceBundle
 
@@ -92,7 +93,10 @@ elif command == "ready":
             "summary": {"total_ready": 0, "total_blocked": 0, "cycle_count": 0},
         })))
 elif command == "dep":
-    if not readonly or len(args) != 4 or args[1] not in {"list", "tree"} or args[3] != "--json":
+    if (
+        not readonly or len(args) != 4
+        or args[1] not in {"list", "tree"} or args[3] != "--json"
+    ):
         fail(90, "unexpected dependency arguments")
     if state.get(args[1] + "_exit"):
         fail(state[args[1] + "_exit"], "fixture dependency " + args[1] + " failure")
@@ -161,7 +165,6 @@ def _issue(
     status: str = "open",
     issue_type: str = "task",
     parent: str | None = "ag-epic",
-    labels: list[str] | None = None,
 ) -> dict[str, object]:
     return {
         "id": identifier,
@@ -171,7 +174,7 @@ def _issue(
         "issue_type": issue_type,
         "priority": 2,
         "parent": parent,
-        "labels": [] if labels is None else labels,
+        "labels": [],
         "owner": "fixture-author",
         "assignee": "fixture-executor",
     }
@@ -179,17 +182,21 @@ def _issue(
 
 @dataclass(frozen=True)
 class WipCase:
+    """Run the packaged processor against a per-test tracker and receipts."""
+
     script: Path
     converter: Path
     directory: Path
     environment: dict[str, str]
 
     def seed(self, issues: list[dict[str, object]], **controls: object) -> None:
+        """Initialize live records and the requested failure conditions."""
         (self.directory / "state.json").write_text(
             json.dumps({"issues": issues, **controls}), encoding="utf-8"
         )
 
     def freeze_clock(self) -> None:
+        """Make separate runs share a timestamp to exercise receipt uniqueness."""
         date = self.directory / "bin" / "date"
         date.write_text(
             "#!/usr/bin/env bash\n"
@@ -201,49 +208,58 @@ class WipCase:
         date.chmod(0o755)
 
     def inventory(self, issues: list[dict[str, object]]) -> Path:
+        """Return the CSV generated from the supplied snapshot."""
         source = self.directory / "inventory.json"
         target = self.directory / "inventory.csv"
         source.write_text(json.dumps(issues), encoding="utf-8")
-        subprocess.run(
+        u.Cli.run(
             (sys.executable, str(self.converter), str(source), str(target)),
-            cwd=self.directory,
-            env=self.environment,
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
+            m.Cli.RunRequest(
+                cwd=self.directory,
+                env=self.environment,
+                inherit_environment=False,
+                timeout=10,
+            ),
+        ).unwrap()
         return target
 
-    def run(self, *arguments: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(
+    def run(self, *arguments: str) -> p.Cli.CommandOutput:
+        """Return the CLI result after appending per-mode JSON reports."""
+        result = u.Cli.run(
             (
                 str(self.script),
                 "--json-report",
                 str(self.directory / "report.jsonl"),
                 *arguments,
             ),
-            cwd=self.directory,
-            env=self.environment,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=30,
-        )
+            m.Cli.RunRequest(
+                cwd=self.directory,
+                env=self.environment,
+                inherit_environment=False,
+                timeout=30,
+                check=False,
+            ),
+        ).unwrap()
+        assert not result.outcome.timed_out, result.stderr
+        return result
 
     def calls(self) -> list[list[str]]:
+        """Return tracker invocations in execution order."""
         return [
             json.loads(line)
             for line in (self.directory / "calls.jsonl").read_text().splitlines()
         ]
 
     def issues(self) -> list[dict[str, object]]:
+        """Return the persisted state after the latest tracker operation."""
         return json.loads((self.directory / "state.json").read_text())["issues"]
 
     def notes(self) -> list[str]:
+        """Return note bodies in the order the tracker received them."""
         return json.loads((self.directory / "state.json").read_text())["note_bodies"]
 
     def reports(self) -> list[dict[str, object]]:
+        """Return every mode receipt in publication order."""
         return [
             json.loads(line)
             for line in (self.directory / "report.jsonl").read_text().splitlines()
@@ -252,6 +268,7 @@ class WipCase:
 
 @pytest.fixture
 def wip_case(governance_bundle: GovernanceBundle, tmp_path: Path) -> WipCase:
+    """Return an isolated tracker, environment and call log."""
     skill = next(item for item in governance_bundle.skills if item.name == "wip-beads")
     fake_bin = tmp_path / "bin"
     fake_bin.mkdir()
@@ -281,13 +298,14 @@ def wip_case(governance_bundle: GovernanceBundle, tmp_path: Path) -> WipCase:
 def test_csv_quoting_and_parent_survive_selection(
     wip_case: WipCase, *, selected: bool
 ) -> None:
+    """Round-trip quoted fields and retain the parent with either selection."""
     issue = _issue(title='Title, "quoted"\nnext line', parent="ag-parent")
     wip_case.seed([issue])
     inventory = wip_case.inventory([issue])
     selection = ("--beads", "ag-1") if selected else ()
     result = wip_case.run("--mode", "collect", "--csv", str(inventory), *selection)
 
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.exit_code == 0, result.stdout + result.stderr
     assert "[SKIP collect]" in result.stdout
     assert wip_case.calls() == [["show", "ag-1", "--json"]]
     assert wip_case.reports()[0]["mutated"] == 0
@@ -298,6 +316,7 @@ def test_csv_quoting_and_parent_survive_selection(
 def test_explicit_selection_ignores_unconsumed_inventory(
     wip_case: WipCase, mode: str, *, explicit_csv: bool
 ) -> None:
+    """Read only the sources required by the selected mode."""
     issue = _issue(title="WIP task", status="deferred", issue_type="bug")
     wip_case.seed([issue])
     inventory = wip_case.directory / (
@@ -315,7 +334,7 @@ def test_explicit_selection_ignores_unconsumed_inventory(
         arguments.extend(("--map", str(mapping)))
     result = wip_case.run(*arguments)
 
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.exit_code == 0, result.stdout + result.stderr
     expected_calls = [["show", "ag-1", "--json"]]
     if mode == "unblock":
         expected_calls = [
@@ -327,7 +346,8 @@ def test_explicit_selection_ignores_unconsumed_inventory(
     assert wip_case.calls() == expected_calls
     assert wip_case.issues() == [issue]
     report = wip_case.reports()[-1]
-    assert report["processed"] == 1 and report["errors"] == 0
+    assert report["processed"] == 1
+    assert report["errors"] == 0
     if mode == "align":
         assert "bd update ag-1 --parent ag-canonical" in result.stdout
 
@@ -335,11 +355,12 @@ def test_explicit_selection_ignores_unconsumed_inventory(
 def test_classify_uses_current_parent_and_preserves_literal_empty_argument(
     wip_case: WipCase,
 ) -> None:
+    """Clear the parent once and keep the empty argument intact."""
     wip_case.seed([_issue(issue_type="bug", parent="ag-epic")])
     first = wip_case.run("--mode", "classify", "--beads", "ag-1", "--apply")
     second = wip_case.run("--mode", "classify", "--beads", "ag-1", "--apply")
 
-    assert first.returncode == second.returncode == 0
+    assert first.exit_code == second.exit_code == 0
     writes = [call for call in wip_case.calls() if call[0] == "update"]
     assert writes == [["update", "ag-1", "--parent", ""]]
     assert wip_case.issues()[0]["parent"] is None
@@ -359,10 +380,11 @@ def test_title_and_labels_are_literal_and_second_run_is_a_noop(
     status: str,
     assignee: str | None,
 ) -> None:
+    """Preserve literal data and avoid rewriting the normalized record."""
     wip_case.freeze_clock()
     title = 'Preserve "quoted", $(printf W10_LITERAL)'
     labels = [" area:a,b ", 'quote"X"', "semi;colon", "priority:P0", "area:a,b"]
-    issue = _issue(title=f"WIP {title}", status=status, labels=labels)
+    issue = {**_issue(title=f"WIP {title}", status=status), "labels": labels}
     if assignee is None:
         del issue["assignee"]
     else:
@@ -371,7 +393,7 @@ def test_title_and_labels_are_literal_and_second_run_is_a_noop(
     first = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
     second = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
-    assert first.returncode == second.returncode == 0
+    assert first.exit_code == second.exit_code == 0
     calls = wip_case.calls()
     writes = [call for call in calls if call[0] == "update"]
     assert len(writes) == 1
@@ -398,22 +420,25 @@ def test_title_and_labels_are_literal_and_second_run_is_a_noop(
     second_receipt = Path(str(wip_case.reports()[-1]["receipt"]))
     assert first_receipt.name.startswith("2026-11-29T00:00:00+00:00-")
     assert second_receipt.name.startswith("2026-11-29T00:00:00+00:00-")
-    assert "[APPLIED title]" in first_receipt.read_text()
-    assert "[APPLIED title]" not in second_receipt.read_text()
-    assert "[SKIP title]" in second_receipt.read_text()
+    assert "[APPLIED title]" in first_receipt.read_text(encoding="utf-8")
+    second_text = second_receipt.read_text(encoding="utf-8")
+    assert "[APPLIED title]" not in second_text
+    assert "[SKIP title]" in second_text
 
 
 def test_empty_normalized_title_preserves_native_rejection(wip_case: WipCase) -> None:
+    """Surface the native empty-title rejection with its command and code."""
     original = _issue(title="WIP ")
     wip_case.seed([original])
     result = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
-    assert result.returncode == 1
+    assert result.exit_code == 1
     assert "Error: title cannot be empty" in result.stdout + result.stderr
     assert "[APPLIED title]" not in result.stdout
     assert wip_case.issues() == [original]
     report = wip_case.reports()[-1]
-    assert report["mutated"] == 0 and report["errors"] == 1
+    assert report["mutated"] == 0
+    assert report["errors"] == 1
     failure = report["failure"]
     assert isinstance(failure, dict)
     assert failure["command"] == [
@@ -434,6 +459,7 @@ def test_empty_normalized_title_preserves_native_rejection(wip_case: WipCase) ->
 def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
     wip_case: WipCase, *, apply: bool
 ) -> None:
+    """Compare mode receipts with the writes or previews they describe."""
     prior_note = "Existing note without a trailing newline"
     live = {
         **_issue(title="[WIP] Deferred task", status="deferred"),
@@ -444,15 +470,16 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
     inventory = wip_case.inventory([baseline])
     mapping = wip_case.directory / "map.csv"
     with mapping.open("w", newline="", encoding="utf-8") as stream:
-        csv.writer(stream).writerows(
-            [["bead_id", "desired_parent"], ["ag-1", "ag-canonical"]]
-        )
+        csv.writer(stream).writerows([
+            ["bead_id", "desired_parent"],
+            ["ag-1", "ag-canonical"],
+        ])
     arguments = ("--apply",) if apply else ()
     result = wip_case.run(
         "--mode", "all", "--csv", str(inventory), "--map", str(mapping), *arguments
     )
 
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.exit_code == 0, result.stdout + result.stderr
     reports = wip_case.reports()
     assert [row["mode"] for row in reports] == [
         "collect",
@@ -462,11 +489,12 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
         "title",
         "deferred",
     ]
-    assert [row["mutated"] for row in reports] == [1, 0, 1, 0, 1, 1]
+    expected_mutations = [1, 0, 1, 0, 1, 1]
+    assert [row["mutated"] for row in reports] == expected_mutations
     assert all(row["processed"] == 1 and row["errors"] == 0 for row in reports)
     writes = [call for call in wip_case.calls() if call[0] in {"update", "note"}]
     if apply:
-        assert len(writes) == 4
+        assert len(writes) == sum(expected_mutations)
         assert wip_case.issues()[0]["parent"] == "ag-canonical"
         assert wip_case.issues()[0]["title"] == "Deferred task"
         notes = wip_case.notes()
@@ -478,7 +506,8 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
         )
         assert "status open -> deferred" in notes[0]
         assert "receipt=" in notes[0]
-        assert "submods" not in notes[0] and "worktrees" not in notes[0]
+        assert "submods" not in notes[0]
+        assert "worktrees" not in notes[0]
         assert "Assignee: fixture-executor" in notes[1]
         assert "fixture-author" not in notes[1]
         assert "reavaliado" not in notes[1]
@@ -490,13 +519,35 @@ def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
             ["--readonly", "dep", "tree", "ag-1", "--json"],
             ["--readonly", "dep", "list", "ag-1", "--json"],
         ]
-        assert result.stdout.count("[DRY-RUN ") == 4
+        assert result.stdout.count("[DRY-RUN ") == sum(expected_mutations)
+
+
+def _preview_note(wip_case: WipCase, mode: str, stdout: str) -> str:
+    prefix = f"  [DRY-RUN {mode}] ag-1: "
+    command = next(
+        line[len(prefix) :] for line in stdout.splitlines() if line.startswith(prefix)
+    )
+    decoded = u.Cli.run(
+        ("bash", "-c", f"set -- {command}; printf '%s\\0' \"$@\""),
+        m.Cli.RunRequest(
+            cwd=wip_case.directory,
+            env=wip_case.environment,
+            inherit_environment=False,
+            timeout=10,
+            output=c.Cli.ProcessOutputMode.BYTES,
+        ),
+    ).unwrap()
+    tool, verb, identifier, payload, terminator = decoded.stdout_bytes.split(b"\0")
+    assert (tool, verb, identifier) == (b"bd", b"note", b"ag-1")
+    assert terminator == b""
+    return payload.decode("utf-8")
 
 
 @pytest.mark.parametrize("mode", ["collect", "deferred"])
 def test_note_preview_preserves_the_applied_literal_payload(
     wip_case: WipCase, mode: str
 ) -> None:
+    """Compare the exact preview and applied note apart from the receipt."""
     literal = 'multiline "quoted"\n$(printf NOT_EVALUATED); `printf ALSO_LITERAL`'
     issue = {**_issue(status="deferred"), "assignee": literal}
     wip_case.seed([issue])
@@ -509,45 +560,27 @@ def test_note_preview_preserves_the_applied_literal_payload(
         arguments.extend(("--csv", str(inventory)))
     dry_run = wip_case.run(*arguments)
 
-    assert dry_run.returncode == 0, dry_run.stdout + dry_run.stderr
+    assert dry_run.exit_code == 0, dry_run.stdout + dry_run.stderr
     assert wip_case.calls() == [["show", "ag-1", "--json"]]
     assert wip_case.issues() == [issue]
     dry_report = wip_case.reports()[-1]
     assert dry_report["mutated"] == 1
-    prefix = f"  [DRY-RUN {mode}] ag-1: "
-    command = next(
-        line[len(prefix) :]
-        for line in dry_run.stdout.splitlines()
-        if line.startswith(prefix)
-    )
-    decoded = subprocess.run(
-        ("bash", "-c", f"set -- {command}; printf '%s\\0' \"$@\""),
-        cwd=wip_case.directory,
-        env=wip_case.environment,
-        capture_output=True,
-        check=True,
-        timeout=10,
-    )
-    argv = decoded.stdout.split(b"\0")
-    assert len(argv) == 5 and argv[-1] == b""
-    assert argv[:3] == [b"bd", b"note", b"ag-1"]
-    preview = argv[3].decode("utf-8")
+    preview = _preview_note(wip_case, mode, dry_run.stdout)
     assert literal in preview
     assert not list((wip_case.directory / "logs" / "wip-beads").glob("note.*"))
 
     applied = wip_case.run(*arguments, "--apply")
 
-    assert applied.returncode == 0, applied.stdout + applied.stderr
-    notes = wip_case.notes()
-    assert len(notes) == 1
-    preview_text, preview_separator, preview_receipt = preview.rpartition("receipt=")
-    applied_text, applied_separator, applied_receipt = notes[0].rpartition("receipt=")
-    assert preview_text == applied_text
-    assert preview_separator == applied_separator == "receipt="
+    assert applied.exit_code == 0, applied.stdout + applied.stderr
+    preview_text, separator, preview_receipt = preview.rpartition("receipt=")
+    assert separator == "receipt="
     assert preview_receipt == f"{dry_report['receipt']}.\n"
-    assert applied_receipt == f"{wip_case.reports()[-1]['receipt']}.\n"
+    assert wip_case.notes() == [
+        f"{preview_text}receipt={wip_case.reports()[-1]['receipt']}.\n"
+    ]
     writes = [call for call in wip_case.calls() if call[0] == "note"]
-    assert len(writes) == 1 and writes[0][2] == "--file"
+    assert len(writes) == 1
+    assert writes[0][2] == "--file"
     assert not Path(writes[0][3]).exists()
 
 
@@ -560,6 +593,7 @@ def test_unblock_reports_native_readiness_and_selected_chains_without_a_write(
     *,
     apply: bool,
 ) -> None:
+    """Keep native readiness global and dependency detail selection scoped."""
     issues = [_issue(), _issue("ag-2"), _issue("ag-3", status="blocked")]
     ready = {**issues[0], "resolved_blockers": ["ag-blocker"]}
     blocked = {
@@ -603,14 +637,15 @@ def test_unblock_reports_native_readiness_and_selected_chains_without_a_write(
         "--mode", "unblock", "--beads", "ag-1,ag-2,ag-3", "--limits", "1", *arguments
     )
 
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.exit_code == 0, result.stdout + result.stderr
     assert "[unblock] ag-1: status=open; pronto segundo bd ready" in result.stdout
     assert "[unblock] ag-2: status=open; bloqueado segundo bd ready" in result.stdout
     assert (
         "[unblock] ag-3: status=blocked; fora da explicacao nativa; "
         "prontidao nao classificada" in result.stdout
     )
-    assert "ag-outside" not in result.stdout and "ag-hidden" not in result.stdout
+    assert "ag-outside" not in result.stdout
+    assert "ag-hidden" not in result.stdout
     for label, expected in [("cadeia", tree), ("relacoes", dependencies)]:
         line = next(
             line
@@ -643,7 +678,7 @@ def test_unblock_reports_native_readiness_and_selected_chains_without_a_write(
         ]
     assert wip_case.calls() == expected_calls
     assert wip_case.issues() == issues
-    assert wip_case.reports()[-1]["processed"] == 3
+    assert wip_case.reports()[-1]["processed"] == len(issues)
     assert wip_case.reports()[-1]["mutated"] == 0
 
 
@@ -659,21 +694,23 @@ def test_unblock_reports_native_readiness_and_selected_chains_without_a_write(
 def test_unblock_preserves_native_refusals_without_a_writable_fallback(
     wip_case: WipCase, controls: dict[str, int], command: list[str]
 ) -> None:
+    """Retain native errors and issue only read-only queries."""
     issue = _issue(status="blocked")
     wip_case.seed([issue], **controls)
     result = wip_case.run("--mode", "unblock", "--beads", "ag-1")
 
-    assert result.returncode == next(iter(controls.values()))
+    assert result.exit_code == next(iter(controls.values()))
     assert wip_case.calls()[-1] == command
     assert all(call[0] == "--readonly" for call in wip_case.calls())
     assert "[unblock resumo]" not in result.stdout
     assert wip_case.issues() == [issue]
     report = wip_case.reports()[-1]
-    assert report["errors"] == 1 and report["mutated"] == 0
+    assert report["errors"] == 1
+    assert report["mutated"] == 0
     failure = report["failure"]
     assert isinstance(failure, dict)
     assert failure["command"] == ["bd", *command]
-    assert failure["exit"] == result.returncode
+    assert failure["exit"] == result.exit_code
 
 
 @pytest.mark.parametrize(
@@ -695,22 +732,24 @@ def test_unblock_preserves_native_refusals_without_a_writable_fallback(
 def test_unblock_rejects_missing_or_invalid_native_report_data(
     wip_case: WipCase, controls: dict[str, object]
 ) -> None:
+    """Reject incomplete readiness evidence before producing a summary."""
     issue = _issue()
     wip_case.seed([issue], **controls)
     result = wip_case.run("--mode", "unblock", "--beads", "ag-1")
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert "[unblock resumo]" not in result.stdout
     assert not any(
         line.startswith("  [unblock] ag-1: ") for line in result.stdout.splitlines()
     )
     assert wip_case.issues() == [issue]
     report = wip_case.reports()[-1]
-    assert report["errors"] == 1 and report["mutated"] == 0
+    assert report["errors"] == 1
+    assert report["mutated"] == 0
     failure = report["failure"]
     assert isinstance(failure, dict)
     assert failure["command"][0] == "jq"
-    assert failure["exit"] == result.returncode
+    assert failure["exit"] == result.exit_code
 
 
 @pytest.mark.parametrize(
@@ -720,12 +759,13 @@ def test_unblock_rejects_missing_or_invalid_native_report_data(
 def test_invalid_read_stops_before_any_write_with_a_failure_receipt(
     wip_case: WipCase, controls: dict[str, object]
 ) -> None:
+    """Record failed reads and stop before sending any updates."""
     wip_case.seed([_issue(title="WIP title")], **controls)
     result = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     if "read_exit" in controls:
-        assert result.returncode == controls["read_exit"]
+        assert result.exit_code == controls["read_exit"]
         assert "fixture read failure" in result.stdout + result.stderr
     assert not any(call[0] in {"update", "note"} for call in wip_case.calls())
     report = wip_case.reports()[-1]
@@ -733,17 +773,19 @@ def test_invalid_read_stops_before_any_write_with_a_failure_receipt(
     assert report["mutated"] == 0
     failure = report["failure"]
     assert isinstance(failure, dict)
-    assert failure["exit"] == result.returncode
+    assert failure["exit"] == result.exit_code
     assert failure["command"][0] in {"bd", "jq"}
 
 
 def test_preflight_failure_precedes_inventory_and_writes(wip_case: WipCase) -> None:
+    """Stop at the failed ping before inventory or mutation."""
+    ping_exit = 17
     wip_case.seed(
-        [_issue(title="WIP title")], preflight_command="ping", preflight_exit=17
+        [_issue(title="WIP title")], preflight_command="ping", preflight_exit=ping_exit
     )
     result = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
-    assert result.returncode == 17
+    assert result.exit_code == ping_exit
     assert wip_case.calls() == [["context", "--json"], ["ping", "--json"]]
     assert wip_case.reports()[-1]["errors"] == 1
 
@@ -751,37 +793,43 @@ def test_preflight_failure_precedes_inventory_and_writes(wip_case: WipCase) -> N
 def test_write_failure_preserves_exit_and_stops_later_beads(
     wip_case: WipCase,
 ) -> None:
+    """Preserve the failed update code and leave later records untouched."""
+    write_exit = 37
     wip_case.seed(
         [_issue(f"ag-{number}", issue_type="bug") for number in range(1, 4)],
         fail_write=2,
-        write_exit=37,
+        write_exit=write_exit,
     )
     result = wip_case.run(
         "--mode", "classify", "--beads", "ag-1,ag-2,ag-3", "--limits", "2", "--apply"
     )
 
-    assert result.returncode == 37
+    assert result.exit_code == write_exit
     writes = [call for call in wip_case.calls() if call[0] == "update"]
     assert [call[1] for call in writes] == ["ag-1", "ag-2"]
     assert result.stdout.count("[APPLIED classify]") == 1
     report = wip_case.reports()[-1]
-    assert report["processed"] == 2
-    assert report["mutated"] == 1 and report["errors"] == 1
+    assert report["processed"] == len(writes)
+    assert report["mutated"] == 1
+    assert report["errors"] == 1
     failure = report["failure"]
     assert isinstance(failure, dict)
     assert failure["command"] == ["bd", "update", "ag-2", "--parent", ""]
-    assert failure["exit"] == 37
+    assert failure["exit"] == write_exit
 
 
 def test_readback_failure_reports_the_acknowledged_write(wip_case: WipCase) -> None:
-    wip_case.seed([_issue(title="WIP title")], readback_exit=29)
+    """Distinguish an acknowledged update from failed verification."""
+    readback_exit = 29
+    wip_case.seed([_issue(title="WIP title")], readback_exit=readback_exit)
     result = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
-    assert result.returncode == 29
+    assert result.exit_code == readback_exit
     assert wip_case.issues()[0]["title"] == "title"
     assert "[APPLIED title]" not in result.stdout
     report = wip_case.reports()[-1]
-    assert report["mutated"] == 1 and report["errors"] == 1
+    assert report["mutated"] == 1
+    assert report["errors"] == 1
     failure = report["failure"]
     assert isinstance(failure, dict)
     assert failure["effect"] == "write_succeeded_readback_failed"
@@ -791,11 +839,13 @@ def test_readback_failure_reports_the_acknowledged_write(wip_case: WipCase) -> N
 def test_title_propagates_guard_refusal_without_writes(
     wip_case: WipCase,
 ) -> None:
+    """Keep the optimistic guard and propagate its rejection unchanged."""
     issues = [_issue("ag-1", title="WIP title"), _issue("ag-2", title="WIP later")]
-    wip_case.seed(issues, fail_write=1, write_exit=13)
+    guard_exit = 13
+    wip_case.seed(issues, fail_write=1, write_exit=guard_exit)
     result = wip_case.run("--mode", "title", "--beads", "ag-1,ag-2", "--apply")
 
-    assert result.returncode == 13
+    assert result.exit_code == guard_exit
     assert "[APPLIED " not in result.stdout
     assert wip_case.issues() == issues
     command = [
@@ -812,11 +862,12 @@ def test_title_propagates_guard_refusal_without_writes(
     assert wip_case.calls()[-1] == command
     report = wip_case.reports()[-1]
     assert report["processed"] == 1
-    assert report["mutated"] == 0 and report["errors"] == 1
+    assert report["mutated"] == 0
+    assert report["errors"] == 1
     failure = report["failure"]
     assert isinstance(failure, dict)
     assert failure["command"] == ["bd", *command]
-    assert failure["exit"] == 13
+    assert failure["exit"] == guard_exit
     assert failure["effect"] == "write_outcome_unknown"
 
 
@@ -824,6 +875,7 @@ def test_title_propagates_guard_refusal_without_writes(
 def test_write_acknowledgement_without_persistence_is_not_applied(
     wip_case: WipCase, mode: str
 ) -> None:
+    """Require the live postcondition before claiming an applied change."""
     issue = _issue(title="WIP title", status="in_progress")
     wip_case.seed([issue], ignore_write=True)
     arguments = ["--mode", mode, "--beads", "ag-1", "--apply"]
@@ -832,7 +884,7 @@ def test_write_acknowledgement_without_persistence_is_not_applied(
         arguments.extend(("--csv", str(inventory)))
     result = wip_case.run(*arguments)
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert "[APPLIED " not in result.stdout
     failure = wip_case.reports()[-1]["failure"]
     assert isinstance(failure, dict)
@@ -843,10 +895,11 @@ def test_write_acknowledgement_without_persistence_is_not_applied(
 
 
 def test_observed_concurrent_change_stops_the_stale_intent(wip_case: WipCase) -> None:
+    """Reject stale intent when the second read observes a new revision."""
     wip_case.seed([_issue(title="WIP title")], change_on_show=2)
     result = wip_case.run("--mode", "title", "--beads", "ag-1", "--apply")
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert "mudou desde o snapshot" in result.stdout
     assert not any(call[0] in {"update", "note"} for call in wip_case.calls())
     assert wip_case.issues()[0]["title"] == "Concurrent change"
@@ -865,10 +918,11 @@ def test_observed_concurrent_change_stops_the_stale_intent(wip_case: WipCase) ->
 def test_invalid_cli_input_stops_before_bd(
     wip_case: WipCase, arguments: tuple[str, ...]
 ) -> None:
+    """Reject malformed options before contacting the tracker."""
     wip_case.seed([_issue()])
     result = wip_case.run("--beads", "ag-1", *arguments)
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert not wip_case.calls()
 
 
@@ -887,28 +941,32 @@ def test_invalid_cli_input_stops_before_bd(
 def test_malformed_csv_is_rejected_before_bd(
     wip_case: WipCase, content: str, mode: str, *, selected: bool
 ) -> None:
+    """Validate CSV structure before running any tracker command."""
     wip_case.seed([_issue()])
     source = wip_case.directory / "bad.csv"
     source.write_text(content, encoding="utf-8")
     selection = ("--beads", "ag-1") if selected else ()
     result = wip_case.run("--mode", mode, "--csv", str(source), *selection, "--apply")
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert not wip_case.calls()
 
 
+@pytest.mark.slow
 def test_preloading_is_bounded_to_the_requested_ids(wip_case: WipCase) -> None:
+    """Split a selection one item above the native batch limit."""
     issues = [_issue(f"ag-{number}") for number in range(201)]
     wip_case.seed(issues)
     ids = ",".join(str(issue["id"]) for issue in issues)
     result = wip_case.run("--mode", "classify", "--beads", ids)
 
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.exit_code == 0, result.stdout + result.stderr
     calls = wip_case.calls()
-    assert len(calls) == 2
+    batch_sizes = [200, 1]
+    assert len(calls) == len(batch_sizes)
     assert all(call[0] == "show" and call[-1] == "--json" for call in calls)
-    assert [len(call[1:-1]) for call in calls] == [200, 1]
+    assert [len(call[1:-1]) for call in calls] == batch_sizes
     assert [identifier for call in calls for identifier in call[1:-1]] == [
         issue["id"] for issue in issues
     ]
-    assert wip_case.reports()[-1]["processed"] == 201
+    assert wip_case.reports()[-1]["processed"] == len(issues)

@@ -1,6 +1,6 @@
 ---
 name: fix-forward
-description: "trabalho concorrente, adoção de integração, coordenação anti-rollback"
+description: "Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---
@@ -14,7 +14,7 @@ velha de qualquer lane. Ative quando o trabalho sobrepõe outro agente ou lane, 
 avançou, ou um rollback, stash, reset, revert, rebase, force-push ou substituição de
 arquivo inteiro é proposto.
 
-Aplique `rules/law.md` item 11 e siga o `sync procedure` (arquivo da skill): adote o estado
+Aplique `rules/law.md` item 11 e siga o [procedimento de sincronização](references/procedure.md): adote o estado
 atual completo independentemente de proveniência ou idade, mantenha trabalho compatível,
 integre à frente pela lane declarada e revalide o resultado combinado. Árvore limpa ou
 silenciosa nunca é pré-condição, e só o staging e os locks não publicados desta invocação
@@ -26,6 +26,9 @@ sobreposição comum, divergência, gate falho ou trabalho de merge exigido como
 grave.
 
 Alinhe uma lane integrando a branch de integração declarada com `git merge --no-ff`.
-Rebase, force-push, substituição por cherry-pick e reescrita de branch são proibidos para
+Adote o trabalho de outra lane pela doutrina de entrega
+(`rules/workflow/agent-delivery-doctrine.md`), item 4, após cumprir posse e preservação do
+WIP em `rules/coordination/lane-collision.md`. Só rebase, force-push e reescrita ou
+substituição de branch (replay que reescreve o histórico compartilhado) são proibidos para
 trabalho compartilhado (`rules/law.md` item 11); destroem o histórico de merge que prova
 qual estado de integração foi validado.

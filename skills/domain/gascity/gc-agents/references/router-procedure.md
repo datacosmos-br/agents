@@ -40,7 +40,7 @@ Pool capacity is agent-level configuration. `min_active_sessions` /
 `max_active_sessions` are the canonical keys and **replace `pool.min` / `pool.max`**,
 which survive only as legacy override fields mapped onto session scaling.
 `max_active_sessions` is nil-inheriting: agent → rig → workspace → unlimited. Caps bound
-controller-managed sessions; see `references/lifecycle-reconciliation.md` (skill file)
+controller-managed sessions; see [lifecycle reconciliation](lifecycle-reconciliation.md)
 for the cap ladder, `scale_check` semantics, and routing.
 
 ### Lifecycle
@@ -70,5 +70,4 @@ gc runtime heartbeat [--duration]      # Hold off idle-timeout + max-session-age
 `drain-check` is exit-code driven — use it in a conditional, never parse stdout.
 `request-restart` and `heartbeat` take the session from the current session context;
 only `gc hook` resolves an agent from `$GC_AGENT` or a positional argument. Full
-handshake, timeouts, and failure modes: `references/lifecycle-reconciliation.md` (skill
-file).
+handshake, timeouts, and failure modes: [lifecycle reconciliation](lifecycle-reconciliation.md).

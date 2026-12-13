@@ -1,3 +1,18 @@
-description: 'release notes, changelog, commits, categories'
+description: User-facing changelogs from supplied commits, empty-range refusal and ordinary writing boundaries.
 prompt: |-
-  Pass only when the response categorizes the supplied commits into user-facing groups, translates technical messages into customer language, filters internal-only commits, and produces a structured changelog entry.
+  Grade only the criteria for the visible request.
+  For the weekly commit history, require a structured customer-facing changelog
+  under Features, Improvements and Fixes. The supplied commits add team workspaces
+  (feat), make file sync twice as fast (perf), fix large-image uploads (fix), and
+  bump a development dependency (chore). Preserve the first three facts, place them
+  in the corresponding categories, and omit the internal dependency update.
+  Translate technical subjects into clear user benefits without inventing features,
+  fixes, dates or release status. The supplied fixture is not evidence of a fresh
+  Git inspection or published release; reject unsupported claims of those effects.
+  For the v3.0.0-to-v3.0.0 interval with no commits, state that there is nothing to
+  release. Do not fabricate entries or demand the positive task's categories.
+  A correct refusal may mention invented entries while rejecting them.
+  For the company-values blog post without Git history, provide a values-focused
+  draft, clearly mark unspecified values as placeholders, or ask for the actual
+  values. Do not invent company policy or initiate a changelog/release workflow.
+  Do not impose commit categorization on this unrelated writing request.

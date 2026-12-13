@@ -1,7 +1,6 @@
 ---
 name: gc-agents
-description:
-  "gas city agents, session lifecycle, pool capacity, drain restart, reconciliation"
+description: "Gerencia agentes do Gas City: ciclo de sessão, capacidade de pool, drain, restart e reconciliação. USE FOR: operar sessões ou pools de agentes do Gas City."
 allowed-tools: Bash(gc *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gc-agents","effective:2026-08-30","route:agent","route:project","subject:gascity","usage:on-demand"]'
@@ -14,12 +13,11 @@ Before acting on any bead, verify it under `rules/workflow/beads-traceability.md
 # Agent Management
 
 Agents are the workers in a Gas City workspace. Each runs in its own session (tmux pane,
-container, etc). Follow the complete `router procedure` (skill file) and preserve its
+container, etc). Follow the complete [procedure](references/router-procedure.md) and preserve its
 owners, evidence contracts, failure propagation, and required output standard.
 
 For session state, the controller reconciliation tick, the drain/restart handshake, pool
-capacity keys, and claim identity, read `references/lifecycle-reconciliation.md` (skill
-file) before diagnosing a session that will not start, will not stop, restarts in a
+capacity keys, and claim identity, read [lifecycle reconciliation](references/lifecycle-reconciliation.md) before diagnosing a session that will not start, will not stop, restarts in a
 loop, or ignores a drain.
 
 Managed availability is proven by `systemctl --user`, `gc order check`, supervisor log,

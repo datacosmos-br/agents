@@ -4,33 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [dev]
-    paths:
-      - '.github/dependabot.yml'
-      - '.github/workflows/**'
-      - 'agents/**'
-      - 'commands/**'
-      - 'config/**'
-      - 'docs/**'
-      - 'evals/**'
-      - 'rules/**'
-      - 'skills/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'tools/**'
-      - '.gitignore'
-      - '.jscpd.json'
-      - '.mise.toml'
-      - '.waza.yaml'
-      - 'bun.lock'
-      - 'bunfig.toml'
-      - 'mise.lock'
-      - 'package.json'
-      - 'AGENTS.md'
-      - 'ECOSYSTEM.md'
-      - 'Makefile'
-      - 'README.md'
-      - 'pyproject.toml'
-      - 'uv.lock'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev, main]
@@ -39,36 +12,49 @@ permissions:
   contents: read
 
 concurrency:
-  group: governance-${{ github.workflow }}-${{ github.ref }}
+  group: governance-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   gates:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && !startsWith(github.event.head_commit.message, '[WIP]')) ||
-      (github.event_name == 'pull_request' && !github.event.pull_request.draft)
     name: Runtime-first governance validation
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      CHECK_PHASE: primary
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+          persist-credentials: false
+      - name: Check the exact candidate and normalize checkout modes
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          chmod -R go-w .
+      # The generated CI owns setup, check, tests, wheel and sdist validation.
+      # This job exercises the distinct PEP 610 editable consumer contract.
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          path: .testmondata
-          key: testmon-${{ runner.os }}-${{ hashFiles('uv.lock') }}-${{ github.sha }}
-          restore-keys: |
-            testmon-${{ runner.os }}-${{ hashFiles('uv.lock') }}-
-            testmon-${{ runner.os }}-
-      - name: Provision declared tools and environment
-        run: timeout --signal=TERM --kill-after=2s 118s make setup
-      - name: Run the verify-only check gate
-        run: timeout --signal=TERM --kill-after=2s 118s make check
-      - name: Run affected tests
-        run: timeout --signal=TERM --kill-after=2s 118s make test
+          install_args: "python uv"
+          cache: false
+      - name: Install only the locked editable runtime
+        run: uv sync --frozen --no-dev
+      - name: Verify source provenance and neutral catalog from an isolated interpreter
+        run: |
+          .venv/bin/python -I - <<'PY'
+          import os
+          from pathlib import Path
+          from agents_governance import GovernanceBundle, catalog_resources, render_capsule
+
+          root = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+          bundle = GovernanceBundle.load()
+          if bundle.root != root or bundle.published_sha != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Editable provenance differs from this checkout")
+          catalog = catalog_resources(bundle)
+          if not bundle.skills or not bundle.commands or not bundle.rules or not bundle.agents:
+              raise SystemExit("Governance inventory is incomplete")
+          instructions = [r.content for r in catalog if r.relative_path == "AGENTS.md"]
+          expected = (bundle.law.prelude + "\n" + render_capsule(bundle).text).encode()
+          if instructions != [expected] or bundle.catalog_inputs != catalog:
+              raise SystemExit("Public catalog is not provider-neutral")
+          print(f"Verified {bundle.published_sha}: {len(catalog)} catalog resources")
+          PY

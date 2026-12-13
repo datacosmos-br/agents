@@ -117,7 +117,8 @@ Common memory fixes:
 
 Stop and report if:
 
-- Same error persists after 3 fix attempts
+- Same error persists after 2 fix attempts: report the hypotheses each attempt
+  eliminated, so the parent can hand the task to a fresh agent one tier up
 - Fix requires changing the model architecture fundamentally
 - Error is caused by hardware/driver incompatibility (recommend driver update)
 - Out of memory even with `batch_size=1` (recommend smaller model or gradient

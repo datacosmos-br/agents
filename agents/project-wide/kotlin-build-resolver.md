@@ -36,7 +36,7 @@ Run these in order:
 
 ```bash
 make build
-make check
+make lint
 ```
 
 ## Resolution Workflow
@@ -68,7 +68,7 @@ make check
 
 ```bash
 # Check dependency tree for conflicts
-make check
+make lint
 
 # Force refresh dependencies
 make build
@@ -77,13 +77,13 @@ make build
 make build
 
 # Check Gradle version compatibility
-make check
+make lint
 
 # Run with debug output
 make build
 
 # Check for dependency conflicts
-make check
+make lint
 ```
 
 ## Kotlin Compiler Flags
@@ -103,7 +103,9 @@ kotlin {
 - **Surgical fixes only** -- don't refactor, just fix the error
 - **Never** suppress warnings without explicit approval
 - **Never** change function signatures unless necessary
-- **Always** run `./gradlew build` after each fix to verify
+- **Always** run `./gradlew build` after each fix to verify; between edits the project's
+  fast verb is `make lints`/`make lint`, and `make check` runs once, in the commit hook
+  ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 - Prefer adding missing imports over wildcard imports
 
@@ -111,7 +113,8 @@ kotlin {
 
 Stop and report if:
 
-- Same error persists after 3 fix attempts
+- Same error persists after 2 fix attempts: report the hypotheses each attempt
+  eliminated, so the parent can hand the task to a fresh agent one tier up
 - Fix introduces more errors than it resolves
 - Error requires architectural changes beyond scope
 - Missing external dependencies that need user decision

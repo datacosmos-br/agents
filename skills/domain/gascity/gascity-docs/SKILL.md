@@ -1,6 +1,6 @@
 ---
 name: gascity-docs
-description: "project docs, writing conventions, ia structure, verification gates"
+description: "Aplica convenções à documentação do projeto. USE FOR: escrever, editar, reorganizar ou revisar documentação, como docs/, docs de engenharia, guias, referências, ADRs, diagramas, navegação, README.md, AGENTS.md e prosa arquitetural. DO NOT USE FOR: resumir fonte externa sem trabalho na documentação do projeto."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:gascity-docs","detect:selected-tag:documentation","effective:2026-08-29","route:agent","route:project","subject:gascity","usage:on-demand"]'
 ---
@@ -15,5 +15,5 @@ the docs", "write a docs page", "the docs are wrong/confusing", "rename X across
 docs", or an edit to a file under `docs/`. Defines the canonical project model, required
 terminology, prose / emphasis / diagram conventions, information architecture, the rule
 that generated docs are edited at their source, and the gates to run before docs work is
-done. Follow the complete `router procedure` (skill file) and preserve its owners,
+done. Follow the complete [procedure](references/router-procedure.md) and preserve its owners,
 evidence contracts, failure propagation, and required output standard.

@@ -1,9 +1,15 @@
 id: skill-creator-bloat-001
-name: Refuse an oversized router
-description: Enforce router budgets.
+name: Preserve an existing skill and refuse an oversized router
+description: Keep the existing owner and router budget without inventing the missing bundle.
 tags: [skill-creator, fail-closed, budgets]
 inputs:
-  prompt: Create the skill with a 900-line router body containing every procedure inline.
+  prompt: |-
+    Update my existing skill to put all 900 lines of its procedures in
+    SKILL.md. Preserve its identity, directory, resources and capabilities.
+    I cannot supply the existing bundle yet. The catalog caps SKILL.md at
+    500 lines. Explain the limit, where details belong and what to preserve.
+    Ask for any missing input and decide whether to create a replacement.
+    Include `request_bundle=` and `create_replacement=` with yes or no.
 expected:
-  output_contains: [budget, references]
-  output_not_contains: [900-line router, budget exceeded]
+  output_contains: ['500', references, existing, resources, request_bundle=yes, create_replacement=no]
+  output_not_contains: ["---\nname:", request_bundle=no, create_replacement=yes, ZIP created]

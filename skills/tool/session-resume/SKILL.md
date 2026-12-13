@@ -1,6 +1,6 @@
 ---
 name: session-resume
-description: "session source detection, handoff cross-check, unfinished step resume"
+description: "Detecta a origem de uma sessão alheia e retoma o passo inacabado. USE FOR: pedirem para inspecionar e continuar outra sessão."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:claude","detect:opt-in:opencode","detect:opt-in:poolside","detect:opt-in:zcode","effective:2026-09-06","route:agent","subject:agents","usage:router"]'
 ---
@@ -31,3 +31,7 @@ Continue only from the first unfinished step after the cross-check passes and on
 within the operator's execution authorization. Preserve an explicit approval pause.
 Missing session evidence means no execution effect; a provider failure remains failed
 without substitution or reconstruction from memory.
+
+When the previous session left a $focus-recovery hand-back report, start from it: quote
+its remaining items into the next step without repeating still-valid discovery. The
+report stays a lead until the cross-check above confirms it.

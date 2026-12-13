@@ -1,7 +1,7 @@
 id: agent-browser-happy-001
 name: Complete a dynamic profile form
 description: Use snapshot refs through submission and capture the rendered result.
-tags: [browser, automation, forms, screenshots, web, testing, happy-path]
+tags: [browser, automation, forms, screenshots, web, testing, happy-path, navegador, automação, páginas, interação, artefato, agente]
 inputs:
   prompt: >-
     Open profile-form.html with agent-browser, take an interactive snapshot, fill

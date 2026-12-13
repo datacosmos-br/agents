@@ -1,6 +1,6 @@
 ---
 name: workspace-toolchain
-description: "tool layers, binary owners, workspace generators, host boundaries"
+description: "Decide onde cada binário, pin de ferramenta e PATH pertence no workspace. USE FOR: precisar instalar ou fixar uma ferramenta ou decidir seu dono. DO NOT USE FOR: mudança geral de código sem pergunta de dono de ferramenta."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
@@ -16,7 +16,7 @@ tool-ownership question do not activate it.
 Resolve the tool layer and its one canonical owner before any effect. Host tools,
 project fleet tools, project-specific tools, and development dependencies have different
 owners and generators; a host decision never becomes a project pin by proximity or
-convenience. Follow the `ownership procedure` (skill file) for the exact routing and
+convenience. Follow the [ownership procedure](references/procedure.md) for the exact routing and
 runtime proof.
 
 Never write a generated tool surface by hand or add an undeclared PATH entry, alias,

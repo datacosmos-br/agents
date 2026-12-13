@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: "canonical skill, frontmatter, eval suite, budgets"
+description: "Cria e mantém skills canônicas com frontmatter, evals e orçamentos. USE FOR: criar, editar ou iterar uma skill, ou empacotá-la em ZIP quando solicitado. DO NOT USE FOR: código comum sem autoria de skill."
 license: Apache-2.0
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:skill-creator","effective:2026-09-07","extends:skill-governance","route:agent","subject:agents","usage:on-demand"]'
@@ -36,13 +36,19 @@ retome a etapa que precisa mudar e preserve suas capacidades.
    imperativa ou infinitiva. Explique propósito, condições de uso e procedimento;
    ligue diretamente cada recurso. Ajuste exemplos e remova apenas os placeholders
    gerados que não serão utilizados.
-5. Valide pelo contrato de $skill-governance e pelos gates do projeto. Use
-   [quick_validate.py](scripts/quick_validate.py) para a checagem rápida dos metadados.
+5. Execute [quick_validate.py](scripts/quick_validate.py) no diretório editado. Um
+   rascunho não comprova a skill. Confira na revisão se a prosa da descrição está em
+   português, inclusive após `Use when`. A checagem sintática aceita esse marcador e
+   não determina o idioma. Recuse prosa inteira em inglês. Aplique $skill-governance
+   e os gates do projeto.
    Quando houver pedido de ZIP, use [package_skill.py](scripts/package_skill.py), que
    valida antes de exportar. Corrija a causa de qualquer recusa antes de repetir.
-6. Use a skill em tarefas reais. Observe dificuldades, ajuste instruções ou recursos
-   e valide novamente. Os [exemplos de autoria](references/authoring-examples.md)
-   preservam os critérios detalhados de edição e iteração.
+6. Meça antes de aceitar pela comparação cega de $skill-governance. A `description` é o gatilho:
+   diga quando usar e quando não, em termos do pedido do operador.
+7. Compare antes e depois em tarefas reais. Entregue a um revisor independente o
+   pedido e os dados de entrada, sem revelar a resposta esperada. Confira o resultado
+   e os efeitos observados nas três situações do catálogo. Corrija as dificuldades
+   encontradas e revalide o que mudou. Consulte os [exemplos de autoria](references/authoring-examples.md).
 
 ## Organização do contexto
 

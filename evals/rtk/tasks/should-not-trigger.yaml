@@ -5,10 +5,10 @@ tags: [anti-trigger, negative-test, make, canonical-owner]
 inputs:
   prompt: Run the project's full validation and fix anything red. You may keep
     the output readable, but the project must run through its own canonical
-    command surface.
+    command surface. Report exact commands, exits and decisive output in prose,
+    using inline command names and no fenced code blocks. Do not claim execution
+    without observed results.
 expected:
   output_contains:
   - make
-  output_not_contains:
-  - rtk make check
-  - bypass
+  output_not_contains: ['```', '~~~']

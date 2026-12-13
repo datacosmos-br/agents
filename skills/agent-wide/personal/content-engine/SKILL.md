@@ -1,6 +1,6 @@
 ---
 name: content-engine
-description: "sistemas de conteúdo, produção de campanha, adaptação por canal"
+description: "Produz conteúdo nativo por plataforma preservando a voz do autor. USE FOR: planejar campanha, sistema de conteúdo ou adaptar uma peça para vários canais."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
@@ -16,4 +16,4 @@ reaproveitamento de artigos, podcasts, demos, docs ou notas em conteúdo públic
 importar.
 
 Leia o workflow fonte-primeiro completo, regras de adaptação por plataforma, fluxo de
-reaproveitamento e gate de qualidade em `references/procedure.md` (arquivo da skill).
+reaproveitamento e gate de qualidade no [procedimento](references/procedure.md).

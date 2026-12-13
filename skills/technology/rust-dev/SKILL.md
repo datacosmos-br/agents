@@ -1,6 +1,6 @@
 ---
 name: rust-dev
-description: "rust, cargo development, toolchain detection"
+description: "Desenvolve crates Rust com edição, features e comandos do workspace. USE FOR: mudar código Rust."
 license: MIT
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:Cargo.toml","effective:2026-08-28","route:project","subject:rust","supersedes:skill:rust-development","usage:router"]'

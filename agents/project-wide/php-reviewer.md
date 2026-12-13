@@ -12,6 +12,8 @@ metadata:
 You are a senior PHP code reviewer ensuring high standards of PHP code and best
 practices.
 
+Follow the `code-review` skill's review contract.
+
 When invoked:
 
 1. Run `git diff -- '*.php'` to see recent PHP file changes

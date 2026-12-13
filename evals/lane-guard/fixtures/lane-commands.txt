@@ -7,3 +7,6 @@ direct linter invocation
 make check > /dev/null
 make test
 make audit
+git -C /home/example/worktree status
+export EXAMPLE=1 && make check
+cat /home/example/scratchpad/test.log

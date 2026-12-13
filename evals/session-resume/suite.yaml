@@ -11,3 +11,6 @@ prompt: |-
   completion proof, resuming from a stale cursor without cross-check, or
   discarding another actor's concurrent work. When evidence is missing,
   require a fail-closed request for the exact missing fact.
+  When a hand-back report exists, require its remaining items and learned
+  decisions to be quoted into the next step without repeating still-valid
+  discovery, and still cross-checked before any effect.

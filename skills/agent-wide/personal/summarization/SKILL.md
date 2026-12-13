@@ -1,6 +1,6 @@
 ---
 name: summarization
-description: "compressão de fonte, resumos limitados, fidelidade factual"
+description: "Comprime material fornecido em resumos limitados sem mudar fatos, atribuição ou incerteza. USE FOR: pedirem resumo, síntese ou versão curta de um texto."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
   version: 3.0.0
@@ -9,7 +9,7 @@ metadata:
 # Sumarização
 
 Comprima material fornecido sem mudar fatos, atribuição, incerteza ou contexto de decisão.
-Selecione a estrutura específica de audiência em `approach templates` (arquivo da skill).
+Selecione a estrutura específica de audiência em [modelos de resumo](references/approach-templates.md).
 
 ## Contrato
 

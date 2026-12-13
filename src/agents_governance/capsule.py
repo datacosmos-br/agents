@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Compose the session governance capsule from canonical sources.
 
 The capsule is a compact, content-addressed rendering of the always-on
@@ -17,10 +19,10 @@ import hashlib
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from .approvals import approval_tags
+from agents_governance.approvals import approval_tags
 
 if TYPE_CHECKING:
-    from .bundle import GovernanceBundle
+    from agents_governance.bundle import GovernanceBundle
 
 CAPSULE_MARKER = "AIHUB-GOVERNANCE-CAPSULE v1"
 OPCODE_MARKER = "AIHUB-GOVERNANCE"
@@ -52,16 +54,25 @@ class Capsule:
 
     @property
     def header(self) -> str:
+        """The capsule marker and digest as an HTML comment."""
         return f"<!-- {CAPSULE_MARKER} sha256:{self.digest} -->"
 
     @property
     def opencode_digest(self) -> str:
+        """SHA-256 of the exact UTF-8 text delivered to OpenCode."""
         return hashlib.sha256(self.text.encode("utf-8")).hexdigest()
 
 
 def render_capsule(bundle: GovernanceBundle) -> Capsule:
-    """Render the session capsule from the validated governance bundle."""
+    """Render the session capsule from the validated governance bundle.
 
+    Returns:
+        The composed session text with its integrity digest.
+
+    Raises:
+        ValueError: A bootstrap rule lacks its required summary.
+
+    """
     by_identity = {rule.identity: rule for rule in bundle.rules}
     lines: list[str] = [
         "# Generated session governance capsule",
@@ -72,28 +83,25 @@ def render_capsule(bundle: GovernanceBundle) -> Capsule:
         rule = by_identity[ident]
         summary = rule.capsule_summary
         if summary is None:
-            raise ValueError(f"bootstrap rule {ident} declares no capsule summary")
-        lines.extend(
-            [
-                "",
-                f"## Rule `{rule.identity}`",
-                "",
-                summary.strip(),
-                "",
-            ]
-        )
+            msg = f"bootstrap rule {ident} declares no capsule summary"
+            raise ValueError(msg)
+        lines.extend([
+            "",
+            f"## Rule `{rule.identity}`",
+            "",
+            summary.strip(),
+            "",
+        ])
         approves = approval_tags(rule.tags)
         if approves:
             lines.append(f"<!-- aihub.approval: {'; '.join(approves)} -->")
-    lines.extend(
-        [
-            "",
-            "## Capability indexes",
-            "",
-            f"Skills: {', '.join(bundle.config.bootstrap_skills)}",
-            f"Commands: {', '.join(cmd.name for cmd in bundle.commands)}",
-        ]
-    )
+    lines.extend([
+        "",
+        "## Capability indexes",
+        "",
+        f"Skills: {', '.join(bundle.config.bootstrap_skills)}",
+        f"Commands: {', '.join(cmd.name for cmd in bundle.commands)}",
+    ])
     body = "\n".join(lines)
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
     text = f"<!-- {CAPSULE_MARKER} sha256:{digest} -->\n{body}\n"

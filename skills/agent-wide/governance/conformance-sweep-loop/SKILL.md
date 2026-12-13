@@ -1,6 +1,6 @@
 ---
 name: conformance-sweep-loop
-description: "varredura de conformidade, mapa de reparo, bump de dependência, escopo declaração-primeiro"
+description: "Repara violações por classe em ondas dentro do escopo autorizado, declaração primeiro. USE FOR: varredura de conformidade, bump de dependência ou mapa de reparo cobrir muitos arquivos."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-10-01","usage:on-demand"]'
@@ -30,6 +30,8 @@ $verification-loop para evidência; este procedimento não introduz rota de ferr
    enriquece descoberta só quando o host selecionado o fornece e a tarefa seleciona essa
    integração; componha $crg pelo boundary público desse host. Sua ausência nunca autoriza
    outro motor nem substitui a prova exigida.
+   Classes independentes podem ir a makers paralelos por $dispatch-agent, uma classe por
+   agente.
 5. Revise e integre a fatia validada completa pelo contrato Git global. Mantenha um
    candidato atual e retenha evidência causal quando um gate falha. Continue a correção no
    dono dentro da mesma unidade autorizada.

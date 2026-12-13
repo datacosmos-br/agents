@@ -8,12 +8,8 @@
 3. Estenda ou componha o dono existente quando seu contrato já cobre a solicitação.
    Redação semelhante não é uma capacidade distinta.
 
-Para um corpus externo ou histórico, inspecione cada bundle relevante junto com suas
-referências, scripts, assets, manifest, proveniência, licença, estado gerado, ativação,
-efeitos, consumidores e comportamento de falha. Reduza-o a uma assinatura semântica antes
-de comparar nomes. Classifique cada comportamento como já possuído, extensão de um dono,
-capacidade recorrente distinta ou resíduo rejeitado. Nunca importe sua estrutura de
-diretórios, updater, projeção, runtime ou identidade como alias de compatibilidade.
+Classifique cada comportamento como já coberto, extensão de um dono, capacidade
+recorrente distinta ou resíduo rejeitado. Compare comportamentos antes dos nomes.
 
 Conclua a descoberta de catálogo, propriedade, capacidade, caminho e validação antes da
 primeira escrita do bundle. Um pré-requisito ausente ou conflitante impede a criação;
@@ -47,9 +43,11 @@ geração downstream e de sua prova de ponto fixo.
 ## Contrato do bundle
 
 Crie um diretório em kebab-case contendo um router compacto `SKILL.md`. Seu frontmatter tem
-o nome correspondente e uma lista curta separada por vírgulas de termos de descoberta
-únicos em minúsculas. Mantenha gatilhos de roteamento, não gatilhos, donos invocados e
-orientação de operação única no corpo; a descrição não é prosa nem proveniência.
+o nome correspondente e uma descrição em prosa, em português, de 40 a 320 caracteres, numa linha sem
+espaços nas pontas, dizendo o que faz e quando usar, conforme ADR-0001. Use `USE FOR:` e,
+quando houver limite, `DO NOT USE FOR:`; `Use quando …` e `Use when …` são variantes aceitas. Mantenha
+os detalhes de roteamento, não gatilhos, donos invocados e orientação de operação única
+no corpo; a descrição não guarda proveniência.
 
 Mantenha ativação, não ativação e roteamento em `SKILL.md`. Coloque procedimento detalhado,
 exemplos, schemas ou templates sob os diretórios `references/`, `scripts/` ou `assets/` do
@@ -78,12 +76,17 @@ tecnologia.
 Toda skill ativa é dona de um manifest `suite.yaml` neutro em provedor com exatamente três
 papéis semânticos:
 
-- um caminho feliz realista usando um fixture regular específico do domínio;
+- um caso de sucesso com arquivo físico do domínio em `fixtures/` indicado por `inputs.files`;
 - uma entrada genuinamente ausente ou ambígua que falha fechado;
 - uma solicitação adjacente única que não deve disparar a skill.
 
-Use asserções materiais de artefato ou resultado, um grader de prompt específico da skill e
-uma duração de comportamento estritamente abaixo do timeout do executor. IDs de tarefa e
+Use a rubrica de `$eval-harness` por cenário. Na ativação, confira o artefato. Na
+recusa, exija a causa e zero efeitos. Na não ativação, confira também a resposta
+adjacente para rejeitar silêncio. Compare às cegas as saídas para as mesmas
+entradas. Use a versão anterior como referência. Se a skill for nova, compare
+a execução com e sem a skill.
+Mantenha o avaliador específico da skill e a duração do comportamento
+estritamente abaixo do timeout do executor. IDs de tarefa e
 prompts são globalmente únicos. Um fixture genérico, prompt de frontmatter copiado, caso
 “vazio” não vazio ou `task_completed` sem prova é inválido.
 

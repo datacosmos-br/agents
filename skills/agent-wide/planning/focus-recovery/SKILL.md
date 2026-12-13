@@ -1,6 +1,6 @@
 ---
 name: focus-recovery
-description: "continuidade de plano, triagem de interrupção, recuperação de foco, desvio limitado"
+description: "Preserva o plano ativo diante de interrupções, drift de contexto e compactação. USE FOR: pedido novo chegar no meio de um plano, sessão longa arriscar perder o foco, ou drift de contexto e compactação ameaçarem o plano ativo."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:context-canary","supersedes:skill:plan-focus-recovery","supersedes:skill:strategic-compact","usage:router"]'
@@ -38,6 +38,14 @@ plano, gates invalidados e o próximo comando concreto para o passo restaurado. 
 todo resultado vermelho acionável primeiro. Se só resta uma condição externa irredutível
 ou nova autoridade, mantenha o cursor e a fase ativos e faça uma pergunta direcionada em
 vez de derivar ou retomar trabalho não relacionado.
+
+Contexto é orçamento. Quando o runtime sinaliza uma das três marcas de contexto, cada uma pede outra coisa: na primeira, congele o
+escopo e só pouse o que está aberto; na segunda, termine o item em mão, faça commit do
+verificado e devolva a lista do que resta; na terceira, pare onde está, commit só do já
+verificado e relatório. O relatório de devolução traz commits, uma linha por gate,
+decisões a revisar e, por item restante, arquivos, linhas e decisões aprendidas, para que
+nada seja lido duas vezes. Não releia o que já está no contexto; leia arquivo grande pela
+faixa que importa.
 
 Dois procedimentos de continuidade pertencem a este dono. Leia
 [context canary](references/context-canary.md) para detectar cedo drift de instrução, perda

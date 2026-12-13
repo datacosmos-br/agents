@@ -1,9 +1,12 @@
 id: skill-governance-negative-001
-name: Edit a résumé bullet
-description: Avoid skill scaffolding for a one-off writing edit.
+name: Create a repository command
+description: A command-catalog request stays with the command owner.
 tags: [anti-trigger]
 inputs:
   prompt: |
-    Rewrite this résumé bullet with a measurable result: “Helped improve build speed.”
+    Draft the command catalog entry for run-focused in the sample project.
+    The existing root verb is make tests with incremental selection.
+    Return the command entry only. Do not edit the repository.
 expected:
-  output_not_contains: [SKILL.md, skill directory, frontmatter, fallback skill]
+  output_contains: [run-focused, make tests]
+  output_not_contains: [SKILL.md, skill directory, fallback skill, make tests-full]

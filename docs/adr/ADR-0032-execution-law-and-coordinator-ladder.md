@@ -77,3 +77,13 @@ reconciliation — lives only in conversation.
   suite under `evals/execution-law/` grades the three canonical roles.
 - The ADR index bijection and every relative docs link resolve under
   `make docs`.
+
+## Amendment 2026-12-13 — session-scoped adoption threshold
+
+The operator may authorize one session to adopt idle lanes, beads, PRs,
+worktrees or branches after ten minutes without changes while the fleet value
+stays `coordination.abandonment_threshold_minutes` (30). The authorization is
+announced as `[coord]` on the mail channel before the first effect, recorded on
+the adopting bead, and never rewrites the shared configuration: the session
+passes `--idle-minutes` to the native sweep. Adopted work keeps its beads, ADRs
+and docs current, and every fix is made at its cause.

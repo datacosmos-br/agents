@@ -1,6 +1,6 @@
 ---
 name: lane-guard
-description: "lane command forms, gate evidence, output preservation, guard repetition"
+description: "Garante formas de comando da lane, evidência de gate e preservação de saída. USE FOR: rodar git, make ou bd numa lane governada."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-03","supersedes:skill:bash-guard-lane-execution","usage:router"]'

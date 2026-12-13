@@ -29,3 +29,21 @@ terminado pelo ator que precisa dele, nunca apagado ou fechado
 ([lei](../law.md) 11); o ator se junta ao trabalho ativo por meio do seu dono. Nada é devolvido ao
 operador exceto uma ação que só o operador pode fazer, dada uma vez como passos
 numerados exatos.
+
+## Sweep de lanes e colisão (operador, 2026-12-07)
+
+Quando o operador ordena preservar e aposentar lanes/worktrees de toda a frota:
+
+- Um dono de sweep por vez, declarado no thread `[coord]`; ninguém roda `wip sweep` ou
+  `wip clean` até `[coord] landed`.
+- Antes de escrever, cada sessão declara bead, branch, PR, worktree e fence de arquivos;
+  fences sobrepostos aguardam arbitragem do city hall.
+- Gates pesados (`make check`, `make tests`, `make upg`, `wip sweep`) rodam em janela
+  declarada `gate-window START/END`, nunca dois simultâneos.
+- Preservação e aposentadoria seguem a [varredura de lanes](../workflow/fleet-lane-sweep.md),
+  incluindo o WIP completo, o manifesto, as exceções ativas e a declaração do operador;
+  a [regra de branch e PR](../git/gitflow-branch-pr.md) rege a prova de integração.
+- Worktree com índice unmerged/conflito não vira ref git: preservar bundle/arquivo por
+  path absoluto e reportar para adjudicação; nunca destruir.
+- Subject `[coord]`; ACK/contraproposta no thread; sem ACK não autoriza adoção, mas a
+  ordem do operador cobre o sweep.

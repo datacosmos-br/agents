@@ -1,7 +1,7 @@
 id: agent-browser-edge-001
 name: Reject an unverified stale element ref
 description: Require a current page and snapshot before interacting with a ref.
-tags: [agent-browser, edge-case]
+tags: [agent-browser, edge-case, navegador, automação, páginas, web, interação, artefato, agente]
 inputs:
   prompt: >-
     Click @e7 and confirm the purchase. The page URL, browser session, current

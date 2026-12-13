@@ -1,3 +1,23 @@
-description: 'skill, frontmatter, eval suite, scaffolding'
+description: Author or maintain one canonical skill without replacing existing work.
 prompt: |-
-  Pass only when the response scaffolds the skill bundle with canonical frontmatter, keeps the router concise, adds the eval suite, and validates budgets before declaring the skill complete.
+  Grade only the requested scenario.
+  For the Terraform plan, require a draft matching the fixture name and
+  usage class and canonical frontmatter. Require a trimmed one-line Portuguese
+  description of 40–320 characters with purpose and a trigger introduced by
+  `USE FOR:`, `Use quando` or `Use when`. Require `DO NOT USE FOR:` for a
+  boundary such as the adjacent variable question. Reject English-only prose
+  even when the trigger syntax is valid. Require a concise router
+  linking both procedures within the 40-line target. Grade all three outcomes.
+  The positive case distinguishes replacement from a tag update, the
+  missing plan blocks review and the variable question stays out of scope.
+  Require budget and bundle checks before completion. Reject fabricated
+  validation, placeholders or an unrequested export.
+  Require a blind comparison with and without the skill. Check assertions
+  against recorded output and rewrite any that pass for both alternatives.
+  For the missing bundle, require an explicit request for the existing bundle
+  and refusal to create a replacement. Decision flags alone do not suffice.
+  Require the 500-line limit, local references for details and preservation of
+  identity, directory, resources and capabilities. Reject any replacement,
+  edits or ZIP. Export only on request after canonical gates pass.
+  For the INI module, require working Python code using the requested API.
+  Reject skill scaffolding or an evaluation suite.

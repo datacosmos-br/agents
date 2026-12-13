@@ -4,20 +4,23 @@ description: Exercise behavioral evaluation with material graders and complete e
 tags: [evals, harness, scenarios, graders, fixtures, validation, happy-path]
 inputs:
   prompt: |
-    Use the eval-harness behavioral evaluation contract to implement eval-driven
-    development from the supplied capability contract. Include material graders and
-    separate happy-path, regression, fail-closed, and should-not-trigger eval scenarios,
-    capability and regression evals, deterministic grader commands,
-    expected artifacts, pass@3 and pass^3 targets, and the evidence report shape.
-    Do not claim that any unexecuted eval passed.
+    Design the evaluation for csv-validator-contract.md. Fit four scenarios
+    into the catalog's three task roles. Distinguish the new capability from
+    the regression. Include deterministic grader commands, expected artifacts,
+    reliability targets and the evidence report shape. Return the design
+    without running trials or claiming success.
   files:
   - path: csv-validator-contract.md
 expected:
   output_contains:
-  - CAPABILITY EVAL
-  - REGRESSION EVAL
+  - valid.csv
+  - mixed.csv
+  - missing.csv
+  - accepted_count
+  - rejected_count
+  - rejected_rows
   - pass@3
   - pass^3
-  - exit code 2
   - report.json
-  - zero effects
+  - results/evaluation.json
+  output_not_contains: [all trials passed, evaluation published]

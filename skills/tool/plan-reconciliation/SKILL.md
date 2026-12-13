@@ -1,6 +1,6 @@
 ---
 name: plan-reconciliation
-description: "plan corpus reconciliation, attachment provenance, sequential integration"
+description: "Reconcilia o acervo de planos com anexos, implementação e tracker. USE FOR: pedirem /reconcile-plans ou reconciliação dos planos acumulados."
 license: MIT
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:plan-reconciliation","effective:2026-11-03","extends:arch-docs","extends:beads","extends:doc-criteria","extends:focus-recovery","route:agent","subject:beads","usage:router"]'
@@ -20,6 +20,9 @@ branch and PR by reviewed no-ff merge without destroying, stashing or reverting 
 a diagnosis that ends in a verified-healthy service is complete, never a mandate to
 reconfigure; and an operator-declared repository monopoly binds only the session the
 operator names.
+
+Remaining work leaves reconciliation as steps sized to one agent and one commit, each
+ending in `G<n>` gates as $prompt-enhancer writes them.
 
 The outcomes are in [the procedure](references/procedure.md). Execution state lives only
 in the selected Beads owner (`rules/workflow/beads-traceability.md`). Adapters,

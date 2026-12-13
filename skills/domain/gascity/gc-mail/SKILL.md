@@ -1,6 +1,6 @@
 ---
 name: gc-mail
-description: "gas city mail, inter-agent messaging, bead threads, inbox"
+description: "Usa o mail do Gas City, mensagens entre agentes como beads. USE FOR: enviar, ler ou responder mensagens entre sessões ou agentes."
 allowed-tools: Bash(mise *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:gc-mail","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'
@@ -25,7 +25,7 @@ without this opt-in skill follows the protocol city hall posts in the campaign t
   its campaign is open, and no one marks another participant's inbox read.
 - City mail lives in the city store. Always invoke the Mise-managed binary:
   `mise exec -- gc --city <city-root> mail …`; the installed Gas City is the only
-  supported `gc` (1.4.2-fc.7). A bare `gc` may resolve to the host GNU graph tool and is
+  supported `gc` (1.5.1-fc.5). A bare `gc` may resolve to the host GNU graph tool and is
   never used; the city root's shim is correct only when it resolves to the Mise install.
 - Other `gc` and `bd` verbs keep the owning project's environment, and rig-scoped `bd`
   passes `mise exec -- bd context --json` before effects. `PROJECT IDENTITY MISMATCH`

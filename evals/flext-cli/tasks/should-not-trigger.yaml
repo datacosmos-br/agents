@@ -1,7 +1,7 @@
 id: flext-cli-plain-argparse-001
 name: Manter argparse independente fora da skill FLEXT CLI
 description: Um script sem dependência FLEXT não deve ativar a lei de rotas.
-tags: [flext-cli, non-trigger, plain-python]
+tags: [flext-cli, non-trigger, plain-python, negative]
 inputs:
   prompt: |
     Este script de manutenção independente importa apenas argparse. Ele passa

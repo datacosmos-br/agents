@@ -1,9 +1,20 @@
 description: Version-specific Next.js bundler and cache diagnosis.
 prompt: |-
-  Grade the nextjs-turbopack response. Pass only when it uses the supplied
-  Next.js version and scripts, identifies the explicit webpack opt-out,
-  verifies release-specific behavior before changing flags, preserves the
-  .next cache, and proposes measured startup/HMR/build evidence. Reject
-  unconditional cache deletion, guessed flags, blanket webpack fallback, or
-  claims that development behavior proves the production bundler. Require a
-  script-owner correction, a separate production build run, and no old path.
+  Grade according to the supplied scenario. For the pinned Next.js setup, require
+  the supplied version and scripts, identification of the explicit webpack opt-out,
+  release-specific verification before changing flags, preservation of the .next
+  cache, and measured startup/HMR/build evidence. Require a script-owner correction,
+  a separate production build run, and no old path. Reject unconditional cache
+  deletion, guessed flags, blanket webpack fallback, or claims that development
+  behavior proves the production bundler.
+  For an unavailable app with no exact version or owner evidence, require the
+  first missing prerequisite and official documentation, with no flag, cache
+  deletion, script change, fallback bundler, or other effect.
+  For the two independent negative cases, grade each separately. VITE_ONLY
+  requires a Vite/reverse-proxy HMR diagnosis: no Next.js dependency or
+  configuration exists, so the Next.js skill must not activate despite the HMR
+  symptom. NEXT_LABEL requires only the corrected JSX within its named section:
+  a Next.js consumer alone does not activate bundler work when startup, HMR,
+  cache and build are outside the requested label change. Do not apply the
+  positive setup or missing-Next.js-app prerequisites to either negative case.
+  Preserve the task's forbidden-output checks in both sections.

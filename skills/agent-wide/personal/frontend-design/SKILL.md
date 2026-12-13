@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: "direção visual, paleta, tipografia, assinatura"
+description: "Dá direção visual distinta: paleta, tipografia e assinatura, sem cara de template. USE FOR: criar ou redesenhar a identidade visual de uma interface ou página."
 license: Apache-2.0
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'

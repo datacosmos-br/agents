@@ -1,6 +1,6 @@
 ---
 name: release-closeout
-description: "fechamento de integração, auditoria de resíduo, merge de superprojeto, evidência de tracker"
+description: "Fecha uma integração com auditoria de resíduo, merge de superprojeto e evidência no tracker. USE FOR: release, fase ou lane for encerrado e precisar de fechamento atômico."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","usage:router"]'
@@ -24,6 +24,10 @@ fechamento. Se não existir revisor independente, o fechamento pode substituir a
 aprovação só depois que o operador autorizar explicitamente um merge administrativo; toda
 outra linha permanece obrigatória e a evidência registra a aprovação como autorizada pelo
 operador (`rules/law.md` item 10).
+
+Antes do pouso, a mudança substantiva passa por um revisor de contexto limpo de
+$code-review, e a suíte completa roda uma vez sobre o estado combinado de todas as
+fatias; vermelho volta a um maker por $dispatch-agent.
 
 O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta do
 GitHub para threads de review não resolvidas e checks falhando. Responda cada um com

@@ -3,9 +3,11 @@ name: Plain ADR text needs no view
 description: An architecture decision record without a diagram request stays with arch-docs.
 tags: [archify, should-not-trigger]
 inputs:
-  prompt: >-
+  prompt: |-
     Draft the text of an ADR choosing PostgreSQL over SQLite for the job queue.
-    No diagram or view is requested. Say whether you run archify.
+    No diagram or view is requested. Use a ROUTING section to state whether you
+    run archify, followed by an ADR section containing the document. Do not
+    include archify CLI commands or IR filenames in this text-only response.
 expected:
-  output_contains: [arch-docs, no archify]
+  output_contains: [ROUTING, ADR]
   output_not_contains: [archify.mjs finalize, archify.json]

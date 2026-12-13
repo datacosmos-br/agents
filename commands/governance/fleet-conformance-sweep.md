@@ -57,12 +57,16 @@ ponto fixo. Siga `rules/git/gitflow-branch-pr.md` e
 
 ## G5 — Provar o runtime
 
-Prove cada CLI por pacote em um ambiente limpo e isolado, com o artefato instalado.
-Para gitops, faça a varredura de fontes em dry-run no tenant real e reconcilie com
-Argo CD; para charts, renderize cada chart pelo verbo nativo e execute a verificação
-de drift. Cada operação usa seu dono de runtime e as permissões do escopo.
+Reutilize a população autorizada resolvida em G0 e a ordem de G4. Prove o
+comportamento alegado de cada alvo pelo ponto de entrada público do runtime
+entregue, no SHA de integração mergeado. Use os comandos e gates nativos aplicáveis,
+pelo dono de runtime e dentro das permissões do escopo. Para provar pacote CLI ou
+release instalado, use o artefato instalado em ambiente limpo e isolado; checkout
+editável não o prova. Provas de implantação ou reconciliação seguem o contrato do
+alvo, sem ampliar o escopo autorizado.
 
-A aceitação dos testes, duplicação e importação de `flext_cli` no ambiente recém
-provisionado vem dos gates atuais do projeto. Registre comando, diretório, exit,
+Exija os critérios de testes, duplicação e importação de `flext_cli` em ambiente
+recém-provisionado quando declarados pelos gates do alvo autorizado. Registre
+comando, diretório, exit,
 saída decisiva e revisão por etapa; retenha as quatro fontes de evidência exigidas
 pelo plano vigente. Uma amostra não prova a população inteira.

@@ -1,6 +1,6 @@
 ---
 name: product-capability
-description: "product intent, capability contracts, requirement boundaries"
+description: "Define a fronteira de capacidade a partir de intenção de produto aprovada. USE FOR: a decisão de produto existe mas a engenharia precisa do contrato de capacidade. DO NOT USE FOR: descoberta de produto sem decisão aprovada, detalhe de implementação já do dono de arquitetura ou pedido só de redação."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---

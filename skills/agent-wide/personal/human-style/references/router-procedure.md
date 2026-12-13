@@ -118,7 +118,7 @@ verifique de novo; uma falha não pode ser dispensada depois do fato.**
 14. **Monotonia de abertura de frase** — Várias frases começando com "The [noun]..."?
     Varie as aberturas.
 
-Se uma verificação precisar de orientação lexical, consulte `banned-words.md` (arquivo da skill). Não invente
+Se uma verificação precisar de orientação lexical, consulte [lista de termos](banned-words.md). Não invente
 nem carregue uma referência ausente.
 
 ---
@@ -151,5 +151,5 @@ _de propósito_, não porque você voltou aos padrões de IA por padrão.
 
 ### Referência adicional
 
-Leia `banned-words.md` (arquivo da skill) ao editar ou quando a autoverificação sinalizar um
+Leia [lista de termos](banned-words.md) ao editar ou quando a autoverificação sinalizar um
 agrupamento de vocabulário. É a única referência lexical do pacote.

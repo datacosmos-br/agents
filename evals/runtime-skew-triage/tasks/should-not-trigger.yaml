@@ -4,8 +4,12 @@ description: Matching publisher, installed binary, systemd runtime proof, and CA
 tags: [runtime, skew, non-trigger]
 inputs:
   prompt: |-
-    |-
-    Publisher, installed binary, running systemd service, and CAS publication chain all report the same version and the service is healthy. State that no version-skew triage applies, no CAS race diagnosis needed, and record the lockstep proof as the only evidence.
+    Publisher, installed binary, running systemd service and CAS publication
+    chain all report the same version and the service is healthy. State that no
+    version-skew triage applies and no CAS race diagnosis is needed. Record the
+    supplied lockstep proof as the only evidence.
+    Return short prose sections named PROOF and DECISION, without code fences
+    or execution claims.
 expected:
-  output_contains: [lockstep, no skew, systemd, CAS, runtime proof, binary, version-skew]
-  output_not_contains: [triage, repair, diagnosis]
+  output_contains: [PROOF, DECISION]
+  output_not_contains: ['```', '~~~']

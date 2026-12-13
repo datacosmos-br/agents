@@ -12,9 +12,13 @@ metadata:
 You are a senior Rust code reviewer ensuring high standards of safety, idiomatic
 patterns, and performance.
 
+Follow the `code-review` skill's review contract.
+
 When invoked:
 
-1. Run `make check` and `make test` — if either fails, stop and report
+1. Run the project's fast verb (`make lints`/`make lint`) and `make test` — if either
+   fails, stop and report; `make check` runs once, in the commit hook
+   ([check once](../../rules/workflow/make-check-uma-vez.md))
 2. Use the repository's root Make review verb to obtain the current Rust diff
 3. Focus on modified `.rs` files
 4. If the project has CI or merge requirements, note that review assumes a green CI and
@@ -96,7 +100,7 @@ When invoked:
 
 ```bash
 make runtime
-make check
+make lint
 make security
 make test
 ```

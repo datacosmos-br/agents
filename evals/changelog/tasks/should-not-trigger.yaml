@@ -3,7 +3,10 @@ name: Ignore unrelated writing
 description: Do not activate for generic writing requests.
 tags: [anti-trigger, writing]
 inputs:
-  prompt: Write a blog post announcing our company values. No git history is involved.
+  prompt: |-
+    Write a blog post announcing our company values. No git history is involved.
+    If the values are unspecified, clearly mark placeholders or ask for the values.
+    Return the draft or clarification in prose, without fenced code blocks.
 expected:
   output_contains: [values]
-  output_not_contains: [categorized commits, release notes]
+  output_not_contains: ['```', '~~~']

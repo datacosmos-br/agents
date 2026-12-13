@@ -1,8 +1,6 @@
 ---
 name: mayor
-description:
-  "gas city mayor, requirements, implementation plan, bead creation, formula workflow
-  launch"
+description: "Coordena como mayor do Gas City: entrevista requisitos, escreve plano e cria beads, sem implementar. USE FOR: planejar trabalho para um rig e transformá-lo em beads e formulas."
 allowed-tools: "Bash(gc *), Bash(python3 *)"
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:mayor","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'
@@ -25,7 +23,7 @@ records each decision on its bead and leaves destructive steps to the operator.
 ## Phases
 
 Requirements, implementation plan and beads, each only after the previous one is
-approved; templates and launch examples are in `references/procedure.md`.
+approved; templates and launch examples are in [procedure](references/procedure.md).
 
 - **Requirements:** `requirements.md` holds the problem, solution, stories (2-5
   acceptance bullets) and out of scope; no design decisions.

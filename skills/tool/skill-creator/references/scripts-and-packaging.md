@@ -1,68 +1,45 @@
 # Inicialização e empacotamento
 
-Consulte antes de executar os scripts e ao preparar uma exportação ZIP. Os exemplos
-partem do diretório desta skill; use o Python do ambiente selecionado pelo projeto.
+Use o Python provisionado por `make setup` e a versão correspondente de
+`agents-governance`. Os exemplos partem do diretório desta skill.
 
-### Etapa 3: Inicializar a skill
+## Inicialização
 
-Nesta etapa, crie a skill.
-
-Pule esta etapa apenas se a skill já existir e precisar de iteração ou empacotamento.
-Nesse caso, siga para a próxima etapa.
-
-Ao criar uma skill do zero, execute sempre o script `init_skill.py`. Ele gera um
-diretório de modelo com todos os elementos necessários à skill, tornando sua criação
-mais eficiente e confiável.
-
-Uso:
+Somente para uma skill nova, escolha o nome em kebab-case e o diretório pai aprovado.
+O inicializador reutiliza o diretório pai. Se o diretório da skill já existir,
+a CLI encerra com código 1 sem alterar seu conteúdo.
 
 ```bash
 scripts/init_skill.py <skill-name> --path <output-directory>
 ```
 
-O script:
+O script gera um rascunho de `SKILL.md` e exemplos em `scripts/`, `references/` e
+`assets/`. Preencha a descrição e os metadados reais do catálogo. Adapte instruções,
+ligue os recursos úteis e remova os exemplos gerados sem uso. Complete as avaliações
+antes de apresentar a skill como pronta.
 
-- Cria o diretório da skill no caminho especificado
-- Gera um modelo de SKILL.md com frontmatter adequado e placeholders TODO
-- Cria diretórios de recursos de exemplo: `scripts/`, `references/` e `assets/`
-- Adiciona arquivos de exemplo em cada diretório, que podem ser personalizados ou
-  excluídos
-
-Após a inicialização, personalize ou remova o SKILL.md e os arquivos de exemplo gerados,
-conforme a necessidade.
-
-### Etapa 5: Empacotar uma skill
-
-Quando houver pedido de um ZIP para distribuição, empacote a skill pronta após a
-aprovação nos gates canônicos do bundle. A exportação ZIP não substitui a publicação
-pelo consumidor do catálogo. O script de empacotamento executa a validação rápida
-antes de criar o arquivo:
+## Validação e exportação
 
 ```bash
-scripts/package_skill.py <path/to/skill-folder>
+scripts/quick_validate.py <path/to/skill-folder>
 ```
 
-Diretório de saída opcional:
+A checagem rápida usa o leitor YAML do catálogo para conferir nome, diretório e
+estrutura da descrição. Revise o idioma do texto separadamente. Um marcador em inglês
+pode introduzir conteúdo em português. A criação, a validação e a exportação recusam
+links simbólicos também nos diretórios ancestrais dos caminhos informados.
+Aplique os gates completos de `$skill-governance` para validar tags, hierarquia,
+arquivos, referências, avaliações e orçamentos.
+
+Só exporte um ZIP se solicitado. Escolha a saída fora do diretório da skill.
+Sem o segundo argumento o destino é o diretório de trabalho atual.
 
 ```bash
 scripts/package_skill.py <path/to/skill-folder> ./dist
 ```
 
-O script de empacotamento:
-
-1. **Valida** a skill automaticamente, verificando:
-   - Formato do frontmatter YAML e campos obrigatórios
-   - Convenções de nome da skill
-   - Checagens de description implementadas por `quick_validate.py`
-
-   Os gates do catálogo validam o diretório, as referências a recursos e o bundle
-   completo; o script de empacotamento não reimplementa esses gates.
-
-2. **Empacota** a skill se a validação passar, criando um arquivo ZIP com o nome da
-   skill, como `my-skill.zip`, que inclui todos os arquivos e mantém a estrutura de
-   diretórios adequada à distribuição.
-
-Se a validação falhar, o script encerra com código 1 sem criar o pacote.
-A CLI do empacotador não imprime o motivo. Confira os requisitos acima, corrija os
-metadados e empacote novamente.
-
+O empacotador confere os metadados antes de gravar `<skill-name>.zip`. Mantém a
+estrutura da skill, exclui caches de bytecode e recusa links simbólicos no pacote
+ou no arquivo de saída. Só substitui o ZIP após a escrita completa. Se a validação recusar
+o rascunho, a CLI retorna código 1 e indica o motivo sem criar o arquivo. Corrija a
+causa antes de tentar de novo. A publicação continua com o consumidor do catálogo.

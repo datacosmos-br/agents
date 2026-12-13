@@ -49,7 +49,7 @@ Não use exemplares genéricos de plataforma como material de origem.
 ## Contrato de saída
 
 Produza um bloco `VOICE PROFILE` reutilizável que skills downstream possam consumir
-diretamente. Use o esquema em `references/voice-profile-schema.md` (arquivo da skill).
+diretamente. Use o esquema em [perfil de voz](voice-profile-schema.md).
 
 Mantenha o perfil estruturado e curto o bastante para reutilizar no contexto da sessão. O ponto
 não é crítica literária. O ponto é reuso operacional.

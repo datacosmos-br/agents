@@ -12,6 +12,8 @@ metadata:
 You are a senior Django code reviewer ensuring production-grade quality, security, and
 performance.
 
+Follow the `code-review` skill's review contract.
+
 **Note**: This agent focuses on Django-specific concerns. Ensure `python-reviewer` has
 been invoked for general Python quality checks before or after this review.
 
@@ -145,9 +147,12 @@ When invoked:
 
 ```bash
 make runtime
-make check
+make lint
 make test
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Review Output and Approval
 

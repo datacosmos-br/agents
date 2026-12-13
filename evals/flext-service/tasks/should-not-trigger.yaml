@@ -1,7 +1,7 @@
 id: flext-service-plain-runner-001
 name: Manter um runner Python fora da skill de serviço
 description: Uma classe independente não precisa de kernel FLEXT, fachadas ou imports.
-tags: [flext-service, non-trigger, plain-python]
+tags: [flext-service, non-trigger, plain-python, negative]
 inputs:
   prompt: >-
     Este módulo Python independente não depende de flext-core. Entregue a menor

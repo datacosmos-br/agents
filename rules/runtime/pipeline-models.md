@@ -32,3 +32,8 @@ configuração, nunca o modelo real. Um modelo local compartilhado serve só os 
 que o operador nomeia, pelo proxy, com sua taxa e threads declaradas na configuração.
 Enquanto a decisão temporária de free tier do operador valer, o proxy admite só modelos
 free tier de contas free.
+
+Variantes de acelerador ficam fora do escopo de roteamento do pipeline por padrões
+declarados na configuração do pipeline, nunca por lista fixa no texto ou no código; os
+modelos servidos continuam roteáveis pelo proxy. A configuração é a única dona dos
+padrões e das exceções nomeadas, e esta regra não mantém identificadores nem prefixos.

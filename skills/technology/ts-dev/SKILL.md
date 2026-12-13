@@ -1,13 +1,13 @@
 ---
 name: ts-dev
-description: "typescript, project development, toolchain detection"
+description: "Desenvolve pacotes e aplicações TypeScript, sem regras de framework. USE FOR: mudar código TypeScript."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:tsconfig.json","effective:2026-08-29","route:project","subject:ts","supersedes:skill:typescript-development","usage:router"]'
 ---
 
 # TypeScript Development
 
-Read `the procedure` (skill file) for TypeScript packages and applications. Frontend
+Read [the procedure](references/procedure.md) for TypeScript packages and applications. Frontend
 framework behavior belongs to its detected framework skill; this bundle owns language
 and runtime boundaries.
 

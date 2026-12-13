@@ -1,18 +1,22 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Export one OpenCode session into a private, evidence-preserving handoff."""
 
 from __future__ import annotations
 
-import argparse
+import asyncio
 import hashlib
 import json
 import os
 import re
 import shutil
 import sqlite3
-import subprocess
+import sys
 import tempfile
+from contextlib import closing
+from optparse import OptionParser
 from pathlib import Path
-from typing import Any
+from typing import BinaryIO, TypedDict
 
 SESSION_ID = re.compile(r"^ses_[A-Za-z0-9]+$")
 EXTERNAL_EXECUTABLES = frozenset({"opencode"})
@@ -29,61 +33,92 @@ SECRET_TEXT = (
     ),
 )
 TABLE_COLUMNS = {
-    "session": frozenset(
-        {
-            "id",
-            "project_id",
-            "parent_id",
-            "directory",
-            "title",
-            "version",
-            "agent",
-            "model",
-            "time_created",
-            "time_updated",
-        }
-    ),
-    "todo": frozenset(
-        {
-            "session_id",
-            "position",
-            "status",
-            "priority",
-            "content",
-            "time_created",
-            "time_updated",
-        }
-    ),
+    "session": frozenset({
+        "id",
+        "project_id",
+        "parent_id",
+        "directory",
+        "title",
+        "version",
+        "agent",
+        "model",
+        "time_created",
+        "time_updated",
+    }),
+    "todo": frozenset({
+        "session_id",
+        "position",
+        "status",
+        "priority",
+        "content",
+        "time_created",
+        "time_updated",
+    }),
     "message": frozenset({"id", "session_id", "time_created", "time_updated", "data"}),
-    "part": frozenset(
-        {"id", "message_id", "session_id", "time_created", "time_updated", "data"}
-    ),
+    "part": frozenset({
+        "id",
+        "message_id",
+        "session_id",
+        "time_created",
+        "time_updated",
+        "data",
+    }),
 }
 
 
-def _completed(*args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(args, check=False, capture_output=True, text=True)
+class _Snapshot(TypedDict):
+    schema_version: int
+    session: list[dict[str, object]]
+    todos: list[dict[str, object]]
+    messages: list[dict[str, object]]
+    parts: list[dict[str, object]]
 
 
-def _run(*args: str) -> str:
-    completed = _completed(*args)
-    if completed.returncode != 0:
-        raise subprocess.CalledProcessError(
-            completed.returncode,
-            completed.args,
-            output=completed.stdout,
-            stderr=completed.stderr,
+class _NativeExport(TypedDict):
+    command: list[str]
+    status: str
+    exit_code: int
+    stdout_file: str
+    stdout_sha256: str
+    stderr_file: str | None
+    stderr_sha256: str | None
+    validated_document: bool
+
+
+def _opencode(
+    *args: str,
+    stdout: int = asyncio.subprocess.PIPE,
+    stderr: int = asyncio.subprocess.PIPE,
+) -> tuple[int, bytes, bytes]:
+    executable = shutil.which("opencode")
+    if executable is None:
+        msg = "opencode not found on PATH"
+        raise FileNotFoundError(msg)
+
+    async def invoke() -> tuple[int, bytes, bytes]:
+        process = await asyncio.create_subprocess_exec(
+            executable, *args, stdout=stdout, stderr=stderr
         )
-    return completed.stdout
+        output, error = await process.communicate()
+        return await process.wait(), output or b"", error or b""
+
+    return asyncio.run(invoke())
 
 
 def _data_root() -> Path:
-    output = _run("opencode", "debug", "paths")
-    for line in output.splitlines():
+    code, output, diagnostic = _opencode("debug", "paths")
+    if code:
+        msg = f"opencode debug paths exited with status {code}"
+        if diagnostic:
+            detail = diagnostic.decode(errors="replace").strip()
+            msg += f": {_clip(detail)}"
+        raise ChildProcessError(msg)
+    for line in output.decode().splitlines():
         label, separator, value = line.partition(" ")
         if separator and label == "data":
             return Path(value.strip()).resolve(strict=True)
-    raise ValueError("OpenCode did not report its data path")
+    msg = "OpenCode did not report its data path"
+    raise ValueError(msg)
 
 
 def _database(data_root: Path) -> sqlite3.Connection:
@@ -91,58 +126,64 @@ def _database(data_root: Path) -> sqlite3.Connection:
     database = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     database.row_factory = sqlite3.Row
     database.execute("PRAGMA query_only = ON")
+    return database
+
+
+def _validate_schema(database: sqlite3.Connection) -> None:
     for table, required in TABLE_COLUMNS.items():
         # PRAGMA takes no bound parameters; the identifier comes only from the
         # module-level TABLE_COLUMNS literals, and this guard keeps any future
         # edit from interpolating anything that is not a plain table name.
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table):
-            raise ValueError(f"Unsafe schema probe identifier: {table!r}")
+            msg = f"Unsafe schema probe identifier: {table!r}"
+            raise ValueError(msg)
         actual = {
             str(row[1]) for row in database.execute(f"PRAGMA table_info({table})")
         }
         missing = required - actual
         if missing:
-            database.close()
-            raise ValueError(
-                f"OpenCode {table} schema is missing: {', '.join(sorted(missing))}"
-            )
-    return database
+            msg = f"OpenCode {table} schema is missing: {', '.join(sorted(missing))}"
+            raise ValueError(msg)
 
 
-def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, Any]]:
-    decoded: list[dict[str, Any]] = []
+def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, object]]:
+    decoded: list[dict[str, object]] = []
     for row in rows:
         item = dict(row)
         raw = item.get("data")
         if not isinstance(raw, str):
-            raise TypeError("OpenCode data column is not JSON text")
+            msg = "OpenCode data column is not JSON text"
+            raise TypeError(msg)
         data = json.loads(raw)
         if not isinstance(data, dict):
-            raise TypeError("OpenCode data column is not a JSON object")
+            msg = "OpenCode data column is not a JSON object"
+            raise TypeError(msg)
         decoded.append({**item, "data": data})
     return decoded
 
 
-def _snapshot(session_id: str, data_root: Path) -> dict[str, Any]:
-    with _database(data_root) as database:
+def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
+    with closing(_database(data_root)) as database:
+        _validate_schema(database)
         session = [
             dict(row)
             for row in database.execute(
-                "SELECT id, project_id, parent_id, directory, title, version, agent, model, "
-                "time_created, time_updated FROM session WHERE id=?",
+                "SELECT id, project_id, parent_id, directory, title, version, "
+                "agent, model, time_created, time_updated FROM session WHERE id=?",
                 (session_id,),
             )
         ]
         if len(session) != 1:
-            raise LookupError(f"expected exactly one OpenCode session for {session_id}")
+            msg = f"expected exactly one OpenCode session for {session_id}"
+            raise LookupError(msg)
         return {
             "schema_version": 1,
             "session": session,
             "todos": [
                 dict(row)
                 for row in database.execute(
-                    "SELECT position, status, priority, content, time_created, time_updated "
-                    "FROM todo WHERE session_id=? ORDER BY position",
+                    "SELECT position, status, priority, content, time_created, "
+                    "time_updated FROM todo WHERE session_id=? ORDER BY position",
                     (session_id,),
                 )
             ],
@@ -158,8 +199,8 @@ def _snapshot(session_id: str, data_root: Path) -> dict[str, Any]:
             "parts": _decode_data(
                 list(
                     database.execute(
-                        "SELECT id, message_id, time_created, time_updated, data FROM part "
-                        "WHERE session_id=? ORDER BY time_created, id",
+                        "SELECT id, message_id, time_created, time_updated, data "
+                        "FROM part WHERE session_id=? ORDER BY time_created, id",
                         (session_id,),
                     )
                 )
@@ -167,7 +208,7 @@ def _snapshot(session_id: str, data_root: Path) -> dict[str, Any]:
         }
 
 
-def _redact(value: Any, key: str = "") -> Any:
+def _redact(value: object, key: str = "") -> object:
     if SECRET_KEY.search(key):
         return "[REDACTED]"
     if isinstance(value, dict):
@@ -185,7 +226,7 @@ def _redact(value: Any, key: str = "") -> Any:
     return value
 
 
-def _clip(value: Any, limit: int = 1_500) -> Any:
+def _clip(value: object, limit: int = 1_500) -> object:
     redacted = _redact(value)
     serialized = (
         json.dumps(redacted, ensure_ascii=False)
@@ -204,15 +245,19 @@ def _digest(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-def _private_write(path: Path, content: bytes) -> None:
+def _private_stream(path: Path) -> BinaryIO:
     descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(descriptor, "wb") as stream:
+    return os.fdopen(descriptor, "wb")
+
+
+def _private_write(path: Path, content: bytes) -> None:
+    with _private_stream(path) as stream:
         stream.write(content)
         stream.flush()
         os.fsync(stream.fileno())
 
 
-def _handoff(snapshot: dict[str, Any], native_status: str) -> str:
+def _handoff(snapshot: _Snapshot, native_status: str) -> str:
     session = snapshot["session"][0]
     messages = snapshot["messages"][-50:]
     message_ids = {message["id"] for message in messages}
@@ -242,77 +287,69 @@ def _handoff(snapshot: dict[str, Any], native_status: str) -> str:
 
 def _output_root(session_id: str, explicit: Path | None) -> Path:
     if explicit is not None:
-        return Path(os.path.abspath(explicit))
+        # Normalize ".." lexically so destination checks still see symlinks.
+        return Path(os.path.normpath(explicit.absolute()))
     return _data_root() / "exports" / session_id
 
 
 def _validate_destination(destination: Path) -> None:
     if destination.exists() or destination.is_symlink():
-        raise FileExistsError(f"handoff destination already exists: {destination}")
+        msg = f"handoff destination already exists: {destination}"
+        raise FileExistsError(msg)
     parent = destination.parent
     if not parent.is_dir() or parent.is_symlink() or parent.resolve() != parent:
-        raise ValueError(f"handoff destination parent must be physical: {parent}")
+        msg = f"handoff destination parent must be physical: {parent}"
+        raise ValueError(msg)
     for component in (parent, *parent.parents):
         if component.is_symlink():
-            raise ValueError(f"handoff destination traverses symlink: {component}")
+            msg = f"handoff destination traverses symlink: {component}"
+            raise ValueError(msg)
+
+
+def _native_export(session_id: str, stage: Path) -> _NativeExport:
+    stdout_path = stage / "native-export.private.json"
+    stderr_path = stage / "native-export.stderr.private.log"
+    with (
+        _private_stream(stdout_path) as stdout_stream,
+        _private_stream(stderr_path) as stderr_stream,
+    ):
+        code, _, _ = _opencode(
+            "export",
+            session_id,
+            stdout=stdout_stream.fileno(),
+            stderr=stderr_stream.fileno(),
+        )
+    stdout = stdout_path.read_bytes()
+    stderr = stderr_path.read_bytes()
+    try:
+        validated = isinstance(json.loads(stdout), dict)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        validated = False
+    status = "valid" if validated else "invalid"
+    if not validated:
+        stdout_path = stdout_path.rename(stage / "native-export.invalid.private.log")
+    if not stderr:
+        stderr_path.unlink()
+    return {
+        "command": ["opencode", "export", session_id],
+        "status": "failed" if code else status,
+        "exit_code": code,
+        "stdout_file": stdout_path.name,
+        "stdout_sha256": _digest(stdout),
+        "stderr_file": stderr_path.name if stderr else None,
+        "stderr_sha256": _digest(stderr) if stderr else None,
+        "validated_document": validated,
+    }
 
 
 def _export(session_id: str, destination: Path) -> int:
     _validate_destination(destination)
     stage = Path(tempfile.mkdtemp(prefix=f".{session_id}.", dir=destination.parent))
-    os.chmod(stage, 0o700)
     try:
-        stdout_path = stage / "native-export.private.json"
-        stderr_path = stage / "native-export.stderr.private.log"
-        stdout_descriptor = os.open(
-            stdout_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
-        )
-        stderr_descriptor = os.open(
-            stderr_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
-        )
-        with (
-            os.fdopen(stdout_descriptor, "wb") as stdout_stream,
-            os.fdopen(stderr_descriptor, "wb") as stderr_stream,
-        ):
-            native = subprocess.run(
-                ("opencode", "export", session_id),
-                check=False,
-                stdout=stdout_stream,
-                stderr=stderr_stream,
-            )
-        stdout = stdout_path.read_bytes()
-        stderr = stderr_path.read_bytes()
-        native_document: dict[str, Any] | None = None
-        try:
-            parsed = json.loads(stdout)
-            if not isinstance(parsed, dict):
-                raise TypeError("native export is not a JSON object")
-            native_document = parsed
-        except (json.JSONDecodeError, TypeError):
-            native_status = "invalid"
-            native_name = "native-export.invalid.private.log"
-        else:
-            native_status = "valid" if native.returncode == 0 else "failed"
-            native_name = "native-export.private.json"
-        if native.returncode != 0:
-            native_status = "failed"
-
-        if native_name != stdout_path.name:
-            stdout_path.rename(stage / native_name)
-        if not stderr:
-            stderr_path.unlink()
-
-        native_manifest = {
-            "command": ["opencode", "export", session_id],
-            "status": native_status,
-            "exit_code": native.returncode,
-            "stdout_file": native_name,
-            "stdout_sha256": _digest(stdout),
-            "stderr_file": ("native-export.stderr.private.log" if stderr else None),
-            "stderr_sha256": _digest(stderr) if stderr else None,
-            "validated_document": native_document is not None,
-        }
-        if native.returncode != 0:
+        stage.chmod(0o700)
+        native_manifest = _native_export(session_id, stage)
+        native_status = native_manifest["status"]
+        if native_manifest["exit_code"]:
             _private_write(
                 stage / "manifest.json",
                 json.dumps(
@@ -329,15 +366,14 @@ def _export(session_id: str, destination: Path) -> int:
                 + b"\n",
             )
             stage.replace(destination)
-            print(
-                json.dumps(
-                    {
-                        "destination": str(destination),
-                        "native_status": native_status,
-                    }
-                )
+            sys.stdout.write(
+                json.dumps({
+                    "destination": str(destination),
+                    "native_status": native_status,
+                })
+                + "\n"
             )
-            return native.returncode
+            return native_manifest["exit_code"]
 
         snapshot = _snapshot(session_id, _data_root())
         snapshot_bytes = (
@@ -372,32 +408,35 @@ def _export(session_id: str, destination: Path) -> int:
         if stage.exists():
             shutil.rmtree(stage, ignore_errors=False)
 
-    print(
-        json.dumps(
-            {
-                "destination": str(destination),
-                "native_status": native_status,
-                "messages": len(snapshot["messages"]),
-                "parts": len(snapshot["parts"]),
-            }
-        )
+    sys.stdout.write(
+        json.dumps({
+            "destination": str(destination),
+            "native_status": native_status,
+            "messages": len(snapshot["messages"]),
+            "parts": len(snapshot["parts"]),
+        })
+        + "\n"
     )
     return 0 if native_status == "valid" else 2
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("session_id")
-    parser.add_argument("--output-dir", type=Path)
-    arguments = parser.parse_args()
-    if not SESSION_ID.fullmatch(arguments.session_id):
+    """Export the requested session and propagate native validation failures."""
+    parser = OptionParser(usage="%prog session_id [--output-dir OUTPUT_DIR]")
+    parser.add_option("--output-dir")
+    arguments, sessions = parser.parse_args()
+    if len(sessions) != 1 or not SESSION_ID.fullmatch(sessions[0]):
         parser.error("session_id must match ses_<alphanumeric>")
-    raise SystemExit(
-        _export(
-            arguments.session_id,
-            _output_root(arguments.session_id, arguments.output_dir),
-        )
-    )
+    output = arguments.output_dir
+    if (
+        output is not None
+        and output.startswith("-")
+        and f"--output-dir={output}" not in sys.argv
+    ):
+        parser.error("--output-dir requires a path")
+    explicit = Path(output) if output is not None else None
+    session_id = sessions[0]
+    sys.exit(_export(session_id, _output_root(session_id, explicit)))
 
 
 if __name__ == "__main__":

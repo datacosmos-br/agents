@@ -1,6 +1,6 @@
 ---
 name: gc-city
-description: "gas city lifecycle, city init, start stop, supervisor status"
+description: "Opera o ciclo de vida de uma city do Gas City: init, start, stop e status do supervisor. USE FOR: criar, iniciar, parar ou inspecionar uma city."
 allowed-tools: Bash(gc *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:gc-city","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'
@@ -28,6 +28,6 @@ command grammar (`init`, `start [--dry-run]`, `stop`, `restart`, `status`, `susp
   owner, never by signal, and never report success the unit does not show.
 - `gc init` and `gc start` register the city and reconcile at once. One supervisor
   (`gc supervisor run`) hosts one lock-enforced reconciliation runtime per city; tick
-  timing and `[daemon]` keys are in `references/reconciliation-timing.md`.
+  timing and `[daemon]` keys are in [reconciliation timing](references/reconciliation-timing.md).
 - Interactive sessions start with `gc session new <template>`; the dashboard is the
   gc-dashboard skill, and packs add `gc <pack> <command>` subcommands and doctor checks.

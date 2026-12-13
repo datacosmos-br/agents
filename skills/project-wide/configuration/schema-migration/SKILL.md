@@ -1,13 +1,13 @@
 ---
 name: schema-migration
-description: "configuration migration, schema cutover, consumer rewiring"
+description: "Migra schemas de configuração com cutover e religação de todos os consumidores. USE FOR: mudar schema, loader, validador ou representação serializada de config."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:config-schema-migration","usage:router"]'
 ---
 
 # Configuration Schema Migration
 
-Read `the complete procedure` (skill file) before changing a configuration schema,
+Read [the complete procedure](references/procedure.md) before changing a configuration schema,
 serialized representation, environment mapping, loader, validator, or generated
 configuration contract.
 

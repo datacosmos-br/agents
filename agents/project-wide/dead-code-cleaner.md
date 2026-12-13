@@ -32,8 +32,11 @@ mission is to identify and remove dead code, duplicates, and unused exports.
 
 ```bash
 make audit
-make check
+make lint
 ```
+
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Workflow
 

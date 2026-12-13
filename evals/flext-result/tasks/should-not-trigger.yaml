@@ -1,7 +1,7 @@
 id: flext-result-plain-report-001
 name: Keep a plain Python report outside the Result skill
 description: An adjacent value transformation needs no FLEXT dependency or railway operations.
-tags: [flext-result, non-trigger, plain-python]
+tags: [flext-result, non-trigger, plain-python, negative]
 inputs:
   prompt: >-
     This standalone Python report has no flext-core dependency and takes labels: list[str].
