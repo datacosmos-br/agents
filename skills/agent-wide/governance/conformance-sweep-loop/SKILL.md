@@ -30,6 +30,9 @@ $verification-loop para evidência; este procedimento não introduz rota de ferr
    enriquece descoberta só quando o host selecionado o fornece e a tarefa seleciona essa
    integração; componha $crg pelo boundary público desse host. Sua ausência nunca autoriza
    outro motor nem substitui a prova exigida.
+   Classes independentes com donos e paths de escrita disjuntos podem ir a makers
+   paralelos por $dispatch-agent, uma classe por agente e checkout; o mesmo dono nunca
+   tem dois escritores.
 5. Revise e integre a fatia validada completa pelo contrato Git global. Mantenha um
    candidato atual e retenha evidência causal quando um gate falha. Continue a correção no
    dono dentro da mesma unidade autorizada.

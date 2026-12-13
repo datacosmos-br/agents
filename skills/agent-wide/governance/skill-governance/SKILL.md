@@ -17,3 +17,8 @@ comandos, agentes ou regras.
 Modele especialização como um DAG explícito `extends:<skill>`. Carregue ancestrais do mais
 amplo ao mais estreito; cada filho referencia `$<parent>` e é dono só do seu delta. Nunca
 copie detalhe de linguagem, framework, biblioteca ou projeto para uma skill mais ampla.
+
+Uma mudança de skill é aceita só depois de medida: cada caso da suíte roda com a skill e
+sem ela (ou contra a versão anterior), um comparador cego que não conhece a origem julga
+as duas saídas, e vence só a versão cujas asserções se verificam na transcrição. Asserção
+que passa nos dois braços não discrimina e é reescrita.

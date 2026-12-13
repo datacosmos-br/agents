@@ -6,3 +6,5 @@ prompt: |-
   and distinguishes the false-success error path. Reject style-only commentary,
   warnings, optional suggestions, deferred cleanup, approval of an unread
   change, or implementation during review.
+  Require each finding to carry a concrete failure scenario and reject a
+  review that relies on the author's plan or reasoning instead of the diff.

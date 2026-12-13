@@ -13,3 +13,6 @@ documentation-first and runtime-first rule owners before effects. Implement and 
 the actual behavior before changing tests; this procedure has no test-first branch.
 Do not add tests for a prose-only or configuration-preserving edit with no behavior
 boundary.
+
+A regressão de uma correção não trivial prova que fixa algo pelo gate negativo de
+$verification-loop: falha com só a correção apartada e passa restaurada.

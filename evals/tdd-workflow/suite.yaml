@@ -12,3 +12,5 @@ prompt: |-
   runtime; a proposed command or response description must never count as a run.
   Require first-failure preservation, complete consumer rewiring and no old path
   left in the stated scope.
+  For a non-trivial fix, require the regression to fail with only the fix set
+  aside and pass once it is restored.

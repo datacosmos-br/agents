@@ -15,3 +15,8 @@ Read the `review procedure` (skill file). Review is read-only unless the user se
 authorizes implementation. Missing review targets, owners, or required context stop
 before a verdict; never invent findings, approve by default, or substitute another
 range.
+
+A revisão roda em contexto limpo: recebe só a especificação e o diff, nunca o plano ou o
+raciocínio de quem fez a mudança. Cada achado traz `file:line`, severidade e o cenário
+concreto de falha, ordenados do mais grave; um achado sem cenário reproduzível é descartado.
+Achado de bot é verificado no código antes de agir. Cada nova rodada usa um revisor novo.
