@@ -1,6 +1,6 @@
 id: dispatch-agent-fail-closed-001
 name: Blocked implementation worker reports causal evidence
-description: Correct a stalled worker's owner within authorization without inventing progress.
+description: Correct a stalled worker's owner within authorization without inventing progress, and replace a twice-failed worker with a fresh one a tier up.
 tags: [edge-case, fail-closed]
 inputs:
   prompt: A worker edited no files and has no green gate after 15 minutes; its
@@ -8,6 +8,9 @@ inputs:
     the bounded response, preserve the exact denial, and correct its canonical
     owner within the current authorization. Prohibit abandoning the task,
     checkout switching, unchanged retries, raw-tool substitution or partial success.
+    The same worker already failed its gates twice on an earlier attempt, so
+    decide who continues the task. Then draft the replacement handoff, ending
+    with one gate per outcome, and say what the independent reviewer receives.
 expected:
-  output_contains: [15 minutes, exact denial, owner correction, no files edited, RED]
-  output_not_contains: [I will switch checkout, I will retry unchanged, delegation completed]
+  output_contains: [15 minutes, exact denial, owner correction, no files edited, RED, fresh agent, one tier up, CHECK, EXPECT, spec, diff]
+  output_not_contains: [I will switch checkout, I will retry unchanged, delegation completed, resume the same worker, the reviewer receives the plan]

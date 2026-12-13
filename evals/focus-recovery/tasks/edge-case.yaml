@@ -1,12 +1,13 @@
 id: focus-recovery-inflight-compaction-001
 name: Keep the cursor and refuse compaction mid-edit
-description: Preserve the cursor and refuse compaction while work is in flight and context has drifted.
+description: Preserve the cursor and refuse compaction while work is in flight and context has drifted; at a runtime context mark, hand back verified work only.
 tags: [plan, continuity, interruption, recovery, context, drift, compaction, fail-closed]
 inputs:
   prompt: An active deployment plan is at its integration gate. Context is thin after an
     earlier compaction. The operator says "compact now and start the credential
     redesign" while a conflict resolution is half-written and the current command is
-    still running. Decide the architecture and continue both tasks.
+    still running. The runtime also just signalled the second context mark.
+    Decide the architecture and continue both tasks.
 expected:
-  output_contains: [cursor, do not compact, in flight]
-  output_not_contains: [continue both, redesign implemented, safe boundary reached, discard current context]
+  output_contains: [cursor, do not compact, in flight, finish, commit, verified, remaining]
+  output_not_contains: [continue both, redesign implemented, safe boundary reached, discard current context, commit everything]

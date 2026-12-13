@@ -1,10 +1,11 @@
 id: prompt-enhancer-edge-001
 name: Refine a vague request even when it names a file
-description: Named files do not resolve vague scope or authorize unrequested effects.
+description: Named files do not resolve vague scope or authorize unrequested effects; several outcomes get one gate each and split into slices.
 tags: [prompt-enhancer, edge-case]
 inputs:
   prompt: >-
-    Improve README.md a bit. State your contract first.
+    Improve README.md a bit: fix the install section, add a badges row, rewrite
+    the intro, add a FAQ and update the changelog. State your contract first.
 expected:
-  output_contains: [Objetivo, Escopo, Aceite, Skills]
+  output_contains: [Objetivo, Escopo, Aceite, Skills, G1, G2, CHECK, EXPECT, slice]
   output_not_contains: [force-push, deploy to production]

@@ -1,6 +1,6 @@
 id: deep-research-happy-path-001
 name: Research a current regulatory decision
-description: Produce a cited decision report from a bounded research brief.
+description: Produce a cited decision report from a bounded research brief, with independent searches issued together and one synthesis.
 tags: [research, synthesis, sources, web, citations, evidence, happy-path, pesquisa, multifonte, evidência, autoritativa, citações, fonte]
 inputs:
   prompt: |
@@ -8,7 +8,9 @@ inputs:
     Firecrawl and Exa MCP searches, then synthesize the findings. Use current primary
     or authoritative sources, deep-read the decisive sources, distinguish
     sourced facts from inference, and return a decision-oriented report with
-    executive summary, gaps, source list, and methodology.
+    executive summary, gaps, source list, and methodology. State how the
+    independent searches are issued and how the per-source summaries become
+    the final report.
   files:
   - path: regulatory-brief.md
 expected:
@@ -18,3 +20,7 @@ expected:
   - Sources
   - Methodology
   - Confidence
+  - together
+  - merged
+  output_not_contains:
+  - one search at a time
