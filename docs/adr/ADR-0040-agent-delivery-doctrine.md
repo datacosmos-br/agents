@@ -104,4 +104,6 @@ Operator keys of 2026-12-05 recorded by this amendment:
 - `operator-order-2026-12-05-serial-use-automation`: one front at a time; use and improve existing automation; one bead, lane, branch and PR.
 - `operator-order-2026-12-05-author-plus-one-reviewer`: author plus one independent reviewer; replaces the two-reviewer order of 2026-12-04.
 - `operator-order-2026-12-05-deprecation-transition`: deprecation warnings last at most one week; every warning is fixed at once.
+- `operator-order-2026-12-05-load-cap`: every agent, session or subagent run is capped at 2 vCPU and 8 GB with parallelism at most 4; more only by asking the operator with the reason.
+- `operator-order-2026-12-05-light-agent-cycle`: every task goes to a light subagent and another fresh-context light agent reviews it; approved becomes a PR, rejected restarts.
 - `operator-order-2026-12-05-docs-beads-plans-first` and `operator-order-2026-12-05-check-decisions-before-asking`: docs, beads and plans current before code; read decisions, rules and laws before asking.
