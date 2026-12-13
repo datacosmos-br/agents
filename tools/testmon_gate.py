@@ -26,9 +26,7 @@ from strict_subprocess import run_strict
 
 from agents_governance import GovernanceBundle, catalog_resources
 
-_DATABASE_TABLES = frozenset(
-    {"environment", "file_fp", "test_execution", "test_execution_file_fp"}
-)
+_DATABASE_TABLES = frozenset({"environment", "file", "fp", "metadata", "test"})
 _SIDECAR_SUFFIXES = ("-journal", "-shm", "-wal")
 
 
@@ -131,18 +129,11 @@ def _database_state(path: Path, environment: tuple[str, int] | None) -> Database
         if not _DATABASE_TABLES <= tables:
             raise ValueError(
                 f"testmon database tables missing: {sorted(_DATABASE_TABLES - tables)}"
-            )
-        duplicate = connection.execute(
-            "SELECT environment_id, test_name FROM test_execution "
-            "GROUP BY environment_id, test_name HAVING count(*) > 1 LIMIT 1"
-        ).fetchone()
-        if duplicate is not None:
-            raise ValueError(
-                f"testmon database contains duplicate test executions: {duplicate}"
+                f" (present: {sorted(tables)})"
             )
         environment_id = environment[1] if environment is not None else None
         parameters = () if environment_id is None else (environment_id,)
-        condition = "" if environment_id is None else " WHERE environment_id = ?"
+        condition = "" if environment_id is None else " WHERE f.environment_id = ?"
         if environment is not None:
             observed = connection.execute(
                 "SELECT environment_name FROM environment WHERE id = ?", parameters
@@ -153,16 +144,34 @@ def _database_state(path: Path, environment: tuple[str, int] | None) -> Database
                 )
         rows = tuple(
             connection.execute(
-                "SELECT test_name, failed, duration FROM test_execution" + condition,
+                "SELECT f.path || t.name, t.failed, t.duration, t.environment_id, t.deps "
+                "FROM test t LEFT JOIN file f ON f.id = t.file_id "
+                "AND f.environment_id = t.environment_id"
+                + ("" if environment_id is None else " WHERE t.environment_id = ?"),
                 parameters,
             )
         )
         tests = frozenset(str(row[0]) for row in rows)
-        edges = connection.execute(
-            "SELECT count(*) FROM test_execution_file_fp "
-            "JOIN test_execution ON test_execution.id = test_execution_id" + condition,
-            parameters,
-        ).fetchone()
+        if len({(row[3], row[0]) for row in rows}) != len(rows):
+            raise ValueError("testmon database contains duplicate test executions")
+        fingerprints = set(
+            connection.execute(
+                "SELECT f.environment_id, fp.id FROM fp JOIN file f ON f.id = fp.file_id"
+                + condition,
+                parameters,
+            )
+        )
+        db = importlib.import_module("testmon.db")
+        edges = 0
+        for name, _, _, owner, deps in rows:
+            if name is None:
+                raise ValueError("testmon database contains a test without its file")
+            if deps is None:
+                continue
+            ids = db.blob_ints(deps, db.DEPS_ARRAY_TYPE)
+            if any((owner, value) not in fingerprints for value in ids):
+                raise ValueError(f"testmon database has an unknown dependency: {name}")
+            edges += len(ids)
     return DatabaseState(
         metadata.st_dev,
         metadata.st_ino,
@@ -170,7 +179,7 @@ def _database_state(path: Path, environment: tuple[str, int] | None) -> Database
         len(rows),
         sum(int(row[1]) for row in rows),
         sum(row[2] is None for row in rows),
-        int(edges[0]) if edges is not None else 0,
+        edges,
         environment_id,
     )
 
