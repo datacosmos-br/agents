@@ -51,6 +51,10 @@ def main() -> None:
                 "check",
                 "--config",
                 "pyproject.toml",
+                "--search-path",
+                str(root / "src"),
+                "--search-path",
+                str(root),
                 *(
                     arg
                     for parent in sorted({str(Path(path).parent) for path in resources})
@@ -65,8 +69,10 @@ def main() -> None:
     else:
         msg = f"unknown Python resource operation: {operation}"
         raise ValueError(msg)
+    environment = dict(os.environ)
+    environment.pop("PYTHONPATH", None)
     for command in commands:
-        run_strict(command, root, f"Python resources: {operation}")
+        run_strict(command, root, f"Python resources: {operation}", environment)
 
 
 if __name__ == "__main__":
