@@ -7,7 +7,10 @@ capsule_summary: |
   por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
   push na lane de outra sessão; adotar com `git merge --no-ff`. Worktree/branch só é
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
-  locks compartilhados não são burlados.
+  locks compartilhados não são burlados. Toda execução de agente, sessão ou subagente
+  roda com teto de 2 vCPU e 8 GB (`systemd-run --user --scope -p CPUQuota=200% -p
+  MemoryMax=8G`) e paralelismo nunca acima de 4; mais só pedindo ao operador com o
+  motivo (`operator-order-2026-12-05-load-cap`).
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
