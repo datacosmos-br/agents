@@ -64,7 +64,7 @@ case "$*" in
         fi
         printf 'data %s\n' "$HOME"
         ;;
-    "export ses_Synthetic")
+    "session export ses_Synthetic")
         case "$SCENARIO" in
             valid) printf '{"export":true}\n' ;;
             invalid) printf '\377' ;;
