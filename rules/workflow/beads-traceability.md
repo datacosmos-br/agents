@@ -25,6 +25,11 @@ pelo AI Hub das issues abertas, nunca uma entrada. Todo item não-terminal carre
 `aihub_project_id` do projeto dono; criação sem ele é defeito no criador e bloqueia a
 publicação do TODO no maintain, que não infere atribuição.
 
+Os projetos de código não declaram nem conhecem o AI Hub, o Gas City ou o Beads:
+nenhum `.beads/`, skill ou ferramenta desses produtos é projetado no checkout. Quem
+indica a adoção é o AI Hub, que configura o agente no escopo do usuário e só injeta o
+runtime se ele estiver disponível no host (ordem do operador 2026-12-13).
+
 Funcionalidade nova tem um worktree e uma bead de épico com o plano completo; cada fase
 é uma bead filha com ciclo completo, PR na ponta de integração, merge e bead fechada,
 antes de outra bead começar (`operator-order-2026-12-05-feature-epic-phase-cycle`).
