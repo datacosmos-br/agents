@@ -38,7 +38,7 @@ Triage each finding:
    the consumer.
 4. For an intentional external reference, use the narrow repository-owned configuration
    override; never disable a rule globally.
-5. A reviewer's finding, a bot's above all, is a claim: verify it against the current
+5. A reviewer's finding, including a bot's, is a claim: verify it against the current
    head and the owning rule before acting. Apply a suggested change only where it is
    correct for that owner. An invalid finding gets a reply with its file:line evidence
    before the thread is resolved; never resolve one silently.
