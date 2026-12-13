@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Observable behavior of the supersedes history proof across Git locales.
 
 ``audit_precedence`` asks Git whether the audited root is the authored
@@ -11,9 +13,10 @@ and a real Git repository.
 from __future__ import annotations
 
 import os
-import subprocess
 import sys
 from pathlib import Path
+
+from flext_infra import c, m, p, u
 
 _NON_ENGLISH = {"LANG": "pt_BR.UTF-8", "LANGUAGE": "pt_BR:pt"}
 
@@ -32,23 +35,20 @@ audit_precedence(root, (artifact,))
 """
 
 
-def _audit(root: Path, superseded: str) -> subprocess.CompletedProcess[str]:
+def _audit(root: Path, superseded: str) -> p.Cli.CommandOutput:
     environment = {
         name: value for name, value in os.environ.items() if not name.startswith("LC_")
     }
     environment.update(_NON_ENGLISH)
     environment["GIT_CEILING_DIRECTORIES"] = str(root.parent)
-    return subprocess.run(
+    return u.Cli.run(
         (sys.executable, "-c", _AUDIT, str(root), superseded),
-        check=False,
-        capture_output=True,
-        text=True,
-        env=environment,
-    )
+        m.Cli.RunRequest(env=environment, inherit_environment=False, check=False),
+    ).unwrap()
 
 
 def _git(root: Path, *arguments: str) -> None:
-    subprocess.run(
+    u.Cli.run(
         (
             "git",
             "-C",
@@ -59,25 +59,26 @@ def _git(root: Path, *arguments: str) -> None:
             "user.email=approvals-test@example.invalid",
             *arguments,
         ),
-        check=True,
-        capture_output=True,
-    )
+        m.Cli.RunRequest(output=c.Cli.ProcessOutputMode.BYTES),
+    ).unwrap()
 
 
 def test_non_repository_root_takes_the_inventory_proof_under_non_english_locale(
     tmp_path: Path,
 ) -> None:
+    """A packaged snapshot can prove precedence without a Git checkout."""
     snapshot = tmp_path / "packaged"
     snapshot.mkdir()
 
     result = _audit(snapshot, "rule:predecessor")
 
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.stderr
 
 
 def test_repository_root_requires_history_under_non_english_locale(
     tmp_path: Path,
 ) -> None:
+    """Git history remains mandatory regardless of the diagnostic locale."""
     root = tmp_path / "authored"
     root.mkdir()
     _git(root, "init", "--quiet")
@@ -91,6 +92,6 @@ def test_repository_root_requires_history_under_non_english_locale(
     retired = _audit(root, "rule:predecessor")
     unknown = _audit(root, "rule:never-authored")
 
-    assert retired.returncode == 0, retired.stderr
-    assert unknown.returncode == 1
+    assert retired.exit_code == 0, retired.stderr
+    assert unknown.exit_code == 1
     assert "does not resolve through Git history" in unknown.stderr

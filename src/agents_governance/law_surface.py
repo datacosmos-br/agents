@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Canonical strict-prelude semantic source."""
 
 from __future__ import annotations
@@ -24,21 +26,29 @@ class LawSurface:
     def load(
         cls, root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
     ) -> LawSurface:
+        """Load the canonical law prelude and calculate its digest.
+
+        Returns:
+            The exact prelude and its SHA-256 digest.
+
+        Raises:
+            ValueError: The prelude markers or following blank line are invalid.
+
+        """
         source = root / "AGENTS.md"
         content = source_text(source, captured)
         if not content.startswith(PRELUDE_START + "\n"):
-            raise ValueError(
-                f"canonical AGENTS.md must start with {PRELUDE_START}: {source}"
-            )
+            msg = f"canonical AGENTS.md must start with {PRELUDE_START}: {source}"
+            raise ValueError(msg)
         end = content.find(PRELUDE_END)
         if end < 0:
-            raise ValueError(f"canonical AGENTS.md is missing {PRELUDE_END}: {source}")
+            msg = f"canonical AGENTS.md is missing {PRELUDE_END}: {source}"
+            raise ValueError(msg)
         boundary = end + len(PRELUDE_END)
         prelude = content[:boundary] + "\n"
         if content[boundary : boundary + 2] != "\n\n":
-            raise ValueError(
-                f"canonical law prelude must be followed by one blank line: {source}"
-            )
+            msg = f"canonical law prelude must be followed by one blank line: {source}"
+            raise ValueError(msg)
         return cls(prelude, hashlib.sha256(prelude.encode()).hexdigest())
 
 

@@ -6,24 +6,29 @@ metadata:
 
 # Comandos canônicos
 
-Toda operação usa seu verbo nativo declarado ([lei](../law.md)). Gates cobrem fonte,
-testes, exemplos e scripts. Setup instala os locks
-commitados offline; upg muda pins. Prepare paths explícitos, commite de arquivo de mensagem, mescle a ponta movida com `git merge --no-ff`, faça push e abra o PR com
-`--body-file`. Leia `git status` antes e depois: só o índice entra no commit.
-Hook e staging seguem [make-check-uma-vez](make-check-uma-vez.md).
-O CI de integração exigido passa no head exato do PR antes do merge revisado.
-Cada fase do plano, e o fim do plano, termina com seu PR mesclado na branch de integração
-antes da próxima fase; faltar o PR de integração é falha grave
-(`operator-order-2026-11-21-integration-pr-every-phase`). O ciclo ordenado
-pertence à [doutrina de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega); fora dele
-um agente roda um gate à mão só para diagnosticar vermelho. Check full, testes full e
-`make mod` exigem ordem explícita do operador ou do plano; não existe `make ci`. Nos nossos
-repositórios `make setup` deixa o checkout utilizável e nunca atualiza: todo lock, pin e
-versão muda só no `make upg`. Nos repos não-FLEXT as linhas são `make setup`, `make check`,
-`make test`. Para projetos FLEXT ADR-038, ambos rodam `make setup`, `make check`,
-`make tests`. Ambos bloqueiam em geração, formato, fix, lint, tipos e testes incrementais;
-o CI verifica o candidato commitado. Um projeto adiciona seus verbos e ações pre/post dos verbos comuns no
-`custom.mk`, com valores das suas sobrescritas de config. Um fork externo mantém verbos e hooks
+Use o verbo nativo declarado na [lei](../law.md). Os gates cobrem fonte, testes,
+exemplos e scripts. Prepare caminhos explícitos e use um arquivo para a mensagem
+de commit. Se a ponta avançar, integre com `git merge --no-ff`. Faça push e abra
+o PR com `--body-file`. Confira `git status` antes e depois. Só o índice entra no
+commit. Hook e staging seguem [make-check-uma-vez](make-check-uma-vez.md).
+A CI de integração deve passar no head exato do PR antes do merge revisado.
+Antes da próxima fase ou do fim do plano, mescle o PR na branch de integração.
+Omitir o PR de integração é falha grave
+(`operator-order-2026-11-21-integration-pr-every-phase`).
+
+A [doutrina de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega) define a
+ordem dos gates. Fora do ciclo, só execute um gate para diagnosticar falhas.
+Check full, testes full e `make mod` exigem ordem explícita do operador ou do
+plano. Não existe `make ci`.
+
+Nos nossos repositórios, `make setup` instala offline os locks commitados e
+deixa o checkout pronto. Só `make upg` muda locks, pins e versões.
+Rode `make setup` e `make check`. Em seguida, rode `make tests` nos projetos
+FLEXT (ADR-038) e no agents, projetado pelo flext-infra (ADR-0044), ou
+`make test` nos demais. A CI verifica o commit e bloqueia falhas de geração,
+formato, fix, lint, tipos e testes incrementais. Declare verbos próprios e
+ações pre/post dos verbos comuns no `custom.mk` com os valores de configuração
+do projeto. Forks externos mantêm os verbos e hooks
 do upstream (`operator-order-2026-11-26-setup-usable-upg-only-updates`,
 `operator-decision-2026-11-26-full-verbs-on-request-precommit-equals-ci`). Escopo autoriza
 publicação e prova em runtime. Repare hooks, CI e achados de integração vermelhos no dono

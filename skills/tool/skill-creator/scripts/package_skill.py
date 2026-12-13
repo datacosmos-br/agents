@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Datacosmos (modifications). All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
 """Skill Packager - Creates a distributable zip file of a skill folder.
 
 Usage:
@@ -22,7 +24,7 @@ def package_skill(skill_path: str | Path, output_dir: str | None = None) -> Path
 
     Args:
         skill_path: Path to the skill folder
-        output_dir: Optional output directory for the zip file (defaults to current directory)
+        output_dir: Output directory, defaulting to the current directory
 
     Returns:
         Path to the created zip file, or None if error
@@ -66,12 +68,16 @@ def package_skill(skill_path: str | Path, output_dir: str | None = None) -> Path
     return zip_filename
 
 
+_REQUIRED_ARGC = 2
+
+
 def main() -> None:
-    if len(sys.argv) < 2:
+    """Validate and package the requested directory."""
+    if len(sys.argv) < _REQUIRED_ARGC:
         sys.exit(1)
 
     skill_path = sys.argv[1]
-    output_dir = sys.argv[2] if len(sys.argv) > 2 else None
+    output_dir = sys.argv[2] if len(sys.argv) > _REQUIRED_ARGC else None
 
     result = package_skill(skill_path, output_dir)
 

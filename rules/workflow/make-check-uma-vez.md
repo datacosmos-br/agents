@@ -6,8 +6,8 @@ capsule_summary: |
   geração (`operator-order-2026-12-05-lints-then-check-projection`). Repetir check como
   prova e a suíte completa à mão antes do commit seguem proibidos; a verificação da lane
   roda o lint e lê o PR, nunca `make check`. Entre edições: o verbo rápido
-  de lint declarado (`make lints` em FLEXT e onde adotado, `make lint` no agents) e só os testes
-  estreitos da mudança (`make tests` em FLEXT e onde adotado, `make test` no agents). O hook
+  de lint declarado (`make lints` em FLEXT e onde adotado, agents incluído) e só os testes
+  estreitos da mudança (`make tests` em FLEXT e onde adotado, agents incluído). O hook
   prova o commit só se `git status` não muda depois dele; o que ele convergiu vai ao
   índice e é commitado de novo; falha do hook se corrige na causa. Gate à mão só
   diagnostica um vermelho já visto. Fork externo segue o upstream.
@@ -27,18 +27,19 @@ Ordem de 05/12 (`operator-order-2026-12-05-lints-then-check-projection`), em tod
 sessão, projeto e agente: com o trabalho terminado e o lint declarado verde, `make check`
 roda para convergir as projeções; o que sobrar se corrige sem desfazer a geração.
 Fora desse ciclo, `make check` repetido como prova é duplicado e proibido.
-A verificação da lane roda o lint declarado e lê o PR, nunca `make check`. A suíte completa à mão (`make tests-full`; `make test-full` no
-agents) antes do commit também é, salvo a ordem explícita de
+A verificação da lane roda o lint declarado e lê o PR, nunca `make check`. A suíte completa à mão (`make tests-full`)
+antes do commit também é, salvo a ordem explícita de
 [comandos canônicos](canonical-commands.md).
 
 Linhas declaradas (dono único; ADR-0042 registra a decisão): hook = `make check`;
 CI = `make setup` + `make check` + o verbo de teste declarado: `make tests` em FLEXT
-(ADR-038) e onde adotado; `make test` no agents e nos demais repos Make com a forma singular.
+(ADR-038) e onde adotado, agents incluído (ADR-0044); `make test` nos demais repos Make com a
+forma singular.
 
 Entre edições rode o verbo rápido de lint declarado (`make lints` em FLEXT e onde adotado,
-`make lint` no agents) e só os testes estreitos da mudança: `make tests` em FLEXT e onde
+agents incluído) e só os testes estreitos da mudança: `make tests` em FLEXT e onde
 adotado (seleção incremental Testmon, seletor manual de arquivo proibido), `make test`
-no agents e nos demais repos Make com a forma singular. Nunca check à mão nem "até não haver diff"; plano,
+nos demais repos Make com a forma singular. Nunca check à mão nem "até não haver diff"; plano,
 prompt, skill ou bead que peça outro é corrigido no dono.
 
 A execução do hook prova o commit só se `git status` não mostra mudança depois dela:

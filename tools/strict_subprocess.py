@@ -6,18 +6,60 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 import shlex
-import subprocess
 import sys
 import traceback
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 from typing import NoReturn
 
 _WARNING = re.compile(r"\bwarn(?:ing)?\b", re.IGNORECASE)
+
+
+class CommandError(RuntimeError):
+    """Retain both output streams and the failing command's native status."""
+
+    def __init__(
+        self, cmd: tuple[str, ...], returncode: int, streams: tuple[str, str]
+    ) -> None:
+        """Record the command and its captured output for ordered publication."""
+        super().__init__(f"exit {returncode}: {shlex.join(cmd)}")
+        self.cmd = cmd
+        self.returncode = returncode
+        self.stdout, self.stderr = streams
+
+
+async def _capture(
+    command: tuple[str, ...], cwd: Path, environment: dict[str, str] | None
+) -> tuple[str, str]:
+    child = await asyncio.create_subprocess_exec(
+        *command,
+        cwd=cwd,
+        env=environment,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    try:
+        stdout, stderr = await child.communicate()
+    except BaseException:
+        if child.returncode is None:
+            child.kill()
+        await child.wait()
+        raise
+    status = await child.wait()
+    streams = (_text(stdout), _text(stderr))
+    if status:
+        raise CommandError(command, status, streams)
+    return streams
+
+
+def _text(stream: bytes) -> str:
+    return stream.decode().replace("\r\n", "\n").replace("\r", "\n")
 
 
 def describe(command: tuple[str, ...], cwd: Path, label: str) -> str:
@@ -35,33 +77,52 @@ def capture_strict(
 
     Performs no console I/O, so callers that run several commands concurrently
     can publish each command's evidence in a deterministic order. Nonzero exit
-    propagates as the native ``CalledProcessError``; empty or warning-bearing
+    propagates as a ``CommandError``; empty or warning-bearing
     output raises ``RuntimeError``, retaining captured output for warning failures.
+
+    Returns:
+        The exact stdout and stderr streams of the command.
+
+    Raises:
+        RuntimeError: The output is empty or contains a warning.
+
     """
-    completed = subprocess.run(
-        command,
-        cwd=cwd,
-        env=environment,
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    completed.check_returncode()
-    output = f"{completed.stdout}\n{completed.stderr}"
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        loop = None
+    if loop is None:
+        stdout, stderr = asyncio.run(_capture(command, cwd, environment))
+    else:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            task = _capture(command, cwd, environment)
+            stdout, stderr = pool.submit(asyncio.run, task).result()
+    output = f"{stdout}\n{stderr}"
     if not output.strip():
-        raise RuntimeError(f"subprocess produced no evidence: {label}")
+        msg = f"subprocess produced no evidence: {label}"
+        raise RuntimeError(msg)
     if _WARNING.search(output):
-        raise RuntimeError(f"subprocess emitted a forbidden warning: {label}\n{output}")
-    return completed.stdout, completed.stderr
+        msg = f"subprocess emitted a forbidden warning: {label}\n{output}"
+        raise RuntimeError(msg)
+    return stdout, stderr
 
 
-def publish(header: str, stdout: str, stderr: str) -> None:
-    """Forward one command's exact evidence to the console."""
-    print(header, flush=True)
+def _write_line(text: str) -> None:
+    sys.stdout.write(f"{text}\n")
+    sys.stdout.flush()
+
+
+def _forward(stdout: str, stderr: str) -> None:
     sys.stdout.write(stdout)
     sys.stdout.flush()
     sys.stderr.write(stderr)
     sys.stderr.flush()
+
+
+def publish(header: str, stdout: str, stderr: str) -> None:
+    """Forward one command's exact evidence to the console."""
+    _write_line(header)
+    _forward(stdout, stderr)
 
 
 def run_strict(
@@ -72,33 +133,34 @@ def run_strict(
     *,
     timing: bool = False,
 ) -> str:
-    """Forward exact output and raise on nonzero, empty, or warning evidence."""
+    """Forward exact output and reject nonzero, empty or warning evidence.
+
+    Returns:
+        Both captured streams separated by one newline.
+
+    Raises:
+        CommandError: The command exited unsuccessfully.
+
+    """
     started = perf_counter()
     header = describe(command, cwd, label)
-    print(header, flush=True)
+    _write_line(header)
     if timing:
-        print(f"COMMAND start {label}: monotonic={started:.6f}", flush=True)
+        _write_line(f"COMMAND start {label}: monotonic={started:.6f}")
     try:
         try:
             stdout, stderr = capture_strict(command, cwd, label, environment)
-        except subprocess.CalledProcessError as failure:
-            sys.stdout.write(failure.stdout or "")
-            sys.stdout.flush()
-            sys.stderr.write(failure.stderr or "")
-            sys.stderr.flush()
+        except CommandError as failure:
+            _forward(failure.stdout, failure.stderr)
             raise
-        sys.stdout.write(stdout)
-        sys.stdout.flush()
-        sys.stderr.write(stderr)
-        sys.stderr.flush()
+        _forward(stdout, stderr)
         return f"{stdout}\n{stderr}"
     finally:
         if timing:
             primary = sys.exception()
             try:
-                print(
+                _write_line(
                     f"COMMAND elapsed {label}: {perf_counter() - started:.6f}s",
-                    flush=True,
                 )
             except BaseException as diagnostic_failure:
                 if primary is None:
@@ -114,18 +176,17 @@ def run_main(main: Callable[[], int | None]) -> NoReturn:
     A failure is reported as one ``FATAL`` line naming its cause. Controlled
     nonzero exits keep their code. Exceptions keep the failing command's code
     (1 otherwise). The traceback reaches the screen only with ``AGENTS_VERBOSE=1``.
+
+    Raises:
+        SystemExit: Exit with the command or gate status.
+
     """
     program = Path(sys.argv[0]).stem
     try:
         code = main()
-    except subprocess.CalledProcessError as failure:
-        argv = (
-            failure.cmd
-            if isinstance(failure.cmd, str)
-            else shlex.join(str(part) for part in failure.cmd)
-        )
-        _report(program, f"exit {failure.returncode}: {argv}", failure)
-        raise SystemExit(failure.returncode or 1) from None
+    except CommandError as failure:
+        _report(program, str(failure), failure)
+        raise SystemExit(failure.returncode) from None
     except SystemExit as failure:
         exit_code = failure.code
         if exit_code is None:
@@ -136,9 +197,9 @@ def run_main(main: Callable[[], int | None]) -> NoReturn:
             raise
         _report(program, f"exit 1: {exit_code}", failure)
         raise SystemExit(1) from None
-    except Exception as failure:  # noqa: BLE001 - the CLI boundary owns every failure
+    except Exception as failure:
         _report(program, f"{type(failure).__name__}: {failure}", failure)
-        raise SystemExit(1) from None
+        raise SystemExit(1) from failure
     if code:
         _report(program, f"exit {code}")
     raise SystemExit(code or 0)
@@ -148,7 +209,15 @@ def _report(program: str, cause: str, failure: BaseException | None = None) -> N
     """Print the failure line, and the traceback only in verbose mode."""
     if failure is not None and os.environ.get("AGENTS_VERBOSE") == "1":
         traceback.print_exception(failure)
-    print(f"FATAL {program}: {cause}", file=sys.stderr, flush=True)
+    sys.stderr.write(f"FATAL {program}: {cause}\n")
+    sys.stderr.flush()
 
 
-__all__ = ("capture_strict", "describe", "publish", "run_main", "run_strict")
+__all__ = (
+    "CommandError",
+    "capture_strict",
+    "describe",
+    "publish",
+    "run_main",
+    "run_strict",
+)

@@ -1,27 +1,36 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Portable Beads activation contract for fresh linked worktrees."""
 
 from __future__ import annotations
 
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 from uuid import uuid4
 
+import pytest
 import yaml
+from flext_infra import u
+from tools.strict_subprocess import run_main
+from tools.sync_beads_activation import main
 
 
 class TestsBeadsActivation:
-    def test_cli_generates_and_repairs_both_portable_outputs(
-        self, tmp_path: Path
-    ) -> None:
-        """A new checkout receives the configured store and stable identity."""
+    """Verify that only portable metadata is projected into each worktree."""
 
+    @staticmethod
+    @pytest.mark.slow
+    def test_cli_generates_and_repairs_the_portable_metadata(tmp_path: Path) -> None:
+        """A new checkout receives the configured store and stable identity.
+
+        The generated ``.envrc`` belongs to flext-infra codegen (ADR-0044); this
+        projection never writes it.
+        """
         source = Path(__file__).resolve().parents[1]
         (tmp_path / "config").mkdir()
         (tmp_path / ".beads").mkdir()
-        (tmp_path / "tools/templates").mkdir(parents=True)
         database = f"test_{uuid4().hex}"
         project_id = uuid4()
         workspace = yaml.safe_load(
@@ -38,9 +47,6 @@ class TestsBeadsActivation:
         (tmp_path / ".beads/identity.toml").write_text(
             f'[project]\nid = "{project_id}"\n', encoding="utf-8"
         )
-        template = tmp_path / "tools/templates/agents.envrc"
-        shutil.copyfile(source / "tools/templates/agents.envrc", template)
-        assert (source / ".envrc").read_bytes() == template.read_bytes()
         command = (
             sys.executable,
             str(source / "tools/sync_beads_activation.py"),
@@ -48,7 +54,7 @@ class TestsBeadsActivation:
             str(tmp_path),
         )
 
-        subprocess.run(command, check=True, capture_output=True, text=True)
+        u.Cli.run(command).unwrap()
         metadata_path = tmp_path / ".beads/metadata.json"
         envrc_path = tmp_path / ".envrc"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
@@ -60,25 +66,21 @@ class TestsBeadsActivation:
         assert metadata["dolt_mode"] == protocol["dolt_mode"]
         assert metadata["dolt_database"] == database
         assert metadata["project_id"] == str(project_id)
-        assert envrc_path.read_bytes() == template.read_bytes()
+        assert not envrc_path.exists()
 
         metadata_path.write_text("stale\n", encoding="utf-8")
-        envrc_path.write_text("stale\n", encoding="utf-8")
-        subprocess.run(command, check=True, capture_output=True, text=True)
+        u.Cli.run(command).unwrap()
         assert json.loads(metadata_path.read_text(encoding="utf-8")) == metadata
-        assert envrc_path.read_bytes() == template.read_bytes()
-        before = (metadata_path.stat().st_mtime_ns, envrc_path.stat().st_mtime_ns)
-        subprocess.run(command, check=True, capture_output=True, text=True)
-        assert (
-            metadata_path.stat().st_mtime_ns,
-            envrc_path.stat().st_mtime_ns,
-        ) == before
+        before = metadata_path.stat().st_mtime_ns
+        u.Cli.run(command).unwrap()
+        assert metadata_path.stat().st_mtime_ns == before
+        assert not envrc_path.exists()
 
+    @staticmethod
     def test_cli_rejects_invalid_identity_without_publishing(
-        self, tmp_path: Path
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:
         """An invalid tracked owner leaves no apparently usable activation."""
-
         source = Path(__file__).resolve().parents[1]
         (tmp_path / "config").mkdir()
         (tmp_path / ".beads").mkdir()
@@ -90,18 +92,9 @@ class TestsBeadsActivation:
         (tmp_path / ".beads/identity.toml").write_text(
             '[project]\nid = "invalid"\n', encoding="utf-8"
         )
-        completed = subprocess.run(
-            (
-                sys.executable,
-                str(source / "tools/sync_beads_activation.py"),
-                "--root",
-                str(tmp_path),
-            ),
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        assert completed.returncode != 0
-        assert "ValidationError" in completed.stderr
+        with pytest.raises(SystemExit) as failure:
+            run_main(lambda: main(("--root", str(tmp_path))))
+        assert failure.value.code == 1
+        assert "ValidationError" in capsys.readouterr().err
         assert not (tmp_path / ".beads/metadata.json").exists()
         assert not (tmp_path / ".envrc").exists()

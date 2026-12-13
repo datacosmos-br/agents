@@ -23,8 +23,10 @@ one immutable catalog. AI Hub owns provider adaptation, publication and delivery
 
 Read [README.md](README.md), [rules index](docs/rules-index.md),
 [ADR index](docs/adr/README.md) and [change validation](VALIDATE_ON_CHANGE.md).
-`make lint` checks Python, `make docs` links, `make audit` the bundle, `make waza` the
-semantic suites.
+`make lints` checks Python, `make docs` links, `make audit` the bundle, `make waza` the
+semantic suites; `Makefile`, `.mise.toml` and the workflows are flext-infra projections
+reparametrized only through `config/codegen.yaml` and `custom.mk`
+([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)).
 
 Obligations live in `rules/`, procedures in `skills/`, grammar in `commands/`; a child
 references its ancestor, never copies it. Run `commands/governance/session-preflight.md`

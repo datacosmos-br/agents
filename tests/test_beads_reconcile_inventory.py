@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Exercise the Beads reconciliation script through its public skill resource."""
 
 from __future__ import annotations
@@ -7,8 +9,9 @@ import io
 import json
 import os
 import shlex
-import subprocess
 from pathlib import Path
+
+from flext_infra import m, p, u
 
 from agents_governance import GovernanceBundle
 
@@ -34,7 +37,7 @@ def _run(
     tmp_path: Path,
     inventory: object,
     *selection: str,
-) -> subprocess.CompletedProcess[str]:
+) -> p.Cli.CommandOutput:
     skill = next(item for item in governance_bundle.skills if item.name == "wip-beads")
     script = skill.directory / "scripts" / "reconcile-inventory.sh"
     fake_bin = tmp_path / "bin"
@@ -52,7 +55,7 @@ def _run(
     environment = {k: v for k, v in os.environ.items() if k != "BASH_ENV"}
     environment["PATH"] = f"{fake_bin}:{environment['PATH']}"
     repository = Path(__file__).resolve().parents[1]
-    return subprocess.run(
+    return u.Cli.run(
         (
             str(script),
             "--limit",
@@ -62,22 +65,21 @@ def _run(
             "--dry-run",
             *selection,
         ),
-        cwd=repository,
-        env=environment,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+        m.Cli.RunRequest(
+            cwd=repository, env=environment, inherit_environment=False, check=False
+        ),
+    ).unwrap()
 
 
-def _rows(result: subprocess.CompletedProcess[str]) -> list[dict[str, str]]:
-    assert result.returncode == 0, result.stderr
+def _rows(result: p.Cli.CommandOutput) -> list[dict[str, str]]:
+    assert result.exit_code == 0, result.stderr
     return list(csv.DictReader(io.StringIO(result.stdout)))
 
 
 def test_selected_existing_bead_is_the_only_csv_row(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Select a single existing bead from a larger inventory."""
     result = _run(
         governance_bundle,
         tmp_path,
@@ -92,6 +94,7 @@ def test_selected_existing_bead_is_the_only_csv_row(
 def test_repeated_and_comma_separated_ids_are_selected_once(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Deduplicate IDs across options and preserve inventory order."""
     result = _run(
         governance_bundle,
         tmp_path,
@@ -108,6 +111,7 @@ def test_repeated_and_comma_separated_ids_are_selected_once(
 def test_unknown_selected_id_fails_without_csv(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Reject a missing ID before emitting a partial inventory."""
     result = _run(
         governance_bundle,
         tmp_path,
@@ -116,7 +120,7 @@ def test_unknown_selected_id_fails_without_csv(
         "ag-missing",
     )
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert not result.stdout
     assert "unknown bead IDs: ag-missing" in result.stderr
 
@@ -124,6 +128,7 @@ def test_unknown_selected_id_fails_without_csv(
 def test_empty_selection_includes_every_non_closed_bead(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Include all open records and omit closed ones by default."""
     result = _run(
         governance_bundle,
         tmp_path,
@@ -136,13 +141,14 @@ def test_empty_selection_includes_every_non_closed_bead(
 def test_object_shaped_bd_list_payload_is_rejected(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Reject a wrapped inventory instead of producing empty CSV."""
     result = _run(
         governance_bundle,
         tmp_path,
         {"issues": [_issue("ag-1")]},
     )
 
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert not result.stdout
     assert "bd list JSON must be an array" in result.stderr
 
@@ -150,6 +156,7 @@ def test_object_shaped_bd_list_payload_is_rejected(
 def test_requested_id_lookup_does_not_index_the_requested_array_as_an_object(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> None:
+    """Resolve the requested ID against the native array response."""
     result = _run(
         governance_bundle,
         tmp_path,

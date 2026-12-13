@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Datacosmos (modifications). All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+"""Automate a local static HTML page."""
+
 import pathlib
 
 from playwright.sync_api import sync_playwright

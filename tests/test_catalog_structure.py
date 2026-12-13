@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """General catalog-structure invariants derived from the bundle itself.
 
 Law: tests never freeze SSOT-declarable catalog content (names, chains,
@@ -17,7 +19,6 @@ def test_skill_extends_graph_resolves_and_is_acyclic(
     governance_bundle: GovernanceBundle,
 ) -> None:
     """Every parent resolves inside the bundle and no cycle is reachable."""
-
     skills = {skill.name: skill for skill in governance_bundle.skills}
     for skill in governance_bundle.skills:
         for parent in skill.parents:
@@ -41,7 +42,6 @@ def test_skill_extends_layers_compose_general_to_specialized(
     subset of the catalog and each declared parent chain terminates at a
     parent with no further parents (a root owner).
     """
-
     skills = {skill.name: skill for skill in governance_bundle.skills}
     rooted = {skill.name for skill in governance_bundle.skills if not skill.parents}
     assert rooted, "catalog has no root owner: composition has no base layer"
@@ -58,7 +58,6 @@ def test_bundle_facade_records_match_physical_catalog(
     governance_bundle: GovernanceBundle,
 ) -> None:
     """Bundle records project exactly one physical owner per identity."""
-
     skill_dirs = [skill.directory for skill in governance_bundle.skills]
     assert len(skill_dirs) == len(set(skill_dirs))
     for skill in governance_bundle.skills:
@@ -66,19 +65,41 @@ def test_bundle_facade_records_match_physical_catalog(
 
 
 def test_bytecode_caches_beside_packaged_scripts_are_not_catalog_members(
+    governance_bundle: GovernanceBundle,
     governance_source_fixture: Path,
 ) -> None:
     """An installer that compiles packaged scripts leaves the catalog unchanged.
 
     ``uv sync --compile-bytecode`` and every import of a packaged script write
     ``__pycache__`` beside it; those caches have no author, so loading the
-    catalog neither reads them as text nor publishes them as resources.
+    catalog neither reads them as text nor publishes them as resources. The
+    fixture copies the session bundle's catalog bytes, so the compiled copy
+    must publish exactly the session bundle's skill inventory.
     """
 
-    pristine = GovernanceBundle.load(governance_source_fixture)
+    def inventory(
+        bundle: GovernanceBundle,
+    ) -> tuple[tuple[str, tuple[tuple[str, str, bool, int, str], ...]], ...]:
+        return tuple(
+            (
+                skill.name,
+                tuple(
+                    (
+                        resource.path.relative_to(bundle.root).as_posix(),
+                        resource.format,
+                        resource.executable,
+                        resource.mode,
+                        resource.sha256,
+                    )
+                    for resource in skill.resources
+                ),
+            )
+            for skill in bundle.skills
+        )
+
     scripts = tuple(governance_source_fixture.rglob("*.py"))
     assert scripts, "catalog ships no Python resource to compile"
     assert compileall.compile_dir(governance_source_fixture, quiet=1, force=True)
     assert any(governance_source_fixture.rglob("__pycache__/*.pyc"))
     compiled = GovernanceBundle.load(governance_source_fixture)
-    assert compiled.skills == pristine.skills
+    assert inventory(compiled) == inventory(governance_bundle)

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Typed owner for composed governance and semantic guarantee coverage."""
 
 from __future__ import annotations
@@ -22,17 +24,16 @@ from agents_governance.rules import RuleActivation, RuleSpec
 
 _OWNER = re.compile(r"(rule|skill|command|document):([A-Za-z0-9][A-Za-z0-9./_-]*)\Z")
 _GUARANTEE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-_ROOT_FIELDS = frozenset(
-    {
-        "bootstrap",
-        "commands",
-        "coordination",
-        "delivery",
-        "gates",
-        "guarantees",
-        "version",
-    }
-)
+_CONFIG_VERSION = 2
+_ROOT_FIELDS = frozenset({
+    "bootstrap",
+    "commands",
+    "coordination",
+    "delivery",
+    "gates",
+    "guarantees",
+    "version",
+})
 _BOOTSTRAP_FIELDS = frozenset({"rules", "skills"})
 _COMMAND_FIELDS = frozenset({"categories"})
 _COORDINATION_FIELDS = frozenset({"abandonment_threshold_minutes"})
@@ -69,7 +70,8 @@ class GovernanceConfig:
 
 def _positive_minutes(value: object, label: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 1:
-        raise ValueError(f"governance {label} must be a positive int")
+        msg = f"governance {label} must be a positive int"
+        raise ValueError(msg)
     return value
 
 
@@ -95,27 +97,39 @@ def _gate_policy(value: object) -> GatePolicy:
 def load_governance_config(
     root: Path, *, captured: Mapping[Path, CatalogResource] | None = None
 ) -> GovernanceConfig:
-    """Load the only accepted composed-governance schema."""
+    """Load the only accepted composed-governance schema.
 
+    Returns:
+        The bootstrap, ownership and delivery settings.
+
+    Raises:
+        ValueError: The source file, schema or policy settings are invalid.
+
+    """
     path = root / "config" / "governance.json"
     if path.is_symlink() or not path.is_file():
-        raise ValueError("governance config must be a physical regular file")
+        msg = "governance config must be a physical regular file"
+        raise ValueError(msg)
     value = cast_mapping(json.loads(source_text(path, captured)), "governance config")
     require_exact_fields(value, _ROOT_FIELDS, "governance config")
-    if value["version"] != 2:
-        raise ValueError("governance config version must equal 2")
+    if value["version"] != _CONFIG_VERSION:
+        msg = f"governance config version must equal {_CONFIG_VERSION}"
+        raise ValueError(msg)
     bootstrap = cast_mapping(value["bootstrap"], "governance bootstrap")
     require_exact_fields(bootstrap, _BOOTSTRAP_FIELDS, "governance bootstrap")
     command_policy = cast_mapping(value["commands"], "governance commands")
     require_exact_fields(command_policy, _COMMAND_FIELDS, "governance commands")
     guarantees = cast_mapping(value["guarantees"], "governance guarantee map")
     if not guarantees:
-        raise ValueError("governance guarantee map must not be empty")
+        msg = "governance guarantee map must not be empty"
+        raise ValueError(msg)
     if tuple(guarantees) != tuple(sorted(guarantees)):
-        raise ValueError("governance guarantees must be sorted")
+        msg = "governance guarantees must be sorted"
+        raise ValueError(msg)
     invalid = tuple(name for name in guarantees if _GUARANTEE.fullmatch(name) is None)
     if invalid:
-        raise ValueError(f"invalid governance guarantee: {invalid[0]}")
+        msg = f"invalid governance guarantee: {invalid[0]}"
+        raise ValueError(msg)
     parsed_guarantees = {
         name: string_array(
             owners,
@@ -127,11 +141,10 @@ def load_governance_config(
     for guarantee, owners in parsed_guarantees.items():
         for owner in owners:
             if _OWNER.fullmatch(owner) is None:
-                raise ValueError(
-                    f"governance guarantee {guarantee} has invalid owner: {owner}"
-                )
+                msg = f"governance guarantee {guarantee} has invalid owner: {owner}"
+                raise ValueError(msg)
     return GovernanceConfig(
-        2,
+        _CONFIG_VERSION,
         string_array(
             bootstrap["rules"],
             "governance bootstrap rules",
@@ -156,6 +169,23 @@ def load_governance_config(
     )
 
 
+def _audit_bootstrap(
+    config: GovernanceConfig, rule_index: Mapping[str, RuleSpec], skill_names: set[str]
+) -> None:
+    for identity in config.bootstrap_rules:
+        rule = rule_index.get(identity)
+        if rule is None:
+            msg = f"governance bootstrap rule is missing: {identity}"
+            raise ValueError(msg)
+        if rule.activation is not RuleActivation.ALWAYS:
+            msg = f"governance bootstrap rule is not always-on: {identity}"
+            raise ValueError(msg)
+    for name in config.bootstrap_skills:
+        if name not in skill_names:
+            msg = f"governance bootstrap skill is missing: {name}"
+            raise ValueError(msg)
+
+
 def audit_governance_config(
     root: Path,
     config: GovernanceConfig,
@@ -163,39 +193,38 @@ def audit_governance_config(
     commands: tuple[CommandSpec, ...],
     rules: tuple[RuleSpec, ...],
 ) -> None:
-    """Resolve every mapped owner and require always-on bootstrap rules."""
+    """Resolve every mapped owner and require always-on bootstrap rules.
 
+    Raises:
+        ValueError: A category, bootstrap entry or owner cannot be resolved.
+
+    """
     rule_index = {rule.identity: rule for rule in rules}
     skill_names = {record.name for record in catalog.records()}
     command_names = {command.name for command in commands}
     categories = {command.path.parent.name for command in commands}
     if categories != set(config.command_categories):
         mismatch = min(categories ^ set(config.command_categories))
-        raise ValueError(f"command category is undeclared or unused: {mismatch}")
-    for identity in config.bootstrap_rules:
-        rule = rule_index.get(identity)
-        if rule is None:
-            raise ValueError(f"governance bootstrap rule is missing: {identity}")
-        if rule.activation is not RuleActivation.ALWAYS:
-            raise ValueError(f"governance bootstrap rule is not always-on: {identity}")
-    for name in config.bootstrap_skills:
-        if name not in skill_names:
-            raise ValueError(f"governance bootstrap skill is missing: {name}")
+        msg = f"command category is undeclared or unused: {mismatch}"
+        raise ValueError(msg)
+    _audit_bootstrap(config, rule_index, skill_names)
     for owners in config.guarantees.values():
         for owner in owners:
             kind, identity = owner.split(":", 1)
             if kind == "rule" and identity not in rule_index:
-                raise ValueError(f"governance owner rule is missing: {identity}")
+                msg = f"governance owner rule is missing: {identity}"
+                raise ValueError(msg)
             if kind == "skill" and identity not in skill_names:
-                raise ValueError(f"governance owner skill is missing: {identity}")
+                msg = f"governance owner skill is missing: {identity}"
+                raise ValueError(msg)
             if kind == "command" and identity not in command_names:
-                raise ValueError(f"governance owner command is missing: {identity}")
+                msg = f"governance owner command is missing: {identity}"
+                raise ValueError(msg)
             if kind == "document":
                 document = root / identity
                 if document.is_symlink() or not document.is_file():
-                    raise ValueError(
-                        f"governance owner document is missing: {identity}"
-                    )
+                    msg = f"governance owner document is missing: {identity}"
+                    raise ValueError(msg)
 
 
 __all__ = (

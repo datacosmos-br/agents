@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Datacosmos (modifications). All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+"""Collect console messages during browser automation."""
+
 import pathlib
 
 from playwright.sync_api import ConsoleMessage, sync_playwright
@@ -14,6 +18,7 @@ with sync_playwright() as p:
 
     # Set up console log capture
     def handle_console_message(msg: ConsoleMessage) -> None:
+        """Collect a browser message with its severity."""
         console_logs.append(f"[{msg.type}] {msg.text}")
 
     page.on("console", handle_console_message)

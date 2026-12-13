@@ -1,25 +1,29 @@
-"""Project this repository's portable Beads identity and direnv activation."""
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
+"""Project this repository's portable Beads identity."""
 
 from __future__ import annotations
 
+import sys
 import tomllib
-from argparse import ArgumentParser
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 import yaml
-from flext_core import m
+from flext_infra import FlextInfraCli, m, p, r
+
+if TYPE_CHECKING or __package__:
+    from tools.strict_subprocess import run_main
+else:
+    from strict_subprocess import run_main
 
 
-class BeadsProject(m.FrozenModel):
-    """Tracked workspace routing owned by the governance generator."""
+class _Options(m.FrozenModel):
+    """Project this repository's portable Beads identity."""
 
-    version: Literal[1] = m.Field(description="Beads project config format version")
-    workspace: str = m.Field(min_length=1, description="Project workspace name")
-    database: str = m.Field(min_length=1, description="Project Dolt database name")
-    issue_prefix: str = m.Field(
-        min_length=1, description="Project issue identifier prefix"
+    root: Path = m.Field(
+        default=Path(__file__).resolve().parents[1], description="Repository root"
     )
 
 
@@ -57,8 +61,7 @@ class BeadsMetadata(m.FrozenModel):
 
 def project(root: Path) -> None:
     """Publish only byte changes after validating both tracked owners."""
-
-    spec = BeadsProject.model_validate(
+    spec = m.Infra.BeadsProjectSpec.model_validate(
         yaml.safe_load((root / "config/beads.yaml").read_text(encoding="utf-8"))
     )
     activation = BeadsActivation.model_validate(
@@ -76,28 +79,35 @@ def project(root: Path) -> None:
         dolt_mode=activation.dolt_mode,
         project_id=str(identity.project.id),
     )
-    outputs = {
-        root / ".beads/metadata.json": metadata.model_dump_json(indent=2) + "\n",
-        root / ".envrc": (root / "tools/templates/agents.envrc").read_text(
-            encoding="utf-8"
-        ),
-    }
-    for path, content in outputs.items():
-        if not path.is_file() or path.read_text(encoding="utf-8") != content:
-            path.write_text(content, encoding="utf-8")
-    print("Beads activation projected: metadata + direnv")
+    # The generated .envrc belongs to flext-infra codegen (ADR-0044); this
+    # projection owns only the portable Beads metadata.
+    path = root / ".beads/metadata.json"
+    content = metadata.model_dump_json(indent=2) + "\n"
+    if not path.is_file() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8")
+    sys.stdout.write("Beads activation projected: metadata\n")
 
 
-def main() -> None:
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parents[1]
+def _activate(options: _Options) -> p.Result[bool]:
+    project(options.root)
+    return r[bool].ok(value=True)
+
+
+def main(args: tuple[str, ...] | None = None) -> int:
+    """Resolve the requested checkout and project its Beads metadata.
+
+    Returns:
+        The projection or argument validation exit code.
+
+    """
+    arguments = sys.argv[1:] if args is None else args
+    return FlextInfraCli.run_result_command(
+        _Options,
+        _activate,
+        m.Cli.CommandMetadata(name=Path(__file__).name),
+        args=tuple("--help" if arg == "-h" else arg for arg in arguments),
     )
-    arguments = parser.parse_args()
-    project(arguments.root)
 
 
 if __name__ == "__main__":
-    from strict_subprocess import run_main
-
     run_main(main)

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Validate the same public helper import used by the evaluation resource."""
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ def test_optional_tool_description_is_not_normalized(
     tmp_path: Path,
     capfd: pytest.CaptureFixture[str],
 ) -> None:
+    """Keep an absent description distinct from an explicit empty string."""
     skill = next(
         item for item in governance_bundle.skills if item.name == "mcp-builder"
     )
@@ -31,7 +34,8 @@ def test_optional_tool_description_is_not_normalized(
     shutil.copy2(resource.path, staged)
     assert staged.read_bytes() == resource.path.read_bytes()
     spec = importlib.util.spec_from_file_location("connections", staged)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     connections = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(connections)
 
@@ -46,6 +50,8 @@ def test_optional_tool_description_is_not_normalized(
 
     metadata = {tool["name"]: tool for tool in asyncio.run(list_metadata())}
     assert "description" not in metadata["absent"]
-    assert metadata["empty"]["description"] == ""
+    empty = metadata["empty"]["description"]
+    assert isinstance(empty, str)
+    assert not empty
     assert metadata["described"]["description"] == "Read metadata"
     assert "warning" not in capfd.readouterr().err.lower()
