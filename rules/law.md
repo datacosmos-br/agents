@@ -1,7 +1,7 @@
 ---
 description: Lei universal de resultados em uma página; outros textos só acrescentam fatos.
 capsule_summary: >-
-  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata esperado; API propaga. FLEXT u.trace..fatal: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra ou ciclo de daemon com continuação declarada; FATAL=saída falha da CLI ou saída grave irrecuperável do daemon; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
+  Lei/regras sempre, por agente/sessão/projeto/worktree. Operador > lei > outros textos; cumpra-o inteiro; só ele muda regras/conduta. 1 Meça; leia dono/docs; decida/registre. 2 Refactor encolhe; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Resultados/portas injetadas; classe=domínio. 5 Valide 1x na fronteira. 6 Apague causa no dono; sem ressuscitar. 7 Leis=dados checáveis. 8 Serviço/CLI trata conhecido/esperado; API propaga. FLEXT u.trace..fatal: WARNING=anomalia sem impacto; ERROR=falha recuperada por regra ou ciclo de daemon com continuação declarada; FATAL=saída falha da CLI ou saída grave irrecuperável do daemon; hooks vinculam. 9 Prove entrada real. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -47,19 +47,19 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Erro no dono.** Serviço/CLI trata esperado por regra; API propaga.
+8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
     CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
     FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
     WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
-    Daemon: ERROR no loop se a regra permite seguir; FATAL na saída grave irrecuperável.
+    Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída irrecuperável.
     Só dono/supervisor encerra.
     Resumo: motivo/estado de tratados e saudáveis que seguem.
-    INFO=normal e padrão CLI/daemon; biblioteca não configura.
+    INFO=normal, padrão CLI/daemon; biblioteca não configura.
     Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
-    DEBUG/TRACE ligado: global automático; chamador não repete.
+    Ligado, DEBUG/TRACE é global; chamador não repete.
     Log só via u.*.
     Falha bloqueia dependentes; saudáveis seguem só por regra.
     Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
