@@ -153,7 +153,7 @@ def catalog_members(directory: Path) -> tuple[Path, ...]:
     """Every authored member below ``directory``, sorted, without bytecode caches.
 
     Returns:
-        Physical entries in traversal order, excluding bytecode caches.
+        Physical entries in sorted path order, excluding bytecode caches.
 
     """
     depth = len(directory.parts)
@@ -241,7 +241,17 @@ def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
 
 
 def catalog_resources(bundle: GovernanceBundle) -> tuple[CatalogResource, ...]:
-    """Return the frozen public catalog, never reread its mutable source checkout.
+    """Return the frozen, provider-neutral public catalog."""
+    return bundle.catalog_inputs
+
+
+def project_catalog(
+    bundle: GovernanceBundle, inputs: tuple[CatalogResource, ...]
+) -> tuple[CatalogResource, ...]:
+    """Project the captured inputs without rereading the mutable checkout.
+
+    Returns:
+        The neutral catalog without private configuration or packaging.
 
     Raises:
         ValueError: A file is unsafe, changed or missing from the captured inventory.
@@ -253,8 +263,10 @@ def catalog_resources(bundle: GovernanceBundle) -> tuple[CatalogResource, ...]:
         for resource in skill.resources
     }
     captured: list[CatalogResource] = []
-    for original in bundle.catalog_inputs:
+    for original in inputs:
         identity = original.relative_path
+        if identity == "pyproject.toml" or PurePosixPath(identity).parts[0] == "config":
+            continue
         path = bundle.root / identity
         resource = skill_resources.get(path)
         # Execute bits are legitimate only where a skill declares the mode.

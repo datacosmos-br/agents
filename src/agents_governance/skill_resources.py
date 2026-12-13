@@ -78,8 +78,8 @@ class ResourcePolicy:
             The default and per-path options with their required modes.
 
         Raises:
-            TypeError: Permission modes are not integers.
-            ValueError: A permission mode or override identity is unsafe.
+            TypeError: A mapping or executable flag has the wrong type.
+            ValueError: A mode is invalid or an override identity is unsafe.
 
         """
         document = cast_mapping(value, "resources")

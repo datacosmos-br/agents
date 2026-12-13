@@ -12,7 +12,7 @@ de commit. Se a ponta avançar, integre com `git merge --no-ff`. Faça push e ab
 o PR com `--body-file`. Confira `git status` antes e depois. Só o índice entra no
 commit. Hook e staging seguem [make-check-uma-vez](make-check-uma-vez.md).
 A CI de integração deve passar no head exato do PR antes do merge revisado.
-Cada fase, inclusive a última, exige seu PR integrado antes da fase seguinte.
+Antes da próxima fase ou do fim do plano, mescle o PR na branch de integração.
 Omitir o PR de integração é falha grave
 (`operator-order-2026-11-21-integration-pr-every-phase`).
 

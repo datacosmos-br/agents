@@ -87,7 +87,7 @@ def supersedes_identity(tag: str) -> str | None:
     """Return the artifact identity a supersedes tag names, or None for lineage.
 
     Raises:
-        ValueError: The tag does not declare a predecessor.
+        ValueError: The supersedes tag is malformed.
 
     """
     match = _SUPERSEDES_TAG.fullmatch(tag)
@@ -139,7 +139,8 @@ def resolve_approval_tags(root: Path, tags: tuple[str, ...], source: Path) -> No
     """Validate format and resolution of every approval tag or raise loud.
 
     Raises:
-        ValueError: A required approval tag is missing or repeated.
+        ValueError: A required tag is absent or repeated, a tag is malformed
+            or future-dated, or a document reference fails to resolve uniquely.
 
     """
     for kind in ("decision", "effective"):

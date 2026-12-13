@@ -307,6 +307,7 @@ def validate(
     """Return all optional metadata documents or raise on the first defect.
 
     Raises:
+        TypeError: A metadata document, key or field has the wrong type.
         ValueError: The metadata tree or an enrolled document violates the schema.
 
     """

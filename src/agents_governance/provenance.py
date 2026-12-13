@@ -67,6 +67,7 @@ def published_sha() -> str | None:
     their cause.
 
     Raises:
+        ChildProcessError: Git could not read the editable checkout's HEAD.
         TypeError: The PEP 610 directory flags have invalid types.
 
     """

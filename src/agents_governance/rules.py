@@ -304,6 +304,7 @@ def audit_rule_specs(
     """Return every valid rule or raise on the first source defect.
 
     Raises:
+        TypeError: Rule globs or metadata tags have the wrong type.
         ValueError: The rule tree, body or case-insensitive identity is invalid.
 
     """

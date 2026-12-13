@@ -283,6 +283,7 @@ def audit_agent_profiles(
     """Return every agent profile or raise on the first contract defect.
 
     Raises:
+        TypeError: Profile metadata tags or tools have the wrong type.
         ValueError: If the source, defense rule or a profile identity is invalid.
 
     """

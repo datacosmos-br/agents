@@ -60,7 +60,9 @@ def resolve_physical_reference(boundary: Path, source: Path, target: str) -> Pat
         The physical path inside the declared boundary.
 
     Raises:
-        ValueError: The path contains a symlink or escapes its boundary.
+        FileNotFoundError: The boundary or target does not exist.
+        ValueError: The path escapes the boundary, contains a symlink or targets
+            something other than a regular file or directory.
 
     """
     owner = boundary.resolve(strict=True)

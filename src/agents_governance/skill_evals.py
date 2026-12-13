@@ -458,7 +458,8 @@ def audit_skill_evals(
         The evaluation policy shared by the validated suites.
 
     Raises:
-        ValueError: The suite layout does not match the skill inventory.
+        TypeError: A policy field, task or suite value has the wrong type.
+        ValueError: A policy, suite, task or fixture violates its contract.
 
     """
     repository = root.resolve(strict=True)

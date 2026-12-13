@@ -144,7 +144,7 @@ def load_governance_config(
                 msg = f"governance guarantee {guarantee} has invalid owner: {owner}"
                 raise ValueError(msg)
     return GovernanceConfig(
-        2,
+        _CONFIG_VERSION,
         string_array(
             bootstrap["rules"],
             "governance bootstrap rules",

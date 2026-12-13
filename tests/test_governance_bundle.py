@@ -100,6 +100,7 @@ def test_neutral_catalog_excludes_repository_local_instructions(
     )
     bundle = GovernanceBundle.load(root)
     resources = catalog_resources(bundle)
+    assert bundle.catalog_inputs == resources
     identities = [resource.relative_path for resource in resources]
     assert identities == sorted(set(identities))
     neutral = next(
@@ -621,14 +622,19 @@ def test_agent_approval_lineage_is_complete(
         assert {"decision", "effective"} <= namespaces
 
 
-def test_editable_install_publishes_the_checkout_head(
+def test_published_head_matches_the_installation_mode(
     governance_bundle: GovernanceBundle,
 ) -> None:
-    """An editable install binds acceptance to the source checkout HEAD."""
+    """Only editable installations publish the source checkout's HEAD."""
     root = Path(__file__).resolve().parents[1]
-    head = (
-        u.Cli.run(["git", "-C", str(root), "rev-parse", "HEAD"]).unwrap().stdout.strip()
-    )
+    metadata = distribution("agents-governance").read_text("direct_url.json")
+    assert metadata is not None
+    origin = json.loads(metadata)
+    assert origin["url"].rstrip("/") == root.as_uri()
+    head = None
+    if origin["dir_info"].get("editable", False):
+        command = ["git", "-C", str(root), "rev-parse", "HEAD"]
+        head = u.Cli.run(command).unwrap().stdout.strip()
     assert published_sha() == head
     assert governance_bundle.published_sha == head
 

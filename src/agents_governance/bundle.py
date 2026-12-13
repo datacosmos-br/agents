@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from types import MappingProxyType
 
 from agents_governance.agent_profiles import AgentProfile, audit_agent_profiles
@@ -26,6 +26,7 @@ from agents_governance.provenance import (
 from agents_governance.resources import (
     CatalogResource,
     capture_resources,
+    project_catalog,
     resource_root,
 )
 from agents_governance.rules import RuleSpec, audit_rule_specs
@@ -59,13 +60,8 @@ class GovernanceBundle:
 
     @property
     def catalog_inputs(self) -> tuple[CatalogResource, ...]:
-        """Public catalog inputs, excluding private configuration and packaging."""
-        return tuple(
-            item
-            for item in self._catalog_resources
-            if item.relative_path != "pyproject.toml"
-            and PurePosixPath(item.relative_path).parts[0] != "config"
-        )
+        """Return only validated, provider-neutral public catalog inputs."""
+        return project_catalog(self, self._catalog_resources)
 
     @classmethod
     def load(cls, root: Path | None = None) -> GovernanceBundle:

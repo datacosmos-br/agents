@@ -180,6 +180,7 @@ def audit_command_specs(
     """Return all commands or raise on the first source/layout/collision defect.
 
     Raises:
+        TypeError: A command field or tag has the wrong type.
         ValueError: The command inventory has an invalid layout or name collision.
 
     """
