@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Run the complete Waza proof under one strict external lock."""
 
 from __future__ import annotations
@@ -29,15 +31,19 @@ def _run(
 def _state_root(repository: Path) -> Path:
     configured = os.environ.get("WAZA_STATE_ROOT")
     if configured is None:
-        raise ValueError("WAZA_STATE_ROOT is required")
+        msg = "WAZA_STATE_ROOT is required"
+        raise ValueError(msg)
     raw = Path(configured)
     if not raw.is_absolute() or raw.is_relative_to(repository):
-        raise ValueError("WAZA_STATE_ROOT must be an absolute external path")
+        msg = "WAZA_STATE_ROOT must be an absolute external path"
+        raise ValueError(msg)
     if raw.name != "waza" or raw.parent.name != "agents-governance":
-        raise ValueError(f"refusing unexpected Waza state root: {raw}")
+        msg = f"refusing unexpected Waza state root: {raw}"
+        raise ValueError(msg)
     for ancestor in (raw, *raw.parents):
         if ancestor.exists() and ancestor.is_symlink():
-            raise ValueError(f"Waza state ancestry must be physical: {ancestor}")
+            msg = f"Waza state ancestry must be physical: {ancestor}"
+            raise ValueError(msg)
     raw.mkdir(mode=0o700, parents=True, exist_ok=True)
     return raw.resolve()
 
@@ -82,7 +88,8 @@ def _verify_suites(
         name = evaluation.parent.name
         owners = owners_by_name[name]
         if len(owners) != 1:
-            raise ValueError(f"projected skill owner is not unique: {name}")
+            msg = f"projected skill owner is not unique: {name}"
+            raise ValueError(msg)
         jobs.append((name, _spec_command(owners[0], evaluation)))
     workers = max(1, min(len(jobs), os.cpu_count() or 1))
     verified = 0
@@ -120,9 +127,8 @@ def _verify(repository: Path, projection: Path) -> None:
         if part.isdigit()
     )
     if len(digits) != 3 or digits < _WAZA_MINIMUM_VERSION:
-        raise ValueError(
-            f"waza below declared floor {_WAZA_MINIMUM_VERSION}: {version.strip()!r}"
-        )
+        msg = f"waza below declared floor {_WAZA_MINIMUM_VERSION}: {version.strip()!r}"
+        raise ValueError(msg)
     environment = dict(os.environ)
     environment["WAZA_PROJECTION_ROOT"] = str(projection)
     _run(
@@ -151,12 +157,12 @@ def _verify(repository: Path, projection: Path) -> None:
         )
     evaluations = tuple(sorted((projection / "evals").glob("*/eval.yaml")))
     if not evaluations:
-        raise ValueError("Waza projection contains no evaluation suites")
+        msg = "Waza projection contains no evaluation suites"
+        raise ValueError(msg)
     verified = _verify_suites(repository, projection, evaluations)
     if verified != len(evaluations):
-        raise RuntimeError(
-            f"Waza verified {verified} suites, expected {len(evaluations)}"
-        )
+        msg = f"Waza verified {verified} suites, expected {len(evaluations)}"
+        raise RuntimeError(msg)
     print(f"WAZA spec verification: {verified} suites", flush=True)
 
 
@@ -166,7 +172,8 @@ def main() -> None:
     state = _state_root(repository)
     lock_path = state / "waza.lock"
     if lock_path.is_symlink() or (lock_path.exists() and not lock_path.is_file()):
-        raise ValueError(f"Waza lock must be a physical file: {lock_path}")
+        msg = f"Waza lock must be a physical file: {lock_path}"
+        raise ValueError(msg)
     with lock_path.open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with tempfile.TemporaryDirectory(prefix="gate-", dir=state) as temporary:

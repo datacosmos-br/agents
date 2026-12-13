@@ -1,27 +1,29 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Portable Beads activation contract for fresh linked worktrees."""
 
 from __future__ import annotations
 
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 from uuid import uuid4
 
 import yaml
+from flext_infra import m, u
 
 
 class TestsBeadsActivation:
-    def test_cli_generates_and_repairs_the_portable_metadata(
-        self, tmp_path: Path
-    ) -> None:
+    """Verify that only portable metadata is projected into each worktree."""
+
+    @staticmethod
+    def test_cli_generates_and_repairs_the_portable_metadata(tmp_path: Path) -> None:
         """A new checkout receives the configured store and stable identity.
 
         The generated ``.envrc`` belongs to flext-infra codegen (ADR-0044); this
         projection never writes it.
         """
-
         source = Path(__file__).resolve().parents[1]
         (tmp_path / "config").mkdir()
         (tmp_path / ".beads").mkdir()
@@ -48,7 +50,7 @@ class TestsBeadsActivation:
             str(tmp_path),
         )
 
-        subprocess.run(command, check=True, capture_output=True, text=True)
+        u.Cli.run(command).unwrap()
         metadata_path = tmp_path / ".beads/metadata.json"
         envrc_path = tmp_path / ".envrc"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
@@ -63,18 +65,16 @@ class TestsBeadsActivation:
         assert not envrc_path.exists()
 
         metadata_path.write_text("stale\n", encoding="utf-8")
-        subprocess.run(command, check=True, capture_output=True, text=True)
+        u.Cli.run(command).unwrap()
         assert json.loads(metadata_path.read_text(encoding="utf-8")) == metadata
         before = metadata_path.stat().st_mtime_ns
-        subprocess.run(command, check=True, capture_output=True, text=True)
+        u.Cli.run(command).unwrap()
         assert metadata_path.stat().st_mtime_ns == before
         assert not envrc_path.exists()
 
-    def test_cli_rejects_invalid_identity_without_publishing(
-        self, tmp_path: Path
-    ) -> None:
+    @staticmethod
+    def test_cli_rejects_invalid_identity_without_publishing(tmp_path: Path) -> None:
         """An invalid tracked owner leaves no apparently usable activation."""
-
         source = Path(__file__).resolve().parents[1]
         (tmp_path / "config").mkdir()
         (tmp_path / ".beads").mkdir()
@@ -86,18 +86,16 @@ class TestsBeadsActivation:
         (tmp_path / ".beads/identity.toml").write_text(
             '[project]\nid = "invalid"\n', encoding="utf-8"
         )
-        completed = subprocess.run(
+        completed = u.Cli.run(
             (
                 sys.executable,
                 str(source / "tools/sync_beads_activation.py"),
                 "--root",
                 str(tmp_path),
             ),
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        assert completed.returncode != 0
+            m.Cli.RunRequest(check=False),
+        ).unwrap()
+        assert completed.exit_code != 0
         assert "ValidationError" in completed.stderr
         assert not (tmp_path / ".beads/metadata.json").exists()
         assert not (tmp_path / ".envrc").exists()

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Render Waza's executable schema outside the semantic distribution."""
 
 from __future__ import annotations
@@ -28,7 +30,8 @@ def _snapshot(root: Path) -> tuple[tuple[str, str], ...]:
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root).as_posix()
         if path.is_symlink() or not (path.is_dir() or path.is_file()):
-            raise ValueError(f"projection contains a non-physical path: {path}")
+            msg = f"projection contains a non-physical path: {path}"
+            raise ValueError(msg)
         digest = (
             "directory"
             if path.is_dir()
@@ -40,13 +43,15 @@ def _snapshot(root: Path) -> tuple[tuple[str, str], ...]:
 
 def _mapping(value: object, context: str) -> dict[str, object]:
     if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
-        raise TypeError(f"{context} must be a mapping with string keys")
+        msg = f"{context} must be a mapping with string keys"
+        raise TypeError(msg)
     return cast(dict[str, object], value)
 
 
 def _load(path: Path) -> dict[str, object]:
     if path.is_symlink() or not path.is_file():
-        raise ValueError(f"projection input must be a physical file: {path}")
+        msg = f"projection input must be a physical file: {path}"
+        raise ValueError(msg)
     return _mapping(yaml.safe_load(path.read_text(encoding="utf-8")), str(path))
 
 
@@ -58,7 +63,8 @@ def _write(path: Path, value: dict[str, object], source: str) -> None:
 def _copy_physical_tree(source: Path, destination: Path) -> None:
     for path in (source, *source.rglob("*")):
         if path.is_symlink() or not (path.is_dir() or path.is_file()):
-            raise ValueError(f"projection input must be a physical tree: {path}")
+            msg = f"projection input must be a physical tree: {path}"
+            raise ValueError(msg)
     shutil.copytree(source, destination)
 
 
@@ -71,15 +77,16 @@ def _projection_config(
     source = _load(repository / ".waza.yaml")
     defaults = _mapping(source.get("defaults"), ".waza.yaml defaults")
     if frozenset(defaults) != {"engine", "model"}:
-        raise ValueError(".waza.yaml defaults must contain only engine and model")
+        msg = ".waza.yaml defaults must contain only engine and model"
+        raise ValueError(msg)
     engine = defaults["engine"]
     model = defaults["model"]
     if not isinstance(engine, str) or engine != "copilot-sdk":
-        raise ValueError(".waza.yaml defaults.engine must select the real copilot-sdk")
+        msg = ".waza.yaml defaults.engine must select the real copilot-sdk"
+        raise ValueError(msg)
     if not isinstance(model, str) or model != "auto":
-        raise ValueError(
-            ".waza.yaml defaults.model must be auto; only the model pipeline selects a model"
-        )
+        msg = ".waza.yaml defaults.model must be auto; only the model pipeline selects a model"
+        raise ValueError(msg)
     paths = _mapping(source.get("paths"), ".waza.yaml paths")
     paths["skills"] = "skills"
     paths["evals"] = "evals"
@@ -94,7 +101,8 @@ def _projection_config(
         budget_key = f"{skill.usage.replace('-', '_')}_tokens"
         budget = budgets.get(budget_key)
         if type(budget) is not int or budget <= 0:
-            raise TypeError(f"config/skills.json budgets.{budget_key} must be positive")
+            msg = f"config/skills.json budgets.{budget_key} must be positive"
+            raise TypeError(msg)
         relative = (skill.directory / "SKILL.md").relative_to(repository).as_posix()
         overrides[relative] = budget
     limits["overrides"] = overrides
@@ -189,7 +197,8 @@ def _attach_activation(
         task = _load(path)
         tags = task.get("tags")
         if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
-            raise TypeError(f"{path}: tags must be a string list")
+            msg = f"{path}: tags must be a string list"
+            raise TypeError(msg)
         task["tags"] = [*tags, f"activation:{skill.description}"]
         path.write_text(
             yaml.safe_dump(task, allow_unicode=True, sort_keys=False),
@@ -236,10 +245,12 @@ def _build(repository: Path, destination: Path) -> None:
     skills = {skill.name: skill for skill in bundle.skills}
     for suite in sorted((repository / "evals").iterdir(), key=lambda path: path.name):
         if suite.is_symlink() or not suite.is_dir():
-            raise ValueError(f"semantic suite must be a physical directory: {suite}")
+            msg = f"semantic suite must be a physical directory: {suite}"
+            raise ValueError(msg)
         skill = skills.get(suite.name)
         if skill is None:
-            raise ValueError(f"semantic suite has no skill owner: {suite}")
+            msg = f"semantic suite has no skill owner: {suite}"
+            raise ValueError(msg)
         _copy_suite(suite, evals / suite.name, engine, model, eval_policy, skill)
 
 
@@ -247,17 +258,22 @@ def main() -> None:
     repository = Path(__file__).resolve().parents[1]
     configured = os.environ.get("WAZA_PROJECTION_ROOT")
     if configured is None:
-        raise ValueError("WAZA_PROJECTION_ROOT is required")
+        msg = "WAZA_PROJECTION_ROOT is required"
+        raise ValueError(msg)
     raw_target = Path(configured)
     if not raw_target.is_absolute() or raw_target.is_relative_to(repository):
-        raise ValueError("WAZA_PROJECTION_ROOT must be an absolute external path")
+        msg = "WAZA_PROJECTION_ROOT must be an absolute external path"
+        raise ValueError(msg)
     if raw_target.name != "waza-projection":
-        raise ValueError(f"refusing unexpected Waza projection root: {raw_target}")
+        msg = f"refusing unexpected Waza projection root: {raw_target}"
+        raise ValueError(msg)
     for ancestor in (raw_target, *raw_target.parents):
         if ancestor.exists() and ancestor.is_symlink():
-            raise ValueError(f"Waza projection ancestry must be physical: {ancestor}")
+            msg = f"Waza projection ancestry must be physical: {ancestor}"
+            raise ValueError(msg)
     if raw_target.exists():
-        raise ValueError(f"Waza projection root must not pre-exist: {raw_target}")
+        msg = f"Waza projection root must not pre-exist: {raw_target}"
+        raise ValueError(msg)
     target = raw_target.resolve()
     target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (
@@ -273,7 +289,8 @@ def main() -> None:
         _build(repository, first)
         _build(repository, second)
         if _snapshot(first) != _snapshot(second):
-            raise ValueError("Waza projection is not a generation fixed point")
+            msg = "Waza projection is not a generation fixed point"
+            raise ValueError(msg)
         first.replace(target)
     print("Waza projection fixed point: 2 identical generations")
 

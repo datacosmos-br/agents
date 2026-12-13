@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Parse and resolve portable local Markdown references."""
 
 from __future__ import annotations
@@ -23,7 +25,6 @@ def _link_target(raw: str) -> str:
 
 def local_reference_targets(source: Path, markdown: str) -> tuple[str, ...]:
     """Return decoded local targets and reject non-portable URI forms."""
-
     targets: list[str] = []
     body = _FENCED_CODE.sub("", markdown)
     for match in _LINK.finditer(body):
@@ -32,7 +33,8 @@ def local_reference_targets(source: Path, markdown: str) -> tuple[str, ...]:
             continue
         if _SCHEME.match(target):
             if urlsplit(target).scheme.lower() == "file":
-                raise ValueError(f"{source}: file URI references are forbidden")
+                msg = f"{source}: file URI references are forbidden"
+                raise ValueError(msg)
             continue
         decoded = unquote(target).split("#", 1)[0].split("?", 1)[0]
         if not decoded:
@@ -40,16 +42,14 @@ def local_reference_targets(source: Path, markdown: str) -> tuple[str, ...]:
         if decoded.startswith(("/", "//", "~")) or any(
             marker in decoded for marker in ("\\", "$", "\x00")
         ):
-            raise ValueError(
-                f"{source}: reference must be portable and relative: {target!r}"
-            )
+            msg = f"{source}: reference must be portable and relative: {target!r}"
+            raise ValueError(msg)
         targets.append(decoded)
     return tuple(targets)
 
 
 def resolve_physical_reference(boundary: Path, source: Path, target: str) -> Path:
     """Resolve one target inside its physical owner boundary."""
-
     owner = boundary.resolve(strict=True)
     local = Path(os.path.normpath(source.parent.joinpath(*PurePosixPath(target).parts)))
     lexical_parts = local.relative_to(owner).parts
@@ -57,13 +57,15 @@ def resolve_physical_reference(boundary: Path, source: Path, target: str) -> Pat
     for part in lexical_parts:
         cursor /= part
         if cursor.is_symlink():
-            raise ValueError(f"{source}: reference target is symlinked: {target!r}")
+            msg = f"{source}: reference target is symlinked: {target!r}"
+            raise ValueError(msg)
     canonical = local.resolve(strict=True)
     canonical.relative_to(owner)
     if not stat.S_ISREG(canonical.lstat().st_mode) and not stat.S_ISDIR(
         canonical.lstat().st_mode
     ):
-        raise ValueError(f"{source}: reference target must be physical: {target!r}")
+        msg = f"{source}: reference target must be physical: {target!r}"
+        raise ValueError(msg)
     return canonical
 
 

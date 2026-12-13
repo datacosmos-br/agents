@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Build and validate the exact immutable distribution artifacts."""
 
 from __future__ import annotations
@@ -38,9 +40,8 @@ class _ArtifactProfile:
         self.captured = False
         previous = signal.getsignal(signal.SIGTERM)
         if previous is None:
-            raise ValueError(
-                "artifact profiling cannot preserve an unknown SIGTERM handler"
-            )
+            msg = "artifact profiling cannot preserve an unknown SIGTERM handler"
+            raise ValueError(msg)
         self.previous = previous
         self.handler: Callable[[int, FrameType | None], None] = self._on_signal
 
@@ -180,17 +181,20 @@ def _project_version(repository: Path) -> str:
     )
     project = document.get("project")
     if not isinstance(project, dict):
-        raise TypeError("pyproject.toml project must be a mapping")
+        msg = "pyproject.toml project must be a mapping"
+        raise TypeError(msg)
     version = project.get("version")
     if not isinstance(version, str) or not version.strip():
-        raise TypeError("pyproject.toml project.version must be non-empty text")
+        msg = "pyproject.toml project.version must be non-empty text"
+        raise TypeError(msg)
     return version
 
 
 def _dist(repository: Path) -> Path:
     dist = repository / "dist"
     if dist.is_symlink() or (dist.exists() and not dist.is_dir()):
-        raise ValueError(f"distribution root must be a physical directory: {dist}")
+        msg = f"distribution root must be a physical directory: {dist}"
+        raise ValueError(msg)
     dist.mkdir(exist_ok=True)
     return dist
 
@@ -199,17 +203,19 @@ def _artifacts(dist: Path) -> tuple[Path, Path]:
     entries = tuple(sorted(dist.iterdir()))
     for entry in entries:
         if entry.is_symlink() or not entry.is_file():
-            raise ValueError(f"distribution entry must be a physical file: {entry}")
+            msg = f"distribution entry must be a physical file: {entry}"
+            raise ValueError(msg)
     unexpected = tuple(
         entry for entry in entries if entry.name not in _IGNORED_DIST_FILES
     )
     wheels = tuple(entry for entry in unexpected if entry.suffix == ".whl")
     sdists = tuple(entry for entry in unexpected if entry.name.endswith(".tar.gz"))
     if len(unexpected) != 2 or len(wheels) != 1 or len(sdists) != 1:
-        raise ValueError(
+        msg = (
             "dist must contain exactly one wheel and one sdist: "
             f"{[entry.name for entry in unexpected]}"
         )
+        raise ValueError(msg)
     return sdists[0], wheels[0]
 
 
@@ -218,10 +224,12 @@ def _build(repository: Path, *, profile_root: Path | None = None) -> tuple[Path,
     for entry in tuple(dist.iterdir()):
         if entry.name in _IGNORED_DIST_FILES:
             if entry.is_symlink() or not entry.is_file():
-                raise ValueError(f"distribution marker must be physical: {entry}")
+                msg = f"distribution marker must be physical: {entry}"
+                raise ValueError(msg)
             continue
         if entry.is_symlink() or not entry.is_file():
-            raise ValueError(f"refusing unsupported distribution residue: {entry}")
+            msg = f"refusing unsupported distribution residue: {entry}"
+            raise ValueError(msg)
         entry.unlink()
     run_strict(
         ("uv", "build"), repository, "ARTIFACT build", timing=profile_root is not None
@@ -276,42 +284,40 @@ def _smoke(
             environment,
             timing=profile_root is not None,
         )
-        proof = "\n".join(
-            (
-                "from agents_governance import GovernanceBundle, catalog_resources, __version__",
-                "from importlib.resources import files",
-                "from pathlib import Path",
-                "import hashlib, json, os, stat",
-                "if not files('agents_governance').joinpath('py.typed').is_file():",
-                "    raise ValueError('installed PEP 561 marker missing')",
-                f"expected = {version!r}",
-                "bundle = GovernanceBundle.load()",
-                "if __version__ != expected or bundle.distribution_version != expected:",
-                "    raise ValueError('installed version mismatch')",
-                "expected_resources = json.loads(os.environ['ARTIFACT_RESOURCE_EXPECTATIONS'])",
-                "actual_resources = {}",
-                "for skill in bundle.skills:",
-                "    for resource in skill.resources:",
-                "        identity = resource.path.relative_to(bundle.root).as_posix()",
-                "        actual_resources[identity] = [",
-                "            hashlib.sha256(resource.path.read_bytes()).hexdigest(),",
-                "            stat.S_IMODE(resource.path.stat().st_mode), resource.format]",
-                "if actual_resources != expected_resources:",
-                "    raise ValueError('installed resource inventory, bytes, mode or format mismatch')",
-                "print('ARTIFACT resources', len(actual_resources), 'exact bytes/modes/formats')",
-                "expected_catalog = json.loads(Path(os.environ['ARTIFACT_CATALOG_EXPECTATIONS']).read_text(encoding='utf-8'))",
-                "actual_catalog = {}",
-                "for resource in catalog_resources(bundle):",
-                "    digest = hashlib.sha256(resource.content).hexdigest()",
-                "    if digest != resource.sha256:",
-                "        raise ValueError('installed catalog digest disagrees with its bytes')",
-                "    actual_catalog[resource.relative_path] = [digest, resource.mode]",
-                "if actual_catalog != expected_catalog:",
-                "    raise ValueError('installed neutral catalog inventory, bytes or mode mismatch')",
-                "print('ARTIFACT neutral catalog', len(actual_catalog), 'exact bytes/modes/digests')",
-                "print('ARTIFACT', __version__, bundle.schema_version, len(bundle.skills))",
-            )
-        )
+        proof = "\n".join((
+            "from agents_governance import GovernanceBundle, catalog_resources, __version__",
+            "from importlib.resources import files",
+            "from pathlib import Path",
+            "import hashlib, json, os, stat",
+            "if not files('agents_governance').joinpath('py.typed').is_file():",
+            "    raise ValueError('installed PEP 561 marker missing')",
+            f"expected = {version!r}",
+            "bundle = GovernanceBundle.load()",
+            "if __version__ != expected or bundle.distribution_version != expected:",
+            "    raise ValueError('installed version mismatch')",
+            "expected_resources = json.loads(os.environ['ARTIFACT_RESOURCE_EXPECTATIONS'])",
+            "actual_resources = {}",
+            "for skill in bundle.skills:",
+            "    for resource in skill.resources:",
+            "        identity = resource.path.relative_to(bundle.root).as_posix()",
+            "        actual_resources[identity] = [",
+            "            hashlib.sha256(resource.path.read_bytes()).hexdigest(),",
+            "            stat.S_IMODE(resource.path.stat().st_mode), resource.format]",
+            "if actual_resources != expected_resources:",
+            "    raise ValueError('installed resource inventory, bytes, mode or format mismatch')",
+            "print('ARTIFACT resources', len(actual_resources), 'exact bytes/modes/formats')",
+            "expected_catalog = json.loads(Path(os.environ['ARTIFACT_CATALOG_EXPECTATIONS']).read_text(encoding='utf-8'))",
+            "actual_catalog = {}",
+            "for resource in catalog_resources(bundle):",
+            "    digest = hashlib.sha256(resource.content).hexdigest()",
+            "    if digest != resource.sha256:",
+            "        raise ValueError('installed catalog digest disagrees with its bytes')",
+            "    actual_catalog[resource.relative_path] = [digest, resource.mode]",
+            "if actual_catalog != expected_catalog:",
+            "    raise ValueError('installed neutral catalog inventory, bytes or mode mismatch')",
+            "print('ARTIFACT neutral catalog', len(actual_catalog), 'exact bytes/modes/digests')",
+            "print('ARTIFACT', __version__, bundle.schema_version, len(bundle.skills))",
+        ))
         if profile_root is not None:
             proof = _profiled_proof(
                 proof, profile_root / f"{artifact.name}.public-load.pstats"
@@ -368,7 +374,8 @@ def _validate(
     for resource in catalog_resources(bundle):
         digest = hashlib.sha256(resource.content).hexdigest()
         if digest != resource.sha256:
-            raise ValueError("source catalog digest disagrees with its bytes")
+            msg = "source catalog digest disagrees with its bytes"
+            raise ValueError(msg)
         catalog[resource.relative_path] = (digest, resource.mode)
     resources = {
         resource.path.relative_to(bundle.root).as_posix(): (
@@ -411,12 +418,15 @@ def _publish(repository: Path, cache_root: Path) -> None:
     tag = os.environ.get("GITHUB_REF_NAME")
     token = os.environ.get("GH_TOKEN")
     if tag is None or not tag.strip():
-        raise ValueError("GITHUB_REF_NAME is required")
+        msg = "GITHUB_REF_NAME is required"
+        raise ValueError(msg)
     if token is None or not token.strip():
-        raise ValueError("GH_TOKEN is required")
+        msg = "GH_TOKEN is required"
+        raise ValueError(msg)
     version = _project_version(repository)
     if tag != f"v{version}":
-        raise ValueError(f"release tag {tag} does not equal v{version}")
+        msg = f"release tag {tag} does not equal v{version}"
+        raise ValueError(msg)
     artifacts = _build(repository)
     _validate(repository, cache_root)
     manifest = _manifest(repository / "dist", artifacts)
@@ -456,29 +466,34 @@ def _execute(
 def main() -> None:
     mode = os.environ.get("ARTIFACT_MODE")
     if mode not in {"build", "publish", "runtime", "validate"}:
-        raise ValueError(
-            "ARTIFACT_MODE must select build, publish, runtime, or validate"
-        )
+        msg = "ARTIFACT_MODE must select build, publish, runtime, or validate"
+        raise ValueError(msg)
     mode = cast(Literal["build", "publish", "runtime", "validate"], mode)
     profile = os.environ.get("ARTIFACT_PROFILE")
     if profile not in {None, "", "0", "1"}:
-        raise ValueError("ARTIFACT_PROFILE must be unset, 0, or 1")
+        msg = "ARTIFACT_PROFILE must be unset, 0, or 1"
+        raise ValueError(msg)
     if profile == "1" and mode != "runtime":
-        raise ValueError("ARTIFACT_PROFILE=1 requires the existing runtime operation")
+        msg = "ARTIFACT_PROFILE=1 requires the existing runtime operation"
+        raise ValueError(msg)
     repository = Path(__file__).resolve().parents[1]
     configured = os.environ.get("ARTIFACT_STATE_ROOT")
     if configured is None:
-        raise ValueError("ARTIFACT_STATE_ROOT is required")
+        msg = "ARTIFACT_STATE_ROOT is required"
+        raise ValueError(msg)
     cache_root = Path(configured)
     if not cache_root.is_absolute() or cache_root.is_relative_to(repository):
-        raise ValueError("ARTIFACT_STATE_ROOT must be an absolute external path")
+        msg = "ARTIFACT_STATE_ROOT must be an absolute external path"
+        raise ValueError(msg)
     for ancestor in (cache_root, *cache_root.parents):
         if ancestor.exists() and ancestor.is_symlink():
-            raise ValueError(f"artifact state ancestry must be physical: {ancestor}")
+            msg = f"artifact state ancestry must be physical: {ancestor}"
+            raise ValueError(msg)
     cache_root.mkdir(mode=0o700, parents=True, exist_ok=True)
     lock_path = cache_root / "artifacts.lock"
     if lock_path.is_symlink() or (lock_path.exists() and not lock_path.is_file()):
-        raise ValueError(f"artifact lock must be a physical file: {lock_path}")
+        msg = f"artifact lock must be a physical file: {lock_path}"
+        raise ValueError(msg)
     profile_root = (
         Path(tempfile.mkdtemp(prefix="runtime-profile-", dir=cache_root))
         if profile == "1"

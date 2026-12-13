@@ -49,9 +49,11 @@ def capture_strict(
     completed.check_returncode()
     output = f"{completed.stdout}\n{completed.stderr}"
     if not output.strip():
-        raise RuntimeError(f"subprocess produced no evidence: {label}")
+        msg = f"subprocess produced no evidence: {label}"
+        raise RuntimeError(msg)
     if _WARNING.search(output):
-        raise RuntimeError(f"subprocess emitted a forbidden warning: {label}\n{output}")
+        msg = f"subprocess emitted a forbidden warning: {label}\n{output}"
+        raise RuntimeError(msg)
     return completed.stdout, completed.stderr
 
 
@@ -136,7 +138,7 @@ def run_main(main: Callable[[], int | None]) -> NoReturn:
             raise
         _report(program, f"exit 1: {exit_code}", failure)
         raise SystemExit(1) from None
-    except Exception as failure:  # noqa: BLE001 - the CLI boundary owns every failure
+    except Exception as failure:  # ruff: ignore[blind-except] - the CLI boundary owns every failure
         _report(program, f"{type(failure).__name__}: {failure}", failure)
         raise SystemExit(1) from None
     if code:

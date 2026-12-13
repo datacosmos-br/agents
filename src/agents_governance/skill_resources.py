@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Declared resource policy for the canonical skill catalog."""
 
 from __future__ import annotations
@@ -27,9 +29,11 @@ class ResourceOptions:
         encoding = document["format"]
         executable = document["executable"]
         if encoding not in {"utf-8", "binary"}:
-            raise ValueError(f"{label}.format must be utf-8 or binary")
+            msg = f"{label}.format must be utf-8 or binary"
+            raise ValueError(msg)
         if not isinstance(executable, bool):
-            raise TypeError(f"{label}.executable must be boolean")
+            msg = f"{label}.executable must be boolean"
+            raise TypeError(msg)
         if encoding == "utf-8":
             return cls("utf-8", executable)
         return cls("binary", executable)
@@ -75,13 +79,14 @@ class ResourcePolicy:
                 or mode & 0o022
                 or not mode & 0o200
             ):
-                raise ValueError(
-                    f"resources.{label} must be an owner-writable safe mode"
-                )
+                msg = f"resources.{label} must be an owner-writable safe mode"
+                raise ValueError(msg)
         if not isinstance(file_mode, int) or not isinstance(executable_mode, int):
-            raise TypeError("resource modes must be integers")
+            msg = "resource modes must be integers"
+            raise TypeError(msg)
         if file_mode & 0o111 or not executable_mode & 0o100:
-            raise ValueError("resource modes must distinguish executable files")
+            msg = "resource modes must distinguish executable files"
+            raise ValueError(msg)
         overrides: dict[str, ResourceOptions] = {}
         for identity, options in cast_mapping(
             document["overrides"], "resources.overrides"
@@ -96,7 +101,8 @@ class ResourcePolicy:
                 or identity == "."
                 or path.name == "SKILL.md"
             ):
-                raise ValueError(f"invalid resource override identity: {identity}")
+                msg = f"invalid resource override identity: {identity}"
+                raise ValueError(msg)
             overrides[identity] = ResourceOptions.parse(
                 options, f"resources.overrides.{identity}"
             )
@@ -138,6 +144,5 @@ class ResourcePolicy:
         }
         unknown = self.overrides.keys() - known
         if unknown:
-            raise ValueError(
-                f"resource overrides have no catalog owner: {sorted(unknown)}"
-            )
+            msg = f"resource overrides have no catalog owner: {sorted(unknown)}"
+            raise ValueError(msg)

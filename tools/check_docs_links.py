@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Docs linking gate: ADR index bijection and relative link resolution.
 
 Stdlib-only by design: this gate must run exactly as CI runs it, without
@@ -27,7 +29,6 @@ _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def _adr_bijection(root: Path) -> list[str]:
-    defects: list[str] = []
     adr_dir = root / "docs" / "adr"
     readme = adr_dir / "README.md"
     active_text, _, deleted_text = readme.read_text(encoding="utf-8").partition(
@@ -35,8 +36,7 @@ def _adr_bijection(root: Path) -> list[str]:
     )
     indexed = _ADR_ROW.findall(active_text)
     deleted = _ADR_ROW.findall(deleted_text)
-    for number in sorted(set(indexed) & set(deleted)):
-        defects.append(f"ADR both indexed and recorded as deleted: {number}")
+    defects: list[str] = [f"ADR both indexed and recorded as deleted: {number}" for number in sorted(set(indexed) & set(deleted))]
     if len(deleted) != len(set(deleted)):
         duplicated = sorted(one for one in set(deleted) if deleted.count(one) > 1)
         defects.append(f"ADR deleted-record duplicates: {', '.join(duplicated)}")
@@ -50,14 +50,9 @@ def _adr_bijection(root: Path) -> list[str]:
             defects.append(f"ADR file name does not carry an ADR number: {path.name}")
             continue
         files[match.group(1)] = path
-    for number in sorted(set(indexed) - set(files)):
-        defects.append(f"ADR index row without file: {number}")
-    for number in sorted(set(files) - set(indexed)):
-        defects.append(f"ADR file without index row: {files[number].name}")
-    for number in sorted(set(deleted) & set(files)):
-        defects.append(
-            f"ADR recorded as deleted still has a file: {files[number].name}"
-        )
+    defects.extend(f"ADR index row without file: {number}" for number in sorted(set(indexed) - set(files)))
+    defects.extend(f"ADR file without index row: {files[number].name}" for number in sorted(set(files) - set(indexed)))
+    defects.extend(f"ADR recorded as deleted still has a file: {files[number].name}" for number in sorted(set(deleted) & set(files)))
     return defects
 
 

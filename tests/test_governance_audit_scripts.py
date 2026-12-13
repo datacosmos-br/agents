@@ -1,6 +1,7 @@
 """Exercise audit scripts against private repository and host fixtures.
 
-Copyright (c) 2026 Datacosmos. SPDX-License-Identifier: MIT
+Copyright (c) 2026 Datacosmos. All rights reserved.
+SPDX-License-Identifier: MIT
 """
 
 from __future__ import annotations
@@ -8,15 +9,16 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+from flext_infra import c, m, p, u
 
 
 @pytest.fixture
 def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
+    """Return a committed catalog and an isolated tracker environment."""
     root = tmp_path / "catalog"
     home = tmp_path / "home"
     binaries = tmp_path / "bin"
@@ -57,7 +59,8 @@ def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
         ("beta", "Never replace the repository's immutable catalog identity."),
     ):
         (root / "skills" / name / "SKILL.md").write_text(
-            f"---\nname: {name}\ndescription: The same metadata must not become a body sentence.\n"
+            f"---\nname: {name}\n"
+            "description: The same metadata must not become a body sentence.\n"
             f"---\n\n# {name.title()}\n\n{sentence}\n",
             encoding="utf-8",
         )
@@ -84,35 +87,44 @@ def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
             "fixture",
         ),
     ):
-        subprocess.run(
-            ("git", *arguments), cwd=root, env=environment, check=True, timeout=2
-        )
+        u.Cli.run(
+            ("git", *arguments),
+            m.Cli.RunRequest(
+                cwd=root,
+                env=environment,
+                inherit_environment=False,
+                timeout=2,
+                output=c.Cli.ProcessOutputMode.INHERIT,
+            ),
+        ).unwrap()
     return root, environment
 
 
-def _run(
-    name: str, root: Path, environment: dict[str, str]
-) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
+def _run(name: str, root: Path, environment: dict[str, str]) -> p.Cli.CommandOutput:
+    result = u.Cli.run(
         (sys.executable, str(root / "docs" / "audit" / name)),
-        cwd=root.parent,
-        env=environment,
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=2,
-    )
+        m.Cli.RunRequest(
+            cwd=root.parent,
+            env=environment,
+            inherit_environment=False,
+            timeout=2,
+            check=False,
+        ),
+    ).unwrap()
+    assert not result.outcome.timed_out, result.stderr
+    return result
 
 
 def _inventory(root: Path, environment: dict[str, str]) -> Path:
     result = _run("inventory.py", root, environment)
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.stderr
     return root / ".reports" / "governance-audit" / "inventory.json"
 
 
 def test_inventory_is_portable_and_retains_scoped_home_records(
     audit_checkout: tuple[Path, dict[str, str]],
 ) -> None:
+    """Keep host paths relative and separate ADRs from general documents."""
     root, environment = audit_checkout
     home = Path(environment["HOME"])
     skill = home / ".claude" / "skills" / "local" / "SKILL.md"
@@ -132,29 +144,31 @@ def test_inventory_is_portable_and_retains_scoped_home_records(
     assert str(home) not in report.read_text(encoding="utf-8")
     assert not (root / "docs" / "audit" / "inventory.json").exists()
     result = _run("find_duplicates.py", root, environment)
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.stderr
     assert "Total items to analyze: 6" in result.stdout
 
 
 def test_duplicate_analysis_ignores_metadata_and_repeated_paths(
     audit_checkout: tuple[Path, dict[str, str]],
 ) -> None:
+    """Count each document once and compare only its body."""
     root, environment = audit_checkout
     report = _inventory(root, environment)
     inventory = json.loads(report.read_text(encoding="utf-8"))
     inventory["categories"]["docs"].extend(inventory["categories"]["adrs"])
     report.write_text(json.dumps(inventory), encoding="utf-8")
     result = _run("find_duplicates.py", root, environment)
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.stderr
     assert "Title:" not in result.stdout
     assert "Sentence:" not in result.stdout
     assert "Total items to analyze: 5" in result.stdout
 
 
-@pytest.mark.parametrize("failure", ("missing-file", "invalid-utf8", "stale-revision"))
+@pytest.mark.parametrize("failure", ["missing-file", "invalid-utf8", "stale-revision"])
 def test_duplicate_analysis_propagates_incomplete_inputs(
     audit_checkout: tuple[Path, dict[str, str]], failure: str
 ) -> None:
+    """Stop before reporting counts for missing, corrupt or stale records."""
     root, environment = audit_checkout
     report = _inventory(root, environment)
     if failure == "missing-file":
@@ -166,7 +180,7 @@ def test_duplicate_analysis_propagates_incomplete_inputs(
         inventory["source_revision"] = "0" * 40
         report.write_text(json.dumps(inventory), encoding="utf-8")
     result = _run("find_duplicates.py", root, environment)
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert result.stderr
     assert "Total items to analyze:" not in result.stdout
 
@@ -174,20 +188,22 @@ def test_duplicate_analysis_propagates_incomplete_inputs(
 def test_inventory_does_not_turn_tracker_failure_into_an_empty_census(
     audit_checkout: tuple[Path, dict[str, str]],
 ) -> None:
+    """Preserve the tracker exit code and withhold the incomplete inventory."""
     root, environment = audit_checkout
     bd = Path(environment["PATH"].split(os.pathsep)[0]) / "bd"
     bd.write_text("#!/bin/sh\nexit 23\n", encoding="utf-8")
     result = _run("inventory.py", root, environment)
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert "23" in result.stderr
     assert not (root / ".reports" / "governance-audit" / "inventory.json").exists()
 
 
-@pytest.mark.parametrize("scope", ("repository", "home"))
-@pytest.mark.parametrize("change", ("new", "modified"))
+@pytest.mark.parametrize("scope", ["repository", "home"])
+@pytest.mark.parametrize("change", ["new", "modified"])
 def test_duplicate_analysis_requires_current_content_snapshot(
     audit_checkout: tuple[Path, dict[str, str]], scope: str, change: str
 ) -> None:
+    """Require a new inventory even for changes outside Git history."""
     root, environment = audit_checkout
     if scope == "home":
         path = Path(environment["HOME"]) / ".claude" / "skills" / "local" / "SKILL.md"
@@ -203,7 +219,7 @@ def test_duplicate_analysis_requires_current_content_snapshot(
         "# After\n\nAlways analyze the current catalog content.\n", encoding="utf-8"
     )
     result = _run("find_duplicates.py", root, environment)
-    assert result.returncode != 0
+    assert result.exit_code != 0
     assert "Inventory source content changed" in result.stderr
     assert "Total items to analyze:" not in result.stdout
 
@@ -211,5 +227,5 @@ def test_duplicate_analysis_requires_current_content_snapshot(
     inventory = json.loads(report.read_text(encoding="utf-8"))
     assert inventory["source_revision"] == revision
     result = _run("find_duplicates.py", root, environment)
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.stderr
     assert "Total items to analyze:" in result.stdout

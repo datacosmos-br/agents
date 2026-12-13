@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Project this repository's portable Beads identity."""
 
 from __future__ import annotations
@@ -5,22 +7,10 @@ from __future__ import annotations
 import tomllib
 from argparse import ArgumentParser
 from pathlib import Path
-from typing import Literal
 from uuid import UUID
 
 import yaml
-from flext_core import m
-
-
-class BeadsProject(m.FrozenModel):
-    """Tracked workspace routing owned by the governance generator."""
-
-    version: Literal[1] = m.Field(description="Beads project config format version")
-    workspace: str = m.Field(min_length=1, description="Project workspace name")
-    database: str = m.Field(min_length=1, description="Project Dolt database name")
-    issue_prefix: str = m.Field(
-        min_length=1, description="Project issue identifier prefix"
-    )
+from flext_infra import m
 
 
 class BeadsActivation(m.FrozenModel):
@@ -57,8 +47,7 @@ class BeadsMetadata(m.FrozenModel):
 
 def project(root: Path) -> None:
     """Publish only byte changes after validating both tracked owners."""
-
-    spec = BeadsProject.model_validate(
+    spec = m.Infra.BeadsProjectSpec.model_validate(
         yaml.safe_load((root / "config/beads.yaml").read_text(encoding="utf-8"))
     )
     activation = BeadsActivation.model_validate(

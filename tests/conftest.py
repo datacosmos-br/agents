@@ -1,78 +1,116 @@
 """Typed public fixtures and the root test-verb execution guard."""
 
-# Copyright 2026 Datacosmos.
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
-import subprocess
+import shutil
 from collections.abc import Generator
 from pathlib import Path
 from typing import cast
 
 import pytest
 
-from agents_governance import GovernanceBundle
+from agents_governance import GovernanceBundle, catalog_resources
 from agents_governance.catalog_paths import CATALOG_PATHS
 
+_BUNDLE = pytest.StashKey[GovernanceBundle]()
 
+
+@pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: pytest.Config) -> None:
-    """Reject every pytest path outside the root test verbs.
+    """Check the Testmon contract of the generated test verbs.
 
-    ``make tests`` runs with testmon against its default database;
-    ``make tests-full`` disables its plugin, so the optional plugin flag is absent.
+    Incremental workers may run a selection resolved by the controller.
+    Full runs record the entire suite without selecting by impact.
+
+    Raises:
+        pytest.UsageError: If the requested mode and Testmon options disagree.
+
     """
-
     mode = os.environ.get("TESTMON_MODE")
     if mode not in {"full", "incremental"}:
-        raise pytest.UsageError(
-            "tests must run through `make tests` or `make tests-full`"
-        )
-    incremental = mode == "incremental"
-    if config.pluginmanager.hasplugin("pytest-testmon") is not incremental:
-        raise pytest.UsageError(f"testmon plugin is not canonical for {mode}")
-    if bool(config.getoption("testmon", default=False)) is not incremental:
-        raise pytest.UsageError(f"testmon activation is not canonical for {mode}")
+        message = "tests must run through `make tests` or `make tests-full`"
+        raise pytest.UsageError(message)
+    if (
+        not config.pluginmanager.hasplugin("pytest-testmon")
+        or not config.getoption("testmon")
+        or config.getoption("no-testmon")
+    ):
+        message = f"{mode} requires the active pytest-testmon plugin"
+        raise pytest.UsageError(message)
+    if mode == "full" and (
+        not config.getoption("testmon_noselect")
+        or config.getoption("testmon_forceselect")
+        or config.getoption("testmon_nocollect")
+    ):
+        message = "tests-full must record every test with --testmon-noselect"
+        raise pytest.UsageError(message)
+    # Testmon tracks Python dependencies. Include the public catalog so edits
+    # to shell scripts and prose also invalidate the affected environment.
+    bundle = GovernanceBundle.load(config.rootpath)
+    config.stash[_BUNDLE] = bundle
+    identities = tuple(
+        (item.relative_path, item.mode, item.sha256)
+        for item in catalog_resources(bundle)
+    )
+    digest = hashlib.sha256(
+        json.dumps(identities, separators=(",", ":")).encode("utf-8"),
+    ).hexdigest()
+    scope = config.getoption("environment_expression")
+    config.option.environment_expression = f"{scope or mode}-{digest}"
 
 
 @pytest.fixture(scope="session")
-def governance_bundle() -> GovernanceBundle:
-    """Load the same immutable public facade used by every consumer."""
-
-    return GovernanceBundle.load()
+def governance_bundle(pytestconfig: pytest.Config) -> GovernanceBundle:
+    """Return the validated snapshot used for test selection."""
+    return pytestconfig.stash[_BUNDLE]
 
 
 @pytest.fixture
 def governance_source_fixture(
     governance_bundle: GovernanceBundle, tmp_path: Path
 ) -> Generator[Path]:
-    """Copy only the package's configured data inputs into a test-owned root."""
+    """Copy only the package's configured data inputs into a test-owned root.
+
+    Yields:
+        The private copy of the declared bundle inputs.
+
+    """
     root = tmp_path / "bundle"
     root.mkdir()
-    subprocess.run(
-        ("cp", "-a", "--reflink=auto", "--parents", "--", *CATALOG_PATHS, str(root)),
-        cwd=governance_bundle.root,
-        check=True,
-    )
-    yield root
-    subprocess.run(("rm", "-rf", "--", str(root)), check=True)
+    try:
+        for relative in CATALOG_PATHS:
+            source = governance_bundle.root / relative
+            target = root / relative
+            if source.is_dir():
+                shutil.copytree(source, target, symlinks=True)
+            else:
+                shutil.copy2(source, target, follow_symlinks=False)
+        yield root
+    finally:
+        shutil.rmtree(root)
 
 
 @pytest.fixture(params=[None, 0, 2])
 def cli_return_code(request: pytest.FixtureRequest) -> int | None:
-    """Controlled return values at the public CLI boundary."""
+    """Return a controlled exit code for the public CLI boundary."""
     return cast(int | None, request.param)
 
 
 @pytest.fixture(params=[False, True])
 def cli_verbose(request: pytest.FixtureRequest) -> bool:
-    """Both supported traceback modes."""
+    """Return whether the CLI should expose the traceback."""
     return cast(bool, request.param)
 
 
 @pytest.fixture(params=[("--help", 0), ("--invalid", 2)])
 def cli_argument_case(request: pytest.FixtureRequest) -> tuple[str, int]:
-    """Native argument-parser success and failure scenarios."""
+    """Return a parser argument and its expected exit code."""
     return cast(tuple[str, int], request.param)
 
 
@@ -87,7 +125,7 @@ def cli_argument_case(request: pytest.FixtureRequest) -> tuple[str, int]:
     ],
 )
 def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]:
-    """Native SystemExit status and its expected public failure summary."""
+    """Return a SystemExit expression, status and expected summary."""
     return cast(tuple[str, int, str], request.param)
 
 
@@ -211,12 +249,15 @@ def cli_system_exit_case(request: pytest.FixtureRequest) -> tuple[str, int, str]
             id="positive-quoted-prose",
         ),
         pytest.param(
-            ("USE FOR: × ou ÷ aparecerem na expressão a revisar.", True),
+            (
+                "USE FOR: \u00d7 ou ÷ aparecerem na expressão a revisar.",
+                True,
+            ),
             id="positive-unicode-operator-prose",
         ),
     ],
 )
 def skill_description_case(request: pytest.FixtureRequest) -> tuple[str, bool]:
-    """Descriptions accepted or rejected by the approved activation contract."""
+    """Return a skill description and the expected activation verdict."""
     trigger, accepted = cast(tuple[str, bool], request.param)
     return f"Executa a operação descrita no contrato. {trigger}", accepted

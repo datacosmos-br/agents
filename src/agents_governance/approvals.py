@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Typed approval-authority tags: effective dates and ADR references.
 
 ``docs/adr`` is the only approval authority for ``decision:`` lineage. ADR
@@ -44,23 +46,26 @@ _APPROVAL_PREFIXES = tuple(f"{namespace}:" for namespace in sorted(APPROVAL_NAME
 def _reference(tag: str, kind: str, pattern: re.Pattern[str]) -> str:
     match = pattern.fullmatch(tag)
     if match is None:
-        raise ValueError(f"malformed {kind} tag: {tag!r}")
+        msg = f"malformed {kind} tag: {tag!r}"
+        raise ValueError(msg)
     reference = match.group(1)
     if _APPROVAL_REFERENCE.fullmatch(reference) is None:
-        raise ValueError(f"unsupported approval reference in {kind} tag: {tag!r}")
+        msg = f"unsupported approval reference in {kind} tag: {tag!r}"
+        raise ValueError(msg)
     return reference
 
 
 def validate_effective_tag(tag: str) -> None:
     """Validate one effective tag as a non-future UTC calendar date."""
-
     match = _EFFECTIVE_TAG.fullmatch(tag)
     if match is None:
-        raise ValueError(f"malformed effective tag: {tag!r}")
+        msg = f"malformed effective tag: {tag!r}"
+        raise ValueError(msg)
     year, month, day = (int(part) for part in match.groups())
     effective = date(year, month, day)
     if effective > datetime.now(tz=UTC).date():
-        raise ValueError(f"effective date is in the future: {tag!r}")
+        msg = f"effective date is in the future: {tag!r}"
+        raise ValueError(msg)
 
 
 def validate_decision_tag(tag: str) -> str:
@@ -69,10 +74,10 @@ def validate_decision_tag(tag: str) -> str:
 
 def supersedes_identity(tag: str) -> str | None:
     """Return the artifact identity a supersedes tag names, or None for lineage."""
-
     match = _SUPERSEDES_TAG.fullmatch(tag)
     if match is None:
-        raise ValueError(f"malformed supersedes tag: {tag!r}")
+        msg = f"malformed supersedes tag: {tag!r}"
+        raise ValueError(msg)
     reference = match.group(1)
     if _ARTIFACT_IDENTITY.fullmatch(reference) is None:
         return None
@@ -81,7 +86,6 @@ def supersedes_identity(tag: str) -> str | None:
 
 def validate_supersedes_tag(tag: str) -> str:
     """Validate a supersedes tag in either the identity or the lineage form."""
-
     identity = supersedes_identity(tag)
     if identity is not None:
         return identity
@@ -90,27 +94,25 @@ def validate_supersedes_tag(tag: str) -> str:
 
 def resolve_reference(root: Path, reference: str) -> Path:
     """Resolve one approval reference to exactly one physical docs/ document."""
-
     directory = _ADR_DIRECTORY
     pattern = f"{reference}-*.md"
     matches = tuple(sorted((root / directory).glob(pattern)))
     if len(matches) != 1:
-        raise ValueError(
+        msg = (
             "approval reference does not resolve to exactly one document: "
             f"{reference!r} -> {directory / pattern}"
         )
+        raise ValueError(msg)
     return matches[0]
 
 
 def resolve_approval_tags(root: Path, tags: tuple[str, ...], source: Path) -> None:
     """Validate format and resolution of every approval tag or raise loud."""
-
     for kind in ("decision", "effective"):
         matching = tuple(tag for tag in tags if tag.startswith(f"{kind}:"))
         if len(matching) != 1:
-            raise ValueError(
-                f"{source}: requires exactly one {kind}: tag; got {len(matching)}"
-            )
+            msg = f"{source}: requires exactly one {kind}: tag; got {len(matching)}"
+            raise ValueError(msg)
     for tag in tags:
         if tag.startswith("effective:"):
             validate_effective_tag(tag)
@@ -139,7 +141,8 @@ def _history_pathspec(identity: str) -> str:
         return f":(glob)skills/**/{name}/SKILL.md"
     if kind == "command":
         return f":(glob)commands/**/{name}.md"
-    raise ValueError(f"unsupported artifact identity: {identity!r}")
+    msg = f"unsupported artifact identity: {identity!r}"
+    raise ValueError(msg)
 
 
 def _historical_paths(root: Path, identities: tuple[str, ...]) -> frozenset[str]:
@@ -208,7 +211,6 @@ def _history_available(root: Path) -> bool:
     probe therefore pins ``LC_ALL=C``: Git's message catalog is bypassed and
     the absence diagnostic is the same under every operator locale.
     """
-
     probe = subprocess.run(
         ("git", "-C", str(root), "rev-parse", "--show-toplevel"),
         check=False,
@@ -220,7 +222,8 @@ def _history_available(root: Path) -> bool:
         return Path(probe.stdout.strip()).resolve() == root.resolve()
     if "not a git repository" in probe.stderr:
         return False
-    raise ValueError(f"git history probe failed for {root}: {probe.stderr.strip()}")
+    msg = f"git history probe failed for {root}: {probe.stderr.strip()}"
+    raise ValueError(msg)
 
 
 def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> None:
@@ -233,7 +236,6 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
     Inside the authored work tree the named artifact must additionally resolve
     through Git history; the packaged snapshot carries no history (ADR-0006).
     """
-
     active = {artifact.identity: artifact for artifact in artifacts}
     if len(active) != len(artifacts):
         duplicated = sorted(
@@ -241,7 +243,8 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
             for identity in active
             if sum(one.identity == identity for one in artifacts) > 1
         )
-        raise ValueError(f"duplicate artifact identity: {duplicated[0]}")
+        msg = f"duplicate artifact identity: {duplicated[0]}"
+        raise ValueError(msg)
     superseded_by: list[tuple[str, Path]] = []
     for artifact in sorted(artifacts, key=lambda one: one.identity):
         for tag in artifact.tags:
@@ -252,10 +255,11 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
                 continue
             superseded = active.get(identity)
             if superseded is not None:
-                raise ValueError(
+                msg = (
                     f"{artifact.source}: supersedes {identity!r}, which is still "
                     f"active at {superseded.source}; retire it in this change"
                 )
+                raise ValueError(msg)
             superseded_by.append((identity, artifact.source))
     if not superseded_by or not _history_available(root):
         return
@@ -273,13 +277,11 @@ def audit_precedence(root: Path, artifacts: tuple[ApprovedArtifact, ...]) -> Non
 
 def core_tags(tags: tuple[str, ...]) -> tuple[str, ...]:
     """Return the tags outside the approval namespaces, order preserved."""
-
     return tuple(tag for tag in tags if not tag.startswith(_APPROVAL_PREFIXES))
 
 
 def approval_tags(tags: tuple[str, ...]) -> tuple[str, ...]:
     """Return the approval-namespaced tags, order preserved."""
-
     return tuple(tag for tag in tags if tag.startswith(_APPROVAL_PREFIXES))
 
 

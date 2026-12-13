@@ -1,6 +1,7 @@
 """Strict semantic discovery and deterministic skill inventory."""
 
-# Copyright 2026 Datacosmos.
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
@@ -41,25 +42,31 @@ NON_PORTABLE_PROJECT_REFERENCE = re.compile(
 _NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _TAG = re.compile(r"[a-z][a-z0-9-]*(?::[^\s,\[\]\"']+)+\Z")
 _TAG_NAMESPACES = (
-    frozenset(
-        {
-            "activation",
-            "detect",
-            "extends",
-            "route",
-            "subject",
-            "usage",
-        }
-    )
+    frozenset({
+        "activation",
+        "detect",
+        "extends",
+        "route",
+        "subject",
+        "usage",
+    })
     | APPROVAL_NAMESPACES
 )
-_FRONTMATTER_FIELDS = frozenset(
-    {"allowed-tools", "compatibility", "description", "license", "metadata", "name"}
-)
+_FRONTMATTER_FIELDS = frozenset({
+    "allowed-tools",
+    "compatibility",
+    "description",
+    "license",
+    "metadata",
+    "name",
+})
 _OPTIONAL_STRING_FIELDS = frozenset({"allowed-tools", "compatibility", "license"})
-_BUDGET_FIELDS = frozenset(
-    {"router_tokens", "frozen_tokens", "on_demand_tokens", "max_lines"}
-)
+_BUDGET_FIELDS = frozenset({
+    "router_tokens",
+    "frozen_tokens",
+    "on_demand_tokens",
+    "max_lines",
+})
 _DESCRIPTION_LIMITS = (40, 320)
 _DESCRIPTION_TRIGGER = re.compile(
     r"\bDO\s+NOT\s+USE FOR:.*?(?=$|[.!?]\s|;)|"
@@ -138,7 +145,8 @@ class Catalog:
         path: Path, captured: Mapping[Path, CatalogResource] | None = None
     ) -> dict[str, object]:
         if path.is_symlink() or not path.is_file():
-            raise ValueError(f"skills policy must be a physical file: {path}")
+            msg = f"skills policy must be a physical file: {path}"
+            raise ValueError(msg)
         loaded = cast_mapping(json.loads(source_text(path, captured)), str(path))
         require_exact_fields(
             loaded,
@@ -146,13 +154,15 @@ class Catalog:
             str(path),
         )
         if loaded["version"] != 3:
-            raise ValueError(f"skills policy version must be 3: {path}")
+            msg = f"skills policy version must be 3: {path}"
+            raise ValueError(msg)
         budgets = cast_mapping(loaded["budgets"], f"{path}: budgets")
         require_exact_fields(budgets, _BUDGET_FIELDS, f"{path}: budgets")
         for key in sorted(_BUDGET_FIELDS):
             value = budgets[key]
             if type(value) is not int or value <= 0:
-                raise TypeError(f"budgets.{key} must be a positive integer: {path}")
+                msg = f"budgets.{key} must be a positive integer: {path}"
+                raise TypeError(msg)
         return loaded
 
     @staticmethod
@@ -160,7 +170,6 @@ class Catalog:
         value: object, context: str
     ) -> tuple[frozenset[str], frozenset[str], frozenset[str], frozenset[str]]:
         """Parse the config-owned closed tag vocabularies or raise on defect."""
-
         mapping = cast_mapping(value, context)
         require_exact_fields(
             mapping,
@@ -175,18 +184,22 @@ class Catalog:
                 or not raw
                 or not all(isinstance(item, str) for item in raw)
             ):
-                raise TypeError(f"{context}: {key} must be a non-empty string list")
+                msg = f"{context}: {key} must be a non-empty string list"
+                raise TypeError(msg)
             if raw != sorted(set(raw)):
-                raise ValueError(f"{context}: {key} must be sorted and unique")
+                msg = f"{context}: {key} must be sorted and unique"
+                raise ValueError(msg)
             for item in raw:
                 if prefix is not None:
                     if not item.startswith(prefix):
-                        raise ValueError(
+                        msg = (
                             f"{context}: {key} entries must start with "
                             f"{prefix!r}: {item}"
                         )
+                        raise ValueError(msg)
                 elif _NAME.fullmatch(item) is None:
-                    raise ValueError(f"{context}: {key} entries must be slugs: {item}")
+                    msg = f"{context}: {key} entries must be slugs: {item}"
+                    raise ValueError(msg)
             return frozenset(cast("list[str]", raw))
 
         return (
@@ -212,39 +225,45 @@ class Catalog:
                 continue
             value = frontmatter[field]
             if not isinstance(value, str) or not value or value != value.strip():
-                raise TypeError(f"{path}: {field} must be a non-empty trimmed string")
+                msg = f"{path}: {field} must be a non-empty trimmed string"
+                raise TypeError(msg)
         return frontmatter
 
     @staticmethod
     def _require_description(value: object, path: Path) -> None:
         if not isinstance(value, str) or not value:
-            raise ValueError(f"{path}: description is required")
+            msg = f"{path}: description is required"
+            raise ValueError(msg)
         if value != value.strip() or "\n" in value or "\r" in value:
-            raise ValueError(f"{path}: description must be one trimmed line")
+            msg = f"{path}: description must be one trimmed line"
+            raise ValueError(msg)
         low, high = _DESCRIPTION_LIMITS
         if not low <= len(value) <= high:
-            raise ValueError(
-                f"{path}: description must contain {low}-{high} characters"
-            )
+            msg = f"{path}: description must contain {low}-{high} characters"
+            raise ValueError(msg)
         if not any(
             match.group("positive") for match in _DESCRIPTION_TRIGGER.finditer(value)
         ):
-            raise ValueError(
+            msg = (
                 f"{path}: description must state what the skill does and"
                 ' when to use it ("USE FOR: ..." or "Use quando ...")'
             )
+            raise ValueError(msg)
 
     @staticmethod
     def _physical_tree(directory: Path) -> tuple[Path, ...]:
         if directory.is_symlink() or not directory.is_dir():
-            raise ValueError(f"skill bundle must be a physical directory: {directory}")
+            msg = f"skill bundle must be a physical directory: {directory}"
+            raise ValueError(msg)
         paths = catalog_members(directory)
         for path in paths:
             mode = path.lstat().st_mode
             if stat.S_ISLNK(mode):
-                raise ValueError(f"symlink forbidden in skill bundle: {path}")
+                msg = f"symlink forbidden in skill bundle: {path}"
+                raise ValueError(msg)
             if not stat.S_ISDIR(mode) and not stat.S_ISREG(mode):
-                raise ValueError(f"unsupported skill resource type: {path}")
+                msg = f"unsupported skill resource type: {path}"
+                raise ValueError(msg)
         return paths
 
     def _require_local_links(self, directory: Path, markdown: Path) -> None:
@@ -263,7 +282,8 @@ class Catalog:
             len(source_text(skill_file, self._captured).splitlines())
             > budgets["max_lines"]
         ):
-            raise ValueError(f"{skill_file}: skill exceeds max_lines")
+            msg = f"{skill_file}: skill exceeds max_lines"
+            raise ValueError(msg)
         project_distributed = record.category is SkillCategory.PROJECT_WIDE or (
             record.category.conditional
             and "project" in record.routes
@@ -280,7 +300,8 @@ class Catalog:
         for path in textual:
             text = source_text(path, self._captured)
             if project_distributed and NON_PORTABLE_PROJECT_REFERENCE.search(text):
-                raise ValueError(f"project-distributed skill is not portable: {path}")
+                msg = f"project-distributed skill is not portable: {path}"
+                raise ValueError(msg)
             if path.suffix == ".md":
                 self._require_local_links(directory, path)
 
@@ -291,10 +312,12 @@ class Catalog:
         for entry in skills_root.iterdir():
             if entry in allowed_root_files:
                 if entry.is_symlink() or not entry.is_file():
-                    raise ValueError(f"skill root document must be physical: {entry}")
+                    msg = f"skill root document must be physical: {entry}"
+                    raise ValueError(msg)
                 continue
             if entry not in category_roots:
-                raise ValueError(f"unknown skill root entry: {entry}")
+                msg = f"unknown skill root entry: {entry}"
+                raise ValueError(msg)
         # Owner lookup is a set, not a scan. Membership was
         # `any(resolved.is_relative_to(owner) for owner in owners)`, which is
         # O(files x owners) of an expensive path comparison; on this bundle it
@@ -305,24 +328,27 @@ class Catalog:
         )
         for category_root in sorted(category_roots):
             if category_root.is_symlink() or not category_root.is_dir():
-                raise ValueError(f"skill category must be physical: {category_root}")
+                msg = f"skill category must be physical: {category_root}"
+                raise ValueError(msg)
             for path in catalog_members(category_root):
                 mode = path.lstat().st_mode
                 if stat.S_ISLNK(mode):
-                    raise ValueError(f"symlink forbidden in skills tree: {path}")
+                    msg = f"symlink forbidden in skills tree: {path}"
+                    raise ValueError(msg)
                 if stat.S_ISDIR(mode):
                     if not any(path.iterdir()):
-                        raise ValueError(f"empty skill directory is forbidden: {path}")
+                        msg = f"empty skill directory is forbidden: {path}"
+                        raise ValueError(msg)
                     continue
                 if not stat.S_ISREG(mode):
-                    raise ValueError(f"unsupported skill resource type: {path}")
+                    msg = f"unsupported skill resource type: {path}"
+                    raise ValueError(msg)
                 resolved = path.resolve(strict=True)
                 if resolved not in owners and not any(
                     parent in owners for parent in resolved.parents
                 ):
-                    raise ValueError(
-                        f"orphan skill resource has no SKILL.md owner: {path}"
-                    )
+                    msg = f"orphan skill resource has no SKILL.md owner: {path}"
+                    raise ValueError(msg)
         for record in self._records:
             self._validate_record(record)
 
@@ -332,76 +358,90 @@ class Catalog:
     ) -> str:
         selected = tuple(tag for tag in tags if tag.startswith(f"{prefix}:"))
         if len(selected) != 1:
-            raise ValueError(
-                f"{path}: expected exactly one {prefix}:* tag; got {len(selected)}"
-            )
+            msg = f"{path}: expected exactly one {prefix}:* tag; got {len(selected)}"
+            raise ValueError(msg)
         if selected[0] not in allowed:
-            raise ValueError(f"{path}: unsupported tag: {selected[0]}")
+            msg = f"{path}: unsupported tag: {selected[0]}"
+            raise ValueError(msg)
         return selected[0].split(":", 1)[1]
 
     @staticmethod
     def _validate_detector(path: Path, tag: str) -> None:
         parts = tag.split(":", 3)
         if len(parts) < 3:
-            raise ValueError(f"{path}: invalid detector tag: {tag}")
+            msg = f"{path}: invalid detector tag: {tag}"
+            raise ValueError(msg)
         kind = parts[1]
         value = ":".join(parts[2:])
         if kind == "marker":
             marker = PurePosixPath(value)
             if (
                 marker.is_absolute()
-                or marker == PurePosixPath(".")
+                or marker == PurePosixPath()
                 or ".." in marker.parts
             ):
-                raise ValueError(f"{path}: detector marker escapes project: {tag}")
+                msg = f"{path}: detector marker escapes project: {tag}"
+                raise ValueError(msg)
             return
         if kind == "dependency":
             if len(parts) != 4 or not parts[2] or not parts[3]:
-                raise ValueError(
-                    f"{path}: dependency detector requires ecosystem and name: {tag}"
-                )
+                msg = f"{path}: dependency detector requires ecosystem and name: {tag}"
+                raise ValueError(msg)
             return
         if kind == "owned-extension":
             if "/" in value or not value.startswith(".") or value in {".", ".."}:
-                raise ValueError(f"{path}: invalid owned extension detector: {tag}")
+                msg = f"{path}: invalid owned extension detector: {tag}"
+                raise ValueError(msg)
             return
         if kind not in {"owned-glob", "opt-in", "selected-tag"} or not value:
-            raise ValueError(f"{path}: unsupported detector tag: {tag}")
+            msg = f"{path}: unsupported detector tag: {tag}"
+            raise ValueError(msg)
 
     def _record(
         self, skill_file: Path, category: SkillCategory, slug: str
     ) -> SkillRecord:
         frontmatter = self._frontmatter(skill_file, self._captured)
         if "name" not in frontmatter:
-            raise ValueError(f"{skill_file}: name is required")
+            msg = f"{skill_file}: name is required"
+            raise ValueError(msg)
         name = frontmatter["name"]
         if not isinstance(name, str) or _NAME.fullmatch(name) is None:
-            raise ValueError(f"{skill_file}: invalid name")
+            msg = f"{skill_file}: invalid name"
+            raise ValueError(msg)
         if name != slug:
-            raise ValueError(f"{skill_file}: declared name {name!r} != {slug!r}")
+            msg = f"{skill_file}: declared name {name!r} != {slug!r}"
+            raise ValueError(msg)
         if "metadata" not in frontmatter:
-            raise ValueError(f"{skill_file}: metadata is required")
+            msg = f"{skill_file}: metadata is required"
+            raise ValueError(msg)
         metadata = cast_mapping(frontmatter["metadata"], f"{skill_file}: metadata")
         if "aihub.tags" not in metadata:
-            raise ValueError(f"{skill_file}: metadata.aihub.tags is required")
+            msg = f"{skill_file}: metadata.aihub.tags is required"
+            raise ValueError(msg)
         raw_tags = metadata["aihub.tags"]
         if not isinstance(raw_tags, str):
-            raise TypeError(f"{skill_file}: metadata.aihub.tags must be a JSON string")
+            msg = f"{skill_file}: metadata.aihub.tags must be a JSON string"
+            raise TypeError(msg)
         decoded = json.loads(raw_tags)
         if not isinstance(decoded, list) or not all(
             isinstance(item, str) for item in decoded
         ):
-            raise TypeError(f"{skill_file}: metadata.aihub.tags must encode strings")
+            msg = f"{skill_file}: metadata.aihub.tags must encode strings"
+            raise TypeError(msg)
         tags = tuple(cast(list[str], decoded))
         if len(tags) != len(set(tags)):
-            raise ValueError(f"{skill_file}: tags must be unique")
+            msg = f"{skill_file}: tags must be unique"
+            raise ValueError(msg)
         if tags != tuple(sorted(tags)):
-            raise ValueError(f"{skill_file}: tags must be sorted")
+            msg = f"{skill_file}: tags must be sorted"
+            raise ValueError(msg)
         for tag in tags:
             if _TAG.fullmatch(tag) is None:
-                raise ValueError(f"{skill_file}: invalid tag: {tag}")
+                msg = f"{skill_file}: invalid tag: {tag}"
+                raise ValueError(msg)
             if tag.split(":", 1)[0] not in _TAG_NAMESPACES:
-                raise ValueError(f"{skill_file}: unsupported tag namespace: {tag}")
+                msg = f"{skill_file}: unsupported tag namespace: {tag}"
+                raise ValueError(msg)
 
         usage = self._one_tag(skill_file, tags, "usage", self._usage_tags)
 
@@ -412,9 +452,11 @@ class Catalog:
             tag.split(":", 1)[1] for tag in tags if tag.startswith("extends:")
         )
         if any(_NAME.fullmatch(parent) is None for parent in parents):
-            raise ValueError(f"{skill_file}: invalid extends:* skill name")
+            msg = f"{skill_file}: invalid extends:* skill name"
+            raise ValueError(msg)
         if name in parents:
-            raise ValueError(f"{skill_file}: a skill cannot extend itself")
+            msg = f"{skill_file}: a skill cannot extend itself"
+            raise ValueError(msg)
         subjects = tuple(
             tag.split(":", 1)[1] for tag in tags if tag.startswith("subject:")
         )
@@ -422,20 +464,22 @@ class Catalog:
         activation: str | None = None
         if category.conditional:
             if not route_tags or any(tag not in self._route_tags for tag in route_tags):
-                raise ValueError(
+                msg = (
                     f"{skill_file}: conditional skill requires at least one of "
                     f"{', '.join(sorted(self._route_tags))}; got "
                     f"{', '.join(route_tags) or 'none'}"
                 )
+                raise ValueError(msg)
             routes = tuple(tag.split(":", 1)[1] for tag in route_tags)
             activation = self._one_tag(
                 skill_file, tags, "activation", self._activation_tags
             )
             if not subjects:
-                raise ValueError(
+                msg = (
                     f"{skill_file}: conditional skill requires at least one "
                     f"subject:* tag"
                 )
+                raise ValueError(msg)
             unknown_subjects = frozenset(subjects) - self._subjects
             if unknown_subjects:
                 raise ValueError(
@@ -446,21 +490,18 @@ class Catalog:
             if requires_runtime and not any(
                 not tag.startswith("detect:opt-in:") for tag in detectors
             ):
-                raise ValueError(
-                    f"{skill_file}: activation:{activation} requires runtime detector"
-                )
+                msg = f"{skill_file}: activation:{activation} requires runtime detector"
+                raise ValueError(msg)
             if activation in {"opt-in", "detected-or-opt-in"} and not any(
                 tag.startswith("detect:opt-in:") for tag in detectors
             ):
-                raise ValueError(
-                    f"{skill_file}: activation:{activation} requires opt-in detector"
-                )
+                msg = f"{skill_file}: activation:{activation} requires opt-in detector"
+                raise ValueError(msg)
             for detector in detectors:
                 self._validate_detector(skill_file, detector)
         elif route_tags or activation_tags or detectors or subjects:
-            raise ValueError(
-                f"{skill_file}: {category.value} distribution is path-owned"
-            )
+            msg = f"{skill_file}: {category.value} distribution is path-owned"
+            raise ValueError(msg)
 
         return SkillRecord(
             slug,
@@ -484,30 +525,31 @@ class Catalog:
     def _discover(self) -> tuple[SkillRecord, ...]:
         skills_root = self.root / "skills"
         if skills_root.is_symlink() or not skills_root.is_dir():
-            raise ValueError(f"skills root must be a physical directory: {skills_root}")
+            msg = f"skills root must be a physical directory: {skills_root}"
+            raise ValueError(msg)
         skill_files = tuple(sorted(skills_root.rglob("SKILL.md")))
         if not skill_files:
-            raise ValueError(f"skill inventory is empty: {skills_root}")
+            msg = f"skill inventory is empty: {skills_root}"
+            raise ValueError(msg)
         records: list[SkillRecord] = []
         names: set[str] = set()
         for skill_file in skill_files:
             relative = skill_file.relative_to(skills_root)
-            if len(relative.parts) not in (3, 4):
-                raise ValueError(
-                    f"{skill_file}: skill path must be <category>/<slug>/SKILL.md or <category>/<subcategory>/<slug>/SKILL.md"
-                )
+            if len(relative.parts) not in {3, 4}:
+                msg = f"{skill_file}: skill path must be <category>/<slug>/SKILL.md or <category>/<subcategory>/<slug>/SKILL.md"
+                raise ValueError(msg)
             if len(relative.parts) == 3:
                 raw_category, slug, filename = relative.parts
             else:
                 raw_category, _subcategory, slug, filename = relative.parts
             if filename != "SKILL.md" or skill_file.is_symlink():
-                raise ValueError(
-                    f"{skill_file}: skill source must be physical SKILL.md"
-                )
+                msg = f"{skill_file}: skill source must be physical SKILL.md"
+                raise ValueError(msg)
             category = SkillCategory(raw_category)
             record = self._record(skill_file, category, slug)
             if record.name in names:
-                raise ValueError(f"{skill_file}: duplicate skill name: {record.name}")
+                msg = f"{skill_file}: duplicate skill name: {record.name}"
+                raise ValueError(msg)
             names.add(record.name)
             records.append(record)
         return tuple(sorted(records, key=lambda record: record.name))
@@ -528,19 +570,20 @@ class Catalog:
             for parent_name in record.parents:
                 parent = by_name.get(parent_name)
                 if parent is None:
-                    raise ValueError(
-                        f"{record.directory / 'SKILL.md'}: unknown parent skill: {parent_name}"
-                    )
+                    msg = f"{record.directory / 'SKILL.md'}: unknown parent skill: {parent_name}"
+                    raise ValueError(msg)
                 if ranks[parent.category] > ranks[record.category]:
-                    raise ValueError(
+                    msg = (
                         f"{record.directory / 'SKILL.md'}: parent {parent_name!r} is "
                         "more specialized than its child"
                     )
+                    raise ValueError(msg)
                 if f"${parent_name}" not in router:
-                    raise ValueError(
+                    msg = (
                         f"{record.directory / 'SKILL.md'}: parent ${parent_name} must "
                         "be referenced explicitly"
                     )
+                    raise ValueError(msg)
 
         visited: set[str] = set()
         active: list[str] = []
@@ -551,7 +594,8 @@ class Catalog:
             if name in active:
                 start = active.index(name)
                 cycle = " -> ".join((*active[start:], name))
-                raise ValueError(f"cyclic skill hierarchy: {cycle}")
+                msg = f"cyclic skill hierarchy: {cycle}"
+                raise ValueError(msg)
             active.append(name)
             for parent_name in by_name[name].parents:
                 visit(parent_name)

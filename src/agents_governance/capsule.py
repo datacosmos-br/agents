@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Compose the session governance capsule from canonical sources.
 
 The capsule is a compact, content-addressed rendering of the always-on
@@ -61,7 +63,6 @@ class Capsule:
 
 def render_capsule(bundle: GovernanceBundle) -> Capsule:
     """Render the session capsule from the validated governance bundle."""
-
     by_identity = {rule.identity: rule for rule in bundle.rules}
     lines: list[str] = [
         "# Generated session governance capsule",
@@ -72,28 +73,25 @@ def render_capsule(bundle: GovernanceBundle) -> Capsule:
         rule = by_identity[ident]
         summary = rule.capsule_summary
         if summary is None:
-            raise ValueError(f"bootstrap rule {ident} declares no capsule summary")
-        lines.extend(
-            [
-                "",
-                f"## Rule `{rule.identity}`",
-                "",
-                summary.strip(),
-                "",
-            ]
-        )
+            msg = f"bootstrap rule {ident} declares no capsule summary"
+            raise ValueError(msg)
+        lines.extend([
+            "",
+            f"## Rule `{rule.identity}`",
+            "",
+            summary.strip(),
+            "",
+        ])
         approves = approval_tags(rule.tags)
         if approves:
             lines.append(f"<!-- aihub.approval: {'; '.join(approves)} -->")
-    lines.extend(
-        [
-            "",
-            "## Capability indexes",
-            "",
-            f"Skills: {', '.join(bundle.config.bootstrap_skills)}",
-            f"Commands: {', '.join(cmd.name for cmd in bundle.commands)}",
-        ]
-    )
+    lines.extend([
+        "",
+        "## Capability indexes",
+        "",
+        f"Skills: {', '.join(bundle.config.bootstrap_skills)}",
+        f"Commands: {', '.join(cmd.name for cmd in bundle.commands)}",
+    ])
     body = "\n".join(lines)
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
     text = f"<!-- {CAPSULE_MARKER} sha256:{digest} -->\n{body}\n"

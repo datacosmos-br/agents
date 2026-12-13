@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Validate Python source and skill resources from the canonical inventory."""
 
 from __future__ import annotations
@@ -22,7 +24,8 @@ def main() -> None:
         )
     )
     if not resources:
-        raise ValueError("bundle exposes no executable Python resources")
+        msg = "bundle exposes no executable Python resources"
+        raise ValueError(msg)
     operation = os.environ["PYTHON_RESOURCES_OPERATION"]
     commands: tuple[tuple[str, ...], ...]
     if operation == "format":
@@ -50,7 +53,8 @@ def main() -> None:
             ),
         )
     else:
-        raise ValueError(f"unknown Python resource operation: {operation}")
+        msg = f"unknown Python resource operation: {operation}"
+        raise ValueError(msg)
     for command in commands:
         run_strict(command, root, f"Python resources: {operation}")
 

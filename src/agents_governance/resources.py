@@ -6,11 +6,13 @@ install the data files remain at the source checkout root and are resolved via
 PEP 610 metadata (see :mod:`provenance`).
 """
 
-# Copyright 2026 Datacosmos.
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
 import hashlib
+import operator
 import stat
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -19,7 +21,7 @@ from pathlib import Path, PurePath, PurePosixPath
 from typing import TYPE_CHECKING
 
 from agents_governance.capsule import render_capsule
-from agents_governance.frontmatter import cast_mapping
+from agents_governance.catalog_paths import CATALOG_PATHS
 from agents_governance.provenance import source_root
 
 if TYPE_CHECKING:
@@ -37,10 +39,12 @@ class CatalogResource:
 
     def __post_init__(self) -> None:
         if not isinstance(self.relative_path, str):
-            raise TypeError("catalog resource identity must be text")
+            msg = "catalog resource identity must be text"
+            raise TypeError(msg)
         _relative_path(self.relative_path)
         if not isinstance(self.content, bytes):
-            raise TypeError("catalog resource content must be immutable bytes")
+            msg = "catalog resource content must be immutable bytes"
+            raise TypeError(msg)
         permission_bits = (
             stat.S_IRWXU
             | stat.S_IRWXG
@@ -50,9 +54,11 @@ class CatalogResource:
             | stat.S_ISVTX
         )
         if type(self.mode) is not int or self.mode & ~permission_bits:
-            raise ValueError("catalog resource mode must contain permission bits only")
+            msg = "catalog resource mode must contain permission bits only"
+            raise ValueError(msg)
         if self.sha256 != hashlib.sha256(self.content).hexdigest():
-            raise ValueError("catalog resource digest must match its immutable bytes")
+            msg = "catalog resource digest must match its immutable bytes"
+            raise ValueError(msg)
 
 
 def resource_root() -> Path:
@@ -63,7 +69,6 @@ def resource_root() -> Path:
     ``_data`` directory, so the source checkout root is resolved via PEP 610
     ``direct_url.json`` instead.
     """
-
     package_dir = Path(__file__).resolve().parent
     bundled = package_dir / "_data"
     if bundled.is_dir():
@@ -81,7 +86,8 @@ def _relative_path(value: str, *, parsed: PurePosixPath | None = None) -> PurePo
         or "\\" in value
         or "\x00" in value
     ):
-        raise ValueError(f"catalog path must be portable and relative: {value!r}")
+        msg = f"catalog path must be portable and relative: {value!r}"
+        raise ValueError(msg)
     return path
 
 
@@ -91,7 +97,8 @@ def _physical_path(root: Path, relative: PurePosixPath) -> Path:
         cursor /= part
         mode = cursor.lstat().st_mode
         if not stat.S_ISDIR(mode) and not stat.S_ISREG(mode):
-            raise ValueError(f"catalog path must be physical: {cursor}")
+            msg = f"catalog path must be physical: {cursor}"
+            raise ValueError(msg)
     return cursor
 
 
@@ -146,18 +153,20 @@ def _catalog_files(root: Path) -> tuple[tuple[Path, str], ...]:
         mode = path.lstat().st_mode
         if stat.S_ISREG(mode):
             if path in files:
-                raise ValueError(f"overlapping catalog enrollment: {path}")
+                msg = f"overlapping catalog enrollment: {path}"
+                raise ValueError(msg)
             files[path] = identity
         elif stat.S_ISDIR(mode):
             for child in sorted(path.iterdir()):
                 collect(child, relative / child.name)
         else:
-            raise ValueError(f"unsupported catalog resource type: {path}")
+            msg = f"unsupported catalog resource type: {path}"
+            raise ValueError(msg)
 
     for source in sorted(CATALOG_PATHS):
         path = _physical_path(root, _relative_path(source))
         collect(path, PurePosixPath(path.relative_to(root).as_posix()))
-    return tuple(sorted(files.items(), key=lambda item: item[1]))
+    return tuple(sorted(files.items(), key=operator.itemgetter(1)))
 
 
 def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
@@ -168,7 +177,8 @@ def capture_resources(root: Path) -> tuple[CatalogResource, ...]:
     No publication, filesystem writes or consumer-specific adaptation occurs.
     """
     if root.is_symlink() or not root.is_dir() or root != root.resolve(strict=True):
-        raise ValueError(f"catalog root must be a resolved physical directory: {root}")
+        msg = f"catalog root must be a resolved physical directory: {root}"
+        raise ValueError(msg)
     manifest_path = _physical_path(root, PurePosixPath("pyproject.toml"))
     manifest_content = manifest_path.read_bytes()
     manifest = CatalogResource(
@@ -211,9 +221,8 @@ def catalog_resources(bundle: GovernanceBundle) -> tuple[CatalogResource, ...]:
         resource = skill_resources.get(path)
         # Execute bits are legitimate only where a skill declares the mode.
         if original.mode & (0o7022 if resource is not None else 0o7133):
-            raise ValueError(
-                f"catalog resource mode is unsafe: {path} ({original.mode:#o})"
-            )
+            msg = f"catalog resource mode is unsafe: {path} ({original.mode:#o})"
+            raise ValueError(msg)
         if identity == "AGENTS.md":
             content = (bundle.law.prelude + "\n" + render_capsule(bundle).text).encode(
                 "utf-8"
@@ -226,12 +235,15 @@ def catalog_resources(bundle: GovernanceBundle) -> tuple[CatalogResource, ...]:
         if resource is not None and (
             record.sha256 != resource.sha256 or record.mode != resource.mode
         ):
-            raise ValueError(f"skill resource changed bytes or declared mode: {path}")
+            msg = f"skill resource changed bytes or declared mode: {path}"
+            raise ValueError(msg)
         captured.append(record)
     if skill_resources.keys() - {bundle.root / item.relative_path for item in captured}:
-        raise ValueError("catalog enrollment omits validated skill resources")
+        msg = "catalog enrollment omits validated skill resources"
+        raise ValueError(msg)
     if not any(item.relative_path == "AGENTS.md" for item in captured):
-        raise ValueError("catalog enrollment omits neutral AGENTS.md")
+        msg = "catalog enrollment omits neutral AGENTS.md"
+        raise ValueError(msg)
     return tuple(captured)
 
 

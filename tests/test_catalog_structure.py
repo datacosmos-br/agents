@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """General catalog-structure invariants derived from the bundle itself.
 
 Law: tests never freeze SSOT-declarable catalog content (names, chains,
@@ -17,7 +19,6 @@ def test_skill_extends_graph_resolves_and_is_acyclic(
     governance_bundle: GovernanceBundle,
 ) -> None:
     """Every parent resolves inside the bundle and no cycle is reachable."""
-
     skills = {skill.name: skill for skill in governance_bundle.skills}
     for skill in governance_bundle.skills:
         for parent in skill.parents:
@@ -41,7 +42,6 @@ def test_skill_extends_layers_compose_general_to_specialized(
     subset of the catalog and each declared parent chain terminates at a
     parent with no further parents (a root owner).
     """
-
     skills = {skill.name: skill for skill in governance_bundle.skills}
     rooted = {skill.name for skill in governance_bundle.skills if not skill.parents}
     assert rooted, "catalog has no root owner: composition has no base layer"
@@ -58,7 +58,6 @@ def test_bundle_facade_records_match_physical_catalog(
     governance_bundle: GovernanceBundle,
 ) -> None:
     """Bundle records project exactly one physical owner per identity."""
-
     skill_dirs = [skill.directory for skill in governance_bundle.skills]
     assert len(skill_dirs) == len(set(skill_dirs))
     for skill in governance_bundle.skills:

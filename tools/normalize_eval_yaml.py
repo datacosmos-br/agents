@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Datacosmos. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Normalize evaluation YAML EOFs."""
 
 from __future__ import annotations
@@ -11,19 +13,22 @@ _MODES = frozenset({"apply", "check"})
 def main() -> None:
     mode = os.environ.get("EVAL_YAML_MODE", "apply")
     if mode not in _MODES:
-        raise ValueError("EVAL_YAML_MODE must equal apply or check")
+        msg = "EVAL_YAML_MODE must equal apply or check"
+        raise ValueError(msg)
     repository = Path(__file__).resolve().parents[1]
     eval_root = repository / "evals"
     for path in sorted(eval_root.rglob("*.yaml")):
         if path.is_symlink() or not path.is_file():
-            raise ValueError(f"evaluation YAML must be a physical file: {path}")
+            msg = f"evaluation YAML must be a physical file: {path}"
+            raise ValueError(msg)
         source = path.read_text(encoding="utf-8")
         normalized = f"{source.strip()}\n"
         if source == normalized:
             continue
         if mode == "check":
             relative = path.relative_to(repository)
-            raise ValueError(f"evaluation YAML is not normalized: {relative}")
+            msg = f"evaluation YAML is not normalized: {relative}"
+            raise ValueError(msg)
         path.write_text(normalized, encoding="utf-8")
 
 

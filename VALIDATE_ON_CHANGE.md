@@ -13,7 +13,7 @@ test selection and phase closure; this guide does not restate them.
 | Semantic suite structure | `make waza` | A second generation that changes nothing, token budgets and every suite's specification coverage |
 | Complete non-test acceptance (the commit hook's single run, [check once](rules/workflow/make-check-uma-vez.md)) | `make check` | Documentation, code/resources, structural rules, workflows, duplication and isolated artifacts |
 | Incremental tests | `make tests` | Native testmon selection or integrity-checked cache-hit accounting |
-| Complete tests (explicit operator order only) | `make tests-full` | Entire suite without testmon; existing testmon database preserved |
+| Complete tests (explicit operator order only) | `make tests-full` | Entire applicable suite recorded by Testmon in its own marker scope with `--testmon-noselect` |
 
 Inspect `make help` before invoking an operation. The verbs are flext-infra
 projections ([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)); this

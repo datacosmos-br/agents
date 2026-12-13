@@ -49,9 +49,8 @@ _custom-crg-check:
 	@ai-hub sync-crg-workspaces --check
 
 # Approval stages are wrappers: each chains its generated builtin (wrapper
-# parity). The wrapper declares the Testmon mode tests/conftest.py requires
-# (incremental with the plugin, full without it); Testmon's coverage core is
-# the C tracer.
+# parity). Both modes record Testmon data with the C tracer. Only incremental
+# runs select tests by impact.
 _custom-tests: export COVERAGE_CORE := ctrace
 _custom-tests-full: export COVERAGE_CORE := ctrace
 _custom-tests: export TESTMON_MODE := incremental
