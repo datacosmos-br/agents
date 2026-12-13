@@ -1,6 +1,6 @@
 # ADR-0042 — `make check` is the single gate
 
-**Status:** Accepted (operator, 2026-11-27). Supersedes ADR-0041.
+**Status:** Accepted (operator, 2026-11-27); amended by ADR-0044 (2026-12-12). Supersedes ADR-0041.
 **Scope:** `Makefile`, `.github/workflows/release.yml`, `rules/workflow/agent-delivery-doctrine.md`,
 `skills/project-wide/shell/make-check/SKILL.md`, `README.md`.
 

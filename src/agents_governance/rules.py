@@ -11,10 +11,13 @@ from enum import StrEnum
 from pathlib import Path, PurePosixPath
 from typing import cast
 
-from .approvals import APPROVAL_NAMESPACES, resolve_approval_tags
-from .frontmatter import parse_frontmatter
-from .markdown_references import local_reference_targets, resolve_physical_reference
-from .resources import CatalogResource, catalog_members, source_text
+from agents_governance.approvals import APPROVAL_NAMESPACES, resolve_approval_tags
+from agents_governance.frontmatter import parse_frontmatter
+from agents_governance.markdown_references import (
+    local_reference_targets,
+    resolve_physical_reference,
+)
+from agents_governance.resources import CatalogResource, catalog_members, source_text
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")

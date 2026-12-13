@@ -109,8 +109,9 @@ def test_catalog_change_reselects_a_warm_bash_consumer(
         sqlite3.connect(f"{datafile.as_uri()}?mode=ro&immutable=1", uri=True)
     ) as database:
         history = database.execute(
-            "SELECT environment.id, environment_name, test_name, failed "
-            "FROM test_execution JOIN environment ON environment.id = environment_id "
+            "SELECT environment.id, environment_name, file.path || test.name, failed "
+            "FROM test JOIN environment ON environment.id = test.environment_id "
+            "JOIN file ON file.id = test.file_id AND file.environment_id = environment.id "
             "ORDER BY environment.id"
         ).fetchall()
     assert len({row[1] for row in history}) == 3

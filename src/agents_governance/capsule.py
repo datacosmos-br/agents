@@ -17,10 +17,10 @@ import hashlib
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from .approvals import approval_tags
+from agents_governance.approvals import approval_tags
 
 if TYPE_CHECKING:
-    from .bundle import GovernanceBundle
+    from agents_governance.bundle import GovernanceBundle
 
 CAPSULE_MARKER = "AIHUB-GOVERNANCE-CAPSULE v1"
 OPCODE_MARKER = "AIHUB-GOVERNANCE"

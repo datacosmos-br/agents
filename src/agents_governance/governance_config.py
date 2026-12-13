@@ -9,12 +9,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
-from .catalog import Catalog
-from .commands import CommandSpec
-from .delivery import DeliveryContract
-from .frontmatter import cast_mapping, require_exact_fields, string_array
-from .resources import CatalogResource, source_text
-from .rules import RuleActivation, RuleSpec
+from agents_governance.catalog import Catalog
+from agents_governance.commands import CommandSpec
+from agents_governance.delivery import DeliveryContract
+from agents_governance.frontmatter import (
+    cast_mapping,
+    require_exact_fields,
+    string_array,
+)
+from agents_governance.resources import CatalogResource, source_text
+from agents_governance.rules import RuleActivation, RuleSpec
 
 _OWNER = re.compile(r"(rule|skill|command|document):([A-Za-z0-9][A-Za-z0-9./_-]*)\Z")
 _GUARANTEE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
