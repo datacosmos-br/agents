@@ -1,4 +1,4 @@
-# ADR-0044 — Projetos registrados como rig não carregam artefatos de beads, Gas City ou ai-hub
+# ADR-0045 — Projetos registrados como rig não carregam artefatos de beads, Gas City ou ai-hub
 
 **Status:** Proposto (revisão do operador antes do merge), 2026-12-13.
 **Scope:** `flext`, `flext-infra`, `gascity`, `beads`, `ai-hub`, `agents`, `.beads` das rigs e `city.toml`.
