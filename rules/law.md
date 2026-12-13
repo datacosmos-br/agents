@@ -47,7 +47,7 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
    correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
    declarados uma vez na configuração da ferramenta.
-8. **Erro no dono.** Serviço/CLI trata esperado por regra; API propaga.
+8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
     CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
@@ -59,7 +59,7 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
     INFO=normal e padrão CLI/daemon; biblioteca não configura.
     Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
-    DEBUG/TRACE global automático; chamador não repete.
+    Com DEBUG/TRACE ligado, a emissão é automática e global; chamador não repete.
     Log só via u.*.
     Falha bloqueia dependentes; saudáveis seguem só por regra.
     Não silencie nem converta recusa/gate vermelho/entrada não confiável em sucesso.
