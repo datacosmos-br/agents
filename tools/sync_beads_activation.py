@@ -11,8 +11,7 @@ from typing import TYPE_CHECKING
 from uuid import UUID
 
 import yaml
-from flext_cli import cli
-from flext_infra import m, p, r
+from flext_infra import FlextInfraCli, m, p, r
 
 if TYPE_CHECKING or __package__:
     from tools.strict_subprocess import run_main
@@ -101,7 +100,7 @@ def main() -> int:
         The projection or argument validation exit code.
 
     """
-    return cli.run_result_command(
+    return FlextInfraCli.run_result_command(
         _Options,
         _activate,
         m.Cli.CommandMetadata(name=Path(__file__).name),

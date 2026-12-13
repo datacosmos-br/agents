@@ -454,11 +454,12 @@ def audit_skill_evals(
 ) -> EvalPolicy:
     """Require one complete physical semantic evaluation suite per skill.
 
+    Task and policy parsers propagate ``TypeError`` for mistyped values.
+
     Returns:
         The evaluation policy shared by the validated suites.
 
     Raises:
-        TypeError: A policy field, task or suite value has the wrong type.
         ValueError: A policy, suite, task or fixture violates its contract.
 
     """

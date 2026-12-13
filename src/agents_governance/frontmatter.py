@@ -73,13 +73,14 @@ def parse_frontmatter(
     Duplicate keys, non-string keys, and non-mapping frontmatter all raise
     loudly.
 
+    The YAML loader propagates ``yaml.YAMLError`` for malformed input.
+
     Returns:
         The metadata and body, with absent optional metadata reported as None.
 
     Raises:
         TypeError: Frontmatter does not decode to a mapping.
         ValueError: The delimiters or metadata violate the document contract.
-        yaml.YAMLError: The frontmatter is malformed YAML.
 
     """
     if text is None:

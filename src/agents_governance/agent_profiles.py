@@ -282,8 +282,9 @@ def audit_agent_profiles(
 ) -> tuple[AgentProfile, ...]:
     """Return every agent profile or raise on the first contract defect.
 
+    The metadata validators propagate ``TypeError`` for invalid tags or tools.
+
     Raises:
-        TypeError: Profile metadata tags or tools have the wrong type.
         ValueError: If the source, defense rule or a profile identity is invalid.
 
     """

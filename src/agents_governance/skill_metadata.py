@@ -306,8 +306,9 @@ def validate(
 ) -> tuple[SkillMetadata, ...]:
     """Return all optional metadata documents or raise on the first defect.
 
+    Parsers propagate ``TypeError`` for invalid document, key or field types.
+
     Raises:
-        TypeError: A metadata document, key or field has the wrong type.
         ValueError: The metadata tree or an enrolled document violates the schema.
 
     """

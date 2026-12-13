@@ -9,6 +9,7 @@ import asyncio
 import json
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
@@ -72,7 +73,12 @@ def _capture(base: Path, tool: Literal["git", "bd"], *args: str) -> str:
             raise ChildProcessError(msg)
         return output.decode("utf-8")
 
-    return asyncio.run(read_output())
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(read_output())
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(asyncio.run, read_output()).result()
 
 
 def source_revision(base: Path) -> str:

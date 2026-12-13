@@ -56,11 +56,12 @@ def local_reference_targets(source: Path, markdown: str) -> tuple[str, ...]:
 def resolve_physical_reference(boundary: Path, source: Path, target: str) -> Path:
     """Resolve one target inside its physical owner boundary.
 
+    Strict resolution propagates ``FileNotFoundError`` for missing paths.
+
     Returns:
         The physical path inside the declared boundary.
 
     Raises:
-        FileNotFoundError: The boundary or target does not exist.
         ValueError: The path escapes the boundary, contains a symlink or targets
             something other than a regular file or directory.
 

@@ -99,7 +99,9 @@ def test_complete_private_evidence_and_references_without_effects(
     ]
     invocation = (*command, "extract", "--session-id", "selected-session")
     extracted = u.Cli.run(invocation, request).unwrap()
-    repeated = u.Cli.run(invocation, request).unwrap()
+    action_first = (*command[:2], "extract", *command[2:], *invocation[-2:])
+    standalone = (sys.executable, "-S", *action_first[1:])
+    repeated = u.Cli.run(standalone, request).unwrap()
     assert extracted.stdout_bytes == repeated.stdout_bytes
     assert not extracted.stderr_bytes
     payload = json.loads(extracted.stdout_bytes)

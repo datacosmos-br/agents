@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import stat
@@ -27,6 +28,7 @@ from agents_governance import (
     published_sha,
     render_capsule,
 )
+from agents_governance._git import read_git
 from agents_governance.delivery import DeliveryContract
 from agents_governance.frontmatter import parse_frontmatter
 from agents_governance.skill_resources import ResourcePolicy
@@ -620,6 +622,15 @@ def test_agent_approval_lineage_is_complete(
     for agent in governance_bundle.agents:
         namespaces = {tag.split(":", 1)[0] for tag in agent.tags}
         assert {"decision", "effective"} <= namespaces
+
+
+@pytest.mark.asyncio
+async def test_read_git_from_running_event_loop() -> None:
+    """Preserve Git status and both streams for synchronous and async callers."""
+    root = Path(__file__).resolve().parents[1]
+    expected = await asyncio.to_thread(read_git, root, "rev-parse", "HEAD")
+    assert expected[0] == 0
+    assert read_git(root, "rev-parse", "HEAD") == expected
 
 
 def test_published_head_matches_the_installation_mode(

@@ -13,6 +13,7 @@ import shlex
 import sys
 import traceback
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 from typing import NoReturn
@@ -20,7 +21,7 @@ from typing import NoReturn
 _WARNING = re.compile(r"\bwarn(?:ing)?\b", re.IGNORECASE)
 
 
-class CommandError(ChildProcessError):
+class CommandError(RuntimeError):
     """Retain both output streams and the failing command's native status."""
 
     def __init__(
@@ -86,7 +87,14 @@ def capture_strict(
         RuntimeError: The output is empty or contains a warning.
 
     """
-    stdout, stderr = asyncio.run(_capture(command, cwd, environment))
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        stdout, stderr = asyncio.run(_capture(command, cwd, environment))
+    else:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            task = _capture(command, cwd, environment)
+            stdout, stderr = pool.submit(asyncio.run, task).result()
     output = f"{stdout}\n{stderr}"
     if not output.strip():
         msg = f"subprocess produced no evidence: {label}"

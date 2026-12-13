@@ -66,8 +66,9 @@ def published_sha() -> str | None:
     malformed metadata and every failure of an editable install escape with
     their cause.
 
+    Git failures propagate as ``ChildProcessError`` for editable installs.
+
     Raises:
-        ChildProcessError: Git could not read the editable checkout's HEAD.
         TypeError: The PEP 610 directory flags have invalid types.
 
     """

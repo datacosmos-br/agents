@@ -58,7 +58,10 @@ def _run(
         r"""#!/bin/sh
 case "$*" in
     "debug paths")
-        [ "$SCENARIO" != failed ] || exit 61
+        if [ "$SCENARIO" = failed ]; then
+            printf 'unknown data directory\n' >&2
+            exit 61
+        fi
         printf 'data %s\n' "$HOME"
         ;;
     "export ses_Synthetic")
@@ -156,3 +159,13 @@ def test_symlink_parent_is_rejected_before_export(
     assert result.exit_code != 0
     assert "must be physical" in result.stderr
     assert not (tmp_path / "new").exists()
+
+
+def test_debug_path_failure_preserves_the_diagnostic(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Keep the reason when OpenCode cannot identify its data directory."""
+    result = _run(governance_bundle, tmp_path, "failed")
+    assert result.exit_code != 0
+    assert "status 61: unknown data directory" in result.stderr
+    assert not result.stdout

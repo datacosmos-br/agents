@@ -89,26 +89,29 @@ def _opencode(
     *args: str,
     stdout: int = asyncio.subprocess.PIPE,
     stderr: int = asyncio.subprocess.PIPE,
-) -> tuple[int, bytes]:
+) -> tuple[int, bytes, bytes]:
     executable = shutil.which("opencode")
     if executable is None:
         msg = "opencode not found on PATH"
         raise FileNotFoundError(msg)
 
-    async def invoke() -> tuple[int, bytes]:
+    async def invoke() -> tuple[int, bytes, bytes]:
         process = await asyncio.create_subprocess_exec(
             executable, *args, stdout=stdout, stderr=stderr
         )
-        output, _ = await process.communicate()
-        return await process.wait(), output or b""
+        output, error = await process.communicate()
+        return await process.wait(), output or b"", error or b""
 
     return asyncio.run(invoke())
 
 
 def _data_root() -> Path:
-    code, output = _opencode("debug", "paths")
+    code, output, diagnostic = _opencode("debug", "paths")
     if code:
         msg = f"opencode debug paths exited with status {code}"
+        if diagnostic:
+            detail = diagnostic.decode(errors="replace").strip()
+            msg += f": {detail}"
         raise ChildProcessError(msg)
     for line in output.decode().splitlines():
         label, separator, value = line.partition(" ")
@@ -310,7 +313,7 @@ def _native_export(session_id: str, stage: Path) -> _NativeExport:
         _private_stream(stdout_path) as stdout_stream,
         _private_stream(stderr_path) as stderr_stream,
     ):
-        code, _ = _opencode(
+        code, _, _ = _opencode(
             "export",
             session_id,
             stdout=stdout_stream.fileno(),

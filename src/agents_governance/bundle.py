@@ -60,7 +60,7 @@ class GovernanceBundle:
 
     @property
     def catalog_inputs(self) -> tuple[CatalogResource, ...]:
-        """Return only validated, provider-neutral public catalog inputs."""
+        """Validated, provider-neutral public catalog inputs."""
         return project_catalog(self, self._catalog_resources)
 
     @classmethod
