@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import shutil
 import sys
+import tomllib
 from pathlib import Path
 
+import yaml
 from flext_infra import m, p, u
 
 _REPOSITORY = Path(__file__).resolve().parents[1]
@@ -43,6 +45,20 @@ def _index(active: str, deleted: str) -> str:
         + _HEADER
         + deleted
     )
+
+
+def test_site_and_distribution_use_the_declared_project_urls() -> None:
+    """Keep published package metadata and canonical site links in sync."""
+    project = u.Infra.load_codegen_inputs(_REPOSITORY).unwrap().spec.repository.project
+    assert project is not None
+    metadata = tomllib.loads(
+        (_REPOSITORY / "pyproject.toml").read_text(encoding="utf-8")
+    )
+    urls = metadata["project"]["urls"]
+    site = yaml.safe_load((_REPOSITORY / "mkdocs.yml").read_text(encoding="utf-8"))
+    assert site["site_url"] == urls["Documentation"] == project.documentation
+    assert site["repo_url"] == urls["Repository"] == project.homepage
+    assert urls["Homepage"] == project.homepage
 
 
 def test_deleted_records_without_files_keep_the_gate_green(tmp_path: Path) -> None:

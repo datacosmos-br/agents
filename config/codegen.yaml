@@ -102,7 +102,7 @@ Infra:
           - tests
           - tools
         homepage: https://github.com/datacosmos-br/agents
-        documentation: https://github.com/datacosmos-br/agents/blob/dev/README.md
+        documentation: https://datacosmos-br.github.io/agents/
         repository_root_rel: .
         year: 2026
       integration:

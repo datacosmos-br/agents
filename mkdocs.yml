@@ -1,7 +1,7 @@
 # AUTO-GENERATED — DO NOT EDIT MANUALLY
 site_name: agents-governance
 site_description: Workspace documentation generated from code and curated root docs
-site_url: https://github.com/datacosmos-br/agents/blob/dev/README.md
+site_url: https://datacosmos-br.github.io/agents/
 repo_name: datacosmos-br/agents
 repo_url: https://github.com/datacosmos-br/agents
 docs_dir: docs

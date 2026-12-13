@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.urls]
-Documentation = "https://github.com/datacosmos-br/agents/blob/dev/README.md"
+Documentation = "https://datacosmos-br.github.io/agents/"
 Homepage = "https://github.com/datacosmos-br/agents"
 Repository = "https://github.com/datacosmos-br/agents"
 
