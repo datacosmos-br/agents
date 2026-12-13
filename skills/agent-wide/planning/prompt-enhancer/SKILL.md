@@ -16,7 +16,7 @@ Nomear um arquivo ou comando, sozinho, não torna um pedido vago específico.
 
 1. Leia o pedido literal e o contexto já carregado (regras, Bead, plano, repositórios).
    Nunca invente fato ausente.
-2. Escreva o contrato em quatro linhas:
+2. Escreva o contrato:
    - **Objetivo:** o resultado observável, em uma frase.
    - **Escopo:** repositórios, donos e superfícies tocados; o que fica fora.
    - **Aceite:** o comando ou comportamento em runtime que prova o resultado.

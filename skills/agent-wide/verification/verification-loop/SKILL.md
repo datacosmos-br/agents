@@ -16,11 +16,8 @@ real (`rules/law.md` lei 9). Hooks nativos e CI de integração rodam os gates d
 - Cada alegação carrega evidência da lei 1 deste turno; uma execução que não executou nada
   não é passe.
 - Uma correção de defeito não trivial traz um teste que falha sem ela: aparte só as linhas
-  da correção como patch contra a base, rode o teste, veja falhar, restaure (nunca
-  `git stash`). Teste que passa nos dois estados não fixa nada; em projeto compilado, leia
+  da correção como patch contra a base, rode o teste, veja falhar, restaure. Teste que passa nos dois estados não fixa nada; em projeto compilado, leia
   a linha de build antes de crer no veredito e recompile após restaurar.
-- Nunca edite, enfraqueça ou pule um teste para ficar verde; mudar teste só acompanha
-  mudança especificada de comportamento.
 - A primeira falha é o resultado: corrija a causa e reexecute a partir da prova de runtime;
   a lei 6 é dona da única exceção de base vermelha.
 - Uma edição posterior anula evidência anterior no escopo que toca.

@@ -36,21 +36,20 @@ mais de três entregas, espera mais de um commit ou manda ler um documento intei
 cita os trechos necessários e passa ponteiros (`path:linha`, SHA), nunca colagens. O
 handoff termina com um gate por resultado exigido, na forma
 `G<n> <resultado> — CHECK: <comando> — EXPECT: <token>`; toda correção dita fixada por
-teste ganha o gate negativo (aparte a correção como patch contra a base, o teste falha,
-restaure). O último gate do worker é o teste estreito da mudança; a suíte longa fica para
-uma execução única do pai no fecho. Um gate que não pode falhar não prova nada.
+teste ganha o gate negativo de $verification-loop. O último gate do worker é o teste
+estreito da mudança; a suíte longa é do pai. Um gate que não pode falhar não prova nada.
 
-Escolha o tier mais barato que consegue o resultado: localizar e extrair vão ao tier de
-leitura, edição mecânica totalmente especificada ao tier médio, e desenho, segurança,
-ciclo de vida de processo e o que aparta ou restaura trabalho ficam no topo; um maker
-barato ainda recebe revisor de topo. Não delegue abaixo da linha de overhead: mudança
-menor que o prompt necessário para entregá-la é feita direto. Leituras e checagens
-independentes saem juntas numa resposta.
+Entre os tiers do catálogo do runtime, escolha o mais barato que consegue o resultado:
+localizar e extrair ficam no mais baixo, edição mecânica totalmente especificada num
+intermediário, e desenho, segurança, ciclo de vida de processo e o que aparta ou restaura
+trabalho no mais alto; um maker barato ainda recebe revisor do mais alto. Não delegue
+abaixo da linha de overhead: mudança menor que o prompt necessário para entregá-la é
+feita direto.
 
 Makers paralelos nunca compartilham checkout. Revisão vai a um agente de contexto limpo
 que recebe só a especificação e o diff, nunca o plano ou o raciocínio do maker. Um worker
 que falha seus gates duas vezes não é treinado nem retomado: a tarefa vai a um agente novo
-de tier acima, com o que o relatório anterior aprendeu; cada rodada de revisão usa agente
+de tier acima, com o que o relatório anterior aprendeu, e no tier mais alto volta ao pai; cada rodada de revisão usa agente
 novo. O relatório do worker traz commits, uma linha por gate, decisões a revisar e o que
 resta com o aprendido.
 

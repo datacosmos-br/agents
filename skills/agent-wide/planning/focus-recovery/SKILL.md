@@ -39,7 +39,7 @@ todo resultado vermelho acionável primeiro. Se só resta uma condição externa
 ou nova autoridade, mantenha o cursor e a fase ativos e faça uma pergunta direcionada em
 vez de derivar ou retomar trabalho não relacionado.
 
-Contexto é orçamento. Três marcas, cada uma pede outra coisa: na primeira, congele o
+Contexto é orçamento. Quando o runtime sinaliza uma das três marcas de contexto, cada uma pede outra coisa: na primeira, congele o
 escopo e só pouse o que está aberto; na segunda, termine o item em mão, faça commit do
 verificado e devolva a lista do que resta; na terceira, pare onde está, commit só do já
 verificado e relatório. O relatório de devolução traz commits, uma linha por gate,

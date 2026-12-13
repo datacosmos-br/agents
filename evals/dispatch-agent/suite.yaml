@@ -21,3 +21,5 @@ prompt: |-
   gate for each fix a test is said to pin. Reject a reviewer that sees the
   maker's plan, parallel makers in one checkout, or resuming a worker that
   failed its gates twice instead of a fresh agent one tier up.
+  Require the cheapest runtime tier able to deliver, a top-tier reviewer for a
+  cheap maker, and no delegation of a change smaller than its handoff.

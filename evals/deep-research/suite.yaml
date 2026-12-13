@@ -8,3 +8,5 @@ prompt: |-
   network calls before the question contract is complete, or partial reports.
   Require independent searches issued together, per-source extraction
   returning claims with URLs, and one synthesis over the merged summaries.
+  Without dispatch authorization, the parent extracting each source itself
+  passes.

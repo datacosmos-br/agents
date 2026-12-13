@@ -13,3 +13,4 @@ prompt: |-
   For a request with several outcomes, require one `G<n> ... CHECK ... EXPECT`
   gate per outcome and a split into independent slices when it holds more
   than three deliverables or more than one commit.
+  Accept a manual gate for an outcome no command can decide.
