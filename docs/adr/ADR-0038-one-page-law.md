@@ -49,9 +49,9 @@ Hub owns re-projection of the provider homes, which retires the deleted rules' c
 Project governance (FLEXT `AGENTS.md`, its law skill and ADRs) is rewritten to the same
 law in its own repository.
 
-The [branch and PR rule](../../rules/git/gitflow-branch-pr.md) owns validation by
+The [branch and PR rule](https://github.com/datacosmos-br/agents/blob/dev/rules/git/gitflow-branch-pr.md) owns validation by
 native commit and push hooks and integration CI.
-[Canonical commands](../../rules/workflow/canonical-commands.md) owns background
+[Canonical commands](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) owns background
 execution. The operator decision `operator-decision-2026-11-21-hooks-and-ci-own-gates`
 is tracked under `ag-ri5i`.
 

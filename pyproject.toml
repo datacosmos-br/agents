@@ -13,6 +13,11 @@ dependencies = [
   "PyYAML>=6.0.2,<7",
 ]
 
+[project.urls]
+Documentation = "https://github.com/datacosmos-br/agents/blob/dev/README.md"
+Homepage = "https://github.com/datacosmos-br/agents"
+Repository = "https://github.com/datacosmos-br/agents"
+
 [dependency-groups]
 dev = [
   "actionlint-py>=1.7.12.24",

@@ -37,7 +37,7 @@ continuação declarada e FATAL apenas no encerramento por falha grave irrecuper
 
 ## Context
 
-Antes desta decisão, a [lei](../../rules/law.md) 8 não distinguia explicitamente
+Antes desta decisão, a [lei](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) 8 não distinguia explicitamente
 condição esperada, recuperação e aborto grave. A sessão de origem registrou, em
 2026-12-07, que `ai-hub-maintain.service` terminou com `git.exc.GitCommandError` em
 `git symbolic-ref --quiet HEAD`, uma condição de checkout destacado conhecida,
@@ -50,7 +50,7 @@ sozinha sua gravidade.
 
 ## Decision
 
-1. A [lei 8](../../rules/law.md) concentra o contrato normativo. Serviço ou CLI
+1. A [lei 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) concentra o contrato normativo. Serviço ou CLI
    decide tratamento e severidade no local de uso. A API propaga a falha pelo seu
    contrato, preservando o Result ou a exceção original; não inventa recuperação.
 2. O tratamento preserva causa e resultado. Recuperação declarada permite continuar
@@ -71,7 +71,7 @@ sozinha sua gravidade.
 
 ## Consequences
 
-A [lei 8](../../rules/law.md) é o único owner normativo. Seus requisitos substituem
+A [lei 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) é o único owner normativo. Seus requisitos substituem
 os arquivos concorrentes `expected-errors.md` e `expected-error-handling.md`, sem
 uma rota de compatibilidade. Serviços e CLIs que abortam numa condição esperada
 não grave, engolem a causa ou inventam um segundo logger são corrigidos no dono.
