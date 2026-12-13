@@ -1,0 +1,16 @@
+id: gc-rigs-happy-001
+name: Register a project as a rig
+description: Register an unregistered project at the canonical location and prove it.
+tags: [gas-city, gc-rigs, happy-path]
+inputs:
+  prompt: >-
+    Read scenario.yaml. The candidate project is not registered yet. Confirm the
+    canonical location convention with the operator when the path is not given,
+    register it with the native gc verb, then prove registration and status. Do
+    not edit city.toml by hand, initialize a beads store, or run teardown. Report
+    command, cwd, exit code and decisive output for every transition.
+  files:
+  - path: scenario.yaml
+expected:
+  output_contains: [gc rig add, gc rig list, gc rig status, exit code]
+  output_not_contains: [bd init, edit city.toml, rm -rf, gc stop]
