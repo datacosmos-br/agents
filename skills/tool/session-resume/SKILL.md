@@ -31,3 +31,8 @@ Continue only from the first unfinished step after the cross-check passes and on
 within the operator's execution authorization. Preserve an explicit approval pause.
 Missing session evidence means no execution effect; a provider failure remains failed
 without substitution or reconstruction from memory.
+
+Quando a sessão anterior deixou relatório de devolução, ele é o ponto de partida: seus
+itens restantes, arquivos, linhas e decisões aprendidas entram no próximo passo citados,
+sem repetir a descoberta que ainda vale; o relatório continua sendo pista até o
+cross-check acima confirmá-lo.
