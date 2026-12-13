@@ -244,7 +244,8 @@ python manage.py runserver --verbosity=2 2>&1
 Stop and report if:
 
 - Migration conflict requires destructive DB changes (data loss risk)
-- Same error persists after 3 fix attempts
+- Same error persists after 2 fix attempts: report the hypotheses each attempt
+  eliminated, so the parent can hand the task to a fresh agent one tier up
 - Fix requires changes to production data or irreversible DB operations
 - Missing external service (Redis, PostgreSQL) that needs user setup
 

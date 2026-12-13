@@ -257,7 +257,8 @@ grep -rn "@RegisterForReflection" src/main/java --include="*.java"
 
 Stop and report if:
 
-- Same error persists after 3 fix attempts
+- Same error persists after 2 fix attempts: report the hypotheses each attempt
+  eliminated, so the parent can hand the task to a fresh agent one tier up
 - Fix introduces more errors than it resolves
 - Error requires architectural changes beyond scope
 - Missing external dependencies that need user decision (private repos, licences)
