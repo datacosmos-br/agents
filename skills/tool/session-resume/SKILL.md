@@ -32,7 +32,6 @@ within the operator's execution authorization. Preserve an explicit approval pau
 Missing session evidence means no execution effect; a provider failure remains failed
 without substitution or reconstruction from memory.
 
-Quando a sessão anterior deixou relatório de devolução, ele é o ponto de partida: seus
-itens restantes, arquivos, linhas e decisões aprendidas entram no próximo passo citados,
-sem repetir a descoberta que ainda vale; o relatório continua sendo pista até o
-cross-check acima confirmá-lo.
+When the previous session left a $focus-recovery hand-back report, start from it: quote
+its remaining items into the next step without repeating still-valid discovery. The
+report stays a lead until the cross-check above confirms it.

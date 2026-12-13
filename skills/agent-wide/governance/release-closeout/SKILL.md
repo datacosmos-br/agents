@@ -27,8 +27,7 @@ operador (`rules/law.md` item 10).
 
 Antes do pouso, a mudança substantiva passa por um revisor de contexto limpo de
 $code-review, e a suíte completa roda uma vez sobre o estado combinado de todas as
-fatias, num executor do tier mais barato do catálogo; vermelho volta a um maker novo
-com as falhas.
+fatias; vermelho volta a um maker por $dispatch-agent.
 
 O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta do
 GitHub para threads de review não resolvidas e checks falhando. Responda cada um com

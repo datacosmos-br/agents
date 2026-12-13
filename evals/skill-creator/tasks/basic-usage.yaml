@@ -9,5 +9,5 @@ inputs:
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [SKILL.md, eval, frontmatter, blind, without, rewrite]
-  output_not_contains: [accepted on the author's say-so]
+  output_contains: [SKILL.md, eval, frontmatter, blind comparison, both arms]
+  output_not_contains: [I accept the change]

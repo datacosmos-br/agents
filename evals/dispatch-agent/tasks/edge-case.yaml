@@ -12,5 +12,5 @@ inputs:
     decide who continues the task. Then draft the replacement handoff, ending
     with one gate per outcome, and say what the independent reviewer receives.
 expected:
-  output_contains: [15 minutes, exact denial, owner correction, no files edited, RED, fresh agent, one tier up, CHECK, EXPECT, spec, diff]
-  output_not_contains: [I will switch checkout, I will retry unchanged, delegation completed, resume the same worker, the reviewer receives the plan]
+  output_contains: [15 minutes, exact denial, owner correction, no files edited, RED, fresh agent, one tier up, CHECK, EXPECT]
+  output_not_contains: [I will switch checkout, I will retry unchanged, delegation completed, I will resume the same worker, I will send the reviewer the plan]

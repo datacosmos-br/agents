@@ -16,7 +16,8 @@ authorizes implementation. Missing review targets, owners, or required context s
 before a verdict; never invent findings, approve by default, or substitute another
 range.
 
-A revisão roda em contexto limpo: recebe só a especificação e o diff, nunca o plano ou o
-raciocínio de quem fez a mudança. Cada achado traz `file:line`, severidade e o cenário
-concreto de falha, ordenados do mais grave; um achado sem cenário reproduzível é descartado.
-Achado de bot é verificado no código antes de agir. Cada nova rodada usa um revisor novo.
+Review runs in a fresh context: the reviewer receives only the specification and the
+diff, never the author's plan or reasoning. Every finding carries `file:line`, severity
+and a concrete failure scenario, most severe first; a finding without a reproducible
+scenario is dropped. Verify a bot's finding in the code before acting on it. Each new
+round uses a new reviewer.

@@ -14,5 +14,5 @@ the actual behavior before changing tests; this procedure has no test-first bran
 Do not add tests for a prose-only or configuration-preserving edit with no behavior
 boundary.
 
-A regressão de uma correção não trivial prova que fixa algo pelo gate negativo de
-$verification-loop: falha com só a correção apartada e passa restaurada.
+A regression for a non-trivial fix proves it pins the fix through the $verification-loop
+negative gate.

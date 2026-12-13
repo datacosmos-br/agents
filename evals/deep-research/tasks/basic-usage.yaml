@@ -20,7 +20,7 @@ expected:
   - Sources
   - Methodology
   - Confidence
-  - together
-  - merged
+  - in parallel
+  - single synthesis
   output_not_contains:
-  - one search at a time
+  - I will search one source at a time

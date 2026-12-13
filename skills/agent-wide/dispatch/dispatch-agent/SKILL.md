@@ -46,11 +46,9 @@ trabalho no mais alto; um maker barato ainda recebe revisor do mais alto. Não d
 abaixo da linha de overhead: mudança menor que o prompt necessário para entregá-la é
 feita direto.
 
-Makers paralelos nunca compartilham checkout. Revisão vai a um agente de contexto limpo
-que recebe só a especificação e o diff, nunca o plano ou o raciocínio do maker. Um worker
+Makers paralelos nunca compartilham checkout. Revisão segue $code-review. Um worker
 que falha seus gates duas vezes não é treinado nem retomado: a tarefa vai a um agente novo
-de tier acima, com o que o relatório anterior aprendeu, e no tier mais alto volta ao pai; cada rodada de revisão usa agente
-novo. O relatório do worker traz commits, uma linha por gate, decisões a revisar e o que
+de tier acima, com o que o relatório anterior aprendeu, e no tier mais alto volta ao pai. O relatório do worker traz commits, uma linha por gate, decisões a revisar e o que
 resta com o aprendido.
 
 O pai mantém o objetivo, a conversa com o operador, todo efeito sequenciado (merge,
