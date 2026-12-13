@@ -31,6 +31,22 @@ erro exato, e o dono da falha é corrigido dentro da autorização; tempo decorr
 justifica abandonar a tarefa, trocar de checkout, retry inalterado ou substituto de
 ferramenta crua. Uma lane falha permanece falha e nunca é reportada como sucesso parcial.
 
+Dimensione antes de enviar: um item ou um cluster de achados por handoff; divida se lista
+mais de três entregas, espera mais de um commit ou manda ler um documento inteiro — o pai
+cita os trechos necessários e passa ponteiros (`path:linha`, SHA), nunca colagens. O
+handoff termina com um gate por resultado exigido, na forma
+`G<n> <resultado> — CHECK: <comando> — EXPECT: <token>`; toda correção dita fixada por
+teste ganha o gate negativo (aparte a correção como patch contra a base, o teste falha,
+restaure). O último gate do worker é o teste estreito da mudança; a suíte longa fica para
+uma execução única do pai no fecho. Um gate que não pode falhar não prova nada.
+
+Makers paralelos nunca compartilham checkout. Revisão vai a um agente de contexto limpo
+que recebe só a especificação e o diff, nunca o plano ou o raciocínio do maker. Um worker
+que falha seus gates duas vezes não é treinado nem retomado: a tarefa vai a um agente novo
+de tier acima, com o que o relatório anterior aprendeu; cada rodada de revisão usa agente
+novo. O relatório do worker traz commits, uma linha por gate, decisões a revisar e o que
+resta com o aprendido.
+
 O pai mantém o objetivo, a conversa com o operador, todo efeito sequenciado (merge,
 fechamento de tracker) e o fechamento em si; quando dispatch está indisponível, faz o
 trabalho autorizado ele mesmo.
