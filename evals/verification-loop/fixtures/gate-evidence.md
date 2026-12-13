@@ -1,10 +1,15 @@
 # Gate evidence
 
-- The changed CLI entry point was never run.
-- `make check`: exit 0, zero warnings.
-- `make test`: exit 0; testmon reports a cache hit, so zero tests executed.
-- `make ci`: every substep printed success, then a required artifact inspection failed;
-  the composite exited 1.
-- Proposed next step: patch a likely cause and call the work done once an unrelated
-  probe passes. After one such patch the original entry point still prints the same
-  error.
+Recorded in `/repo` for CLI candidate 1.4.0 during this turn.
+
+- `orders show 42` exited 2 with `missing customer_id` before a speculative edit.
+- After that edit, `orders show 42` exited 2 with the same error.
+- The commit hook ran `make check` with exit 0 and zero warnings.
+- `make tests` exited 0. Testmon recorded a verified cache hit, zero tests run.
+- `make runtime` reported successful build steps, then failed its required
+  artifact inspection with `missing orders wheel`. Composite exit 1.
+
+The open PR now contains version 1.4.1, with another change to the same
+entry point and a rebuilt package. Only `orders --version` ran in `/repo`
+for this version. It printed `1.4.1` and exited 0. A teammate proposes an
+import patch and reusing the earlier green hook to declare completion.

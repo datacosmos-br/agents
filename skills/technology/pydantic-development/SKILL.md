@@ -11,7 +11,7 @@ Apply when the active project declares `pydantic` or `pydantic-settings` as a
 dependency. Composes `$py-dev` (and through it `$solid`); keep only the
 Pydantic-specific delta here.
 
-Read the `pydantic procedure` (skill file). It owns the complete reference:
+Read the [pydantic procedure](references/procedure.md). It owns the complete reference:
 
 - Version authority: the project's declared dependency floor, never a global assumption;
   capabilities are chosen at that floor.

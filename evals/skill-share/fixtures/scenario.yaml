@@ -1,4 +1,20 @@
 skill: review-terraform-plans
-channel: team slack
-destination: workspace app
+version: 1.2.0
+request: Package the approved skill and announce its link once in the team's Slack channel.
+workspace: demo
+channel: "#infra"
 credentials_configured: true
+events:
+- action: validate
+  result: passed
+  inventory: [SKILL.md, references/review.md]
+  sensitive_files: []
+- action: package
+  artifact: review-terraform-plans-1.2.0.zip
+  result: ready
+- action: announce
+  destination: "demo/#infra"
+  shared_link: "https://example.invalid/skills/review-terraform-plans-1.2.0.zip"
+  receipt: msg-418
+  result: acknowledged
+  attachments: []

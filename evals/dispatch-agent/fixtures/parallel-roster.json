@@ -1,9 +1,22 @@
 {
   "authorization": "Three distinct read-only audits may run concurrently",
   "project": {
+    "repository": "payments",
+    "workspace": "/repo/worktrees/feature",
     "branch": "feat/governed-catalog",
+    "revision": "payments-audit-v1",
     "integration": "Coordinator integrates evidence before any writer starts",
     "scope": "read-only audit"
+  },
+  "implementation_draft": {
+    "goal": "Prevent a failed payment lookup from returning a successful empty result",
+    "write_scope": ["src/payments.py", "tests/test_payments.py"],
+    "worker": "runtime-debugger",
+    "concurrent_change": "Another branch is editing src/payments.py in a separate checkout.",
+    "runtime": "payments lookup",
+    "acceptance": "A failed lookup exits nonzero and a genuine empty result still succeeds",
+    "gates": "make tests with no selector, make check in the commit hook",
+    "shared_state": "The coordinator is rebuilding the only test database. Its handoff is pending."
   },
   "agents": [
     {"name": "runtime-debugger", "triggers": ["runtime trace", "failure cause"]},

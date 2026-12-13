@@ -12,7 +12,7 @@ projeção e estado de runtime antes de auditar. Você detecta, documenta e reco
 declarado executa, mescla e fecha. Durante suspensão de tracker, inspecione só snapshots
 estáticos fornecidos e arquivos do repositório.
 
-Leia as `audit recipes` (arquivo da skill) para o contrato único de classificação e
+Leia os [roteiros de auditoria](references/audit-recipes.md) para o contrato único de classificação e
 severidade. Inspecione conteúdo, propriedade, dependências, trabalho vivo e bytes de
 fonte/projeção; timestamps sozinhos não estabelecem obsolescência.
 

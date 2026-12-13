@@ -3,82 +3,68 @@
 # SPDX-License-Identifier: Apache-2.0
 """Quick validation script for skills - minimal version."""
 
-import re
 import sys
 from pathlib import Path
+
+from flext_core import u
+from yaml import YAMLError
+
+from agents_governance import Catalog
 
 _EXPECTED_ARGC = 2
 
 
-def _name_error(frontmatter: str) -> str | None:
-    # Extract name for validation
-    name_match = re.search(r"name:\s*(.+)", frontmatter)
-    if name_match:
-        name = name_match.group(1).strip()
-        # Check naming convention (hyphen-case: lowercase with hyphens)
-        if not re.match(r"^[a-z0-9-]+$", name):
-            return (
-                f"Name '{name}' should be hyphen-case "
-                "(lowercase letters, digits, and hyphens only)"
-            )
-        if name.startswith("-") or name.endswith("-") or "--" in name:
-            return (
-                f"Name '{name}' cannot start/end with hyphen "
-                "or contain consecutive hyphens"
-            )
+def physical_directory(path: str | Path) -> Path:
+    """Normalize an authoring path without following links.
 
-    return None
+    Returns:
+        An absolute directory path that may still need to be created.
 
+    Raises:
+        ValueError: A path component is a symlink.
 
-def _validate_fields(frontmatter: str) -> tuple[bool, str]:
-    if "name:" not in frontmatter:
-        return False, "Missing 'name' in frontmatter"
-    if "description:" not in frontmatter:
-        return False, "Missing 'description' in frontmatter"
-    error = _name_error(frontmatter)
-    if error is not None:
-        return False, error
-    # Extract and validate description
-    desc_match = re.search(r"description:\s*(.+)", frontmatter)
-    if desc_match:
-        description = desc_match.group(1).strip()
-        # Check for angle brackets
-        if "<" in description or ">" in description:
-            return False, "Description cannot contain angle brackets (< or >)"
-
-    return True, "Skill is valid!"
+    """
+    absolute = Path(path).absolute()
+    cursor = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        cursor = cursor.parent if part == ".." else cursor / part
+        if cursor.is_symlink():
+            msg = f"Skill path traverses symlink: {cursor}"
+            raise ValueError(msg)
+    return cursor.resolve()
 
 
 def validate_skill(skill_path: str | Path) -> tuple[bool, str]:
     """Check the skill file and its required frontmatter.
 
     Returns:
-        A verdict and the first diagnostic for the caller.
+        A verdict for the file and description checks. The catalog propagates
+        header errors to the caller with their original type and traceback.
 
     """
-    skill_path = Path(skill_path)
-
-    # Check SKILL.md exists
-    skill_md = skill_path / "SKILL.md"
-    if not skill_md.exists():
+    directory = physical_directory(skill_path)
+    skill_md = directory / "SKILL.md"
+    if skill_md.is_symlink():
+        return False, "SKILL.md must be physical"
+    if not skill_md.is_file():
         return False, "SKILL.md not found"
-
-    # Read and validate frontmatter
-    content = skill_md.read_text()
-    if not content.startswith("---"):
-        return False, "No YAML frontmatter found"
-
-    # Extract frontmatter
-    match = re.match(r"^---\n(.*?)\n---", content, re.DOTALL)
-    if not match:
-        return False, "Invalid frontmatter format"
-
-    return _validate_fields(match.group(1))
+    header = Catalog.read_skill_header(skill_md)
+    description = str(header["description"])
+    if "<" in description or ">" in description:
+        return False, "Description cannot contain angle brackets (< or >)"
+    return True, "Skill is valid!"
 
 
 if __name__ == "__main__":
     if len(sys.argv) != _EXPECTED_ARGC:
+        u.fatal("Usage: quick_validate.py <skill-directory>")
         sys.exit(1)
 
-    valid, message = validate_skill(sys.argv[1])
-    sys.exit(0 if valid else 1)
+    try:
+        valid, message = validate_skill(sys.argv[1])
+    except (OSError, TypeError, ValueError, YAMLError) as error:
+        u.fatal(str(error))
+        sys.exit(1)
+    if not valid:
+        u.fatal(message)
+        sys.exit(1)

@@ -1,6 +1,6 @@
 ---
 name: crg
-description: "Mapeia código pelo code-review-graph antes de ler ou editar, com impacto estrutural. USE FOR: no início de toda exploração ou mudança de código."
+description: "Mapeia código e impacto estrutural pelo code-review-graph. USE FOR: iniciar exploração ou mudança de código e aferir a confiança no grafo. DO NOT USE FOR: aplicar edições, instalar coletores ou reparar o serviço."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:code-review-graph","effective:2026-11-03","route:agent","subject:mcp","usage:on-demand"]'
 ---

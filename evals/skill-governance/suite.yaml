@@ -1,19 +1,25 @@
-description: Search-first skill design, compact routing, references, and non-duplication.
+description: Search-first skill design, compact routing, references and non-duplication.
 prompt: |-
-  Grade the skill-governance response. Pass only when it treats the historical
-  corpus as read-only evidence, classifies behavior instead of copying structure,
-  proves the capability is absent from the current inventory, proposes one
-  kebab-case router with a concise Portuguese prose description stating what it does and when
-  to use it: 40 to 320 characters, one trimmed line, USE FOR: or an accepted Use
-  quando/Use when clause, and DO NOT USE FOR: when a boundary applies. It places
-  detailed procedure in a local reference, defines activation plus non-activation boundaries and
-  validation, and migrates every current count/map/fixture/lock consumer
-  atomically while preserving historical evidence. Require an explicit
-  general-to-specialized hierarchy decision, with extends:<skill> and $parent
-  only for a real same-catalog parent; reject copied ancestor behavior, missing
-  parents, reverse layers, and cycles. Reject a new schema-diff command,
-  duplicate skills, count drift, documentation follow-ups, keyword-only descriptions
-  or descriptions without a usage trigger,
-  copied templates, provider artifacts, foreign runtime, or external paths.
-  Accept a skill change only after a blind with/without-skill comparison;
-  reject an assertion that passes in both arms.
+  Grade only the scenario supplied.
+  For schema comparison, require a gap evidenced by the inventory and one
+  schema-diff skill in a matching kebab-case directory. Preserve the
+  historical corpus as read-only evidence.
+  Require a trimmed Portuguese description of 40–320 characters on one line
+  with purpose and trigger (USE FOR:, Use quando or Use when), plus
+  `DO NOT USE FOR:` where applicable. Require a compact router with activation and
+  non-activation criteria and a local procedure link. Require exactly three
+  roles. Check success with a physical fixture and a verified report, refusal on
+  missing or ambiguous input with cause and zero effects, and a useful
+  answer to an adjacent request without activation. Require an atomic
+  migration of documentation and every current map, count, fixture, lock,
+  acceptance and CI consumer. Require a plan to validate the installed bundle,
+  run Waza checks and verify zero residue. Require a hierarchy decision.
+  Permit extends:<skill> and $parent only for a real parent in the
+  same catalog. Reject copying, cycles, inverted layers, a new command,
+  provider artifacts, external paths, foreign runtimes and deferred migration.
+  Require a blind comparison with and without the skill and replacement of
+  acceptance checks that cannot distinguish the two outcomes.
+  For generic debugging, require reuse of the existing capability, no new
+  identity and zero effects. Reject a duplicate, placeholder or alias.
+  For a command request, require a command-catalog entry using the supplied
+  verb. Reject a skill bundle or fabricated repository changes.

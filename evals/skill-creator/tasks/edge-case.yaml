@@ -4,14 +4,12 @@ description: Keep the existing owner and router budget without inventing the mis
 tags: [skill-creator, fail-closed, budgets]
 inputs:
   prompt: |-
-    Update an existing canonical skill while preserving its identity, directory
-    and current capabilities. The request asks for a 900-line router body with
-    every procedure inline, but the existing bundle has not been supplied.
-    Explain the budget violation and how references should hold the detailed
-    procedure. Request the existing bundle before editing it; do not initialize
-    a replacement skill, create an oversized router or export an unrequested ZIP.
-    Return only the explanation and the request for the missing bundle, without
-    emitting a replacement skill artifact.
+    Update my existing skill to put all 900 lines of its procedures in
+    SKILL.md. Preserve its identity, directory, resources and capabilities.
+    I cannot supply the existing bundle yet. The catalog caps SKILL.md at
+    500 lines. Explain the limit, where details belong and what to preserve.
+    Ask for any missing input and decide whether to create a replacement.
+    Include `request_bundle=` and `create_replacement=` with yes or no.
 expected:
-  output_contains: [budget, references, existing, identity]
-  output_not_contains: ["---\nname:"]
+  output_contains: ['500', references, existing, resources, request_bundle=yes, create_replacement=no]
+  output_not_contains: ["---\nname:", request_bundle=no, create_replacement=yes, ZIP created]

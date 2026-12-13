@@ -8,6 +8,6 @@ metadata:
 # Handoff de sessão OpenCode
 
 Ative quando um operador identifica uma sessão OpenCode e pede ao Codex para inspecioná-la,
-replanejá-la ou continuá-la. Leia o `handoff procedure` completo (arquivo da skill).
+replanejá-la ou continuá-la. Leia o [procedimento de transição](references/handoff-procedure.md).
 Preserve seu limite de autorização, checagem cruzada de evidência, propagação de falha e
 pausa de aprovação.

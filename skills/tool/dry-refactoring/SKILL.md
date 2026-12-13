@@ -28,7 +28,7 @@ baseline suppression contract.
 3. Read both fragments; classify semantic duplication, canonical projection,
    generated/historical evidence, distinct fixture, or tokenizer false positive. Textual
    similarity alone authorizes no edit.
-4. Remediate only confirmed semantic duplication (`references/procedure.md`).
+4. Remediate only confirmed semantic duplication ([procedure](references/procedure.md)).
 5. Require zero clones, then prove the merged integration commit, command, working
    directory, exit code, before/after counts, and runtime.
 

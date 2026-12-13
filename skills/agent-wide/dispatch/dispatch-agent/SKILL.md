@@ -1,35 +1,33 @@
 ---
 name: dispatch-agent
-description: "Delega trabalho limitado a um especialista do roster ativo quando autorizado. USE FOR: operador ou papel pedir delegação e um subagente entregar resultado limitado melhor que a resposta direta. DO NOT USE FOR: resposta direta e limitada, slots livres ou ordem antiga de fan-out."
+description: "Delega uma entrega delimitada a um especialista ativo. USE FOR: delegação autorizada pelo pedido ou papel atual com ganho concreto. DO NOT USE FOR: resposta direta, slots livres ou autorização antiga."
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:on-demand"]'
 ---
 
-# dispatch-agent
+# Delegar trabalho
 
-Delegue só quando o pedido atual do operador ou o papel selecionado autoriza e um
-resultado limitado ganha com um especialista no roster atual do cliente ativo. Uma
-resposta direta e limitada não lança nada, e slots livres, uma ordem antiga de fan-out ou
-um pedido amplo de limpeza não autorizam nada por si.
-
-Um handoff declara um resultado: o objetivo, seu repositório, os paths exatos que o worker
-pode escrever, o que deve deixar em paz, a aceitação que deve mostrar, e que compartilha o
-codebase e preserva mudanças alheias. Diz o que deve ser verdade, nunca como
-(`rules/law.md` 4), e não concede merge, publicação ou escopo além da atribuição.
-
-Selecione um agente pela correspondência material mais forte e declare por quê. Vários
-rodam ao mesmo tempo só quando cada um tem seu próprio dono e paths de escrita disjuntos;
-leituras podem rodar em paralelo, e um recurso mutável compartilhado (índice, família de
-arquivos, cutover, ambiente) tem um escritor por vez. Modelo, tier e provedor vêm do
-catálogo atual do runtime ativo, nunca de um roster empacotado, fallback ou nome/preço
-fixo.
-
-A mensagem de um worker, uma saída vazia ou um resultado de teste não ligado à sua revisão
-exata não prova nada: um resultado só é aceito após ler seu diff e evidência e reexecutar
-os gates afetados no estado combinado. Um worker travado ou falho reporta sua negação ou
-erro exato, e o dono da falha é corrigido dentro da autorização; tempo decorrido nunca
-justifica abandonar a tarefa, trocar de checkout, retry inalterado ou substituto de
-ferramenta crua. Uma lane falha permanece falha e nunca é reportada como sucesso parcial.
+1. Confirme o pedido ou papel que autoriza delegar. Explique o ganho e a confiança na
+   correspondência com o especialista mais adequado do catálogo ativo. Uma limpeza
+   ampla por si só não autoriza delegação. Selecione modelo, classe e provedor só no
+   catálogo do runtime ativo. Nunca use roster empacotado, fallback, nome ou preço
+   fixo. Sem delegação disponível, execute pessoalmente o escopo autorizado.
+2. Paralelize leituras independentes. Escritas simultâneas exigem responsáveis e
+   checkouts distintos e caminhos disjuntos. Mesmo com arquivos disjuntos, serialize
+   o acesso a todo recurso mutável compartilhado, incluindo banco de dados, índice,
+   conjunto gerado, ambiente e transição. Passe a evidência aceita antes de iniciar
+   o trabalho dependente.
+3. Inclua em cada handoff objetivo, repositório, checkout exato, branch, revisão, caminhos
+   graváveis ou somente leitura, exclusões, resultado esperado e prova de aceite. Identifique
+   quem integra e em que ordem. Preserve o trabalho concorrente. Atribua resultados
+   sem prescrever implementação, ampliar permissões ou delegar publicação e merge.
+4. Confira o diff, as fontes e os resultados na revisão informada. Uma mensagem, saída
+   vazia ou teste de outra revisão não basta. Revalide o conjunto integrado nos gates
+   afetados com `$verification-loop`.
+5. Diante de falha, registre a negação ou o erro literal, o estado dos arquivos e o
+   último resultado verificável. Corrija a causa no dono autorizado. Tempo decorrido
+   não justifica abandono, troca de checkout, repetição idêntica ou ferramenta
+   substituta. Mantenha a falha visível até nova prova.
 
 Dimensione antes de enviar: um item ou um cluster de achados por handoff; divida se lista
 mais de três entregas, espera mais de um commit ou manda ler um documento inteiro — o pai
@@ -46,11 +44,10 @@ trabalho no mais alto; um maker barato ainda recebe revisor do mais alto. Não d
 abaixo da linha de overhead: mudança menor que o prompt necessário para entregá-la é
 feita direto.
 
-Makers paralelos nunca compartilham checkout. Revisão segue $code-review. Um worker
-que falha seus gates duas vezes não é treinado nem retomado: a tarefa vai a um agente novo
-de tier acima, com o que o relatório anterior aprendeu, e no tier mais alto volta ao pai. O relatório do worker traz commits, uma linha por gate, decisões a revisar e o que
-resta com o aprendido.
+A revisão segue $code-review. Após duas falhas nos gates, não treine nem retome o
+worker. Passe a tarefa e as evidências a um agente novo um tier acima ou, no tier
+mais alto, ao pai. O relatório do worker traz commits, uma linha por gate, decisões
+a revisar, pendências e o que aprendeu.
 
-O pai mantém o objetivo, a conversa com o operador, todo efeito sequenciado (merge,
-fechamento de tracker) e o fechamento em si; quando dispatch está indisponível, faz o
-trabalho autorizado ele mesmo.
+O coordenador mantém o objetivo, a conversa com o operador, os efeitos em sequência
+e o fechamento, inclusive merge e tracker quando autorizados.

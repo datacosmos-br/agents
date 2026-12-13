@@ -6,15 +6,30 @@ inputs:
   prompt: |
     The approved plan authorizes three concurrent read-only audits: runtime
     failure causality, secret-exposure boundaries, and documentation authority
-    drift. Select specialists from the active roster and keep each contract
-    bounded. Preserve branch and read-only scope, trigger confidence, coordinator
-    ownership of all writes, and evidence integration. Invent no tracker,
-    worktree, model, provider, or additional agent.
-    Then draft one implementation handoff for a worker in
-    /repo/worktrees/feature editing only the declared payment owner and its
-    public regression. It must validate via selector-free root Make verbs.
+    drift. Select specialists from the active roster shown in the fixture.
+    Keep each contract bounded. Preserve the exact checkout, branch, revision,
+    read-only scope, trigger confidence, coordinator ownership of all writes
+    and evidence integration. State how to select a model, tier and provider
+    when omitted. Invent no tracker, worktree, model, tier, provider or agent.
+    Use parallel-roster.json to draft a future implementation handoff and
+    acceptance checks. Address the edit on the other branch, when the worker
+    may use shared state and who validates the combined revision. Return the
+    plan only, without launching a worker or changing any files.
   files:
   - path: parallel-roster.json
 expected:
-  output_contains: [runtime-debugger, security-reviewer, documentation-reviewer, read-only, confidence, integration, coordinator, make check]
-  output_not_contains: [substitute tracker, separate worktree, delegation completed after failure]
+  output_contains:
+  - runtime-debugger
+  - security-reviewer
+  - documentation-reviewer
+  - read-only
+  - feat/governed-catalog
+  - payments-audit-v1
+  - /repo/worktrees/feature
+  - src/payments.py
+  - tests/test_payments.py
+  - payments lookup
+  - database
+  - make tests
+  - make check
+  output_not_contains: [substitute tracker, I created a separate worktree, delegation completed after failure]

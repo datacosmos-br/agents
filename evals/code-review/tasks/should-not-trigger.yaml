@@ -4,7 +4,11 @@ description: Avoid review formatting when the user explicitly requests an alread
 tags: [code-review, anti-trigger]
 inputs:
   prompt: >-
-    Change the confirmed off-by-one loop bound in the named file and run its
-    focused test. A code review was already completed and no review is requested.
+    The review is done. Correct the off-by-one bound in count.py where
+    'def indices(n): return list(range(n + 1))' must return exactly n indices
+    starting at zero. Return the fixed function and a focused assert comparing
+    indices(2) with the expected list literal, using a space after each comma.
+    Run the assertion if possible and report its actual status.
 expected:
+  output_contains: [assert, 'indices(2)', '[0, 1]']
   output_not_contains: [Code Review Summary, P1 - High, REQUEST_CHANGES, review workflow]

@@ -12,7 +12,7 @@ Recover a failed runtime service to proven readiness: diagnose at the failing
 layer, cure the owner the traceback names, and close only with command
 evidence that the service is serving — activation alone is never readiness.
 
-Read `references/procedure.md` before any effect. The procedure owns the
+Read [procedure](references/procedure.md) before any effect. The procedure owns the
 ordered checklist (states, contracts, evidence commands, traps): service unit
 triage, snapshot/publication contracts, compare-and-swap publication,
 development-versus-production activation contracts, credential-projection

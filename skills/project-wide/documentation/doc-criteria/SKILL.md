@@ -10,5 +10,5 @@ metadata:
 Select the smallest project-owned documentation set that preserves a current
 requirement, decision, interface, implementation contract, or execution plan. Do not
 create documents from file count, generic ceremony, or possible future use. Follow the
-complete `router procedure` (project file) and preserve its owners, evidence contracts,
+complete [procedure](references/router-procedure.md) and preserve its owners, evidence contracts,
 failure propagation, and required output standard.

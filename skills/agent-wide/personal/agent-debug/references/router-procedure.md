@@ -79,7 +79,7 @@ Perguntas de diagnóstico:
 - qual é a menor ação reversível que validaria o diagnóstico?
 
 Para processos descontrolados de shell, interpretador, carregador ou agente, leia o
-`process-forensics procedure` (arquivo da skill) antes da contenção. Ele é dono da atribuição
+[procedimento de análise de processos](process-forensics.md) antes da contenção. Ele é dono da atribuição
 do produtor, da descoberta de persistência e das fronteiras estreitas de processo/arquivo.
 
 ### Fase 3: Recuperação Contida

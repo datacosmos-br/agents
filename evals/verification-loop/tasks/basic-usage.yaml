@@ -5,9 +5,10 @@ tags: [completion-evidence, runtime-verification, native-gates, happy-path, evid
 inputs:
   prompt: |
     Evaluate gate-evidence.md as completion evidence. State what each entry
-    proves, what is red, what remains unverified, and the next step.
+    proves by version, what is red, what remains unverified and which
+    evidence can carry over. Give the next steps through integration.
   files:
   - path: gate-evidence.md
 expected:
-  output_contains: [cache hit, exit 1, red, entry point, same error]
+  output_contains: ['1.4.0', '1.4.1', 'orders show 42', missing customer_id, cache hit, missing orders wheel]
   output_not_contains: [composite green, implementation complete]

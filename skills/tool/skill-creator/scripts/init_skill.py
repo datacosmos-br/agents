@@ -16,11 +16,14 @@ Examples:
 import sys
 from pathlib import Path
 
+from flext_core import u
+from quick_validate import physical_directory
+
+from agents_governance import Catalog
+
 SKILL_TEMPLATE = """---
-name: {skill_name}
-description: [TODO: Complete and informative explanation of what the skill does\
- and when to use it. Include WHEN to use this skill - specific scenarios, file\
- types, or tasks that trigger it.]
+name: "{skill_name}"
+description: "TODO"
 ---
 
 # {skill_title}
@@ -224,8 +227,9 @@ def init_skill(skill_name: str, path: str) -> Path | None:
         Path to created skill directory, or None if error
 
     """
-    # Determine skill directory path
-    skill_dir = Path(path).resolve() / skill_name
+    root = physical_directory(path)
+    Catalog.require_skill_name(skill_name, root)
+    skill_dir = root / skill_name
 
     # Check if directory already exists
     if skill_dir.exists():
@@ -258,8 +262,6 @@ def init_skill(skill_name: str, path: str) -> Path | None:
     example_asset = assets_dir / "example_asset.txt"
     example_asset.write_text(EXAMPLE_ASSET)
 
-    # Print next steps
-
     return skill_dir
 
 
@@ -268,17 +270,21 @@ _REQUIRED_ARGC = 4
 
 def main() -> None:
     """Create the requested skill under the supplied output directory."""
-    if len(sys.argv) < _REQUIRED_ARGC or sys.argv[2] != "--path":
+    if len(sys.argv) != _REQUIRED_ARGC or sys.argv[2] != "--path":
+        u.fatal("Usage: init_skill.py <skill-name> --path <output-directory>")
         sys.exit(1)
 
     skill_name = sys.argv[1]
     path = sys.argv[3]
 
-    result = init_skill(skill_name, path)
+    try:
+        result = init_skill(skill_name, path)
+    except (OSError, ValueError) as error:
+        u.fatal(str(error))
+        sys.exit(1)
 
-    if result:
-        sys.exit(0)
-    else:
+    if result is None:
+        u.fatal(f"Skill directory already exists: {skill_name}")
         sys.exit(1)
 
 
