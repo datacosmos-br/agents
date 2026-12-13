@@ -57,3 +57,13 @@ def test_happy_path_task_requires_scenario_fixture(
         match=f"{re.escape(str(path.resolve()))}: happy_path requires inputs.files",
     ):
         GovernanceBundle.load(governance_source_fixture)
+
+
+def test_unreferenced_python_fixture_fails_catalog_audit(
+    governance_source_fixture: Path,
+) -> None:
+    """Reject Python files outside the scenario's declared task inputs."""
+    suite = min((governance_source_fixture / "evals").iterdir())
+    (suite / "fixtures" / "unused.py").write_text("invalid example\n")
+    with pytest.raises(ValueError, match="fixtures must exactly equal"):
+        GovernanceBundle.load(governance_source_fixture)

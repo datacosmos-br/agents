@@ -4,6 +4,12 @@ Infra:
     # this repository. This file is the only place they are reparametrized.
     branch_policy:
       integration_branch: 0.12.0-dev
+    exclusions:
+      # Waza task inputs include intentionally broken sample programs. The
+      # bundle audit requires each physical fixture to have a task reference.
+      # Keep pytest's separate materialization root at tests/fixtures.
+      check:
+        - "evals/*/fixtures"
     toolchain:
       # Additions to the flext-infra base toolchain (uv, direnv, taplo,
       # ast-grep, gitleaks, scc, qlty, jscpd, waza, prek, gh, bd, rtk), each
