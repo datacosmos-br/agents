@@ -25,6 +25,11 @@ aprovação só depois que o operador autorizar explicitamente um merge administ
 outra linha permanece obrigatória e a evidência registra a aprovação como autorizada pelo
 operador (`rules/law.md` item 10).
 
+Antes do pouso, a mudança substantiva passa por um revisor de contexto limpo de
+$code-review, e a suíte completa roda uma vez sobre o estado combinado de todas as
+fatias, num executor do tier mais barato do catálogo; vermelho volta a um maker novo
+com as falhas.
+
 O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta do
 GitHub para threads de review não resolvidas e checks falhando. Responda cada um com
 evidência de runtime e pouse antes de alegar fechamento. Nunca invoque helper removido ou
