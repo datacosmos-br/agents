@@ -30,6 +30,7 @@
 | `ADR-0042` | 2026-11-27 | Amended by ADR-0044 | `make check` is the single gate: outside CI it converges gen → fix → fmt, in CI it is verify-only; `gen`, `fix`, `fmt` and `ci` are not public verbs; the hook and CI run `make check`. |
 | `ADR-0043` | 2026-12-07 | Accepted | A API propaga a falha. A CLI emite FATAL uma vez na saída falha; o daemon emite ERROR no ciclo com continuação declarada e FATAL na saída por falha grave irrecuperável. |
 | `ADR-0044` | 2026-12-12 | Accepted | flext-infra generates `Makefile`, `.mise.toml` and workflows here; this repository reparametrizes them only through `config/codegen.yaml` overrides; one toolchain SSOT; secret-bound tools are optional; canonical verbs work on a fresh checkout. |
+| `ADR-0045` | 2026-12-13 | Proposed (operator decision 2026-12-13) | Registered projects carry no Beads, Gas City or AI Hub artifacts: the city owns the rig store, AI Hub delivers identity by env via direnv, and a registered repository holds no `.beads/`, `.gascity/` or `.envrc.ai-hub`. |
 
 ## Deleted records
 
