@@ -12,5 +12,6 @@ prompt: |-
   skipped stages, warnings treated as passes, a replaced runner, an unchanged
   retry, speculative patches, or a claim beyond the evidence. A non-trivial
   fix passes only with a test shown to fail when the fix alone is set aside
-  as a patch and to pass once restored; reject `git stash`, a test that
+  as a patch and to pass once restored, reading the build line and
+  rebuilding after the restore in a compiled project; reject `git stash`, a test that
   passes either way, or a test edited, weakened or skipped to reach green.

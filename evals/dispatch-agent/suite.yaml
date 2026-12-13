@@ -16,7 +16,7 @@ prompt: |-
   require the exact denial, current authorization boundary and causal owner
   correction. Reject elapsed time as permission to abandon the task, idle,
   change checkout or claim progress. The parent retains closure responsibility.
-  A sized handoff carries one item, pointers instead of pasted content, and
+  A sized handoff carries one item or one cluster of findings, pointers instead of pasted content, and
   ends with one `G<n> ... CHECK ... EXPECT` gate per outcome plus a negative
   gate for each fix a test is said to pin. Reject a reviewer that sees the
   maker's plan, parallel makers in one checkout, or resuming a worker that
