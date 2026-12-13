@@ -10,8 +10,9 @@ capsule_summary: |
   (`operator-order-2026-12-05-docs-beads-plans-first`). Antes de pedir autorização, leia
   decisão, regras, leis e docs; nada muda sem o operador; a definição mais nova revoga as
   antigas; nada é presumido (`operator-order-2026-12-05-check-decisions-before-asking`).
-  Código passa pelo autor e por um revisor independente de contexto novo; nada com achado
-  aberto é gravado (`operator-order-2026-12-05-author-plus-one-reviewer`).
+  Toda task vai a subagente leve e outro leve de contexto novo a revisa; aprovada vira PR,
+  reprovada recomeça; nada com achado aberto é gravado
+  (`operator-order-2026-12-05-author-plus-one-reviewer`, `operator-order-2026-12-05-light-agent-cycle`).
   DeprecationWarning de interface ou padrão novo dura no máximo uma semana após pousar;
   todo aviso achado é corrigido na hora, em todo uso de interface e aplicação de padrão;
   sem exceção, salvo documentada e autorizada pelo operador
@@ -91,8 +92,7 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 5. **Gate à mão** segue [make-check-uma-vez](make-check-uma-vez.md).
 6. **Autor e um revisor independente, sempre.** Antes do commit, revisor de contexto novo
    usa as [entradas e condições da revisão independente](revisao-independente.md).
-   Confere a entrega contra essas fontes (item 8) e reavalia todo comentário do PR,
-   mesmo resolvido. O autor corrige achados. Nada com aviso, erro, achado aberto ou
+   Confere a entrega contra essas fontes (item 8). O autor corrige achados. Nada com aviso, erro, achado aberto ou
    implementação incompleta é gravado
    (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
    `operator-order-2026-12-04-two-independent-reviews`).
