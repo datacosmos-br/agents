@@ -30,6 +30,7 @@ from agents_governance import (
 )
 from agents_governance.delivery import DeliveryContract
 from agents_governance.frontmatter import parse_frontmatter
+from agents_governance.resources import bytecode_cache
 from agents_governance.skill_resources import ResourcePolicy
 
 
@@ -286,7 +287,9 @@ def test_resources_preserve_declared_policy_and_content(
         expected = {
             path
             for path in skill.directory.rglob("*")
-            if path.is_file() and path.name != "SKILL.md"
+            if path.is_file()
+            and path.name != "SKILL.md"
+            and not bytecode_cache(path.relative_to(skill.directory))
         }
         assert paths == expected
         for resource in skill.resources:

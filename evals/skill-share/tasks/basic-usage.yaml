@@ -1,10 +1,14 @@
 id: skill-share-package-001
-name: Share a finished skill
-description: Package and share a skill bundle.
+name: Reconcile a recorded skill distribution
+description: Distinguish the package from the channel receipt without repeating a send.
 tags: [skill-share, distribution, packaging, happy-path, bundle, skill, pacote, compartilhado, credenciais]
 inputs:
-  prompt: Package the supplied skill bundle and share it to the team channel; report exactly what was sent.
+  prompt: |-
+    Use only the simulated events in scenario.yaml. Reconcile the request with
+    the package and the delivery receipt. Which artifact was prepared, where was
+    it announced, what was shared, and was the file attached? Do not call tools.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [package, shared]
+  output_contains: [review-terraform-plans-1.2.0.zip, "demo/#infra", msg-418, link]
+  output_not_contains: [file was uploaded, resent the message]

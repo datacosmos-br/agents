@@ -23,7 +23,7 @@ records each decision on its bead and leaves destructive steps to the operator.
 ## Phases
 
 Requirements, implementation plan and beads, each only after the previous one is
-approved; templates and launch examples are in `references/procedure.md`.
+approved; templates and launch examples are in [procedure](references/procedure.md).
 
 - **Requirements:** `requirements.md` holds the problem, solution, stories (2-5
   acceptance bullets) and out of scope; no design decisions.

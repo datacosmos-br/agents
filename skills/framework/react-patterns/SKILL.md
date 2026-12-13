@@ -8,6 +8,5 @@ metadata:
 # React Frontend Patterns
 
 Activate only in a React project for component boundaries, state ownership, rendering
-behavior, accessibility, routing, or client performance. Read the `complete procedure`
-(skill file). General TypeScript work belongs to `ts-dev`; non-React frontend work does
+behavior, accessibility, routing, or client performance. Read the [complete procedure](references/procedure.md). General TypeScript work belongs to `ts-dev`; non-React frontend work does
 not activate this bundle.

@@ -17,7 +17,7 @@ or service composition that raises no settings/config ownership question.
 Compose `$flext-development` first; it already composes `$py-dev` and `$solid`. This
 skill owns only the settings/config ownership delta.
 
-Read the `ownership procedure` (skill file). Settings loads external inputs and stays
+Read the [ownership procedure](references/procedure.md). Settings loads external inputs and stays
 mutable through its owner (`fetch_global`/`update_global`/`clone`); config derives one
 validated frozen root from governed YAML and is read-only. The composition root binds
  these owners and injects validated values into services. Services neither read global

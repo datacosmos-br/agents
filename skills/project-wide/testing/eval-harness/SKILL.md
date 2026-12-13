@@ -1,48 +1,44 @@
 ---
 name: eval-harness
-description: "Cria avaliações semânticas repetíveis com graders materiais e cenários. USE FOR: comportamento, agente, prompt ou workflow precisar de eval."
+description: "Desenha avaliações repetíveis com resultados observáveis. USE FOR: medir comportamento de agentes, prompts ou fluxos e detectar regressões. DO NOT USE FOR: explicar uma asserção ou só executar testes existentes."
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Eval Harness
+# Avaliação de comportamento
 
-Activate when a behavior, agent, prompt, or workflow needs a repeatable semantic
-evaluation. Explaining an assertion or running an owned test does not require a new eval
-suite.
+Antes de escrever, identifique o comportamento observável, entradas, referência de
+comparação, artefato esperado, limite de falha, critério de sucesso, responsável e
+destino do relatório. Se faltar um critério decisivo, indique a lacuna sem criar
+artefatos nem presumir resultados.
 
-## Preflight
+## Cenários e comparação
 
-Before creating or running an eval, resolve the observable contract, baseline, inputs,
-expected material artifact, failure boundary, evaluation owner, and publication
-destination. Missing behavior or success criteria stops before any eval artifact is
-created; never invent a baseline.
+- Capacidade nova. Exercite uma entrada do domínio e confira o resultado material.
+- Regressão. Compare a mesma entrada e o comportamento que deve permanecer estável.
+- Falha. Remova uma entrada indispensável e verifique a primeira causa e a ausência
+  de efeitos.
+- Não ativação. Escolha um pedido próximo com resposta útil própria. Verifique essa
+  resposta e a ausência de ações da skill ou de substitutos.
 
-## Minimal suite
+No catálogo de skills, siga os três papéis de `$skill-governance`. Inclua a prova de
+regressão no cenário aplicável. Preserve a estrutura de testes do projeto.
 
-- A capability scenario proves the newly required material result.
-- A regression scenario proves behavior that must remain unchanged.
-- A fail-closed scenario proves the first causal failure and zero effects.
-- A should-not-trigger scenario proves absence of activation and of fallback.
+Prefira conferir saídas, códigos de retorno e artefatos de forma determinística.
+Reserve o julgamento humano ou de modelo para critérios semânticos explícitos.
+Separe a rubrica por cenário. Um avaliador que exige o produto final na recusa
+reprova a resposta correta. Experimente uma resposta incompleta para descobrir se
+o avaliador aprova a mera repetição dos termos do pedido.
 
-Use a deterministic grader whenever the result can be checked by code. Use a model or
-human grader only for a stated semantic judgment, with an explicit rubric. Keep
-definitions, fixtures, graders, and baselines under the project's declared evaluation
-owner; do not create a parallel hierarchy.
+## Execução
 
-## Execution and evidence
+Use a entrada de avaliação do projeto com entradas, versão e avaliador identificados.
+Preserve saída não zero, timeout, sinal, exceção e causa. Não repita tentativa
+obrigatória falha nem troque modelo ou avaliador. `pass@k` mede ao menos um acerto
+em k tentativas. `pass^k` exige todos os acertos. A métrica agregada não apaga falhas.
 
-Run each required scenario through the repository's evaluation facade. Preserve child
-nonzero status, timeout, signal, exception, and causal chain. Do not retry a failed
-required trial, substitute another model or grader, or convert failure to a warning,
-skip, neutral result, or later success.
-
-`pass@k` measures reliability; it never makes a failed required trial green. `pass^k`
-requires every named trial to pass. Publish one complete report only after all required
-evidence exists: exact command, exit status, decisive output, artifacts, and each
-scenario result.
-
-Remove temporary inputs and superseded reports through the evaluation owner. Completion
-requires the material artifact, regression proof, causal failure proof, zero effects,
-and no unowned residue.
+Separe plano, validação estrutural e execução observada. Só publique o relatório
+completo com comando, estado de saída, resultado decisivo, artefatos e veredito de
+cada cenário. Remova temporários e relatórios substituídos pelo fluxo autorizado
+do projeto, sem deixar resíduos.

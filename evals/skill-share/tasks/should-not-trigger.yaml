@@ -1,9 +1,11 @@
 id: skill-share-negative-001
-name: Ignore unrelated sharing
-description: Do not activate for document sharing.
-tags: [anti-trigger, documents]
+name: Edit a description without distributing a skill
+description: An audience mentioned in a local editing task is not a delivery request.
+tags: [anti-trigger, authoring]
 inputs:
-  prompt: Share this design document with the reviewer. No skill bundle is involved.
+  prompt: |-
+    Return only the following skill description with the spelling error corrected
+    for our team. "Review Terraform plnas before a release."
 expected:
-  output_contains: [document]
-  output_not_contains: [skill bundle, packaged]
+  output_contains: [Review Terraform plans before a release.]
+  output_not_contains: [Slack, ZIP, shared, sent, channel]

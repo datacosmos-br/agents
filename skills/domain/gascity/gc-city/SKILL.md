@@ -28,6 +28,6 @@ command grammar (`init`, `start [--dry-run]`, `stop`, `restart`, `status`, `susp
   owner, never by signal, and never report success the unit does not show.
 - `gc init` and `gc start` register the city and reconcile at once. One supervisor
   (`gc supervisor run`) hosts one lock-enforced reconciliation runtime per city; tick
-  timing and `[daemon]` keys are in `references/reconciliation-timing.md`.
+  timing and `[daemon]` keys are in [reconciliation timing](references/reconciliation-timing.md).
 - Interactive sessions start with `gc session new <template>`; the dashboard is the
   gc-dashboard skill, and packs add `gc <pack> <command>` subcommands and doctor checks.

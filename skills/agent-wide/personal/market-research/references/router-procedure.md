@@ -47,8 +47,7 @@ Colete:
 - pistas de distribuição e precificação
 - forças, fraquezas e lacunas de posicionamento
 
-Para um benchmark competitivo de nível de decisão, leia o `competitive analysis procedure`
-(arquivo da skill). Ele é dono do escopo, da pontuação calibrada por evidência, dos controles de viés e da
+Para um benchmark competitivo de nível de decisão, leia o [procedimento de análise competitiva](competitive-analysis.md). Ele é dono do escopo, da pontuação calibrada por evidência, dos controles de viés e da
 montagem do relatório. Use um briefing de posicionamento confirmado do `brand-discovery` quando a decisão
 depender da posição pretendida do cliente; não invente um.
 

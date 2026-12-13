@@ -8,5 +8,5 @@ metadata:
 # Materiais para investidores
 
 Construa materiais para investidores consistentes, críveis e fáceis de defender. Siga o
-`router procedure` completo (arquivo do projeto) e preserve seus donos, contratos de
+[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de
 evidência, propagação de falha e padrão de saída exigido.

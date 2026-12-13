@@ -35,7 +35,7 @@ Nunca faça rolagem dentro de um slide.
 
 ## CSS Base Obrigatório
 
-Use as regras canônicas de ajuste ao viewport em `BASE_CSS.md` (arquivo da skill).
+Use as regras canônicas de ajuste ao viewport em [CSS base](BASE_CSS.md).
 
 ## Checklist de Viewport
 

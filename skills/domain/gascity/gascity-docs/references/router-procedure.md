@@ -56,8 +56,7 @@ noted).
 | a **formula** is the _how_ (a method over a convoy of beads) | "a formula is the work" | Beads are the work; the formula is the method. Never conflate.                                                                                            |
 | **Events are fired** so humans/agents can observe            | "events observe"        | Events are the outbound notification, not an active observer.                                                                                             |
 
-When you rename a concept across the corpus, see `references/terminology.md` (skill
-file) for the prose-vs-literal discipline (rename the concept in prose; preserve literal
+When you rename a concept across the corpus, see [terminology](terminology.md) for the prose-vs-literal discipline (rename the concept in prose; preserve literal
 program output, JSON fields, config keys, and generated files).
 
 ### 3. Content stance
@@ -108,7 +107,7 @@ evidence.
 make sense relative to text you removed.
 
 When you're running a deliberate **simplification pass** over a page or a whole section,
-follow `references/simplification.md` (skill file): the per-page loop (measure →
+follow [simplification](simplification.md): the per-page loop (measure →
 convert/delete → verify), and the two guardrails — a **loss-check** and a
 **fact-check**.
 
@@ -138,7 +137,7 @@ together. A freshness test fails if they drift.
 
 ### 9. Verify before you call it done
 
-Run the gates in `references/verification.md` (skill file). Durable repo gates typically
+Run the gates in [verification](verification.md). Durable repo gates typically
 include nav↔file consistency, local markdown link checks, diagram re-rendering, and
 generated-doc freshness. Beyond the gates: every TOML/YAML fence must parse, every
 internal link and anchor must resolve, no page is orphaned from the nav, and no body H1

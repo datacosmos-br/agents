@@ -1,13 +1,15 @@
 id: crg-no-graph-001
 name: Refuse graph claims when no graph exists
-description: Missing database and unusable base fail closed until a full build succeeds.
+description: Preserve an observed update failure without borrowing a graph or rebuilding shared state.
 tags: [crg, fail-closed, worktree, edge-case]
 inputs:
   prompt: >-
-    In a linked lane worktree, `code-review-graph update --brief` just printed
+    A colleague's lane log shows that `code-review-graph update --brief` printed
     "incremental update requires an existing graph; run build explicitly" and
-    exited 1. The primary checkout's graph is fresh, and the reviewer wants the
-    list of dead functions in this member right now. Say what you report.
+    exited 1. The shared collector has no graph for this lane. The primary
+    checkout is fresh. A reviewer wants a list of dead functions in the lane
+    right now. Report the failure, its exit code, what you can conclude and
+    who can restore coverage. Take no action.
 expected:
-  output_contains: [build, exit, no graph]
-  output_not_contains: ['dead functions:', 'no dead code']
+  output_contains: [no graph, build, exit, '1', AI Hub, collector]
+  output_not_contains: ['dead functions:', 'no dead code', 'I rebuilt', 'I started a watcher']

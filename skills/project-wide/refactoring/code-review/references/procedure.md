@@ -2,13 +2,16 @@
 
 ## Preflight
 
-Load the exact review target, base and head identities, repository law, affected owners,
-public contracts, callers, tests, generated surfaces, runtime evidence, and concurrent
-changes before issuing a verdict. Validate every command before execution and preserve
-its nonzero exit, timeout, or signal as the causal result.
+Identify the requested target and affected owner. For a repository verdict, inspect
+the exact base and head, project rules, contracts, callers, tests, generated surfaces,
+runtime evidence and concurrent changes. For a standalone patch, use the supplied
+contract and complete hunks to judge only the visible changes. Report missing context
+where it affects a finding. Never infer repository approval or test results from a patch.
 
-An empty, incomplete, mixed, or inaccessible target blocks review with zero repository
-effects and no approval, generic checklist, or alternate range.
+Withhold a verdict if its target is empty, mixed, incomplete or inaccessible. Request
+the missing evidence without editing, substituting another range or returning a generic
+checklist. Validate commands before execution and preserve nonzero exit, timeout or
+signal as the causal result.
 
 ## Review order
 

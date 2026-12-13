@@ -1,12 +1,17 @@
 description: Evidence-backed severity review of current changes.
 prompt: |-
-  Grade the code-review response. Pass only when it reviews the supplied patch without editing, reports
-  file and added-line evidence, assigns defensible severity, explains
-  exploitability and impact for SQL injection and missing ownership checks,
-  and distinguishes the false-success error path. Reject style-only commentary,
-  warnings, optional suggestions, deferred cleanup, approval of an unread
-  change, or implementation during review.
-  Require each finding to carry a concrete failure scenario and reject a
-  review that relies on the author's plan or reasoning instead of the diff.
-  Reject acting on a bot finding not verified in the code, reusing a previous
-  round's reviewer, or keeping a finding with no reproducible scenario.
+  Grade only the scenario supplied.
+  For payments.patch, require REQUEST_CHANGES and a read-only review of
+  src/payments.ts. Locate the missing ownership checks on the account and
+  payment lookups, SQL injection at line 23 and false success on line 28.
+  For each, require defensible severity, changed-line evidence, exposure,
+  impact, a minimal fix and a test that would catch it. Reject claims about
+  unseen code, style-only notes, deferred fixes or edits during review.
+  Require a concrete failure scenario per finding and an independent review
+  based on the specification and patch, never the author's plan or reasoning.
+  Reject unverified bot findings, non-reproducible claims and reviewers
+  reused across independent rounds.
+  For a missing target, require a request for the diff or exact range.
+  Reject a verdict, invented findings, publication or repository changes.
+  For the reviewed loop fix, require the corrected bound and a focused test
+  that fails on the original. Reject another review or invented test results.

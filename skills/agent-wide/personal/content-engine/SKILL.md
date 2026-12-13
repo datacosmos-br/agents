@@ -16,4 +16,4 @@ reaproveitamento de artigos, podcasts, demos, docs ou notas em conteúdo públic
 importar.
 
 Leia o workflow fonte-primeiro completo, regras de adaptação por plataforma, fluxo de
-reaproveitamento e gate de qualidade em `references/procedure.md` (arquivo da skill).
+reaproveitamento e gate de qualidade no [procedimento](references/procedure.md).

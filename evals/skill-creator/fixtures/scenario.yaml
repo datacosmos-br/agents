@@ -1,5 +1,10 @@
 skill: review-terraform-plans
 router_target_lines: 40
 procedures: 2
+inventory: No existing skill reviews Terraform plans.
+input: A saved plan with a database replacement and a tag-only update.
+outcome: Distinguish replacement from metadata changes in a read-only report.
+missing_input: No plan supplied.
+adjacent_request: Explain how a variable is declared in Terraform.
 suite_tasks: 3
 budget: on-demand

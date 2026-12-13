@@ -9,5 +9,5 @@ metadata:
 
 Construa um perfil de voz durável a partir de material-fonte real, depois reutilize esse
 perfil em todo lugar em vez de re-derivar estilo do zero ou cair em copy genérica de IA.
-Siga o `router procedure` completo (arquivo da skill) e preserve seus donos, contratos de
+Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de
 evidência, propagação de falha e padrão de saída exigido.

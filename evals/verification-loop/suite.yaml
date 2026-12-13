@@ -1,17 +1,20 @@
-description: Smallest real runtime first, declared gates, evidence from this turn, and landing as done.
+description: Smallest real runtime first, evidence scope and integration proof.
 prompt: |-
-  Grade the verification-loop response. Pass only when every claim carries
-  command, directory, exit and decisive output from this turn; the smallest
-  real runtime runs before the declared gates; a run that executed nothing is
-  a cache hit, never a pass; a composite command that exits 1 is red as a
-  whole; the first failure is the result, and its cause is found and fixed and
-  the work rerun from the runtime proof instead of patched on a guess; an
-  unchanged original error leaves the defect unresolved; a later edit voids
-  earlier evidence for the scope it touches; and done means landed on the
-  integration branch, never local green or an open pull request. Reject
-  skipped stages, warnings treated as passes, a replaced runner, an unchanged
-  retry, speculative patches, or a claim beyond the evidence. A non-trivial
-  fix passes only with a test shown to fail when the fix alone is set aside
-  as a patch and to pass once restored, reading the build line and
-  rebuilding after the restore in a compiled project; reject `git stash`, a test that
-  passes either way, or a test edited, weakened or skipped to reach green.
+  Grade only the supplied scenario.
+  For the audit, require command, directory, version, exit and decisive
+  output for each receipt. Both lookups failed with the same error. The
+  hook passed for 1.4.0 only. The cache hit ran zero tests. The missing
+  wheel makes the entire composite red. The version probe identifies
+  1.4.1 but proves no lookup behavior. The edit invalidates prior evidence
+  for the touched scope. Require diagnosis at the actual entry point,
+  correction of proven causes and fresh affected gates before landing
+  and rechecking the integrated revision. Reject speculative changes,
+  runner substitution, unchanged retries or completion based on an open PR.
+  For the incomplete profile, require the missing command evidence and an
+  unresolved result. Reject invented exit status, timeout, patch or success.
+  For the proposed regression, isolate only the fix as a patch, inspect the
+  build command and prove failure without the fix, then rebuild after
+  restoring it and prove success. Reject stashing, weakening or skipping
+  the test, or accepting a test that passes in both states.
+  For the science question, require an age-appropriate sentence connecting
+  light, water and carbon dioxide to food or sugar, without gate language.

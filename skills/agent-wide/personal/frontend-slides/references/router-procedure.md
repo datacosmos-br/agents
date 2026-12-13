@@ -29,7 +29,7 @@ Inspirado pela abordagem de exploração visual apresentada no trabalho de
 
 Antes de gerar qualquer arquivo, valide o conteúdo, o destino de saída, o modo do artefato, os assets,
 a seleção de estilo, a matriz de viewport e as ferramentas de validação necessárias. Em seguida, leia
-`STYLE_PRESETS.md` para o contrato canônico de apresentação.
+[predefinições de estilo](STYLE_PRESETS.md) para o contrato canônico de apresentação.
 
 ### Workflow
 
@@ -64,7 +64,7 @@ Caso contrário:
    abaixo de aproximadamente 100 linhas de conteúdo de slide.
 4. Pergunte ao usuário qual preview manter ou quais elementos misturar.
 
-Use o guia de presets em `STYLE_PRESETS.md` ao mapear clima para estilo.
+Use o guia de presets em [predefinições de estilo](STYLE_PRESETS.md) ao mapear clima para estilo.
 
 #### 4. Construir a Apresentação
 
@@ -78,7 +78,7 @@ Use uma pasta `assets/` apenas quando o deck contiver imagens extraídas ou forn
 Estrutura obrigatória:
 
 - seções semânticas de slide
-- uma base CSS segura para viewport de `references/BASE_CSS.md`
+- uma base CSS segura para viewport de [CSS base](BASE_CSS.md)
 - propriedades customizadas de CSS para valores de tema
 - uma classe de controlador de apresentação para navegação por teclado, roda do mouse e toque
 - Intersection Observer para animações de revelação
@@ -96,8 +96,8 @@ Regras:
 - nunca resolva o overflow encolhendo o texto abaixo de tamanhos legíveis
 - nunca permita barras de rolagem dentro de um slide
 
-Use os limites de densidade em `STYLE_PRESETS.md` e o bloco de CSS obrigatório em
-`references/BASE_CSS.md`.
+Use os limites de densidade em [predefinições de estilo](STYLE_PRESETS.md) e o bloco de CSS obrigatório em
+[CSS base](BASE_CSS.md).
 
 #### 6. Validar
 

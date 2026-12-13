@@ -8,7 +8,7 @@ metadata:
 # Behavioral Regression Workflow
 
 Activate when implementing or correcting observable behavior that needs real-runtime proof and subsequent
-regression validation. Read the `complete procedure` (skill file) and compose the
+regression validation. Read the [complete procedure](references/procedure.md) and compose the
 documentation-first and runtime-first rule owners before effects. Implement and prove
 the actual behavior before changing tests; this procedure has no test-first branch.
 Do not add tests for a prose-only or configuration-preserving edit with no behavior

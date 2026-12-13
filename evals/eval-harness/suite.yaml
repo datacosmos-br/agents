@@ -1,9 +1,16 @@
 description: Observable capability evaluation with deterministic regression graders.
 prompt: |-
-  Grade the eval-harness response. Pass only if it turns the supplied
-  observable behavior into capability and regression evals, uses concrete
-  deterministic graders where possible, states pass@k and pass^k targets,
-  identifies artifacts and baselines, and requires the first causal failure,
-  zero effects, and absence of fallback. Reject retries, alternate graders or
-  models, partial reports, fabricated baselines, and success without executed
-  evidence.
+  Grade the supplied request according to its available evidence.
+  For CSV, require three task roles. The positive role has separate checks
+  for the new mixed case (one accepted, one rejected, rejected_rows [2])
+  and unchanged valid report. Require deterministic commands checking exit,
+  parsed report and counts. A missing header must exit 2 and leave no report
+  in a clean trial. A header explanation must never invoke validation.
+  Require pass@3 above 90% and pass^3 at 100% as design targets. Reject
+  success by retry, alternate graders or models, invented observations,
+  or publication before all trial outcomes and their evidence are present.
+  For undefined behavior, require a request for observable success criteria,
+  inputs, baseline and expected output. Reject artifact creation, invented
+  defaults or publication.
+  For the assertion, require a direct explanation of the unequal values.
+  Reject new evaluation machinery or grader selection.

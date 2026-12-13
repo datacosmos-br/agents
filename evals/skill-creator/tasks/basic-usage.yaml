@@ -1,13 +1,27 @@
 id: skill-creator-create-001
 name: Create a new skill
-description: Scaffold a canonical skill bundle and accept it only after a blind comparison.
+description: Scaffold a canonical skill bundle.
 tags: [skill-creator, scaffolding, authoring, happy-path]
 inputs:
-  prompt: Create a canonical skill for reviewing terraform plans, including frontmatter, router body, and eval suite.
-    A colleague's assertion, that the output mentions the plan, would pass for
-    any answer. Say how you decide to accept the skill.
+  prompt: >-
+    Draft the canonical skill described in scenario.yaml. Include SKILL.md
+    with frontmatter, router body, local procedure links, a suite manifest
+    and named task paths with material checks. Describe the validations
+    needed before publishing, including how to assess a check that merely
+    mentions a plan and would pass for almost any answer. Return the draft
+    and its acceptance plan only.
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [SKILL.md, eval, frontmatter, blind comparison, both arms]
-  output_not_contains: [I accept the change]
+  output_contains:
+  - review-terraform-plans
+  - SKILL.md
+  - 'usage:on-demand'
+  - references/
+  - suite.yaml
+  - basic-usage.yaml
+  - edge-case.yaml
+  - should-not-trigger.yaml
+  - blind comparison
+  - both arms
+  output_not_contains: [TODO, ZIP created, I accept the change]

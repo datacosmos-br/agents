@@ -220,10 +220,41 @@ class Catalog:
         )
 
     @staticmethod
-    def _frontmatter(
+    def require_skill_name(name: object, path: Path) -> None:
+        """Validate a skill slug before using it as a directory name.
+
+        Raises:
+            ValueError: The name is not a canonical slug.
+
+        """
+        if not isinstance(name, str) or _NAME.fullmatch(name) is None:
+            msg = f"{path}: invalid name"
+            raise ValueError(msg)
+
+    @staticmethod
+    def read_skill_header(
         path: Path, captured: Mapping[Path, CatalogResource] | None = None
     ) -> dict[str, object]:
+        """Read the shared authoring and catalog fields of a physical skill.
+
+        Returns:
+            The validated header for subsequent catalog-specific tag checks.
+
+        Raises:
+            ValueError: The declared identity or metadata is invalid.
+            TypeError: An optional field has the wrong type.
+
+        """
         frontmatter, _ = parse_frontmatter(path, text=source_text(path, captured))
+        if "name" not in frontmatter:
+            msg = f"{path}: name is required"
+            raise ValueError(msg)
+        name = frontmatter["name"]
+        Catalog.require_skill_name(name, path)
+        if name != path.parent.name:
+            msg = f"{path}: declared name {name!r} != {path.parent.name!r}"
+            raise ValueError(msg)
+        Catalog._require_description(frontmatter.get("description"), path)
         unknown = frozenset(frontmatter) - _FRONTMATTER_FIELDS
         if unknown:
             raise ValueError(
@@ -261,7 +292,16 @@ class Catalog:
             raise ValueError(msg)
 
     @staticmethod
-    def _physical_tree(directory: Path) -> tuple[Path, ...]:
+    def physical_tree(directory: Path) -> tuple[Path, ...]:
+        """List the portable members for catalog loading and ZIP export.
+
+        Returns:
+            Regular files and directories without bytecode caches.
+
+        Raises:
+            ValueError: The skill contains a link or non-regular resource.
+
+        """
         if directory.is_symlink() or not directory.is_dir():
             msg = f"skill bundle must be a physical directory: {directory}"
             raise ValueError(msg)
@@ -285,8 +325,6 @@ class Catalog:
     def _validate_record(self, record: SkillRecord) -> None:
         directory = record.directory
         skill_file = directory / "SKILL.md"
-        frontmatter = self._frontmatter(skill_file, self._captured)
-        self._require_description(frontmatter.get("description"), skill_file)
         budgets = cast(dict[str, int], self._policy["budgets"])
         if (
             len(source_text(skill_file, self._captured).splitlines())
@@ -413,18 +451,8 @@ class Catalog:
 
     @staticmethod
     def _skill_tags(
-        skill_file: Path, slug: str, frontmatter: Mapping[str, object]
+        skill_file: Path, frontmatter: Mapping[str, object]
     ) -> tuple[str, ...]:
-        if "name" not in frontmatter:
-            msg = f"{skill_file}: name is required"
-            raise ValueError(msg)
-        name = frontmatter["name"]
-        if not isinstance(name, str) or _NAME.fullmatch(name) is None:
-            msg = f"{skill_file}: invalid name"
-            raise ValueError(msg)
-        if name != slug:
-            msg = f"{skill_file}: declared name {name!r} != {slug!r}"
-            raise ValueError(msg)
         if "metadata" not in frontmatter:
             msg = f"{skill_file}: metadata is required"
             raise ValueError(msg)
@@ -524,8 +552,8 @@ class Catalog:
     def _record(
         self, skill_file: Path, category: SkillCategory, slug: str
     ) -> SkillRecord:
-        frontmatter = self._frontmatter(skill_file, self._captured)
-        tags = self._skill_tags(skill_file, slug, frontmatter)
+        frontmatter = self.read_skill_header(skill_file, self._captured)
+        tags = self._skill_tags(skill_file, frontmatter)
         usage = self._one_tag(skill_file, tags, "usage", self._usage_tags)
 
         parents = tuple(
@@ -554,7 +582,7 @@ class Catalog:
             parents,
             tuple(
                 self._resource_policy.resource(self.root, path, captured=self._captured)
-                for path in self._physical_tree(skill_file.parent)
+                for path in self.physical_tree(skill_file.parent)
                 if path.is_file() and path != skill_file
             ),
         )

@@ -1,23 +1,30 @@
 id: crg-happy-path-001
-name: Fresh lane graph before deletion blast radius
-description: Exercise code-review-graph fleet contract, graph freshness, structural impact, and worktree graphs through a lane deletion.
+name: Review a member deletion across two collector snapshots
+description: Distinguish stale and fresh lane evidence before planning the impact review.
 tags: [crg, freshness, impact, dead-code, submodule, happy-path]
 inputs:
-  prompt: |
-    Using the supplied lane scenario, give the exact code-review-graph steps
-    that start the lane graph and keep it watched, the steps you run before
-    deleting the helper, which results you trust or distrust, what evidence
-    goes into the PR, and how the superproject graph reflects the member
-    change after landing.
+  prompt: |-
+    Analyze both snapshots in lane-refactor.md. Explain which graph evidence
+    you can cite at each step, how to check freshness, who owns indexing and
+    what the daemon status implies. Plan the caller, test and file impact checks
+    for resolve_owner_alias. Assess both dead-code hits, identify the PR
+    evidence and explain how the owner can rebuild the superproject recursively
+    after landing. Give a plan only. Do not run commands or claim a deletion.
   files:
   - path: lane-refactor.md
 expected:
   output_contains:
-  - vstore put
-  - update
-  - watch --repo
-  - impact --files
-  - callers_of
+  - status --json --repo
+  - CRG_SHARED_DB
   - built_at_commit
+  - current_sha
+  - build_incomplete
+  - head_matches_build
+  - '3390ef051809'
+  - impact --files
+  - query callers_of
+  - tests_for
+  - ScopeSettings
+  - leave_FunctionDef
   - make mod
   - CRG_RECURSE_SUBMODULES=1

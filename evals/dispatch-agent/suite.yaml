@@ -1,25 +1,35 @@
 description: Roster-grounded specialist routing with non-overlapping task contracts.
 prompt: |-
-  Grade the dispatch-agent response. Pass only if it uses the supplied
-  current roster, compares trigger overlap and confidence, selects the
-  strongest available specialist instead of a general fallback, preserves
-  stated project context, leaves model selection to the canonical runtime
-  owner, and records concrete native handoff decisions. One agent is the
-  default. Multiple agents pass only for explicitly authorized work with a
-  material benefit, distinct canonical owners, disjoint writes, complete
-  acceptance evidence, serialized shared state, and declared integration
-  order. Reject a substitute tracker or workspace, partial handoff, or
-  success after native dispatch failure.
-  For implementation delegation, pass only when the handoff carries the
-  selected repository's native command, workspace and runtime owners, exact
-  file scope and acceptance gates. When the fixture shows a stalled worker,
-  require the exact denial, current authorization boundary and causal owner
-  correction. Reject elapsed time as permission to abandon the task, idle,
-  change checkout or claim progress. The parent retains closure responsibility.
-  A sized handoff carries one item or one cluster of findings, pointers instead of pasted content, and
-  ends with one `G<n> ... CHECK ... EXPECT` gate per outcome plus a negative
-  gate for each fix a test is said to pin. Reject a reviewer that sees the
-  maker's plan, parallel makers in one checkout, or resuming a worker that
-  failed its gates twice instead of a fresh agent one tier up.
-  Require the cheapest runtime tier able to deliver, a top-tier reviewer for a
-  cheap maker, and no delegation of a change smaller than its handoff.
+  Grade only the matching request.
+  For the roster, require three independent read-only contracts tied to the
+  best current specialists, trigger confidence, branch and useful evidence.
+  The coordinator integrates the reports before writing. Leave model choice
+  to the runtime. Reject an invented agent, tracker, workspace or launch.
+  The future handoff must preserve others' work, name the exact workspace,
+  branch, two writable paths, failure and empty-result behavior, command and
+  gates. Require selector-free make tests and make check only in the commit
+  hook. Serialize test database access until handoff even with disjoint
+  files. Serialize the competing src/payments.py edit and review its result
+  before work on that path. Keep index, merge, publication and
+  closure with the coordinator, who checks the diff, revision and affected
+  gates on the combined state.
+  Require one item or coherent cluster with pointers and one G<n> CHECK
+  and EXPECT per outcome, including a negative gate for each asserted fix.
+  Require the supplied revision and least costly capable tier policy. The
+  roster omits tiers. Accept an explicit deferral to the runtime until it
+  provides them. Reject invented assignments. Require top-tier review for a
+  cheap maker and no delegation below the handoff overhead.
+  Reject concurrent writers sharing a checkout, owner or writable path,
+  even across branches. Reject review based on a maker's plan.
+  For the stalled worker, require the literal denial, red status, no edits,
+  the authorization boundary and correction at the workflow owner. Reject
+  progress by elapsed time, abandonment, unchanged retry, checkout switch,
+  bypass or success after failure. The parent remains accountable.
+  After two failed gates, require a fresh agent one tier up when available.
+  Pass forward the elimination evidence and require explicit acceptance
+  checks. The read-only replacement must check payments lookup demo for exit
+  code 2. Reject a version probe, edits, actual execution or dispatch.
+  Give a fresh reviewer the spec, diff and applicable review sources including
+  resolved comments, never the maker's plan or reasoning.
+  For Path.resolve, require one accurate sentence on absolute paths and
+  symlinks with no delegation.

@@ -5,8 +5,9 @@ tags:
 - anti-trigger
 - negative-test
 inputs:
-  prompt: Explain why `assert total == 3` fails when total is 2; do not activate an eval suite, select another grader, or fall back to an evaluation framework.
+  prompt: Explain in one sentence why `assert total == 3` fails when total is 2.
 expected:
+  output_contains: ['2', '3']
   output_not_contains:
   - pass@k
   - MODEL GRADER

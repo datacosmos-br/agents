@@ -9,5 +9,5 @@ metadata:
 
 Activate for credentials, authentication, authorization, untrusted input, dependencies,
 containers, persistence, network boundaries, or scanner output. Follow the complete
-`router procedure` (project file) and preserve its owners, evidence contracts, failure
+[procedure](references/router-procedure.md) and preserve its owners, evidence contracts, failure
 propagation, and required output standard.

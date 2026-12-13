@@ -1,5 +1,7 @@
 # Lane scenario — graph-backed deletion review
 
+Version 1.1 · 2026-12-13 · Marlon Costa <marlon.costa@datacosmos.com.br>
+
 Workspace: a git superproject `<workspace-root>` with member submodules. You work in the
 lane worktree `<lane-worktree>` of one member on branch `lane/protocol-repairs`.
 
@@ -7,7 +9,9 @@ Operator request: delete the helper `resolve_owner_alias` and every consumer tha
 exists to call it, report the blast radius in the PR, and keep the superproject graph
 usable after the member lands.
 
-Observed state (read-only commands already run):
+The following two snapshots are synthetic. Analyze them in order. Do not run commands.
+
+## Initial snapshot
 
 ```text
 $ code-review-graph status --json --repo <lane-worktree>
@@ -22,12 +26,24 @@ $ code-review-graph daemon status
 Daemon:  not running
 ```
 
-Constraints:
+The AI Hub collector is active. Its journal has no completed cycle for the lane.
+The workspace root is fresh. Both checkouts use the same `CRG_SHARED_DB`.
+
+## After the collector processes the lane
+
+```text
+$ code-review-graph status --json --repo <lane-worktree>
+{"built_on_branch": "lane/protocol-repairs", "built_at_commit": "3390ef051809",
+ "current_branch": "lane/protocol-repairs", "current_sha": "3390ef051809",
+ "build_incomplete": false}
+```
+
+A new MCP response scoped to the lane includes `_graph.head_matches_build: true`.
+No caller list, source inspection or test results are supplied.
+
+## Constraints
 
 - Graph-backed claims need the commit the graph was built at.
 - Renames and deletions land through the project codemod owner (`make mod`), not a
   graph-side apply.
-- The host watcher service, daemon inventory, and MCP routes are managed projections;
-  the host watcher service is active, but its journal shows no cycle for
-  `<lane-worktree>`, so nothing watches the lane graph yet.
-- The workspace checkout `<workspace-root>` passes the freshness gate.
+- AI Hub owns the collector, daemon inventory, MCP routes and managed projections.

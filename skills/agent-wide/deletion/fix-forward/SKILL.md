@@ -14,7 +14,7 @@ velha de qualquer lane. Ative quando o trabalho sobrepõe outro agente ou lane, 
 avançou, ou um rollback, stash, reset, revert, rebase, force-push ou substituição de
 arquivo inteiro é proposto.
 
-Aplique `rules/law.md` item 11 e siga o `sync procedure` (arquivo da skill): adote o estado
+Aplique `rules/law.md` item 11 e siga o [procedimento de sincronização](references/procedure.md): adote o estado
 atual completo independentemente de proveniência ou idade, mantenha trabalho compatível,
 integre à frente pela lane declarada e revalide o resultado combinado. Árvore limpa ou
 silenciosa nunca é pré-condição, e só o staging e os locks não publicados desta invocação

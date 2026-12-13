@@ -9,10 +9,10 @@ metadata:
 
 # Governança de skills
 
-Ative ao criar, mudar, classificar, avaliar ou remover um bundle de skill. Leia o
-`complete procedure` (arquivo da skill), busque primeiro no catálogo ativo, e crie uma
-identidade nova só para uma capacidade recorrente distinta. Não use este workflow para
-comandos, agentes ou regras.
+Leia o [procedimento completo](references/procedure.md). Antes de editar, compare o
+resultado, a ativação e os efeitos com os donos do catálogo ativo. Crie uma identidade
+apenas para uma capacidade recorrente distinta. Encaminhe a autoria a
+`$skill-creator` quando selecionada e a distribuição solicitada a `$skill-share`.
 
 Modele especialização como um DAG explícito `extends:<skill>`. Carregue ancestrais do mais
 amplo ao mais estreito; cada filho referencia `$<parent>` e é dono só do seu delta. Nunca

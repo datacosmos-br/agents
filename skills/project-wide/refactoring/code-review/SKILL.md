@@ -5,19 +5,18 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:code-review-expert","usage:on-demand"]'
 ---
 
-# Code Review Expert
+# Revisão de mudanças
 
-Activate for an evidence-backed review of a concrete diff, patch, staged change, or
-commit range. Do not activate when the user requests only implementation of an already
-reviewed correction.
+Identifique o diff, patch, índice ou intervalo solicitado. Fixe a base e a revisão
+quando disponíveis. Para um patch isolado, delimite o veredito às linhas fornecidas.
 
-Read the `review procedure` (skill file). Review is read-only unless the user separately
-authorizes implementation. Missing review targets, owners, or required context stop
-before a verdict; never invent findings, approve by default, or substitute another
-range.
+Siga o [procedimento de revisão](references/procedure.md) em modo de leitura.
+Sem alvo, dono ou contexto necessário, solicite a informação que falta e suspenda
+apenas o veredito afetado. Não substitua o intervalo nem presuma aprovação.
+Separe a revisão de qualquer implementação ou publicação autorizada.
 
-Review runs in a fresh context: the reviewer receives only the specification and the
-diff, never the author's plan or reasoning. Every finding carries `file:line`, severity
-and a concrete failure scenario, most severe first; a finding without a reproducible
-scenario is dropped. Verify a bot's finding in the code before acting on it. Each new
-round uses a new reviewer.
+A cada rodada use um revisor novo, sem o plano nem o raciocínio do autor. Forneça
+o pedido, o diff e as fontes de revisão aplicáveis, inclusive documentação, decisões,
+regras e comentários do PR, mesmo resolvidos. Verifique no código os achados de bots.
+Ordene por gravidade. Para cada achado, mostre `arquivo:linha`, severidade e cenário
+reproduzível. Descarte hipóteses sem cenário concreto.
