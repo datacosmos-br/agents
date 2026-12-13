@@ -10,7 +10,7 @@ capsule_summary: |
   (`operator-order-2026-12-05-docs-beads-plans-first`). Antes de pedir autorização, leia
   decisão, regras, leis e docs; nada muda sem o operador; a definição mais nova revoga as
   antigas; nada é presumido (`operator-order-2026-12-05-check-decisions-before-asking`).
-  Toda task vai a subagente leve e outro, de contexto novo, a revisa; aprovada vira PR,
+  Toda task vai a subagente leve e outro leve de contexto novo a revisa; aprovada vira PR,
   reprovada recomeça; nada com achado aberto é gravado
   (`operator-order-2026-12-05-author-plus-one-reviewer`, `operator-order-2026-12-05-light-agent-cycle`).
   DeprecationWarning de interface ou padrão novo dura no máximo uma semana após pousar;
