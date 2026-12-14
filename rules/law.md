@@ -38,9 +38,10 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
 5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra;
    dentro, passe valores tipados e confie no modelo compartilhado. O gate de check
    declarado pelo repositório roda uma vez por fatia, no fecho.
-6. **Corrija no dono, apagando.** Implementação, ajuste e correção vão no dono da
-   decisão; fora dele é gambiarra a corrigir quando achada. Remova a causa, nunca
-   adicione camada; apague código sem consumidor. A mudança religa consumidores e remove
+6. **Corrija no dono, apagando.** Implemente e corrija na origem da decisão.
+   Ao achar desvios, remova a causa sem adicionar camada.
+   Apague código sem consumidor ou usado só por testes
+   (`operator-order-2026-12-14-test-only`). A mudança religa consumidores e remove
    obsoleto, fallback e compatibilidade juntos; exclusão pura pousa sobre base vermelha.
    Nunca reverta; exterminado fica exterminado
    (`operator-order-2026-12-04-fix-at-responsible-owner`).
