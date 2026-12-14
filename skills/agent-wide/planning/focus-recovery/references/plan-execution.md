@@ -1,7 +1,10 @@
 # Execução de plano com gitflow, beads e Gas City
 
 Padrão para conduzir qualquer plano longo (épico, hotfix, bugfix) até o fim sem estourar o
-contexto. O handoff é o contexto durável; a conversa é descartável.
+contexto. O handoff é o contexto durável; a conversa é descartável. Vale quando o projeto
+declara Beads e Gas City como tracker e despachante; sem essa seleção explícita, use o
+tracker e os gates declarados pelo projeto e não tente despachar por um runtime ausente
+ou suspenso.
 
 ## 1. Handoff primeiro (goal ≤ 4k tokens)
 
@@ -26,36 +29,48 @@ logs medidos.
 - Um bead por slice, com escopo e aceite; dependências explícitas (`gc bd dep add`).
 - Claim antes de editar; feche com evidência nas 4 fontes (registro, git, medição, intenção):
   motivo de fechamento, notas de evidência e selo `val<stamp>`.
-- Ao adotar lane alheia ociosa (>10 min, autorizado pelo operador na sessão): anuncie
-  `[coord]`, registre na bead e nunca descarte conteúdo - `--force` só com lease expirada
-  e sessão morta.
-- Nunca crie bead paralela para defeito que já tem dono: anexe evidência à existente e
-  feche a duplicata como superseded.
+- Ao adotar lane alheia ociosa: siga a regra de abandono declarada (idle sem atividade
+  além do limiar configurado, tipicamente 1h), com prova de que o dono parou (sem
+  processo ou sessão viva), transferência no tracker e preservação do WIP sujo no forge
+  antes de assumir. Anuncie `[coord]` e registre na bead; nunca descarte conteúdo -
+  release forçado só com lease expirada e sessão morta.
+- Nunca crie bead paralela para defeito que já tem dono: adjudique escopo, dependências
+  e papel no workflow primeiro; se for duplicata, anexe evidência à existente e feche a
+  duplicata com `SUPERSEDED: <bead sobrevivente> + evidência`.
 
 ## 3. Gitflow por tipo de mudança
 
+Toda lane usa a identidade `wip/<bead-id>` (regra da lane). Épico, hotfix, bugfix e docs
+são escopos da mudança - vão no título do commit/PR (`feat:`, `fix:`, `hotfix:`, `docs:`)
+- não ramos diferentes.
+
 | Tipo | Ramo | Pouso |
 | --- | --- | --- |
-| épico | branch de integração do projeto (ex.: `0.12.0-dev`, `dc-use`, `dev`) | uma slice = uma branch `wip/<bead>` cortada da ponta, PR para a integração, merge commit |
-| hotfix | `hotfix/<bead>` da ponta da integração | PR curto para a integração; nunca pule a validação |
-| bugfix | `fix/<bead>` da ponta | idem |
-| docs | `wip/<bead>` | idem |
+| épico | `wip/<bead>` cortada da ponta da integração do projeto (ex.: `0.12.0-dev`, `dc-use`, `dev`) | uma slice = um PR para a integração, merge commit |
+| hotfix/bugfix/docs | `wip/<bead>` cortada da ponta | PR curto para a integração; nunca pule a validação |
 
-Nunca empurre direto na branch de integração. Absorva a ponta por `git merge --no-ff`
-antes de cada checkpoint, nunca rebase/reset/force/stash. Uma lane entrega UM PR e é
-aposentada (worktree+branch) só depois da integração provada.
+Nunca empurre direto na branch de integração. `git fetch` e absorva a ponta por
+`git merge --no-ff` antes de cada checkpoint, nunca rebase/reset/force/stash. Uma lane
+entrega UM PR e só é aposentada (worktree+branch) depois de: integração provada (merge no
+ramo de integração), declaração de conclusão/obsolescência pelo dono ou operador,
+preservação de cada contribuição no forge com manifesto e HEAD exatos, e confirmação de
+que a lane não está protegida, viva ou `in_progress`.
 
 ## 4. Gas City despacha, a sessão coordena
 
 - Despache a slice pelo workflow: `gc sling <rig>/gc.run-operator <bead> --on implement
-  --var push=true --var open_pr=true`. **Um workflow por bead** - verifique antes
-  (`gc bd show <bead>`, convoy/drain unit) e nunca crie duplicado.
+  --var push=true --var open_pr=true` (ou o alvo que `gc session list` mostra vivo no
+  rig). **Um workflow por bead** - verifique antes (`gc bd show <bead>`, convoy/drain
+  unit) e nunca crie duplicado: um sling sobre bead já expandida só re-roteia.
 - Acompanhe pelos donos, não por polling: `gc bd`, `gc session list`, journal do
   supervisor, `gh run watch` para o gate.
 - O worker entrega o PR; a sessão valida (diff no aceite, teste que falha sem a mudança),
-  roda o gate obrigatório (`verify`), mergeia e fecha os beads do workflow com a URL do merge.
-- Se o worker morrer/ociosar: `unclaim --force` com lease expirada, adote o diff, teste em
-  cgroup, commite pelo hook, empurre e abra o PR.
+  roda o gate obrigatório (`verify`), mergeia e registra o merge na bead de entrega. Os
+  beads de controle do workflow (`implement` root, drain unit, step specs) são
+  fechados pelo `core.control-dispatcher`/reconciliação do convoy; feche à mão só o
+  que ele não avança, e registre o defeito no dono.
+- Se o worker morrer/ociosar: `gc bd unclaim <bead> --force` com lease expirada, adote
+  o diff, teste em cgroup, commite pelo hook, empurre e abra o PR.
 - Defeito de infraestrutura (ex.: Actions desabilitado no repo) é corrigido no dono, nunca
   contornado por `--admin` sem a decisão do operador.
 
