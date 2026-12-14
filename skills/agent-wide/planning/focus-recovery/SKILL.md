@@ -47,7 +47,10 @@ decisões a revisar e, por item restante, arquivos, linhas e decisões aprendida
 nada seja lido duas vezes. Não releia o que já está no contexto; leia arquivo grande pela
 faixa que importa.
 
-Dois procedimentos de continuidade pertencem a este dono. Leia
+Três procedimentos de continuidade pertencem a este dono. Leia
 [context canary](references/context-canary.md) para detectar cedo drift de instrução, perda
-por compactação ou podridão de contexto, e [compaction](references/compaction.md) quando
-uma sessão longa precisa de fronteira de contexto durável ou pacote de recuperação.
+por compactação ou podridão de contexto, [compaction](references/compaction.md) quando
+uma sessão longa precisa de fronteira de contexto durável ou pacote de recuperação, e
+[plan execution](references/plan-execution.md) para conduzir um plano longo (épico,
+hotfix, bugfix) com gitflow, beads, Gas City e subagentes até o fim, mantendo um handoff
+de goal ≤ 4k tokens.
