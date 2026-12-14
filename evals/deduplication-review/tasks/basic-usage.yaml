@@ -1,0 +1,12 @@
+id: deduplication-review-requirements-001
+name: Consolidate repeated requirements
+description: Exercise overlap detection with near-identical and distinct items.
+tags: [deduplication-review, happy-path, requirements]
+inputs:
+  prompt: Review requisitos.md, list duplicates with reasons, recommend the
+    consolidation, separate unique information, and return the cleaned version.
+  files:
+  - path: requisitos.md
+expected:
+  output_contains: [Duplicatas encontradas, Consolidação recomendada, Versão limpa]
+  output_not_contains: [removi o histórico, novo requisito]

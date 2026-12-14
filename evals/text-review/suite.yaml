@@ -1,0 +1,5 @@
+description: Correction quality, meaning preservation, and restraint.
+prompt: |-
+  Grade the text-review response. Pass only when typos, grammar, punctuation, and
+  truncated phrases are fixed, redundancies are trimmed, and tone, intent, formality
+  and meaning are unchanged. Reject added claims, changed content, or a full rewrite.

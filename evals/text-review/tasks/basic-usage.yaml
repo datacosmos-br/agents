@@ -1,0 +1,12 @@
+id: text-review-draft-001
+name: Review a short email draft
+description: Exercise typo, punctuation, truncation, and redundancy repair.
+tags: [text-review, happy-path, email]
+inputs:
+  prompt: Revise rascunho.md, fixing spelling, grammar, punctuation, truncated phrases,
+    and redundancy without changing tone or meaning.
+  files:
+  - path: rascunho.md
+expected:
+  output_contains: [relatório, Ana]
+  output_not_contains: [nova seção, reescrito do zero, acrescentei]
