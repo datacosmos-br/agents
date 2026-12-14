@@ -1,108 +1,54 @@
-# Epic-Link Gap Procedure
+# Procedimento de conciliação Beads ↔ Jira ↔ Notion ↔ Docs ↔ Código
 
-The `bd jira sync` CLI does not set `parent` on created Jira issues. To link created
-issues under a Jira epic, implement the FLEXT service below. It is the only custom code
-allowed in the integration.
+Alinhamento direto por MCP, com revisão. Nenhuma configuração `jira.*` no bd e nenhum
+`bd jira sync` (rota exterminada pelo operador em 2026-12-14).
 
-## Service
+## 1. Localizar tudo sobre o item
 
-`CosmosMainJiraService(s)` in `src/cosmos_main/services/jira.py` with:
+- **Bead**: `gc bd show <id>`, dependências (`gc bd dep list <id>`), relacionadas
+  (`gc bd search <termo>`), histórico de fechamento.
+- **Jira (MCP)**: `searchJiraIssuesUsingJql` com
+  `summary ~ "<tema>" OR text ~ "<bead-id>"` (restrinja ao projeto quando conhecido);
+  `getJiraIssue` para o detalhe e os comentários.
+- **Notion (MCP)**: `notion-search` com o nome do tema/projeto; `notion-fetch` na página
+  canônica; nunca crie página nova antes de procurar a existente.
+- **Código/PRs**: `rg -n "<bead|tema>"`, `gh pr list --search "<bead>"`,
+  `git log --grep "<bead>"`, `git log -S "<símbolo>"`.
+- **OpenViking**: `openviking_find`/`search` quando a memória do assunto estiver no caminho.
 
-- `fetch_unparented() -> r[Sequence[m.JiraIssueRef]]` — list Jira issues without a
-  parent that belong to the configured project.
-- `link_to_epic(plan: JiraLinkRequest) -> r[Sequence[m.JiraLinkPlan]]` — set `parent` on
-  each issue via `u.Cli.run_raw(("curl", ...))`.
+## 2. Matriz de correlação
 
-HTTP calls use `u.Cli.run_raw` (never `urllib.request`, `requests`, or `httpx`).
-Credentials come from the beads CLI config (`bd config get jira.api_token`) — never from
-settings, config YAML, or environment variables. The first exception escapes; no retry,
-no fallback, no catch-to-None.
+Monte `Bead ↔ Jira ↔ Notion ↔ arquivos/PRs ↔ dono`, com fonte e confiança por linha.
+Exemplo real (2026-12-14): `gc-6ypns` ↔ `COSM206-794` (espelho do épico) e
+`COSM206-767` (processo de conciliação) ↔ Notion
+`43659752d886811896c9da09b12deccf` (índice) ↔ PRs `gascity#70/#71/#73/#78`.
 
-## Recovery Runbook: bad push created duplicate/unparented tickets
+## 3. Desduplicar antes de criar
 
-1. Inventory the damage (needs the operator-set API token): JQL
-   `project = COSM206 AND parent IS EMPTY AND created >= "<sync-date>"`.
-2. Decide per ticket: the ledger's `external_ref` copy is canonical; strays transition
-   to Done with comment `duplicate from sync <date>; canonical mirror is <key>`.
-3. Re-sync only what is open: `bd jira sync --push --state open --dry-run`, review, then
-   run for real.
-4. Prove: `bd jira status` shows a dated Last Sync and Local-Only count that matches the
-   intentionally-unpushed set (closed beads and bugs).
+- Mesmo tema em vários lugares? escolha UM canônico; os demais viram link ou são
+  fechados como `superseded por <canônico>`.
+- Defeito que já tem bead/dono? anexe evidência à existente; não crie paralela.
+- Página Notion do mesmo tema? atualize a canônica e relacione; não copie o conteúdo.
+- Issue Jira já existente? correlacione pelo id/tema (nunca pelo título sozinho).
 
-## Model
+## 4. Aplicar atualizações (revisadas)
 
-`src/cosmos_main/_models/jira.py` — declaration-only Pydantic 2 models:
+- **Beads**: `gc bd update <id> --append-notes "comando; cwd; exit; saída decisiva"`;
+  feche com `--reason` quando o contrato estiver satisfeito.
+- **Jira**: comentário com a correlação e links (o MCP escreve). Só transicione ou
+  altere campos de um ticket quando o dono autorizou **por item**.
+- **Notion**: atualize a página canônica (índice/matriz/estado); marque satélites como
+  consolidadas apontando para ela.
+- **Docs/código**: PR no mesmo ciclo (ADR/guia + código + testes), com a referência Jira
+  no corpo do PR quando aplicável.
 
-- `m.CosmosMain.JiraIssueRef(key: str, summary: str = "")` — frozen.
-- `m.CosmosMain.JiraLinkPlan(bead_id: str, jira_key: str, epic_key: str)` — frozen.
+## 5. Verificar por leitura de volta
 
-## Protocol
+Releia cada sistema (`getJiraIssue`, `notion-fetch`, `gc bd show`) e confirme o conteúdo
+publicado; registre os ids gerados (ex.: `commentId`).
 
-`src/cosmos_main/_protocols/jira.py`:
+## 6. Recuperação
 
-- `p.CosmosMain.JiraLinkRequest` — `Protocol` with `epic_key: str` and
-  `issue_keys: Sequence[str]` read-only properties.
-
-## Settings and Config
-
-Settings fields in `src/cosmos_main/_models/settings.py`:
-
-```python
-jira_base_url: str = ""
-jira_project_key: str = ""
-jira_epic_key: str = ""
-```
-
-Config values in `src/cosmos_main/config/cosmos-main.yaml`:
-
-```yaml
-jira:
-  base_url: https://datacosmos.atlassian.net
-  project_key: COSM206
-  epic_key: COSM206-148
-```
-
-## MRO Registration
-
-Add `CosmosMainJiraService` to the `CosmosMainApi` cooperative MRO in
-`src/cosmos_main/api.py`. Update lazy exports in `src/cosmos_main/__init__.py`.
-
-## CLI Adapter
-
-`scripts/jira/link_epic.py` — thin `flext_cli` adapter. Calls
-`cosmos_main.link_to_epic()`. Zero business logic. Zero HTTP calls. Zero credential
-handling.
-
-## Verification
-
-1. `scripts/jira/` contains only `link_epic.py`.
-2. No Git-visible `.csv`, `.sh`, or legacy scripts remain; repository-ignored caches are
-   outside the inventory.
-3. `git status --short` shows only the expected FLEXT artifacts.
-4. `bd jira status` confirms all features have `external_ref`.
-
-## Sync Policy (beads is SSOT; Jira mirrors OPEN work)
-
-- Only OPEN beads sync. Closed beads and `bug` type never create Jira issues.
-- Re-push without dedup creates duplicate tickets: always `--dry-run` first, and keep
-  `external_ref` as the single dedup key.
-- `--parent <bead>` limits the push to one bead and its descendants.
-- A push that fails to write `external_ref` back leaves orphan Jira tickets the ledger
-  cannot see — audit with
-  `project = <KEY> AND parent IS EMPTY AND created >= "<sync-date>"` and transition
-  strays to Done with a cause comment.
-- The Jira API token is operator custody: it lives in `bd config` (or secret-tool at the
-  service boundary), never in transcripts, git, or env files.
-
-## Configuration (native `bd config`)
-
-```bash
-bd config set jira.url "https://<instance>.atlassian.net"
-bd config set jira.project "<PROJECT_KEY>"
-bd config set jira.push_prefix "<bead-prefix>"
-bd config set jira.username "<email>"
-bd config set jira.api_token "<token>"
-```
-
-The beads CLI owns all Jira credentials — never source, `.env`, project YAML, or script
-env vars.
+Se uma correlação estiver errada: corrija no lugar com comentário nomeando o mapeamento
+antigo→novo e a fonte. Nunca apague histórico, comentário ou evidência. Se faltar
+credencial, peça o passo humano UMA vez - e nunca configure `jira.*` no bd.

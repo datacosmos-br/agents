@@ -1,42 +1,50 @@
 ---
 name: beads-jira
-description: "Sincroniza beads com Jira Cloud pela CLI bd jira nativa. USE FOR: integrar beads ao Jira ou ligar epics."
+description: "Alinha beads com Jira e Notion por MCP direto (sem bd jira). USE FOR: correlacionar bead com issue Jira, conciliar tema/épico e documentar no Notion. DO NOT USE FOR: configurar credenciais jira no bd, sync automático bd jira ou transição de tickets alheios sem instrução por item."
 metadata:
-  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-09-02","route:agent","subject:beads","subject:flext","supersedes:skill:beads-jira-integration","usage:router"]'
+  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-14","route:agent","subject:beads","subject:jira","usage:router"]'
 ---
 
-# Beads Jira Integration
+# Beads ↔ Jira ↔ Notion alignment
 
-Activate when integrating beads with Jira Cloud. Sync goes through the native `bd jira`
-CLI; the only custom code is the FLEXT `CosmosMainJiraService` epic-link gap. Read the
-[complete procedure](references/procedure.md) before the first push — it owns configuration, sync
-policy, credential custody, and the recovery runbook.
+Ative quando o trabalho de beads precisa aparecer/conciliar no Jira ou Notion. O
+alinhamento é **direto por MCP** (Jira e Notion), com um dono por superfície:
 
-## Sync (native `bd jira sync`)
+| Superfície | Papel | Dono |
+| --- | --- | --- |
+| Código + PRs | verdade do que foi entregue | GitHub / repositórios |
+| Beads | verdade de execução | `gc bd` (Gas City) |
+| Jira | coordenação externa/negócio | projeto (ex. COSM206), via MCP |
+| Notion | documentação durável e discussão | páginas do workspace, via MCP |
 
-```bash
-bd jira sync --push --state open --dry-run     # preview; always first
-bd jira sync --push --state open --create-only # create new issues only
-bd jira sync --pull --state open               # pull status changes
-```
+Leia o [procedimento completo](references/procedure.md) antes da primeira conciliação.
 
-`--state` defaults to `all` upstream — always pass `--state open`. The CLI writes
-`external_ref`, the only dedup key; never set it by hand and never re-push without
-reviewing a dry run. The beads CLI owns every credential.
+## Regra exterminada (2026-12-14)
 
-## Hierarchy Alignment
+`bd config set jira.*` e `bd jira sync` **não existem mais** como rota: o operador as
+exterminou ("extermine isso ... SEM CHANCE"). Nunca configure token/URL/projeto no bd e
+nunca rode sync automático. O alinhamento é feito por MCP com revisão.
 
-| Beads                   | Jira               |
-| ----------------------- | ------------------ |
-| feature (macro épico)   | Task under Epic    |
-| task (child of feature) | Subtask under Task |
-| bug                     | not pushed to Jira |
+## Conciliação em uma frase
 
-Epic key: `config.CosmosMain.jira.epic_key`. Only OPEN beads sync.
+Ao pegar um bead/tema/épico/discussão: localize tudo sobre ele em todas as fontes,
+atualize tudo junto, **desduplique por identidade/tema (nunca por título)**, relacione,
+feche o que foi resolvido e atualize o resto - nunca crie item paralelo para algo que já
+tem dono.
 
-## Prohibited Patterns
+## Convenção de leitura da hierarquia
 
-- Jira REST calls outside `bd jira` or the FLEXT service (`urllib.request`, `requests`,
-  `httpx` included).
-- CSV data layers; data lives in beads; no superseded feature beads open; no hand-edited
-  `custom.mk` with bead IDs or Jira keys.
+| Beads | Jira |
+| --- | --- |
+| feature (macro épico) | Task sob Epic |
+| task (filha de feature) | Subtask sob Task |
+| bug | normalmente não espelhado |
+
+É uma convenção de leitura, não automação.
+
+## Padrões proibidos
+
+- `bd config set jira.*`, `bd jira sync`, token Jira em settings/env do bd.
+- Item paralelo para defeito/tema que já tem dono; lista mantida à mão.
+- Transicionar, fechar ou reescrever ticket de outra equipe sem instrução por item -
+  concilie por comentário/relacionamento, não por mutação silenciosa.
