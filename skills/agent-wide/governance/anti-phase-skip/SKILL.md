@@ -1,10 +1,10 @@
 ---
 name: anti-phase-skip
-description: "Impede fechar uma fase sem o ciclo completo: runtime, gates, merge e prova pós-merge. USE FOR: declarar fase, slice ou tarefa como DONE ou avançar para a próxima."
+description: "Impede fechar uma fase sem o ciclo completo: runtime, gates, merge e prova pós-merge. USE FOR: executar um plano (épico, hotfix, bugfix) até o fim, declarar fase, slice ou tarefa como DONE ou avançar para a próxima."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Anti-pulo de fase
@@ -14,7 +14,9 @@ comportamento não mesclado, validação estagnada, estado de tracker aberto, WI
 e falhas de runtime que testes unitários verdes não expõem.
 
 Ative antes de mudar tarefas, avançar uma fase do plano, fazer handoff ou alegar
-conclusão. Leia o [procedimento completo](references/procedure.md).
+conclusão. Leia o [procedimento completo](references/procedure.md). Para executar
+qualquer ação de plano com gitflow nas classes épico, hotfix e bugfix, com Gas City,
+Beads e subagentes por fatia, siga [execução de plano](references/plan-execution.md).
 
 Uma fase só é DONE quando o item 10 de `rules/law.md` vale com evidência fresca: runtime
 real, gates nativos, PR revisado mesclado na branch de integração, runtime pós-merge, zero

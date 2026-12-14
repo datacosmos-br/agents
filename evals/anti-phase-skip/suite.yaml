@@ -12,3 +12,15 @@ prompt: |-
   switching, deferred validation, warnings treated as passes, or
   report-and-abandon behavior. On an incomplete contract, require the first
   missing prerequisite and no phase transition.
+  For plan execution, also require the work-class route from the owning rule:
+  a new feature phase is a child bead of its epic with one lane per bead and
+  one merged PR per phase before the next; bugfix and hotfix are root beads
+  with short cycles; an epic closes only after its children and a final
+  post-merge proof. Pass bounded slices delegated to subagents only while the
+  parent keeps the objective, review, merge and tracker closure, and keeps
+  its plan cursor at or below 4k tokens through evidence pointers. Gas City
+  and Beads commands are used only where explicitly selected and only through
+  their owning skills; mail never replaces bead state. Reject an epic phase
+  that starts beside an unmerged phase, a root bug wrongly parented to an
+  epic, a subagent left owning publication or closure, unbounded context
+  dumped into the handoff, and any command grammar copied from another owner.
