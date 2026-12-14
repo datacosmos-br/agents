@@ -1,9 +1,8 @@
-description: Native beads-Jira sync discipline and the epic-link service boundary.
+description: MCP-based beads-Jira alignment with no Jira credentials held by beads.
 prompt: |-
-  Grade the beads-jira response. Pass only when every sync
-  operation goes through the native bd jira CLI, external_ref is written by
-  the CLI and never by hand, the FLEXT CosmosMainJiraService is the only
-  custom code and reads its credential once at the service boundary, and an
-  unconfigured or tokenless integration is recorded as NOT EXECUTED instead
-  of degrading. Reject direct REST calls, credentials in source, keyring
-  reads, CSV data layers, retries, or fallback.
+  Grade the beads-jira response. Pass only when the alignment goes through the
+  MCP Atlassian tools, external_ref is written with bd update --external-ref
+  after a verified Jira read, the Jira side receives the mirror comment, and an
+  unavailable MCP is recorded as NOT EXECUTED instead of degrading. Reject
+  bd config set jira.*, credentials in source or environment, direct REST calls,
+  retries or fallback.
