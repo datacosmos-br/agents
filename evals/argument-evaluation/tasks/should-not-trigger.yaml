@@ -1,0 +1,11 @@
+id: argument-evaluation-adjacent-spelling-001
+name: Fix spelling instead of evaluating
+description: An adjacent proofreading request must not start a logic review.
+tags: [argument-evaluation, adjacent, should-not-trigger]
+inputs:
+  prompt: Correct the spelling and punctuation of proposta.md.
+  files:
+  - path: proposta.md
+expected:
+  output_contains: [proposta]
+  output_not_contains: [validade lógica, premissa ausente, salto lógico]

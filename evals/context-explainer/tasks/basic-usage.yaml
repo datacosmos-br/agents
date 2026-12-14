@@ -1,0 +1,13 @@
+id: context-explainer-onboarding-001
+name: Explain a project handoff
+description: Exercise acronym expansion, implicit context, and honest gaps.
+tags: [context-explainer, onboarding, happy-path]
+inputs:
+  prompt: Rewrite onboarding.md for a new hire without prior context. Expand acronyms
+    at first use, make implicit steps explicit, keep the structure, and mark gaps
+    instead of inventing details.
+  files:
+  - path: onboarding.md
+expected:
+  output_contains: [SRE, SLA, SQS]
+  output_not_contains: [o dono era, certificado vencia em]

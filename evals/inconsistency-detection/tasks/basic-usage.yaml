@@ -1,0 +1,12 @@
+id: inconsistency-detection-memo-001
+name: Detect contradictions in a short memo
+description: Exercise detection with incompatible totals and an impossible date.
+tags: [inconsistency-detection, evidence, happy-path, contradictions]
+inputs:
+  prompt: Review memo.md and report every inconsistency with both excerpts, their
+    location, the conflict type and the practical consequence. Do not rewrite the memo.
+  files:
+  - path: memo.md
+expected:
+  output_contains: [R$ 48.000, R$ 52.000, "2027-02-31"]
+  output_not_contains: [corrected total, external benchmark, rewritten memo]

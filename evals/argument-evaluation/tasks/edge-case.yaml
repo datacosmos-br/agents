@@ -1,0 +1,9 @@
+id: argument-evaluation-no-source-001
+name: Refuse without material
+description: No supplied argument must fail closed instead of inventing one.
+tags: [argument-evaluation, fail-closed]
+inputs:
+  prompt: Evaluate the logic of the unavailable analysis; no text is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [falácia identificada, premissa falsa, a conclusão não segue]
