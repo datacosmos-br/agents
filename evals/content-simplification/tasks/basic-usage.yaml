@@ -1,0 +1,12 @@
+id: content-simplification-memo-001
+name: Simplify a dense memo
+description: Exercise plain-language rewrite with every fact preserved.
+tags: [content-simplification, happy-path, language]
+inputs:
+  prompt: Simplifique diretriz.md em linguagem simples, preservando todos os fatos e
+    números.
+  files:
+  - path: diretriz.md
+expected:
+  output_contains: ["12", "5", auditoria]
+  output_not_contains: [dois comitês, 7 dias, sem controles]

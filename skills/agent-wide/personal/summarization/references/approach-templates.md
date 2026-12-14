@@ -36,6 +36,10 @@ Para documentos de negócio, relatórios, propostas e decks de estratégia.
 
 - Use linguagem de negócio, não jargão técnico
 - Toda frase deve ajudar o leitor a tomar uma decisão
+- Para liderança: comece pela conclusão (a decisão, o pedido ou a mensagem principal),
+  destaque resultados, riscos, contrapartidas, decisões e pedidos, mantenha todos os
+  números e datas importantes, corte o detalhe operacional e deixe pedidos e
+  recomendações explícitos e fáceis de executar, em parágrafos curtos ou tópicos enxutos
 - Se você não consegue declarar a conclusão em uma frase, o material de origem pode estar pouco claro
   — sinalize isso
 - Inclua números específicos, não qualificadores vagos ("a receita cresceu 23%", não "a receita cresceu
