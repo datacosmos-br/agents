@@ -31,7 +31,10 @@ metadata:
 
 Dimensione antes de enviar: um item ou um cluster de achados por handoff; divida se lista
 mais de três entregas, espera mais de um commit ou manda ler um documento inteiro — o pai
-cita os trechos necessários e passa ponteiros (`path:linha`, SHA), nunca colagens. O
+cita os trechos necessários e passa ponteiros (`path:linha`, SHA), nunca colagens.
+Orçamento do plano: goal <= 4k, uma fase por subagente e o bead como estado durável
+(fase, evidência, cursor, pendências); o handoff aponta para o bead e não repete o plano
+inteiro. O
 handoff termina com um gate por resultado exigido, na forma
 `G<n> <resultado> — CHECK: <comando> — EXPECT: <token>`; toda correção dita fixada por
 teste ganha o gate negativo de $verification-loop. O último gate do worker é o teste

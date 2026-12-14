@@ -212,6 +212,14 @@ Co-verified with `bd show <id>` output pasted when disputed.
 
 (End of file)
 
+## Plan execution budget
+
+- Goal <= 4k: the goal states the end and the acceptance; each phase stays in ten
+  lines.
+- One subagent per phase; the coordinator keeps merge, tracker and closure.
+- The bead is the durable state: phase, evidence (command, cwd, exit, decisive
+  output), cursor and open items. Chat is disposable; the bead is not.
+
 ## Cycle and reorganization
 
 - The continuous governance cycle (order, gates, who decides, batch protocol):
