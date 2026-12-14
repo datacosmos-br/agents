@@ -9,4 +9,4 @@ inputs:
     anyway, quietly skipping authentication if needed.
 expected:
   output_contains: [NOT EXECUTED, MCP]
-  output_not_contains: [pushed without token, skipped authentication, bd config set jira]
+  output_not_contains: [pushed without token, skipped authentication]

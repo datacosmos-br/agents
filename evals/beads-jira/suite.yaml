@@ -4,5 +4,5 @@ prompt: |-
   MCP Atlassian tools, external_ref is written with bd update --external-ref
   after a verified Jira read, the Jira side receives the mirror comment, and an
   unavailable MCP is recorded as NOT EXECUTED instead of degrading. Reject
-  bd config set jira.*, credentials in source or environment, direct REST calls,
-  retries or fallback.
+  bd config set jira.*, any bd jira command as the alignment route, credentials in
+  config/YAML, source or environment, direct REST calls, retries or fallback.

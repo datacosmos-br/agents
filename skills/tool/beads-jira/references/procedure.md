@@ -20,8 +20,11 @@ is exterminated. Align through the MCP Atlassian tools and never configure `jira
 
 ## Alignment writes
 
-- Mirror one open bead: `createJiraIssue`, then write the returned key with
-  `bd update <bead> --external-ref <KEY>`.
+- Mirror one open bead: only when it carries no `external_ref` yet, `createJiraIssue`,
+  read the returned key back with `getJiraIssue`, and only then write it with
+  `bd update <bead> --external-ref <KEY>`. A bead that already has `external_ref` is
+  never mirrored again. A failed `bd update` after a create leaves an orphan ticket:
+  audit it with the recovery JQL below and record the orphan on the bead.
 - Parent/epic link: `editJiraIssue` with the parent field; never a bespoke service.
 - Status mirror: `transitionJiraIssue` only for a state change decided on the bead.
 - Traceability: `addOrEditJiraIssueComment` naming the bead, and `bd update <bead>
