@@ -1,38 +1,22 @@
 # ADR-0045 — Projetos registrados como rig não carregam artefatos de beads, Gas City ou ai-hub
 
-**Status:** Proposto (revisão do operador antes do merge), 2026-12-13.
-**Scope:** `flext`, `flext-infra`, `gascity`, `beads`, `ai-hub`, `agents`, `.beads` das rigs e `city.toml`.
-**Bead:** `gc-6ypns.13` (epic) / `ag-m74x` (esta lane).
+**Status:** Accepted, 2026-12-13.
+**Escopo:** todas as rigs, a cidade e os serviços de integração. Complementa ADR-0008 e ADR-0036.
+**Beads:** `gc-6ypns.13`, `ag-m74x` e `ag-se56`.
 
-## Context
+## Contexto
 
-Medido em 2026-12-13 na city `~/gc` (`gc 1.5.1-fc.5`, `bd 1.4.0-rc.4`, `dolt 2.7.8`):
+Em 13/12/2026, o diagnóstico inicial de `flext` e `aihub` registrou falhas de
+`identity_match`. O gerador do projeto podia remover de `.beads/config.yaml`
+as chaves de endpoint escritas pela cidade. O preflight classificava o arquivo
+como `LegacyMinimal` antes de consultar o banco. A ausência de aviso em uma
+execução posterior não prova que o store migrou.
 
-- `gc convoy stranded` emite `native_store_unavailable gate=identity_match` para `~/flext` e
-  `~/ai-hub`. Das 20 rigs, só essas duas são `LegacyMinimal` (`.beads/config.yaml` sem
-  `gc.endpoint_origin|endpoint_status|dolt.host|port|socket|user`).
-- O `.beads/config.yaml` dessas rigs é gerado pelo `flext-infra`
-  (`templates/project/base/beads-config.yaml.j2`), que só emite o bloco `gc` com o opt-in
-  `repository.gascity_enabled: true`; o `make check` remove as chaves que o `gc` escreve.
-- `~/gascity/internal/beads/contract/connection.go:542-562,866` classifica `LegacyMinimal`;
-  `~/gascity/cmd/gc/bd_env.go:542-556` só gera alvo de sonda para `Authoritative`;
-  `cmd/gc/native_store_direct_other.go:9-11` não tem segunda via no Linux;
-  `internal/beads/contract/preflight_checker.go:391-408` descarta o motivo e emite WARN genérico.
-- Fatos de reuso que a decisão usa: `bd` trata `BEADS_DIR` como autoritativo e desliga a busca
-  para cima (`~/beads/internal/beads/beads.go:1403-1430`); `gc` decide endpoint só por arquivo
-  (`connection.go:542-552`) e usa sempre `<rig.Path>/.beads` em ~20 pontos, com
-  `resolveStoreScopeRoot` (`cmd/gc/main.go:2103`) já centralizando parte; o design do gascity
-  endossa env no lugar de editar arquivos (`engdocs/design/beads-dolt-contract-redesign.md:158`).
-- `ai-hub` já projeta `connection.envrc` **fora** do checkout e lê `dolt-state.json`
-  (`tracker_projection.py:377-402,469`), tem `DirenvLibrary` (`services/maintain.py:524-540,1238`)
-  e ainda grava `.envrc.ai-hub` em cada checkout (`config/managed-artifacts.yaml:29-34`).
-- `direnv` carrega `~/.config/direnv/lib/*.sh` antes de qualquer `.envrc`.
-- A regra `~/agents/rules/architecture/checkout-topology.md` exige que um repo só alcance fora
-  de si por configuração declarada.
+O Beads já respeita `BEADS_DIR`. O AI Hub já lê `dolt-state.json` e projeta
+conexões fora do checkout. A identidade por ambiente segue o desenho de
+`engdocs/design/beads-dolt-contract-redesign.md` do Gas City.
 
-## Decision
-
-Um dono por superfície; conflito vira erro explícito:
+## Decisão
 
 | Superfície | Dono | Onde |
 |---|---|---|
@@ -52,14 +36,15 @@ Regras que decorrem da tabela:
    worktrees e subprojetos; nenhum arquivo do repo é editado para isso.
 3. Contradição entre arquivo e ambiente é erro explícito, nunca precedência silenciosa.
 4. A porta do Dolt tem uma única autoridade viva: `dolt-state.json`.
-5. Migração é por rig, uma de cada vez, com prova nos três locais (repo, worktree,
+5. Migrar primeiro `flext`, depois `aihub` e então as demais rigs, uma por vez, com prova nos três locais (repo, worktree,
    subprojeto) antes de remover o `.beads/` do repo.
 
-## Consequences
+## Consequências
 
 - `flext-infra`: removem-se `resolve_beads`, `_beads_route_gate`, `gascity_enabled`, os templates
   `beads-config.yaml.j2` / `config/beads.yaml.j2` e o bloco projetado `beads` de `tooling.yaml`.
-- `gascity`: campo `store_dir` em `Rig` com padrão `<city>/rigs/<rig>/.beads` e resolvedor único;
+- `gascity`: campo `store_dir` em `Rig` resolvido por `EffectiveStoreDir`. Sem declaração,
+  a rig mantém `<rig.Path>/.beads`. Na migração, a cidade declara o caminho da tabela.
   `ResolveScopeConfigState` aceita `GC_RIG`+`GC_CITY_PATH` como origem herdada; `gc doctor` ganha
   `rig:<name>:store-location` e reaper de worktrees; o preflight informa o motivo real.
 - `ai-hub`: `DirenvLibrary` gera a lib; `.envrc.ai-hub` sai de `managed-artifacts.yaml`; o `bd()`
@@ -71,7 +56,7 @@ Regras que decorrem da tabela:
 - Enquanto a migração não termina, o estado atual (arquivo gerado na rig) é dívida rastreada
   pelas beads do épico `gc-6ypns.13`, não um segundo contrato.
 
-## Alternatives considered
+## Alternativas consideradas
 
 - **Manter `.beads` por repo (status quo):** duas autoridades para o mesmo store e um gerador
   que apaga o que o `gc` escreve; rejeitado.
