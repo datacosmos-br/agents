@@ -1,28 +1,29 @@
 ---
 name: beads-jira
-description: "Sincroniza beads com Jira Cloud pela CLI bd jira nativa. USE FOR: integrar beads ao Jira ou ligar epics."
+description: "Alinha beads com Jira Cloud pelo canal autorizado (MCP Atlassian; REST fora do bd jira autorizado pelo operador). USE FOR: integrar beads ao Jira ou ligar epics."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-09-02","route:agent","subject:beads","subject:flext","supersedes:skill:beads-jira-integration","usage:router"]'
 ---
 
 # Beads Jira Integration
 
-Activate when integrating beads with Jira Cloud. Sync goes through the native `bd jira`
-CLI; the only custom code is the FLEXT `CosmosMainJiraService` epic-link gap. Read the
-[complete procedure](references/procedure.md) before the first push — it owns configuration, sync
-policy, credential custody, and the recovery runbook.
+Activate when integrating beads with Jira Cloud. The authorized channel is the
+Atlassian MCP connection (read/write); REST outside `bd jira` is authorized by the
+operator (2026-12-14). `bd jira sync` is **not** the channel and nothing depends on a
+Jira API token in `bd config`. Read the [complete procedure](references/procedure.md)
+before the first write — it owns identity, policy, credential ownership and the
+recovery runbook.
 
-## Sync (native `bd jira sync`)
+## Alignment model
 
-```bash
-bd jira sync --push --state open --dry-run     # preview; always first
-bd jira sync --push --state open --create-only # create new issues only
-bd jira sync --pull --state open               # pull status changes
-```
-
-`--state` defaults to `all` upstream — always pass `--state open`. The CLI writes
-`external_ref`, the only dedup key; never set it by hand and never re-push without
-reviewing a dry run. The beads CLI owns every credential.
+- Beads is the execution SSOT; Jira mirrors OPEN work.
+- `external_ref` is the only dedup key, in canonical form
+  `<jira.url>/browse/<KEY>`. A bare key or `jira-<KEY>` is not recognized by the CLI
+  and would be overwritten by a future push.
+- Every Jira mutation carries an audit comment with the bead id and is read back.
+- Bugs and closed beads are never mirrored as new Jira issues.
+- Plan before applying: a reviewed dry-run report, one item at a time, never by title
+  similarity.
 
 ## Hierarchy Alignment
 
@@ -36,7 +37,7 @@ Epic key: `config.CosmosMain.jira.epic_key`. Only OPEN beads sync.
 
 ## Prohibited Patterns
 
-- Jira REST calls outside `bd jira` or the FLEXT service (`urllib.request`, `requests`,
-  `httpx` included).
+- Writing the Jira token into `bd config` (`jira.api_token`) or any project config.
+- Linking by title similarity; identity needs evidence (canonical ref, body, code).
 - CSV data layers; data lives in beads; no superseded feature beads open; no hand-edited
   `custom.mk` with bead IDs or Jira keys.

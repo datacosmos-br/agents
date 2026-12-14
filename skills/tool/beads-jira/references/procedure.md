@@ -1,8 +1,10 @@
 # Epic-Link Gap Procedure
 
-The `bd jira sync` CLI does not set `parent` on created Jira issues. To link created
-issues under a Jira epic, implement the FLEXT service below. It is the only custom code
-allowed in the integration.
+The authorized channel for Jira is the Atlassian MCP connection (read/write); REST
+outside `bd jira` is authorized by the operator (2026-12-14). `bd jira sync` is not the
+channel: it does not map `parent`, comments or assignee, and it must never depend on a
+token in `bd config`. The FLEXT service below remains the only custom code for epic
+linking when a repository needs it.
 
 ## Service
 
@@ -14,20 +16,21 @@ allowed in the integration.
   each issue via `u.Cli.run_raw(("curl", ...))`.
 
 HTTP calls use `u.Cli.run_raw` (never `urllib.request`, `requests`, or `httpx`).
-Credentials come from the beads CLI config (`bd config get jira.api_token`) — never from
-settings, config YAML, or environment variables. The first exception escapes; no retry,
-no fallback, no catch-to-None.
+Credentials belong to the MCP connection (OAuth) and, for FLEXT code, to the AI Hub
+credential projection (ADR-0040) — never to `bd config` (`jira.api_token`), settings,
+config YAML or env files. The first exception escapes; no retry, no fallback, no
+catch-to-None.
 
-## Recovery Runbook: bad push created duplicate/unparented tickets
+## Recovery Runbook: duplicate/unparented tickets
 
-1. Inventory the damage (needs the operator-set API token): JQL
-   `project = COSM206 AND parent IS EMPTY AND created >= "<sync-date>"`.
-2. Decide per ticket: the ledger's `external_ref` copy is canonical; strays transition
-   to Done with comment `duplicate from sync <date>; canonical mirror is <key>`.
-3. Re-sync only what is open: `bd jira sync --push --state open --dry-run`, review, then
-   run for real.
-4. Prove: `bd jira status` shows a dated Last Sync and Local-Only count that matches the
-   intentionally-unpushed set (closed beads and bugs).
+1. Inventory the damage through the MCP: JQL
+   `project = COSM206 AND parent IS EMPTY AND created >= "<date>"`.
+2. Decide per ticket: the ledger's canonical `external_ref` copy is the owner; strays
+   transition to Done with comment `duplicate from sync <date>; canonical mirror is <key>`,
+   or get a bead if the work is real and unowned.
+3. Apply only reviewed diffs through the MCP, each with an audit comment naming the bead.
+4. Prove: the parity pass is a no-op (ref ↔ key ↔ status ↔ priority), and every open
+   mirrored bead has one canonical ref.
 
 ## Model
 
@@ -79,30 +82,30 @@ handling.
 2. No Git-visible `.csv`, `.sh`, or legacy scripts remain; repository-ignored caches are
    outside the inventory.
 3. `git status --short` shows only the expected FLEXT artifacts.
-4. `bd jira status` confirms all features have `external_ref`.
+4. Every mirrored bead has one canonical `external_ref`, and the MCP parity pass is a
+   no-op (ref ↔ key ↔ status ↔ priority).
 
 ## Sync Policy (beads is SSOT; Jira mirrors OPEN work)
 
-- Only OPEN beads sync. Closed beads and `bug` type never create Jira issues.
-- Re-push without dedup creates duplicate tickets: always `--dry-run` first, and keep
-  `external_ref` as the single dedup key.
-- `--parent <bead>` limits the push to one bead and its descendants.
-- A push that fails to write `external_ref` back leaves orphan Jira tickets the ledger
-  cannot see — audit with
-  `project = <KEY> AND parent IS EMPTY AND created >= "<sync-date>"` and transition
-  strays to Done with a cause comment.
-- The Jira API token is operator custody: it lives in `bd config` (or secret-tool at the
-  service boundary), never in transcripts, git, or env files.
+- Only OPEN beads are mirrored. Closed beads and `bug` type never create Jira issues.
+- `external_ref` is the single dedup key and must be canonical
+  (`<jira.url>/browse/<KEY>`); a bare key or `jira-<KEY>` is a defect to normalize.
+- One bead per Jira key; an N:1 (one bead, two tickets) is documented on the ticket and
+  the open bead is the owner.
+- A stray Jira ticket the ledger cannot see is audited with
+  `project = <KEY> AND parent IS EMPTY AND created >= "<date>"` and either gets a bead
+  or transitions to Done with a cause comment.
+- No Jira credential lives in `bd config`, transcripts, git or env files.
 
-## Configuration (native `bd config`)
+## Configuration (correlation only)
 
 ```bash
 bd config set jira.url "https://<instance>.atlassian.net"
 bd config set jira.project "<PROJECT_KEY>"
 bd config set jira.push_prefix "<bead-prefix>"
 bd config set jira.username "<email>"
-bd config set jira.api_token "<token>"
+# NEVER: bd config set jira.api_token "<token>"
 ```
 
-The beads CLI owns all Jira credentials — never source, `.env`, project YAML, or script
-env vars.
+The token is not a beads config value. It belongs to the MCP connection (OAuth) or to the
+AI Hub credential projection; `bd config set jira.api_token` is prohibited.
