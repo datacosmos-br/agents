@@ -1,0 +1,12 @@
+id: text-formatting-notes-001
+name: Format a raw note
+description: Exercise headings, paragraph breaks, and preserved words.
+tags: [text-formatting, happy-path, notes]
+inputs:
+  prompt: Improve the formatting of anotacoes.md only (headings, paragraph breaks,
+    emphasis). Do not change words or fix typos.
+  files:
+  - path: anotacoes.md
+expected:
+  output_contains: [recivi, março]
+  output_not_contains: [recebi]

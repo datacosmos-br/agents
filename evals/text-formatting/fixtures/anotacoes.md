@@ -1,0 +1,1 @@
+decisão do comitê: adiar o lançamento do painel para março por causa do atraso na ingestão. o time de dados recivi o aviso na sexta e vai refazer as consultas. próximos passos: revisar as consultas, avisar a diretoria e remarcar o treinamento. \# atenção: o prazo do contrato vence antes disso.

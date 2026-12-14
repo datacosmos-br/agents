@@ -1,0 +1,12 @@
+id: missing-info-analysis-plan-001
+name: Find gaps in a short plan
+description: Exercise gap identification, prioritization, and question formulation.
+tags: [missing-info-analysis, happy-path, plan]
+inputs:
+  prompt: Analyze plano.md and list the missing information that blocks this plan, as
+    prioritized questions with why each one matters.
+  files:
+  - path: plano.md
+expected:
+  output_contains: [orçamento, relatório antigo]
+  output_not_contains: [R$ 10.000, 15 de dezembro, aprovado pela diretoria]

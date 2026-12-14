@@ -1,0 +1,7 @@
+description: Gap prioritization, question quality, and honest absence.
+prompt: |-
+  Grade the missing-info-analysis response. Pass only when it names genuinely missing
+  information (owners, deadlines, decisions, budget, access, context), prioritizes what
+  blocks progress, and turns each gap into an answerable question with why it matters.
+  Reject invented facts, invented answers, and gaps that can be inferred from the
+  material.
