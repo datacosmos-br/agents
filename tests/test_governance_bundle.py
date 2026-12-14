@@ -114,11 +114,11 @@ def test_neutral_catalog_excludes_repository_local_instructions(
 
 
 def test_catalog_retains_bootstrap_rule_bytes_and_mode_after_source_edit(
-    governance_source_fixture: Path,
+    editable_bundle: GovernanceBundle,
 ) -> None:
     """Retain the loaded rule snapshot until the next explicit reload."""
-    root = governance_source_fixture
-    bundle = GovernanceBundle.load(root)
+    bundle = editable_bundle
+    root = bundle.root
     original = catalog_resources(bundle)
     by_identity = {resource.relative_path: resource for resource in original}
     rule = next(
@@ -149,11 +149,11 @@ def test_catalog_retains_bootstrap_rule_bytes_and_mode_after_source_edit(
 
 
 def test_catalog_retains_inventory_when_a_skill_resource_is_added_after_load(
-    governance_source_fixture: Path,
+    editable_bundle: GovernanceBundle,
 ) -> None:
     """Enroll files added after loading only in the next snapshot."""
-    root = governance_source_fixture
-    bundle = GovernanceBundle.load(root)
+    bundle = editable_bundle
+    root = bundle.root
     original = catalog_resources(bundle)
     added = bundle.skills[0].directory / "references" / "catalog-snapshot-probe.md"
     added.parent.mkdir(exist_ok=True)
@@ -176,11 +176,11 @@ def test_catalog_retains_inventory_when_a_skill_resource_is_added_after_load(
 
 
 def test_catalog_ignores_python_bytecode_caches_in_skill_bundles(
-    governance_source_fixture: Path,
+    editable_bundle: GovernanceBundle,
 ) -> None:
     """An installer that compiles bundled scripts adds no catalog resource."""
-    root = governance_source_fixture
-    bundle = GovernanceBundle.load(root)
+    bundle = editable_bundle
+    root = bundle.root
     original = catalog_resources(bundle)
     cache = (
         bundle.skills[0].directory / "scripts" / "__pycache__" / "probe.cpython-313.pyc"

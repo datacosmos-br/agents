@@ -151,9 +151,9 @@ JWT_SECRET=change-me-to-a-random-string
 
 ```bash
 cd TARGET_DIR
-git init
-git add -A
-git commit -m "Initial open-source release
+flext-infra run -- git init
+flext-infra run -- git add -A
+flext-infra run -- git commit -m "Initial open-source release
 
 Forked from private source. All secrets stripped, internal references
 replaced with configurable placeholders. See .env.example for configuration."

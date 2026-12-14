@@ -128,11 +128,11 @@ Verify:
 ```bash
 # History shape must match the target release contract
 cd PROJECT_DIR
-git log --oneline
+flext-infra run -- git log --oneline
 # Any unexpected commit or unreachable source provenance is a failure.
 
 # Search history for potential secrets
-git log -p | grep -iE '(password|secret|api.?key|token)'
+flext-infra run -- git log -p | grep -iE '(password|secret|api.?key|token)'
 # Inspect every match; do not truncate findings or turn grep status into success.
 ```
 

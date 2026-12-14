@@ -1,5 +1,14 @@
 # ADR-0039 - Pyrefly is the only type checker
 
+<!-- TOC START -->
+
+- [Authority](#authority)
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Accepted **Date:** 2026-11-15 **Scope:** static type checking in every
 governed project; the typed tooling configuration in flext-infra that executes it
 

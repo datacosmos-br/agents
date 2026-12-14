@@ -8,9 +8,9 @@ container, etc).
 ### Adding agents
 
 ```text
-gc agent add --name <name>             # Scaffold agents/<name>/prompt.template.md
-gc agent add --name <name> --dir <rig> # Scaffold a rig-scoped agent.toml
-gc agent add --name <name> --prompt-template <file>
+ai-hub run -- gc agent add --name <name>             # Scaffold agents/<name>/prompt.template.md
+ai-hub run -- gc agent add --name <name> --dir <rig> # Scaffold a rig-scoped agent.toml
+ai-hub run -- gc agent add --name <name> --prompt-template <file>
 ```
 
 ### Sessions from templates
@@ -23,13 +23,13 @@ For cities migrating off the old multi-instance model, see
 Use the session commands directly:
 
 ```text
-gc session new <template>              # Create and attach to a new session
-gc session new <template> --no-attach  # Create a detached background session
-gc session suspend <id-or-template>    # Suspend a session
-gc session close <id-or-template>      # Close a session permanently
-gc session kill <name>                 # Force-kill an agent session
-gc session nudge <name> <message...>   # Send text to a running agent session
-gc session logs <name>                 # Show session logs for an agent
+ai-hub run -- gc session new <template>              # Create and attach to a new session
+ai-hub run -- gc session new <template> --no-attach  # Create a detached background session
+ai-hub run -- gc session suspend <id-or-template>    # Suspend a session
+ai-hub run -- gc session close <id-or-template>      # Close a session permanently
+ai-hub run -- gc session kill <name>                 # Force-kill an agent session
+ai-hub run -- gc session nudge <name> <message...>   # Send text to a running agent session
+ai-hub run -- gc session logs <name>                 # Show session logs for an agent
 ```
 
 When multiple sessions exist for the same template, use the session ID.
@@ -46,8 +46,8 @@ for the cap ladder, `scale_check` semantics, and routing.
 ### Lifecycle
 
 ```text
-gc agent suspend <name>                # Suspend agent (reconciler skips it)
-gc agent resume <name>                 # Resume a suspended agent
+ai-hub run -- gc agent suspend <name>                # Suspend agent (reconciler skips it)
+ai-hub run -- gc agent resume <name>                 # Resume a suspended agent
 ```
 
 Effective suspension is derived from `workspace.suspended` + rig + agent, never from a
@@ -59,12 +59,12 @@ Process-intrinsic commands, called by agent code **from inside a session**, not 
 humans. They coordinate lifecycle through session metadata.
 
 ```text
-gc runtime drain <name>                # Set GC_DRAIN; ask session to wind down
-gc runtime undrain <name>              # Clear GC_DRAIN and GC_DRAIN_ACK
-gc runtime drain-check [name]          # Exit 0 = draining, 1 = not (for `if`)
-gc runtime drain-ack [name]            # Set GC_DRAIN_ACK, then poke controller
-gc runtime request-restart             # Set GC_RESTART_REQUESTED, block until killed
-gc runtime heartbeat [--duration]      # Hold off idle-timeout + max-session-age
+ai-hub run -- gc runtime drain <name>                # Set GC_DRAIN; ask session to wind down
+ai-hub run -- gc runtime undrain <name>              # Clear GC_DRAIN and GC_DRAIN_ACK
+ai-hub run -- gc runtime drain-check [name]          # Exit 0 = draining, 1 = not (for `if`)
+ai-hub run -- gc runtime drain-ack [name]            # Set GC_DRAIN_ACK, then poke controller
+ai-hub run -- gc runtime request-restart             # Set GC_RESTART_REQUESTED, block until killed
+ai-hub run -- gc runtime heartbeat [--duration]      # Hold off idle-timeout + max-session-age
 ```
 
 `drain-check` is exit-code driven — use it in a conditional, never parse stdout.

@@ -1,5 +1,15 @@
 # ADR-0009: Generalized hierarchical structural-migration rules
 
+<!-- TOC START -->
+
+- [Status](#status)
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+- [Approval](#approval)
+
+<!-- TOC END -->
+
 ## Status
 
 Amended by ADR-0038 (accepted 2026-09-05; amended 2026-10-25 and 2026-10-31).
@@ -17,13 +27,13 @@ receive the migration law of the projects they import.
 
 ## Decision
 
-1. Rules are generalized laws, not defect catalogs: one rule per engineering principle (single
-   ownership, zero residue, fail-loud completeness, declared public fixtures), with file
-   scoping expressed in the rule.
-2. Rules are layered. The canonical governance owner holds provider-neutral law; engine packages own
-   executable rule implementations and schemas. Their context-free layer, framework
-   layers and project overlays compose without competing writable copies. Children
-   strengthen; never re-allow.
+1. Rules are generalized laws, not defect catalogs: one rule per engineering principle
+    (single ownership, zero residue, fail-loud completeness, declared public fixtures),
+    with file scoping expressed in the rule.
+2. Rules are layered. The canonical governance owner holds provider-neutral law; engine
+    packages own executable rule implementations and schemas. Their context-free layer,
+    framework layers and project overlays compose without competing writable copies.
+    Children strengthen; never re-allow.
 3. Rules propagate through project imports via canonical governance delivery: importing
    projects reference imported layers from their migration config through the selected
    canonical delivery owner. Consumer copies are generated projections with standardized
@@ -33,9 +43,9 @@ receive the migration law of the projects they import.
    that duplicates an available native capability is removed after public semantic
    equivalence is proven. Runtime profiles establish costs before optimization.
 5. Minimize executed rules by unifying equivalent laws using native rule features;
-   preserve coverage and valid/invalid cases. Retire one-shot migrations after a complete
-   consumer census, retaining ongoing invariant enforcement. Catalog-owned measurements
-   record the actual rule count.
+    preserve coverage and valid/invalid cases. Retire one-shot migrations after a
+    complete consumer census, retaining ongoing invariant enforcement. Catalog-owned
+    measurements record the actual rule count.
 6. The global contract is
    [structural migrations](https://github.com/datacosmos-br/agents/blob/f9161bfb/rules/workflow/structural-migrations.md).
    Repository catalogs own verb names; project law owns adapter placement and facade
@@ -45,9 +55,9 @@ receive the migration law of the projects they import.
    agents-governance owns it. A future overlay rule lives under
    `config/rules/ast-grep/` and ships in the wheel; today none exists.
 8. An invariant the bundle loader already validates is enforced by the loader, not by a
-   parallel rule. The happy-path fixture law (`require-basic-usage-fixture`) is enforced
-   by the evaluation loader: a `happy_path` task without `inputs.files` fails loud naming
-   its path.
+    parallel rule. The happy-path fixture law (`require-basic-usage-fixture`) is
+    enforced by the evaluation loader: a `happy_path` task without `inputs.files` fails
+    loud naming its path.
 
 ## Consequences
 

@@ -55,7 +55,7 @@ token.
 ```bash
 # Login with K8s SA token
 SA_JWT=$(kubectl create token my-sa -n my-ns)
-curl -s http://vault.vault:8200/v1/auth/kubernetes/login \
+ai-hub run -- curl -s http://vault.vault:8200/v1/auth/kubernetes/login \
   -d "{\"role\":\"my-role\",\"jwt\":\"$SA_JWT\"}"
 # Returns: {"auth":{"client_token":"hvs...","policies":["my-policy"]}}
 ```
@@ -73,17 +73,17 @@ curl -s http://vault.vault:8200/v1/auth/kubernetes/login \
 
 ```bash
 # Write a secret
-curl -s http://vault.vault:8200/v1/secret/data/myapp \
+ai-hub run -- curl -s http://vault.vault:8200/v1/secret/data/myapp \
   -H "X-Vault-Token: $VAULT_TOKEN" \
   -d '{"data":{"password":"s3cret!"}}'
 
 # Read a secret
-curl -s http://vault.vault:8200/v1/secret/data/myapp \
+ai-hub run -- curl -s http://vault.vault:8200/v1/secret/data/myapp \
   -H "X-Vault-Token: $VAULT_TOKEN"
 # Returns: {"data":{"data":{"password":"s3cret!"},"metadata":{...}}}
 
 # List secrets at a path
-curl -s http://vault.vault:8200/v1/secret/metadata/myapp \
+ai-hub run -- curl -s http://vault.vault:8200/v1/secret/metadata/myapp \
   -H "X-Vault-Token: $VAULT_TOKEN" \
   | jq '.data.keys'
 ```
@@ -107,7 +107,7 @@ curl -s http://vault.vault:8200/v1/secret/metadata/myapp \
 
 ```bash
 # Create read-only policy for myapp
-curl -s http://vault.vault:8200/v1/sys/policies/acl/myapp \
+ai-hub run -- curl -s http://vault.vault:8200/v1/sys/policies/acl/myapp \
   -X PUT \
   -H "X-Vault-Token: $VAULT_TOKEN" \
   -d '{"policy":"path \"secret/data/myapp/*\" {capabilities=[\"read\",\"list\"]}"}'
@@ -149,12 +149,12 @@ curl -s http://vault.vault:8200/v1/sys/policies/acl/myapp \
 
 ```bash
 # Join Raft cluster
-curl -s http://127.0.0.1:8200/v1/sys/storage/raft/join \
+ai-hub run -- curl -s http://127.0.0.1:8200/v1/sys/storage/raft/join \
   -X POST \
   -d '{"leader_api_addr":"http://vault-0.vault-internal:8200"}'
 
 # Take snapshot
-curl -s http://vault.vault:8200/v1/sys/storage/raft/snapshot \
+ai-hub run -- curl -s http://vault.vault:8200/v1/sys/storage/raft/snapshot \
   -H "X-Vault-Token: $VAULT_TOKEN" \
   -o vault-snapshot.snap
 ```
@@ -175,10 +175,10 @@ curl -s http://vault.vault:8200/v1/sys/storage/raft/snapshot \
 
 ```bash
 # Quick health
-curl -s http://vault.vault:8200/v1/sys/health | jq .initialized
+ai-hub run -- curl -s http://vault.vault:8200/v1/sys/health | jq .initialized
 
 # Detailed status
-curl -s http://vault.vault:8200/v1/sys/seal-status | jq '.sealed, .t, .n, .progress'
+ai-hub run -- curl -s http://vault.vault:8200/v1/sys/seal-status | jq '.sealed, .t, .n, .progress'
 ```
 
 ## Common Mistakes

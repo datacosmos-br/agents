@@ -20,14 +20,14 @@ metadata:
 Delta da [lei](../law.md) 10, por ordem do operador
 (`operator-order-2026-12-04-two-agent-review`): toda mudança de código ou governança é
 validada por quem a fez e por um revisor independente lançado como subagente, que recebe
-só o pedido (bead ou spec), o diff, a documentação, as ADRs, as regras de review do projeto e
-todos os comentários do PR, inclusive resolvidos, sem briefing inicial sobre o plano ou
-o raciocínio do autor, e revisa com rigor máximo. Quem faz alinha
-antes as ADRs e docs donas ([lei](../law.md) 12); o revisor confere a entrega contra o
-pedido e contra essa documentação e essas ADRs, e aponta toda divergência entre
-as três. Revisar um PR inclui ler todos os comentários de revisão, inclusive os já
-marcados como resolvidos, e conferir no texto final se cada correção está certa; achado se
-corrige na causa e passa por nova revisão. Nada é commitado, salvo, aberto como PR ou
-mesclado com aviso, erro ou implementação incompleta da lane; só a ref de preservação
-autorizada de [gitflow-branch-pr](../git/gitflow-branch-pr.md) guarda trabalho inacabado.
-Rollback e o resto seguem a [lei](../law.md) 6, 10 e 11.
+só o pedido (bead ou spec), o diff, a documentação, as ADRs, as regras de review do
+projeto e todos os comentários do PR, inclusive resolvidos, sem briefing inicial sobre o
+plano ou o raciocínio do autor, e revisa com rigor máximo. Quem faz alinha antes as ADRs
+e docs donas ([lei](../law.md) 12); o revisor confere a entrega contra o pedido e contra
+essa documentação e essas ADRs, e aponta toda divergência entre as três. Revisar um PR
+inclui ler todos os comentários de revisão, inclusive os já marcados como resolvidos, e
+conferir no texto final se cada correção está certa; achado se corrige na causa e passa
+por nova revisão. Nada é commitado, salvo, aberto como PR ou mesclado com aviso, erro ou
+implementação incompleta da lane; só a ref de preservação autorizada de
+[gitflow-branch-pr](../git/gitflow-branch-pr.md) guarda trabalho inacabado. Rollback e o
+resto seguem a [lei](../law.md) 6, 10 e 11.

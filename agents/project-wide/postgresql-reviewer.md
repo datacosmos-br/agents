@@ -37,10 +37,10 @@ Follow the `code-review` skill's review contract.
 ## Diagnostic Commands
 
 ```bash
-psql $DATABASE_URL
-psql -c "SELECT query, mean_exec_time, calls FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
-psql -c "SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_stat_user_tables ORDER BY pg_total_relation_size(relid) DESC;"
-psql -c "SELECT indexrelname, idx_scan, idx_tup_read FROM pg_stat_user_indexes ORDER BY idx_scan DESC;"
+flext-infra run -- psql $DATABASE_URL
+flext-infra run -- psql -c "SELECT query, mean_exec_time, calls FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
+flext-infra run -- psql -c "SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_stat_user_tables ORDER BY pg_total_relation_size(relid) DESC;"
+flext-infra run -- psql -c "SELECT indexrelname, idx_scan, idx_tup_read FROM pg_stat_user_indexes ORDER BY idx_scan DESC;"
 ```
 
 ## Review Workflow
@@ -112,4 +112,4 @@ strategies, JSONB patterns, and full-text search, see skills: `postgres-patterns
 problems. Optimize queries and schema design early. Use EXPLAIN ANALYZE to verify
 assumptions. Always index foreign keys and RLS policy columns.
 
-_Patterns adapted from Supabase Agent Skills (credit: Supabase team) under MIT license._
+*Patterns adapted from Supabase Agent Skills (credit: Supabase team) under MIT license.*

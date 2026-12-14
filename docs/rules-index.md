@@ -1,5 +1,9 @@
 # Rules
 
+<!-- TOC START -->
+
+<!-- TOC END -->
+
 `rules/` is the physical rule authority consumed by `GovernanceBundle`; it contains rule
 files only. Do not place indexes, READMEs, generated summaries, or provider projections
 in that directory.

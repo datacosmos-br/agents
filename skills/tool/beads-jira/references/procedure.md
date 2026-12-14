@@ -97,11 +97,11 @@ handling.
 ## Configuration (native `bd config`)
 
 ```bash
-bd config set jira.url "https://<instance>.atlassian.net"
-bd config set jira.project "<PROJECT_KEY>"
-bd config set jira.push_prefix "<bead-prefix>"
-bd config set jira.username "<email>"
-bd config set jira.api_token "<token>"
+ai-hub run -- bd config set jira.url "https://<instance>.atlassian.net"
+ai-hub run -- bd config set jira.project "<PROJECT_KEY>"
+ai-hub run -- bd config set jira.push_prefix "<bead-prefix>"
+ai-hub run -- bd config set jira.username "<email>"
+ai-hub run -- bd config set jira.api_token "<token>"
 ```
 
 The beads CLI owns all Jira credentials — never source, `.env`, project YAML, or script

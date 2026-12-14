@@ -8,9 +8,9 @@ metadata:
 
 # Refatoração de MD de Agente
 
-Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md etc.) para
-seguir os **princípios de divulgação progressiva** - mantendo o essencial na raiz e organizando
-o restante em arquivos vinculados e categorizados.
+Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md
+etc.) para seguir os **princípios de divulgação progressiva** - mantendo o essencial na
+raiz e organizando o restante em arquivos vinculados e categorizados.
 
 ---
 
@@ -53,7 +53,8 @@ Identifique quaisquer instruções que entrem em conflito entre si.
 
 **Procure por:**
 
-- Diretrizes de estilo contraditórias (ex.: "use ponto e vírgula" vs "não use ponto e vírgula")
+- Diretrizes de estilo contraditórias (ex.: "use ponto e vírgula" vs "não use ponto e
+  vírgula")
 - Instruções de workflow conflitantes
 - Preferências de ferramenta incompatíveis
 - Padrões mutuamente exclusivos
@@ -121,8 +122,9 @@ Organize as instruções restantes em categorias lógicas.
 
 Crie a raiz mínima e os arquivos vinculados conforme a
 [estrutura de saída](references/modelos-e-exemplos.md#estrutura-de-saída).
-Ao escrever cada parte, use o [modelo de raiz](references/modelos-e-exemplos.md#arquivo-raiz)
-e o [modelo de arquivo vinculado](references/modelos-e-exemplos.md#arquivo-vinculado).
+Ao escrever cada parte, use o
+[modelo de raiz](references/modelos-e-exemplos.md#arquivo-raiz) e o
+[modelo de arquivo vinculado](references/modelos-e-exemplos.md#arquivo-vinculado).
 
 ---
 
@@ -188,7 +190,8 @@ Após refatorar, verifique:
 2. **Os links funcionam** - Todos os arquivos referenciados existem
 3. **Sem contradições** - As instruções são consistentes
 4. **Conteúdo acionável** - Toda instrução é específica
-5. **Cobertura completa** - Nenhuma instrução foi perdida (a menos que sinalizada para exclusão)
+5. **Cobertura completa** - Nenhuma instrução foi perdida (a menos que sinalizada para
+   exclusão)
 6. **Arquivos autocontidos** - Cada arquivo vinculado é independente
 
 ---

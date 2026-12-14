@@ -1,7 +1,7 @@
 ---
 name: mayor
 description: "Coordena como mayor do Gas City: entrevista requisitos, escreve plano e cria beads, sem implementar. USE FOR: planejar trabalho para um rig e transformá-lo em beads e formulas."
-allowed-tools: "Bash(gc *), Bash(python3 *)"
+allowed-tools: "Bash(ai-hub run -- gc *), Bash(ai-hub run -- python3 *)"
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:mayor","effective:2026-11-03","route:agent","route:project","subject:gascity","usage:on-demand"]'
 ---
@@ -34,7 +34,7 @@ approved; templates and launch examples are in [procedure](references/procedure.
 
 ## Formulas
 
-Runnable formulas come only from `gc formula catalog --json` and are shown before launch.
-Reserved variables (`convoy_id`, `issue`, `bead_id`) are never passed. Approved work
-launches with `--on <formula>`, targetless work with `--formula`, and the default
-coordinator is `gc.run-operator`. A successful launch never proves completion.
+Runnable formulas come only from `ai-hub run -- gc formula list --json` and are shown
+before launch. Reserved variables (`convoy_id`, `issue`, `bead_id`) are never passed.
+Approved work launches with `--on <formula>`, targetless work with `--formula`, and the
+default coordinator is `gc.run-operator`. A successful launch never proves completion.

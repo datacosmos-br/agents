@@ -15,9 +15,9 @@ policy, credential custody, and the recovery runbook.
 ## Sync (native `bd jira sync`)
 
 ```bash
-bd jira sync --push --state open --dry-run     # preview; always first
-bd jira sync --push --state open --create-only # create new issues only
-bd jira sync --pull --state open               # pull status changes
+ai-hub run -- bd jira sync --push --state open --dry-run     # preview; always first
+ai-hub run -- bd jira sync --push --state open --create-only # create new issues only
+ai-hub run -- bd jira sync --pull --state open               # pull status changes
 ```
 
 `--state` defaults to `all` upstream — always pass `--state open`. The CLI writes

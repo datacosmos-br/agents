@@ -38,7 +38,7 @@ Inter.
 Rode o script de inicialização para criar um novo projeto React:
 
 ```bash
-bash scripts/init-artifact.sh <project-name>
+ai-hub run -- bash scripts/init-artifact.sh <project-name>
 cd <project-name>
 ```
 
@@ -62,7 +62,7 @@ desenvolvimento** abaixo para orientação.
 Para empacotar o app React num único artefato HTML:
 
 ```bash
-bash scripts/bundle-artifact.sh
+ai-hub run -- bash scripts/bundle-artifact.sh
 ```
 
 Isto cria `bundle.html` — um artefato autocontido com todo JavaScript, CSS e dependências

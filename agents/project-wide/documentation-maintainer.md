@@ -33,7 +33,7 @@ reflects the actual state of the code.
 ## Analysis Commands
 
 ```bash
-make lint
+flext-infra run -- make lint
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests

@@ -12,7 +12,7 @@ com a decisão e a evidência no item do tracker. Arquivos `docs/security/*-tria
 projeto são relatórios de evidência, nunca trackers de tarefa. Uma classificação de
 falso-positivo ou compatibilidade precisa de prova reproduzível, medida para
 compatibilidade contra o suporte de linguagem e runtime declarado pelo projeto, e da
-autorização explícita do operador após discussão. Aceitação de risco, arquivos de ignore,
-supressões inline como `nosemgrep`, códigos de saída mascarados, código velho vulnerável e
-novo lado a lado, uma mudança de imagem base não verificada, e limitar, rebaixar ou
-substituir o scanner nunca fecham um achado.
+autorização explícita do operador após discussão. Aceitação de risco, arquivos de
+ignore, supressões inline como `nosemgrep`, códigos de saída mascarados, código velho
+vulnerável e novo lado a lado, uma mudança de imagem base não verificada, e limitar,
+rebaixar ou substituir o scanner nunca fecham um achado.

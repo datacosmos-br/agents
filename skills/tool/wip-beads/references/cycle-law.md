@@ -3,9 +3,9 @@
 ## Governance law (from plans 1788975913248, 1788980150347)
 
 1. **Close only with 3 legal reasons**: `SUPERSEDED` (canonical owner named absorbs),
-   `OBSOLETE` (scope/explicit disappeared with proof), `DONE` (cmd/cwd/exit/output plus the commit and integration evidence that
-   `rules/workflow/beads-traceability.md` requires).
-   `LEGITIMATE` = comment both, DO NOT close.
+   `OBSOLETE` (scope/explicit disappeared with proof), `DONE` (cmd/cwd/exit/output plus
+   the commit and integration evidence that `rules/workflow/beads-traceability.md`
+   requires). `LEGITIMATE` = comment both, DO NOT close.
 2. **Zero parent closed with child pending** — check `↳` in `bd show` parent before
    close; re-home child by child (`bd update <child> --parent <owner>`), no batch.
 3. **One canonical survivor per family** — defined by newest plan (ADR/§0.4/§0.7).
@@ -21,9 +21,9 @@
 
 Fetch the selected beads in batches, not one by one: the processor loads them at mode
 start with one `bd show` call per 200 ids and indexes the result by id; a per-bead
-`bd show` runs only for an id missing from that load. Mode preloading never fetches the full
-corpus with `bd list --all`, which hydrates every ephemeral wisp; the step 8 deep-clean
-enumeration is the one full-corpus read. Reload between modes, never reuse
+`bd show` runs only for an id missing from that load. Mode preloading never fetches the
+full corpus with `bd list --all`, which hydrates every ephemeral wisp; the step 8
+deep-clean enumeration is the one full-corpus read. Reload between modes, never reuse
 stale state.
 
 ## Evidence format (bd note)

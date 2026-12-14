@@ -94,51 +94,54 @@ Here's how to define tools with annotations for different scenarios:
 
 <Tabs>
   <Tab title="TypeScript">
-    ```typescript
-    server.setRequestHandler(ListToolsRequestSchema, async () => {
-      return {
-        tools: [{
-          name: "calculate_sum",
-          description: "Add two numbers together",
-          inputSchema: {
-            type: "object",
-            properties: {
-              a: { type: "number" },
-              b: { type: "number" }
-            },
-            required: ["a", "b"]
-          },
-          annotations: {
-            title: "Calculate Sum",
-            readOnlyHint: true,
-            openWorldHint: false
-          }
-        }]
-      };
-    });
-    ```
+
+```typescript
+server.setRequestHandler(ListToolsRequestSchema, async () => {
+  return {
+    tools: [{
+      name: "calculate_sum",
+      description: "Add two numbers together",
+      inputSchema: {
+        type: "object",
+        properties: {
+          a: { type: "number" },
+          b: { type: "number" }
+        },
+        required: ["a", "b"]
+      },
+      annotations: {
+        title: "Calculate Sum",
+        readOnlyHint: true,
+        openWorldHint: false
+      }
+    }]
+  };
+});
+```
+
   </Tab>
 
   <Tab title="Python">
-    ```python
-    from mcp.server.fastmcp import FastMCP
 
-    mcp = FastMCP("example-server")
+```python
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("example-server")
 
 
-    @mcp.tool(
-        annotations={"title": "Calculate Sum", "readOnlyHint": True, "openWorldHint": False}
-    )
-    async def calculate_sum(a: float, b: float) -> str:
-        """Add two numbers together.
+@mcp.tool(
+    annotations={"title": "Calculate Sum", "readOnlyHint": True, "openWorldHint": False}
+)
+async def calculate_sum(a: float, b: float) -> str:
+    """Add two numbers together.
 
-        Args:
-            a: First number to add
-            b: Second number to add
-        """
-        result = a + b
-        return str(result)
-    ```
+    Args:
+        a: First number to add
+        b: Second number to add
+    """
+    result = a + b
+    return str(result)
+```
 
   </Tab>
 </Tabs>

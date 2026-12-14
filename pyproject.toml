@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
-# @flext-rendered-by: flext-infra 0.12.3
+# @flext-rendered-by: flext-infra 0.12.5
 [project]
 name = "agents-governance"
 version = "0.7.1"
@@ -101,14 +101,14 @@ path = "src/agents_governance/_hatch_build.py"
 [tool.pytest.ini_options]
 addopts = [
   "--benchmark-disable",
-  "--strict-markers",
+  "--strict",
   "--markdown-docs",
   "--durations=10",
   "--ignore=tests/fixtures",
 ]
 testpaths = ["tests"]
 asyncio_default_fixture_loop_scope = "function"
-filterwarnings = ["error", "once::pytest.PytestAssertRewriteWarning"]
+filterwarnings = ["error"]
 flext_fixture_trees_root = "tests/fixtures"
 flext_make_ci_value = "Y"
 flext_make_ci_variable = "CI"
@@ -132,11 +132,12 @@ markers = [
   "singer: Singer protocol contract tests",
   "requires_engine: native check engine required by this test",
 ]
-minversion = "8.0"
+minversion = "9.1.1"
 python_classes = ["Test*"]
 python_files = ["*_test.py", "*_tests.py", "test_*.py"]
 timeout = 20
 timeout_method = "signal"
+empty_parameter_set_mark = "fail_at_collect"
 
 [tool.coverage.run]
 omit = [
@@ -145,6 +146,7 @@ omit = [
   "*/_protocols/*",
 ]
 source = ["src"]
+branch = true
 
 [tool.coverage.report]
 exclude_also = [
@@ -484,9 +486,9 @@ section_whitelines = 1
 whitelines = 1
 
 [tool.uv]
-link-mode = "copy"
+link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@29730e558b185e4db44216ba43f0270547906e8b",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@fcfb49b1506c81e28635576017a9733a4b884b8d",
   "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
   "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
@@ -513,7 +515,16 @@ file = "setup.py"
 file = "setup.cfg"
 
 [[tool.uv.cache-keys]]
-file = "src/**"
+file = "src/**/*[!c]"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!y]c"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!p]yc"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!.]pyc"
 
 [[tool.uv.cache-keys]]
 file = "src/agents_governance/_hatch_build.py"

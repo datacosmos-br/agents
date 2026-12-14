@@ -69,19 +69,19 @@ to bead IDs. Dry-run first; pass `--city /path/to/city` only when the city is no
 discoverable:
 
 ```text
-python3 assets/scripts/create_beads_from_tasks.py <artifact-root>/<plan-slug>/tasks.md --dry-run
-python3 assets/scripts/create_beads_from_tasks.py <artifact-root>/<plan-slug>/tasks.md
+ai-hub run -- python3 assets/scripts/create_beads_from_tasks.py <artifact-root>/<plan-slug>/tasks.md --dry-run
+ai-hub run -- python3 assets/scripts/create_beads_from_tasks.py <artifact-root>/<plan-slug>/tasks.md
 ```
 
 ## Worked launches
 
 ```text
-gc sling <rig>/gc.run-operator <implementation-convoy-id> --on implement \
+ai-hub run -- gc sling <rig>/gc.run-operator <implementation-convoy-id> --on implement \
   --var artifact_root=<artifact-root>/<plan-slug>/build \
   --var context_path=<artifact-root>/<plan-slug>/context.yaml \
   --var drain_policy=separate
 
-gc sling gc.run-operator github-pr-review --formula \
+ai-hub run -- gc sling gc.run-operator github-pr-review --formula \
   --var github_pr_url=https://github.com/<owner>/<repo>/pull/<number> \
   --var post_mode=human_gate
 ```

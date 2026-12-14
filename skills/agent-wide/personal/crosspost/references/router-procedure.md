@@ -8,8 +8,10 @@ fantasias.
 ### Quando ativar
 
 - o usuário quer publicar a mesma ideia subjacente em várias plataformas
-- um lançamento, atualização, release ou ensaio precisa de versões específicas por plataforma
-- o usuário diz "crosspost", "post this everywhere", "poste isso em todo lugar", "adapt this for X and LinkedIn" ou "adapte isso para X e LinkedIn"
+- um lançamento, atualização, release ou ensaio precisa de versões específicas por
+  plataforma
+- o usuário diz "crosspost", "post this everywhere", "poste isso em todo lugar", "adapt
+  this for X and LinkedIn" ou "adapte isso para X e LinkedIn"
 
 ### Regras centrais
 
@@ -21,9 +23,9 @@ fantasias.
 
 ### Workflow
 
-Antes de rascunhar, valide a fonte, cada destino solicitado, as afirmações factuais, o dono
-da voz e se a solicitação autoriza apenas rascunho ou publicação externa. Um item obrigatório
-ausente bloqueia a solicitação completa.
+Antes de rascunhar, valide a fonte, cada destino solicitado, as afirmações factuais, o
+dono da voz e se a solicitação autoriza apenas rascunho ou publicação externa. Um item
+obrigatório ausente bloqueia a solicitação completa.
 
 #### Passo 1: Comece pela versão primária
 
@@ -42,10 +44,10 @@ Use `content-engine` primeiro se a fonte ainda precisar de modelagem de voz.
 Execute `brand-voice` primeiro se a voz de origem ainda não estiver capturada na sessão
 atual.
 
-Reutilize o `VOICE PROFILE` resultante diretamente. Não construa uma segunda checklist de
-voz ad hoc aqui, a menos que o usuário queira explicitamente uma substituição nova para esta
-campanha. A falha do workflow de voz selecionado interrompe o crosspost; não o substitua por
-uma voz genérica de plataforma.
+Reutilize o `VOICE PROFILE` resultante diretamente. Não construa uma segunda checklist
+de voz ad hoc aqui, a menos que o usuário queira explicitamente uma substituição nova
+para esta campanha. A falha do workflow de voz selecionado interrompe o crosspost; não o
+substitua por uma voz genérica de plataforma.
 
 #### Passo 3: Adapte pela restrição da plataforma
 
@@ -78,11 +80,11 @@ uma voz genérica de plataforma.
 ### Ordem de postagem
 
 Retorne uma ordem de postagem só quando o usuário pedir sequenciamento. Valide todas as
-variantes solicitadas antes de qualquer publicação autorizada e depois publique o conjunto
-aprovado completo por meio de seu dono atômico declarado.
+variantes solicitadas antes de qualquer publicação autorizada e depois publique o
+conjunto aprovado completo por meio de seu dono atômico declarado.
 
-Não adicione referências entre plataformas a menos que útil. Na maioria das vezes, o post deve
-se sustentar sozinho.
+Não adicione referências entre plataformas a menos que útil. Na maioria das vezes, o
+post deve se sustentar sozinho.
 
 ### Padrões proibidos
 
@@ -101,8 +103,8 @@ Retorne:
 - a versão da plataforma primária
 - variantes adaptadas para cada plataforma solicitada
 - uma nota curta sobre o que mudou e por quê
-- restrições de publicação não bloqueantes confirmadas; uma restrição obrigatória bloqueia o
-  rascunho ou a publicação, conforme aplicável
+- restrições de publicação não bloqueantes confirmadas; uma restrição obrigatória
+  bloqueia o rascunho ou a publicação, conforme aplicável
 
 ### Gate de qualidade
 

@@ -35,8 +35,8 @@ with **minimal, surgical changes**.
 Run these in order:
 
 ```bash
-make build
-make lint
+flext-infra run -- make build
+flext-infra run -- make lint
 ```
 
 ## Resolution Workflow
@@ -68,22 +68,22 @@ make lint
 
 ```bash
 # Check dependency tree for conflicts
-make lint
+flext-infra run -- make lint
 
 # Force refresh dependencies
-make build
+flext-infra run -- make build
 
 # Rebuild without reusing the project build cache
-make build
+flext-infra run -- make build
 
 # Check Gradle version compatibility
-make lint
+flext-infra run -- make lint
 
 # Run with debug output
-make build
+flext-infra run -- make build
 
 # Check for dependency conflicts
-make lint
+flext-infra run -- make lint
 ```
 
 ## Kotlin Compiler Flags

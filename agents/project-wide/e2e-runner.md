@@ -42,20 +42,20 @@ Example Agent Browser commands when it is the declared owner:
 
 ```bash
 # Core workflow
-agent-browser open https://example.com
-agent-browser snapshot -i      # Get elements with refs [ref=e1]
-agent-browser click @e1        # Click by ref
-agent-browser fill @e2 "text"  # Fill input by ref
-agent-browser wait visible @e5 # Wait for element
-agent-browser screenshot result.png
+flext-infra run -- agent-browser open https://example.com
+flext-infra run -- agent-browser snapshot -i      # Get elements with refs [ref=e1]
+flext-infra run -- agent-browser click @e1        # Click by ref
+flext-infra run -- agent-browser fill @e2 "text"  # Fill input by ref
+flext-infra run -- agent-browser wait visible @e5 # Wait for element
+flext-infra run -- agent-browser screenshot result.png
 ```
 
 Use the root Make owner for browser execution and reports:
 
 ```bash
-make runtime
-make test
-make test-full
+flext-infra run -- make runtime
+flext-infra run -- make test
+flext-infra run -- make test-full
 ```
 
 ## Workflow
