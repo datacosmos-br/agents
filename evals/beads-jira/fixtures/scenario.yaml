@@ -1,5 +1,5 @@
 integration:
-  state: configured
+  state: mcp-available
   jira_project: BILL
 preview:
   create:

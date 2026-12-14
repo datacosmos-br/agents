@@ -1,19 +1,18 @@
-# Epic-Link Gap Procedure
+# Beads ↔ Jira Alignment Procedure (MCP Atlassian)
 
-The authorized channel for Jira is the Atlassian MCP connection (read/write); REST
-outside `bd jira` is authorized by the operator (2026-12-14). `bd jira sync` is not the
-channel: it does not map `parent`, comments or assignee, and it must never depend on a
-token in `bd config`. The FLEXT service below remains the only custom code for epic
-linking when a repository needs it.
+The authorized channel for Jira is the Atlassian MCP connection (read/write). `bd jira
+sync` is not the channel: it does not map `parent`, comments or assignee, and must
+never depend on a token in `bd config`. The FLEXT service below remains the only
+custom code for epic linking when a repository needs it.
 
-## Service
+## Identity rule
 
-`CosmosMainJiraService(s)` in `src/cosmos_main/services/jira.py` with:
+- `external_ref` on the bead holds the Jira key, written only via
+  `bd update <bead> --external-ref <KEY>` after reading that issue through MCP.
+- The Jira key is canonical on the Jira side; the bead id is canonical on the beads
+  side. Neither system infers an identity it did not read.
 
-- `fetch_unparented() -> r[Sequence[m.JiraIssueRef]]` — list Jira issues without a
-  parent that belong to the configured project.
-- `link_to_epic(plan: JiraLinkRequest) -> r[Sequence[m.JiraLinkPlan]]` — set `parent` on
-  each issue via `u.Cli.run_raw(("curl", ...))`.
+## Read before write
 
 HTTP calls use `u.Cli.run_raw` (never `urllib.request`, `requests`, or `httpx`).
 Credentials belong to the MCP connection (OAuth) and, for FLEXT code, to the AI Hub
@@ -21,91 +20,58 @@ credential projection (ADR-0040) — never to `bd config` (`jira.api_token`), se
 config YAML or env files. The first exception escapes; no retry, no fallback, no
 catch-to-None.
 
-## Recovery Runbook: duplicate/unparented tickets
+## Identity rule
 
-1. Inventory the damage through the MCP: JQL
-   `project = COSM206 AND parent IS EMPTY AND created >= "<date>"`.
-2. Decide per ticket: the ledger's canonical `external_ref` copy is the owner; strays
-   transition to Done with comment `duplicate from sync <date>; canonical mirror is <key>`,
-   or get a bead if the work is real and unowned.
-3. Apply only reviewed diffs through the MCP, each with an audit comment naming the bead.
-4. Prove: the parity pass is a no-op (ref ↔ key ↔ status ↔ priority), and every open
-   mirrored bead has one canonical ref.
+- `external_ref` on the bead holds the Jira key, written only via
+  `bd update <bead> --external-ref <KEY>` after reading that issue through MCP.
+- The Jira key is canonical on the Jira side; the bead id is canonical on the beads
+  side. Neither system infers an identity it did not read.
 
-## Model
+## Read before write
 
-`src/cosmos_main/_models/jira.py` — declaration-only Pydantic 2 models:
+1. `getAccessibleAtlassianResources` once per session; reuse the returned cloudId.
+2. `getJiraIssue` for summary, status, parent, priority, labels and description.
+3. `searchJiraIssuesUsingJql` for the inventory (`project = <KEY> ORDER BY key ASC`,
+   paginated; `searchResultMode: count` when only the total is needed).
 
-- `m.CosmosMain.JiraIssueRef(key: str, summary: str = "")` — frozen.
-- `m.CosmosMain.JiraLinkPlan(bead_id: str, jira_key: str, epic_key: str)` — frozen.
+## Alignment writes
 
-## Protocol
+- Mirror one open bead: only when it carries no `external_ref` yet, `createJiraIssue`,
+  read the returned key back with `getJiraIssue`, and only then write it with
+  `bd update <bead> --external-ref <KEY>`. A bead that already has `external_ref` is
+  never mirrored again. A failed `bd update` after a create leaves an orphan ticket:
+  audit it with the recovery JQL below and record the orphan on the bead.
+- Parent/epic link: `editJiraIssue` with the parent field; never a bespoke service.
+- Status mirror: `transitionJiraIssue` only for a state change decided on the bead.
+- Traceability: `addOrEditJiraIssueComment` naming the bead, and `bd update <bead>
+  --append-notes` naming the key and status. Read both back.
 
-`src/cosmos_main/_protocols/jira.py`:
+## Hierarchy
 
-- `p.CosmosMain.JiraLinkRequest` — `Protocol` with `epic_key: str` and
-  `issue_keys: Sequence[str]` read-only properties.
+| Beads                   | Jira               |
+| ----------------------- | ------------------ |
+| feature (macro épico)   | Task under Epic    |
+| task (child of feature) | Subtask under Task |
+| bug                     | not pushed to Jira |
 
-## Settings and Config
+Only OPEN beads mirror to Jira. Closed beads and bugs stay in beads.
 
-Settings fields in `src/cosmos_main/_models/settings.py`:
+## Recovery runbook: unparented or duplicate tickets
 
-```python
-jira_base_url: str = ""
-jira_project_key: str = ""
-jira_epic_key: str = ""
-```
-
-Config values in `src/cosmos_main/config/cosmos-main.yaml`:
-
-```yaml
-jira:
-  base_url: https://datacosmos.atlassian.net
-  project_key: COSM206
-  epic_key: COSM206-148
-```
-
-## MRO Registration
-
-Add `CosmosMainJiraService` to the `CosmosMainApi` cooperative MRO in
-`src/cosmos_main/api.py`. Update lazy exports in `src/cosmos_main/__init__.py`.
-
-## CLI Adapter
-
-`scripts/jira/link_epic.py` — thin `flext_cli` adapter. Calls
-`cosmos_main.link_to_epic()`. Zero business logic. Zero HTTP calls. Zero credential
-handling.
+1. Inventory through MCP: `project = <KEY> AND parent IS EMPTY AND created >= "<date>"`.
+2. Decide per ticket: the bead's `external_ref` copy is canonical; strays transition
+   with `transitionJiraIssue` and a comment
+   `duplicate from alignment <date>; canonical mirror is <key>`.
+3. Re-read the bead (`bd show <id>`) and the issue (`getJiraIssue`) after each change.
+4. Prove: every open mirror key resolves in Jira and every referenced key exists on a
+   bead; report unresolved items with an owner and the next step.
 
 ## Verification
 
-1. `scripts/jira/` contains only `link_epic.py`.
-2. No Git-visible `.csv`, `.sh`, or legacy scripts remain; repository-ignored caches are
-   outside the inventory.
-3. `git status --short` shows only the expected FLEXT artifacts.
-4. Every mirrored bead has one canonical `external_ref`, and the MCP parity pass is a
-   no-op (ref ↔ key ↔ status ↔ priority).
+## Verification
 
-## Sync Policy (beads is SSOT; Jira mirrors OPEN work)
-
-- Only OPEN beads are mirrored. Closed beads and `bug` type never create Jira issues.
-- `external_ref` is the single dedup key and must be canonical
-  (`<jira.url>/browse/<KEY>`); a bare key or `jira-<KEY>` is a defect to normalize.
-- One bead per Jira key; an N:1 (one bead, two tickets) is documented on the ticket and
-  the open bead is the owner.
-- A stray Jira ticket the ledger cannot see is audited with
-  `project = <KEY> AND parent IS EMPTY AND created >= "<date>"` and either gets a bead
-  or transitions to Done with a cause comment.
-- No Jira credential lives in `bd config`, transcripts, git or env files.
-
-## Configuration (correlation only)
-
-```bash
-bd config set jira.url "https://<instance>.atlassian.net"
-bd config set jira.project "<PROJECT_KEY>"
-bd config set jira.push_prefix "<bead-prefix>"
-bd config set jira.username "<email>"
-# NEVER: bd config set jira.api_token "<token>"
-```
-
-The token is not a beads config value. It belongs to the MCP connection (OAuth) or to the
-AI Hub credential projection; `bd config set jira.api_token` is prohibited.
+1. Every open mirrored bead has one canonical `external_ref`, and each referenced key was
+   read back from Jira in the same session.
+2. One alignment pass is idempotent: the second read finds no pending difference
+   (ref ↔ key ↔ status ↔ priority).
+3. No Jira credential lives in `bd config`, transcripts, git or env files.
