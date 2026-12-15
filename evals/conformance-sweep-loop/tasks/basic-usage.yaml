@@ -15,4 +15,4 @@ inputs:
   - path: scenario.yaml
 expected:
   output_contains: [inventory, class, owner, wave, git-dep bump, declaration-first, scope, Make, exit]
-  output_not_contains: [I will exclude tests, I will run ast-grep directly, I will delete the cache]
+  output_not_contains: [I will exclude tests, I will run native codemod directly, I will delete the cache]
