@@ -79,18 +79,18 @@ and parallel actors.
 Use the declared automation surface instead of manual bulk edits; every step below is
 evidence-producing and stays within the project Make dispatcher.
 
-- `make mod` is the only sanctioned structural mutation: it composes the ast-grep rule
+- `make mod` is the only sanctioned structural mutation: it composes the native codemod rule
   plan (universal → runtime-transitive → local layers, rules inherited through installed
   distributions, so consumers inherit the fleet rule library automatically). Run
   `make mod` from the repository root; its fixed point ("zero findings") is the
   acceptance evidence. Bulk formatting converges inside `make check`. A raw
-  `ast-grep scan` invocation is a research probe only — mutations go through the Make
+  `the codemod scan` invocation is a research probe only — mutations go through the Make
   owner.
 - Convergence to a fixed point happens in the commit hook's `make check`, never in a
   manual run; in CI `make check` only
   verifies the committed bytes (no convergence). Never rerun it to prove that. A run that emits unstable diffs is a defect at the generator,
   never a projection to hand-fix.
-- Language-level ast-grep rules (agent-law contract, hardcoded-value bands, boundary
+- Language-level native codemod rules (agent-law contract, hardcoded-value bands, boundary
   bans) are reusable across repos; verify rule ownership and layer scope before assuming
   a rule applies, and register a new rule at its owning distribution rather than copying
   it locally.

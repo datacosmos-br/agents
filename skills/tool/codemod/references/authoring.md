@@ -1,6 +1,6 @@
-# Authoring ast-grep codemod rules
+# Authoring native codemod rules
 
-This reference covers rule anatomy, generalization and exactness for ast-grep YAML rules
+This reference covers rule anatomy, generalization and exactness for native codemod YAML rules
 and line-shaped text rules. The engine that runs them owns its metadata keys and verbs;
 for FLEXT, read the workspace guide `docs/guides/codemod-rules.md`.
 
@@ -64,7 +64,7 @@ constraints:
   MOD: { regex: '^(ldap3|oracledb|structlog|gitpython)(\.|$)' }
 ```
 
-The rule uses only what ast-grep sees in the file; nothing generates its patterns or
+The rule uses only what the native codemod sees in the file; nothing generates its patterns or
 injects facts into it (`rules/law.md` 7).
 
 **Shared matchers instead of repeated guards.** A guard that several rules repeat, such
@@ -102,8 +102,8 @@ transform:
 
 - **Anchor on syntax.** Use `kind` or `pattern` first. Use `regex` only to refine a
   node you already matched, never as the whole rule. `kind: _` is not an any-node
-  matcher; use a documented [syntax kind](https://ast-grep.github.io/reference/rule.html#kind)
-  or [metavariable](https://ast-grep.github.io/guide/pattern-syntax.html#meta-variable).
+  matcher; use a documented [syntax kind](https://native codemod.github.io/reference/rule.html#kind)
+  or [metavariable](https://native codemod.github.io/guide/pattern-syntax.html#meta-variable).
 - **Scope with `files`.** A test-only law names the test trees. A rule without
   `files` must hold in every file the engine scans.
 - **Bound relational searches.** `inside` and `has` stop at the direct relative by

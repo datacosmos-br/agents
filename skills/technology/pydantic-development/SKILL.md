@@ -41,7 +41,7 @@ Read the [pydantic procedure](references/procedure.md). It owns the complete ref
   its runtime identity and closure. Model/service protocol projection follows the
   accepted branch-matched ADR-018 and must be qualified through its existing owner.
 - The complete capability inventory, upstream performance guidance, internals, and the
-  removal list that the ast-grep rules and `make mod` migrations enforce — every claim
+  removal list that the native codemod rules and `make mod` migrations enforce — every claim
   attributed to versioned upstream research. A citation is not proof of the selected
   dependency floor, implemented rule coverage or installed runtime behavior.
 

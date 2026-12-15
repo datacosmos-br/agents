@@ -12,7 +12,7 @@ Infra:
         - "evals/*/fixtures"
     toolchain:
       # Additions to the flext-infra base toolchain (uv, direnv, taplo,
-      # ast-grep, gitleaks, scc, qlty, jscpd, waza, prek, gh, bd, rtk), each
+      # native codemod, gitleaks, scc, qlty, jscpd, waza, prek, gh, bd, rtk), each
       # with its consumer here. The base already provides waza and jscpd as
       # prebuilt releases; no second source exists for them.
       tools:

@@ -1,6 +1,6 @@
 # Catalog scenario — library import bans
 
-A repository's ast-grep catalog has these four rules. Each sits in `rules/` with its
+A repository's native codemod catalog has these four rules. Each sits in `rules/` with its
 own `tests/<id>-test.yml` and snapshot:
 
 ```yaml

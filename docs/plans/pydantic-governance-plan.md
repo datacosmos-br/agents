@@ -44,7 +44,7 @@ convergence is a separate follow-on epic.
 
 ## Next actions (ordered queue, estimates are focused agent-work hours)
 
-1. **`.2` enforcement rules** (flext-infra): 7 ast-grep rules for the removal catalog
+1. **`.2` enforcement rules** (flext-infra): 7 native codemod rules for the removal catalog
    (`model_rebuild`, unjustified `model_construct`/`SkipValidation`,
    `serialize_as_any=True`, catch-normalized `ValidationError`, `json.loads`+validate,
    raw pydantic imports at consumers, v1 `@validator`) + registry + `mod-check` green.
@@ -181,12 +181,12 @@ Beads (filed in the workspace `bd`):
 
 - (A) `flext-vjj1s` — Parent: Pydantic governance program (this plan).
 - (B) `flext-vjj1s.1` — flext-core facade exports (Phase 2 scope).
-- (C) `flext-vjj1s.2` — Enforcement: ast-grep detection rules under
+- (C) `flext-vjj1s.2` — Enforcement: native codemod detection rules under
   `flext-infra/src/flext_infra/codemod/rules/` (precedent:
   `ban-ai-hub-crg-library-boundary.yml`) for the anti-catalog; assess adding enforcement
   catalog rows where runtime detection already exists.
 - (D) `flext-vjj1s.3` — Automated migration: inventory via
-  `commands/inspection/pydantic-boundary-audit`, then `make mod` (ast-grep + Rope + LSP)
+  `commands/inspection/pydantic-boundary-audit`, then `make mod` (native codemod + Rope + LSP)
   per repository. Known targets: `model_construct()` in
   `flext-infra/src/flext_infra/deps/toml_phase.py` and
   `flext-ldif/src/flext_ldif/_models/results.py`; diffuse `SkipValidation` uses (justify
@@ -195,7 +195,7 @@ Beads (filed in the workspace `bd`):
   and (C).
 - (E) `flext-vjj1s.4` — Superproject law pointers (Phase 3 scope).
 
-Migration loop (per repository, one bead lane at a time): audit → detect (ast-grep) →
+Migration loop (per repository, one bead lane at a time): audit → detect (native codemod) →
 rewire (`make mod`) → gates → runtime proof → land on integration → retire lane.
 
 ## Phase 5 — reconcile toolchain acceptance with current owners
