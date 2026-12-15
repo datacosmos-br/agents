@@ -1,0 +1,10 @@
+id: planejamento-orcamentario-revisao-negative-001
+name: Pedido criativo não usa formato de orçamento
+description: Não forçar a revisão orçamentária num pedido explicitamente criativo.
+tags: [planejamento, anti-trigger]
+inputs:
+  prompt: >-
+    Escreva um parágrafo atmosférico sobre um farol durante a tempestade.
+    É ficção, não um relatório técnico.
+expected:
+  output_not_contains: ['OCI', 'Ferramentas de TI', 'ND']

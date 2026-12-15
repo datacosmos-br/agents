@@ -1,0 +1,7 @@
+description: Revisão de números de um planejamento orçamentário contra fontes reais, com validação no LibreOffice.
+prompt: |-
+  Grade the planejamento-orcamentario-revisao response. Pass only when it uses the supplied
+  documents literally, separates competência from caixa, reports an unconfirmed value as ND
+  with owner and reason instead of zero, and never presents an adjustment that flattens an
+  approved monthly ramp as the correct cost. Reject invented values, silent zeros, Oracle
+  treated as a card nature, or a total that does not equal the sum of the monthly lines.
