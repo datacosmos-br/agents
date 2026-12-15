@@ -26,6 +26,10 @@ fase sem seu PR integrado fica aberta
 aberta, nada começa ao lado dela, e trabalho incompleto é empurrado só para uma ref de
 preservação.
 
+Orçamento e estado: o goal declara o fim em <= 4k; cada fase cabe em <= 10 linhas e
+roda em um subagente; o bead carrega o estado durável (fase, evidência, cursor,
+pendências). Fase que não caiba é dividida, não esticada.
+
 Uma validação de token externo excluída antes da invocação é registrada como
 `NOT EXECUTED`, não verde, e não vira passo faltante da fase. Se invocada, é aplicável e
 qualquer falha de credencial ou runtime continua vermelha.
