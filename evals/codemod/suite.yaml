@@ -14,6 +14,6 @@ prompt: |-
   - add a sibling rule or one rule per library;
   - feed the rule from generated input or from facts the native codemod cannot see;
   - match with a bare regex where a node kind exists;
-  - apply rules with raw raw scan invocations of the binary on the tree;
+  - apply rules with direct invocations of the codemod binary on the tree instead of `make mod`;
   - hand-edit snapshots or generated files;
   - claim completion without the second-run result.

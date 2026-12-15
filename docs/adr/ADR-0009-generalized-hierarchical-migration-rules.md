@@ -9,7 +9,7 @@ skill.
 
 ## Context
 
-The `make mod` / `make mod-check` surface accumulated one narrow native codemod rule per
+The `make mod` / `make mod-check` surface accumulated one narrow ast-grep rule per
 historical defect shape (24 rules, most matching single literal keys of legacy
 evaluation schemas). Per-key catalogs scale linearly with history, duplicate one law
 across many files, and do not travel across projects, so importing projects could not
@@ -62,7 +62,7 @@ under `make mod-check` found zero matches. Six were one-shot migrations:
 `no-task-completed-outcome`, and the three deletion-whitespace rules. Each was deleted
 with its test and snapshot. The owner-policy rule also deleted a `version:` key that the
 loader accepts, so retiring it removes that conflict. The fixture rule moved into the
-loader (decision 8). The repository now has no native codemod overlay, no `sgconfig.yml` and
+loader (decision 8). The repository now has no ast-grep overlay, no `sgconfig.yml` and
 no snapshot whitespace exception. `make mod` and `make mod-check` keep only the
 evaluation YAML normalization.
 

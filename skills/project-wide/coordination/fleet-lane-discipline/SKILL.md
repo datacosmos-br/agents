@@ -84,7 +84,7 @@ evidence-producing and stays within the project Make dispatcher.
   distributions, so consumers inherit the fleet rule library automatically). Run
   `make mod` from the repository root; its fixed point ("zero findings") is the
   acceptance evidence. Bulk formatting converges inside `make check`. A raw
-  `the codemod scan` invocation is a research probe only — mutations go through the Make
+  `native codemod scan` invocation is a research probe only — mutations go through the Make
   owner.
 - Convergence to a fixed point happens in the commit hook's `make check`, never in a
   manual run; in CI `make check` only

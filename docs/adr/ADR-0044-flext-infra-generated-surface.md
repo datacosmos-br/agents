@@ -87,7 +87,7 @@ Build and tooling, removed by this ADR's cutover:
   convergence up to five passes instead of one pass plus a no-op proof.
 - Dependabot writes `uv.lock` and `bun.lock` (only `make upg` writes locks);
   `astral-sh/setup-uv` beside the Mise `uv`; `.python-version` beside `.mise.toml`;
-  `native codemod`, `gitleaks` and `snyk` declared without a consumer; long inline
+  `ast-grep`, `gitleaks` and `snyk` declared without a consumer; long inline
   `python -c` programs in recipes.
 
 Decisions in force that contradict FLEXT law, each corrected by amendment:

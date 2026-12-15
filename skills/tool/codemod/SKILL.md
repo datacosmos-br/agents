@@ -23,7 +23,7 @@ running an existing catalog over a repository: [applying](references/applying.md
 
 - A unique edit at one site: fix it at its source.
 - A finding inside a generated file: fix its generator.
-- A law that needs facts the native codemod cannot see in the file: it is not an native codemod rule.
+- A law that needs facts the native codemod cannot see in the file: it is not a native codemod rule.
 - Applying rules outside the repository's declared verb.
 
 ## Outcomes
