@@ -21,9 +21,16 @@ write — it owns the identity rule, the alignment policy and the recovery runbo
 4. Record the mirror on both sides: one Jira comment naming the bead, one bead note
    naming the Jira key and its status.
 
-Never configure `jira.*` in `bd config` (operator order 2026-12-14: the
-`bd config set jira.api_token` route is exterminated): no token in config, source,
-environment or YAML.
+## Alignment model
+
+- Beads is the execution SSOT; Jira mirrors OPEN work.
+- `external_ref` is the only dedup key, in canonical form
+  `<jira.url>/browse/<KEY>`. A bare key or `jira-<KEY>` is not recognized by the CLI
+  and would be overwritten by a future push.
+- Every Jira mutation carries an audit comment with the bead id and is read back.
+- Bugs and closed beads are never mirrored as new Jira issues.
+- Plan before applying: a reviewed dry-run report, one item at a time, never by title
+  similarity.
 
 ## Hierarchy Alignment
 
@@ -42,5 +49,6 @@ mirror to Jira.
 - `bd config set jira.*` or any Jira credential held by beads, the shell or files.
 - Direct REST calls outside the MCP tools (`curl`, `urllib.request`, `requests`,
   `httpx` included).
+- Linking by title similarity; identity needs evidence (canonical ref, body, code).
 - CSV data layers; data lives in beads; no superseded feature beads open; no hand-edited
   `custom.mk` with bead IDs or Jira keys.

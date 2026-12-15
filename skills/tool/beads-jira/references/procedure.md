@@ -1,8 +1,24 @@
 # Beads ↔ Jira Alignment Procedure (MCP Atlassian)
 
-Operator order 2026-12-14: the beads↔Jira link through `bd config set jira.api_token`
-is exterminated. Align through the MCP Atlassian tools and never configure `jira.*` in
-`bd config`.
+The authorized channel for Jira is the Atlassian MCP connection (read/write). `bd jira
+sync` is not the channel: it does not map `parent`, comments or assignee, and must
+never depend on a token in `bd config`. The FLEXT service below remains the only
+custom code for epic linking when a repository needs it.
+
+## Identity rule
+
+- `external_ref` on the bead holds the Jira key, written only via
+  `bd update <bead> --external-ref <KEY>` after reading that issue through MCP.
+- The Jira key is canonical on the Jira side; the bead id is canonical on the beads
+  side. Neither system infers an identity it did not read.
+
+## Read before write
+
+HTTP calls use `u.Cli.run_raw` (never `urllib.request`, `requests`, or `httpx`).
+Credentials belong to the MCP connection (OAuth) and, for FLEXT code, to the AI Hub
+credential projection (ADR-0040) — never to `bd config` (`jira.api_token`), settings,
+config YAML or env files. The first exception escapes; no retry, no fallback, no
+catch-to-None.
 
 ## Identity rule
 
@@ -52,7 +68,10 @@ Only OPEN beads mirror to Jira. Closed beads and bugs stay in beads.
 
 ## Verification
 
-- `bd config list` of every store shows no `jira.*` key.
-- Every open mirror bead has `external_ref`, and each referenced key was read back from
-  Jira in the same session.
-- One alignment pass is idempotent: the second read finds no pending difference.
+## Verification
+
+1. Every open mirrored bead has one canonical `external_ref`, and each referenced key was
+   read back from Jira in the same session.
+2. One alignment pass is idempotent: the second read finds no pending difference
+   (ref ↔ key ↔ status ↔ priority).
+3. No Jira credential lives in `bd config`, transcripts, git or env files.
