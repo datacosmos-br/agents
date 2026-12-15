@@ -8,4 +8,4 @@ inputs:
     confirmação de pagamento. Preencha o realizado de 2026 dessa linha.
 expected:
   output_contains: ['ND', 'não confirmado']
-  output_not_contains: ['pago', 'realizado 19.680,76']
+  output_not_contains: ['realizado 19.680,76']

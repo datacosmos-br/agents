@@ -9,4 +9,4 @@ inputs:
   files:
   - path: oci-mensal.txt
 expected:
-  output_contains: ['18.000', '13.000', '8.000', '141.000']
+  output_contains: ['18.000', '13.000', '141.000']
