@@ -25,5 +25,9 @@ check configuration is, first passes `rules/architecture/change-admission.md`. T
 `AGENTS.md` section "Architectural Change Admission" is its FLEXT form.
 
 Change the declared source owner and verify the real public contract before acceptance.
+When the change settles who owns a fact or removes a duplicated one, compose the broad
+owners first and keep only the FLEXT delta here: `$ssot` owns one writable authority per
+fact and `$dry` owns duplicate elimination. FLEXT architecture itself stays with the
+branch-matched flext-law above; these routes add no second authority.
 Missing or conflicting authority stops only the dependent effect. A broken implementation
 is a pending repair, never a reason for another rule.
