@@ -11,13 +11,8 @@ metadata:
 
 # Reality and facts are never destroyed
 
-Operator, 2026-12-15, verbatim:
-
-> NAO ACEITO DE FORMA ALGUMA QQ TENTATIVA DE DESTRUIR A REALIDADE E FATOS, ISSO
-> TEM QUE SER TOTALMENTE, COMPLETAMENTE IMPEDIDO DE ACONTECER NO FUTURO
-
-> O QUE E REALIDADE, O QUE E FATO, E UMA QUESTAO DE RESOLUCAO DA QUESTAO, SEM
-> FORCAR E SEM DESCARTAR
+Authority: ADR-0046 (operator order, 2026-12-15; tracker `ag-usdv`, which holds
+the verbatim wording). Governed repositories apply it to every reconciled record.
 
 ## Rule
 
