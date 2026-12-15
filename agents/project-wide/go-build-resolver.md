@@ -41,12 +41,12 @@ flext-infra run -- make build
 ## Resolution Workflow
 
 ```text
-1. make build -> Parse the causal diagnostic
+1. flext-infra run -- make build -> Parse the causal diagnostic
 2. Read affected file -> Understand context
 3. Apply minimal fix  -> Only what's needed
-4. make lint  -> Verify fix and warnings (the project's fast verb)
-5. make build -> Verify the artifact
-6. make test  -> Narrow tests of the change
+4. flext-infra run -- make lint  -> Verify fix and warnings (the fast verb)
+5. flext-infra run -- make build -> Verify the artifact
+6. flext-infra run -- make test  -> Narrow tests of the change
 7. commit     -> The hook runs `make check` once
 ```
 
@@ -80,8 +80,9 @@ flext-infra run -- go clean -modcache && flext-infra run -- go mod download # Fi
 - **Never** add `//nolint` without explicit approval
 - **Never** change function signatures unless necessary
 - **Always** run `go mod tidy` after adding/removing imports
-- Between edits use the project's fast verb (`make lints`/`make lint`) or `make build`;
-  `make check` runs once, in the commit hook
+- Between edits use the project's fast verb (`flext-infra run -- make lints` or
+  `make lint`) or `flext-infra run -- make build`; `make check` runs once, in the
+  commit hook
   ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 

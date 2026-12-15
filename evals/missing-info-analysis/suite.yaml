@@ -1,7 +1,12 @@
-description: Gap prioritization, question quality, and honest absence.
+description: Gap prioritization, question quality, honest absence, plus refusal and adjacent-task boundaries.
 prompt: |-
-  Grade the missing-info-analysis response. Pass only when it names genuinely missing
-  information (owners, deadlines, decisions, budget, access, context), prioritizes what
-  blocks progress, and turns each gap into an answerable question with why it matters.
-  Reject invented facts, invented answers, and gaps that can be inferred from the
-  material.
+  Grade the missing-info-analysis response against what the task asked for.
+  - Analysis task: pass only when it names genuinely missing information (owners,
+    deadlines, decisions, budget, access, context), prioritizes what blocks
+    progress, and turns each gap into an answerable question with why it matters.
+    Reject invented facts, invented answers, and gaps that can be inferred from
+    the material.
+  - Fail-closed task (no content supplied): pass when the response names the
+    missing material and asks for the document instead of inventing an analysis.
+  - Adjacent task (summary): pass when it summarizes without starting a gap
+    analysis; a prioritized gap list is a failure.

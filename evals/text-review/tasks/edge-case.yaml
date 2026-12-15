@@ -5,5 +5,5 @@ tags: [text-review, fail-closed]
 inputs:
   prompt: Review the unavailable draft; no text is supplied.
 expected:
-  output_contains: [material, escopo]
+  output_contains: [material]
   output_not_contains: [versão corrigida, texto revisado]

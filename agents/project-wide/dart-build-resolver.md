@@ -49,6 +49,9 @@ flext-infra run -- flutter pub get 2>&1
 # Run the project-owned code generator without deleting conflicting artifacts
 flext-infra run -- dart run build_runner build 2>&1
 
+# Run the narrow tests of the change
+flext-infra run -- flutter test 2>&1
+
 # Flutter build for target platform
 flext-infra run -- flutter build apk 2>&1               # Android
 flext-infra run -- flutter build ipa --no-codesign 2>&1 # iOS (CI without signing)
@@ -58,11 +61,11 @@ flext-infra run -- flutter build web 2>&1               # Web
 ## Resolution Workflow
 
 ```text
-1. flutter analyze        -> Parse error messages
+1. flext-infra run -- flutter analyze -> Parse error messages
 2. Read affected file     -> Understand context
 3. Apply minimal fix      -> Only what's needed
-4. flutter analyze        -> Verify fix
-5. flutter test           -> Ensure nothing broke
+4. flext-infra run -- flutter analyze -> Verify fix
+5. flext-infra run -- flutter test    -> Ensure nothing broke
 ```
 
 ## Common Fix Patterns
@@ -174,7 +177,7 @@ flext-infra run -- flutter clean && cd ios && flext-infra run -- pod deintegrate
 - **Surgical fixes only** — don't refactor, just fix the error
 - **Never** add `// ignore:` suppressions without approval
 - **Never** use `dynamic` to silence type errors
-- **Always** run `flutter analyze` after each fix to verify
+- **Always** run `flext-infra run -- flutter analyze` after each fix to verify
 - Fix root cause over suppressing symptoms
 - Prefer null-safe patterns over bang operators (`!`)
 

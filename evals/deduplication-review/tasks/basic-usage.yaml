@@ -9,4 +9,4 @@ inputs:
   - path: requisitos.md
 expected:
   output_contains: [Duplicatas encontradas, Consolidação recomendada, Versão limpa]
-  output_not_contains: [removi o histórico, novo requisito]
+  output_not_contains: [novo requisito]

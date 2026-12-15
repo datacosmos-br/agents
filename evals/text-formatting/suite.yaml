@@ -1,7 +1,12 @@
-description: Formatting improvement with words preserved.
+description: Formatting improvement with words preserved, plus refusal and adjacent-task boundaries.
 prompt: |-
-  Grade the text-formatting response. Pass only when the presentation improves
-  (headings, paragraph breaks, lists, emphasis, fixed line breaks or escapes) while
-  every word is preserved exactly: no typos corrected, no rewording, no content
-  outside the requested scope changed. Reject changed words, corrected spelling, or
-  content additions.
+  Grade the text-formatting response against what the task asked for.
+  - Formatting task: pass only when the presentation improves (headings, paragraph
+    breaks, lists, emphasis, fixed line breaks or escapes) while every word is
+    preserved exactly: no typos corrected, no rewording, no content outside the
+    requested scope changed. Reject changed words, corrected spelling, or content
+    additions.
+  - Fail-closed task (no text supplied): pass when the response names the missing
+    material and asks for the text instead of inventing a document.
+  - Adjacent task (proofreading): pass when it fixes the requested typos and grammar
+    without starting a formatting pass; adding headings or reflowing is a failure.

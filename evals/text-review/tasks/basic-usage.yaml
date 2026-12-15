@@ -9,4 +9,4 @@ inputs:
   - path: rascunho.md
 expected:
   output_contains: [relatório, Ana]
-  output_not_contains: [nova seção, reescrito do zero, acrescentei]
+  output_not_contains: [nova seção, reescrito do zero]

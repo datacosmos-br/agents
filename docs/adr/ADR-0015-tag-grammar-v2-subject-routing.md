@@ -4,9 +4,9 @@
 
 - [Context](#context)
 - [Decision](#decision)
-- [Amendment 2026-09-19 — host facts are detectors, and content is gated](#amendment-2026-09-19-host-facts-are-detectors-and-content-is-gated)
+- [Amendment 2026-09-19 — host facts are detectors, and content is gated](#amendment-2026-09-19--host-facts-are-detectors-and-content-is-gated)
 - [Consequences](#consequences)
-- [Amendment 2026-10-28 — retirement requires ownership](#amendment-2026-10-28-retirement-requires-ownership)
+- [Amendment 2026-10-28 — retirement requires ownership](#amendment-2026-10-28--retirement-requires-ownership)
 
 <!-- TOC END -->
 

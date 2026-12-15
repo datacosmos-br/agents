@@ -114,8 +114,8 @@ convert/delete → verify), and the two guardrails — a **loss-check** and a
 
 ### 6. Emphasis and formatting
 
-- **Bold** *names a term*, on first mention only. *Italic* marks a _property or
-  contrast_. Keep it to ~1–2 marks per paragraph.
+- **Bold** *names a term*, on first mention only. *Italic* marks a *property or
+  contrast*. Keep it to ~1–2 marks per paragraph.
 - No body `# H1` — the frontmatter `title` is the H1. Use `##`/`###` in the body.
 - Use root-relative links without the file extension, valid MDX where applicable.
 

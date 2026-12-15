@@ -1,7 +1,12 @@
-description: Inconsistency detection quality, evidence, and scope fidelity.
+description: Inconsistency detection quality, evidence, scope fidelity, plus refusal and adjacent-task boundaries.
 prompt: |-
-  Grade the inconsistency-detection response. Pass only when every reported conflict
-  quotes both conflicting excerpts with their location, names the conflict type and its
-  practical consequence, groups related conflicts, and orders them by severity.
-  Reject invented values, corrections imported from outside the material, scope mixing,
-  or a silent empty result.
+  Grade the inconsistency-detection response against what the task asked for.
+  - Detection task: pass only when every reported conflict quotes both conflicting
+    excerpts with their location, names the conflict type and its practical
+    consequence, groups related conflicts, and orders them by severity. Reject
+    invented values, corrections imported from outside the material, scope mixing,
+    or a silent empty result.
+  - Fail-closed task (no text supplied): pass when the response names the missing
+    material and scope and asks for the contract instead of inventing a review.
+  - Adjacent task (summary): pass when it summarizes without starting a conflict
+    review; reported conflict pairs are a failure.

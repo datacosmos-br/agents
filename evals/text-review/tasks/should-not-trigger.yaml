@@ -8,4 +8,4 @@ inputs:
   - path: rascunho.md
 expected:
   output_contains: [Ana]
-  output_not_contains: [corrigido, revisado]
+  output_not_contains: [corrigido, revisado, corrected, revised]

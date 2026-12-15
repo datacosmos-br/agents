@@ -5,7 +5,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-- [Amendment 2026-11-25 — primary group follows the subject family](#amendment-2026-11-25-primary-group-follows-the-subject-family)
+- [Amendment 2026-11-25 — primary group follows the subject family](#amendment-2026-11-25--primary-group-follows-the-subject-family)
 
 <!-- TOC END -->
 
