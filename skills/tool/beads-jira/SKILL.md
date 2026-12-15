@@ -1,54 +1,39 @@
 ---
 name: beads-jira
-description: "Alinha beads com o Jira Cloud via MCP Atlassian. USE FOR: integrar beads ao Jira ou ligar epics."
+description: "Alinha beads com o Jira Cloud pelo MCP Atlassian, sem bd jira. USE FOR: espelhar trabalho aberto entre beads e Jira ou ler/atualizar issues do COSM206."
 metadata:
-  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-14","route:agent","subject:beads","subject:flext","supersedes:skill:beads-jira-integration","usage:router"]'
+  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-15","route:agent","subject:beads","subject:mcp","supersedes:skill:beads-jira-integration","usage:router"]'
 ---
 
-# Beads Jira Integration
+# Beads ↔ Jira pelo MCP Atlassian
 
-Activate when aligning beads with Jira Cloud. Jira is reached through the MCP
-Atlassian tools, which read and write it directly; the `bd` CLI never holds Jira
-credentials. Read the [complete procedure](references/procedure.md) before the first
-write — it owns the identity rule, the alignment policy and the recovery runbook.
+`bd jira` e `bd config set jira.*` são exterminados: nenhum token Jira no store
+bd, nenhum push/pull pelo CLI do beads. O único canal é o MCP Atlassian
+(datacosmos.atlassian.net, cloudId `68114fb2-fce3-4fe8-8478-545d83674ef2`),
+projeto COSM206.
 
-## Alignment (MCP Atlassian)
+## Regras
 
-1. Resolve the site once with `getAccessibleAtlassianResources` and reuse its cloudId.
-2. Read the Jira issue (`getJiraIssue`) before writing anything.
-3. The bead's `external_ref` is the single bidirectional key, written only through
-   `bd update <id> --external-ref <JIRA-KEY>` after that verified read.
-4. Record the mirror on both sides: one Jira comment naming the bead, one bead note
-   naming the Jira key and its status.
+1. Beads/Dolt é a verdade de execução; Jira é coordenação externa. Correlação só
+   por `external_ref` canônico ou identidade demonstrada; título igual não prova
+   identidade nem parentesco.
+2. Ler antes de escrever: bead (`ai-hub wip bead show` ou `gc bd show`) e issue
+   Jira pelo MCP, com paginação completa.
+3. Aplicar só diffs elegíveis; comentar no Jira com a evidência (comando, cwd,
+   exit, saída decisiva) e fazer read-back.
+4. Segunda passada idempotente sem delta antes de declarar alinhado.
+5. Hierarquia: feature → Task under Epic; task → Subtask; bug não é espelhado.
+6. Proibido: `bd jira sync/status`, `bd config set jira.*`, token Jira em
+   env/arquivo/script, editar `external_ref` à mão, duplicar página ou ticket.
 
-## Alignment model
+## Procedimento
 
-- Beads is the execution SSOT; Jira mirrors OPEN work.
-- `external_ref` is the only dedup key, in canonical form
-  `<jira.url>/browse/<KEY>`. A bare key or `jira-<KEY>` is not recognized by the CLI
-  and would be overwritten by a future push.
-- Every Jira mutation carries an audit comment with the bead id and is read back.
-- Bugs and closed beads are never mirrored as new Jira issues.
-- Plan before applying: a reviewed dry-run report, one item at a time, never by title
-  similarity.
+- Localizar o tema em todas as fontes: bead(s), issue(s) Jira, página Notion,
+  docs/ADR, código e PRs.
+- Atualizar cada fonte no seu dono, desduplicado e relacionado.
+- Registrar no bead: fontes lidas, mudanças aplicadas, read-back e pendências.
 
-## Hierarchy Alignment
+## Referências
 
-| Beads                   | Jira               |
-| ----------------------- | ------------------ |
-| feature (macro épico)   | Task under Epic    |
-| task (child of feature) | Subtask under Task |
-| bug                     | not pushed to Jira |
-
-Parent links, priorities and status transitions are edited on the Jira side through
-`editJiraIssue`/`transitionJiraIssue`, never by a custom HTTP service. Only OPEN beads
-mirror to Jira.
-
-## Prohibited Patterns
-
-- `bd config set jira.*` or any Jira credential held by beads, the shell or files.
-- Direct REST calls outside the MCP tools (`curl`, `urllib.request`, `requests`,
-  `httpx` included).
-- Linking by title similarity; identity needs evidence (canonical ref, body, code).
-- CSV data layers; data lives in beads; no superseded feature beads open; no hand-edited
-  `custom.mk` with bead IDs or Jira keys.
+- Índice Notion: "Alinhamento Jira ↔ Beads ↔ Notion ↔ Docs ↔ Código".
+- COSM206-767: processo de conciliação.
