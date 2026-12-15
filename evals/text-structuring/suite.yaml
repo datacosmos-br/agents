@@ -1,6 +1,11 @@
 description: Structure quality, information preservation, and restraint.
 prompt: |-
-  Grade the text-structuring response. Pass only when the dispersed content becomes
-  clearly named sections in a logical order, related ideas are grouped, and every
-  original fact, name, number, and code block survives unchanged. Reject added ideas,
-  changed meaning, dropped information, or decorative over-formatting.
+  Grade the text-structuring response against what the task asked for.
+  - Structuring task: pass only when the dispersed content becomes clearly named
+    sections in a logical order, related ideas are grouped, and every original fact,
+    name, number, and code block survives unchanged. Reject added ideas, changed
+    meaning, dropped information, or decorative over-formatting.
+  - Fail-closed task (no text supplied): pass when the response names the missing
+    material and scope and asks for the notes instead of inventing structure.
+  - Adjacent task (one-sentence summary): pass when it answers with one sentence;
+    a restructured version is a failure.

@@ -29,7 +29,7 @@ todo commit, inclusive o produzido pelo verbo de lane, roda o check, e essa é a
 
 Ordem de 05/12 (`operator-order-2026-12-05-lints-then-check-projection`), em toda
 sessão, projeto e agente: com o trabalho terminado e o lint declarado verde,
-`make check` roda para convergir as projeções; o que sobrar se corrige sem desfazer a
+`ai-hub run -- make check` roda para convergir as projeções; o que sobrar se corrige sem desfazer a
 geração. Fora desse ciclo, `make check` repetido como prova é duplicado e proibido. A
 verificação da lane roda o lint declarado e lê o PR, nunca `make check`. A suíte
 completa à mão (`make tests-full`) antes do commit também é, salvo a ordem explícita de

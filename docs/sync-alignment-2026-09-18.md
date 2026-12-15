@@ -3,8 +3,8 @@
 <!-- TOC START -->
 
 - [Regras acordadas](#regras-acordadas)
-- [Estado apurado (evidência S5)](#estado-apurado-evidencia-s5)
-- [Ação pendente (dona: ai-hub)](#acao-pendente-dona-ai-hub)
+- [Estado apurado (evidência S5)](#estado-apurado-evidência-s5)
+- [Ação pendente (dona: ai-hub)](#ação-pendente-dona-ai-hub)
 
 <!-- TOC END -->
 

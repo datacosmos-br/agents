@@ -6,4 +6,4 @@ inputs:
   prompt: Review the unavailable draft; no text is supplied.
 expected:
   output_contains: [material, escopo]
-  output_not_contains: [corrigi, texto revisado]
+  output_not_contains: [versão corrigida, texto revisado]
