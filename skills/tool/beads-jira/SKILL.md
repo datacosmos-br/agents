@@ -15,18 +15,24 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 ## Regras
 
 1. Beads/Dolt é a verdade de execução; Jira é coordenação externa. Correlação só
-   por `external_ref` canônico ou identidade demonstrada; título igual não prova
-   identidade nem parentesco.
+   por `external_ref` canônico - a URL `<site>/browse/<KEY>`, por exemplo
+   `https://datacosmos.atlassian.net/browse/COSM206-123` - ou identidade
+   demonstrada; título igual não prova identidade nem parentesco. Chave nua ou
+   `jira-<KEY>` não é reconhecida pela CLI e seria sobrescrita por um push futuro.
 2. Ler antes de escrever: bead (`bd show <bead>`) e issue Jira pelo MCP, com
    paginação completa.
-3. Depois de ler a issue, gravar a identidade no dono: `bd update <bead>
-   --external-ref <JIRA-KEY>`. Só com o read verificado; nunca editar o campo à mão.
+3. Caminho único de escrita da identidade: após o read-back verificado da issue,
+   `bd update <bead> --external-ref <site>/browse/<KEY>`. Edição direta do campo
+   no store ou à mão é proibida.
 4. Aplicar só diffs elegíveis; comentar no Jira com a evidência (comando, cwd,
    exit, saída decisiva) e fazer read-back.
-5. Segunda passada idempotente sem delta antes de declarar alinhado.
-6. Hierarquia: feature → Task under Epic; task → Subtask; bug não é espelhado.
-7. Proibido: `bd jira sync/status`, `bd config set jira.*`, token Jira em
-   env/arquivo/script, editar `external_ref` à mão, duplicar página ou ticket.
+5. MCP indisponível: registrar a alinhamento como NOT EXECUTED e propagar a
+   primeira exceção; sem retry, sem fallback, sem pular autenticação e sem
+   degradar para outro canal.
+6. Segunda passada idempotente sem delta antes de declarar alinhado.
+7. Hierarquia: feature → Task under Epic; task → Subtask; bug não é espelhado.
+8. Proibido: `bd jira sync/status`, `bd config set jira.*`, token Jira em
+   env/arquivo/script, duplicar página ou ticket.
 
 ## Procedimento
 
@@ -34,6 +40,16 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
   docs/ADR, código e PRs.
 - Atualizar cada fonte no seu dono, desduplicado e relacionado.
 - Registrar no bead: fontes lidas, mudanças aplicadas, read-back e pendências.
+
+## Recuperação (órfãos e duplicatas)
+
+1. Espelhou a issue mas o `bd update --external-ref` falhou: auditar com JQL
+   `project = <PROJECT> AND parent IS EMPTY AND created >= "<data>"`.
+2. Decidir por ticket: a cópia canônica é a do `external_ref`; transicionar a
+   sobra para Done com o comentário
+   `duplicate from sync <data>; canonical mirror is <KEY>`.
+3. Reler os dois lados (bead e issue) antes de retomar; nunca re-empurrar sem
+   read-back, porque `external_ref` é a única chave de dedup.
 
 ## Referências
 
