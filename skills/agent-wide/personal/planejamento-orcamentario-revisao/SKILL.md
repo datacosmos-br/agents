@@ -1,6 +1,8 @@
 ---
 name: planejamento-orcamentario-revisao
 description: 'Revisa números de um planejamento orçamentário contra fontes reais e valida a planilha no LibreOffice. USE FOR: pente-fino de valores Oracle/OCI/OPN, conciliação de cartão x notas, conferência de histórico contábil e validação UNO de uma versão do planejamento Datacosmos. DO NOT USE FOR: criar orçamento novo sem fonte.'
+metadata:
+  aihub.tags: '["decision:ADR-0008","effective:2026-12-15","usage:on-demand"]'
 ---
 
 # Revisão do planejamento orçamentário
