@@ -455,6 +455,7 @@ def test_empty_normalized_title_preserves_native_rejection(wip_case: WipCase) ->
     assert failure["exit"] == 1
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("apply", [False, True])
 def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
     wip_case: WipCase, *, apply: bool

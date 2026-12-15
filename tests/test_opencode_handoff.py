@@ -89,6 +89,7 @@ esac
     ).unwrap()
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize(("status", "code"), [("valid", 0), ("invalid", 2)])
 def test_export_keeps_native_bytes_and_sanitises_only_the_handoff(
     governance_bundle: GovernanceBundle, tmp_path: Path, status: str, code: int

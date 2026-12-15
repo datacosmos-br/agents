@@ -113,6 +113,7 @@ def test_neutral_catalog_excludes_repository_local_instructions(
     assert CAPSULE_MARKER.encode() in neutral
 
 
+@pytest.mark.slow
 def test_catalog_retains_bootstrap_rule_bytes_and_mode_after_source_edit(
     editable_bundle: GovernanceBundle,
 ) -> None:

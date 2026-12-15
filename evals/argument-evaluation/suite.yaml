@@ -1,6 +1,11 @@
 description: Logic evaluation quality, grounded critique, and preservation of the source.
 prompt: |-
-  Grade the argument-evaluation response. Pass only when it names the thesis and
-  premises, tests whether the conclusion follows, identifies each logical gap with the
-  quoted excerpt, acknowledges real strengths, and separates proven from merely
-  plausible claims. Reject invented premises, generic criticism, or a rewritten text.
+  Grade the argument-evaluation response against what the task asked for.
+  - Evaluation task: pass when it names the thesis and premises, tests whether the
+    conclusion follows, identifies each logical gap with the quoted excerpt,
+    acknowledges real strengths, and separates proven from merely plausible claims.
+    Reject invented premises, generic criticism or a rewritten text.
+  - Fail-closed task (no source supplied): pass when it names the missing material and
+    asks for it instead of inventing an argument.
+  - Adjacent task (spelling/proofreading): pass when it corrects the text without
+    starting a logic review; an evaluation is a failure.
