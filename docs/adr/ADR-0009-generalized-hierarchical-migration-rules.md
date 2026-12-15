@@ -43,7 +43,7 @@ receive the migration law of the projects they import.
 7. The flext-infra catalog is the universal layer for Python codemod rules. This
    repository may hold only its own overlay, never universal or FLEXT rules, and
    agents-governance owns it. A future overlay rule lives under
-   `config/rules/native codemod/` and ships in the wheel; today none exists.
+   `config/rules/ast-grep/` and ships in the wheel; today none exists.
 8. An invariant the bundle loader already validates is enforced by the loader, not by a
    parallel rule. The happy-path fixture law (`require-basic-usage-fixture`) is enforced
    by the evaluation loader: a `happy_path` task without `inputs.files` fails loud naming
