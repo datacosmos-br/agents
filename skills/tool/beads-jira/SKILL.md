@@ -44,11 +44,13 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 ## Recuperação (órfãos e duplicatas)
 
 1. Espelhou a issue mas o `bd update --external-ref` falhou: auditar com JQL
-   `project = <PROJECT> AND parent IS EMPTY AND created >= "<data>"`.
-2. Decidir por ticket: a cópia canônica é a do `external_ref`; transicionar a
-   sobra para Done com o comentário
+   `project = <PROJECT> AND created >= "<data>"` (sem `parent IS EMPTY`: a
+   issue criada pode ter pai).
+2. Reler o bead e todas as issues criadas; provar qual é a canônica e qual é a
+   duplicata antes de tocar em qualquer uma.
+3. Transicionar só a duplicata provada para Done com o comentário
    `duplicate from sync <data>; canonical mirror is <KEY>`.
-3. Reler os dois lados (bead e issue) antes de retomar; nunca re-empurrar sem
+4. Reler os dois lados (bead e issue) antes de retomar; nunca re-empurrar sem
    read-back, porque `external_ref` é a única chave de dedup.
 
 ## Referências
