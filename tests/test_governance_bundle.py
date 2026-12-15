@@ -33,6 +33,8 @@ from agents_governance.frontmatter import parse_frontmatter
 from agents_governance.resources import bytecode_cache
 from agents_governance.skill_resources import ResourcePolicy
 
+pytestmark = pytest.mark.slow
+
 
 def test_public_bundle_is_complete_and_versioned(
     governance_bundle: GovernanceBundle,

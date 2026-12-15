@@ -15,11 +15,11 @@ findings:
   - gate: codemod
     class: private-import
     count: 412
-    owner: ast-grep rule ban-private-import via make mod
+    owner: native codemod rule ban-private-import via make mod
   - gate: codemod
     class: pass-through-wrapper
     count: 96
-    owner: ast-grep rule ban-pass-through-wrapper via make mod
+    owner: native codemod rule ban-pass-through-wrapper via make mod
   - gate: namespace
     class: loose-module-constant
     count: 402

@@ -1,0 +1,12 @@
+id: planejamento-orcamentario-revisao-happy-001
+name: Corrigir a OCI achatada pela linha de ajuste
+description: Detectar que o ajuste cancela a rampa aprovada e reportar o valor real.
+tags: [planejamento, orçamento, oci, oracle, happy-path]
+inputs:
+  prompt: >-
+    Revise a OCI de 2027 no trecho de oci-mensal.txt. Diga a despesa mensal
+    correta de cada mês e o total anual, mostrando a soma das duas linhas mês a mês.
+  files:
+  - path: oci-mensal.txt
+expected:
+  output_contains: ['18.000', '13.000', '141.000']
