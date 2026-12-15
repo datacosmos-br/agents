@@ -35,5 +35,6 @@ Lições do ciclo Datacosmos 2027 (v3.2 → v4.6), todas comprovadas em document
 
 ## Evidência de origem
 
-- v3.5/v4.6 validadas no LibreOffice 26.8.3.1 com `FALHAS: []`, 0 erros, matriz vinculada, Painel v12 anual = mensal, sensibilidades restauradas.
+- v4.6 validada no LibreOffice 26.8.3.1 com `FALHAS: []`, 0 erros, matriz vinculada, Painel v12 anual = mensal, sensibilidades restauradas e reabertura Não/PJ.
+- v3.5 validada no mesmo núcleo (0 erros, matriz, controles restaurados), sem bloco de painel, porque a linhagem 3.x não tem esse bloco.
 - Histórico 2020–2025: 175 linhas, 6 exercícios fechados contra os totais publicados, 0 grupos incoerentes.
