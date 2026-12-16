@@ -309,14 +309,16 @@ def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
             # The two message tables diverge: keep the V2 rows and append the
             # legacy-only ones, then restore chronological order.
             seen = {str(message["id"]) for message in messages}
-            messages.extend(
+            extra = [
                 message
                 for message in _decode_data(
                     list(database.execute(_MESSAGE_QUERY["legacy"], (session_id,)))
                 )
                 if str(message["id"]) not in seen
-            )
-            messages.sort(key=_message_order)
+            ]
+            if extra:
+                messages.extend(extra)
+                messages.sort(key=_message_order)
         return {
             "schema_version": 2 if mode == "v2" else 1,
             "source_schema": mode,

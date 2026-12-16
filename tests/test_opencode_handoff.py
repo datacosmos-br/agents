@@ -99,6 +99,7 @@ def _create_dual_database(path: Path) -> None:
                 'model', 1, 2);
             INSERT INTO session_message VALUES(
                 'm-v2', 'ses_Synthetic', 'assistant', 1, 1, 2, '{"text":"v2"}');
+            UPDATE message SET time_created = 9 WHERE id = 'm';
         """)
 
 
@@ -229,7 +230,7 @@ def test_dual_schema_session_without_v2_parts_falls_back_to_legacy(
     snapshot = json.loads((output / manifest["database_snapshot"]["file"]).read_bytes())
     assert snapshot["source_schema"] == "v2"
     assert snapshot["part_source_schema"] == "legacy"
-    assert {message["id"] for message in snapshot["messages"]} == {"m", "m-v2"}
+    assert [message["id"] for message in snapshot["messages"]] == ["m-v2", "m"]
 
 
 def test_unsupported_schema_keeps_native_evidence_and_fails_explicitly(
