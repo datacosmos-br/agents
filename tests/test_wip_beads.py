@@ -22,23 +22,20 @@ from flext_infra import c, m, p, u
 
 from agents_governance import GovernanceBundle
 
-_BD_STUB = r"""#!/usr/bin/env python3
-import csv
-import io
-import json
+_BD_STUB = r"""import json
 import os
 import sys
-from pathlib import Path
 
-state_path = Path(os.environ["WIP_BEADS_TEST_STATE"])
-calls_path = Path(os.environ["WIP_BEADS_TEST_CALLS"])
+state_path = os.environ["WIP_BEADS_TEST_STATE"]
 args = sys.argv[1:]
-with calls_path.open("a", encoding="utf-8") as stream:
+with open(os.environ["WIP_BEADS_TEST_CALLS"], "a", encoding="utf-8") as stream:
     stream.write(json.dumps(args) + "\n")
-state = json.loads(state_path.read_text(encoding="utf-8"))
+with open(state_path, encoding="utf-8") as stream:
+    state = json.load(stream)
 
 def save():
-    state_path.write_text(json.dumps(state), encoding="utf-8")
+    with open(state_path, "w", encoding="utf-8") as stream:
+        json.dump(state, stream)
 
 def fail(code, message):
     print(message, file=sys.stderr)
@@ -120,7 +117,8 @@ elif command in {"update", "note"}:
         raise SystemExit(0)
     if command == "note":
         if len(args) == 4 and args[2] == "--file":
-            note = Path(args[3]).read_text(encoding="utf-8")
+            with open(args[3], encoding="utf-8") as stream:
+                note = stream.read()
         elif len(args) == 3:
             note = args[2]
         else:
@@ -142,6 +140,9 @@ elif command in {"update", "note"}:
             elif flag in {"--if-status", "--if-assignee"}:
                 pass
             elif flag in {"--set-labels", "--add-label"}:
+                import csv
+                import io
+
                 decoded = next(csv.reader(io.StringIO(value))) if value else []
                 labels = [] if flag == "--set-labels" else issue.get("labels", [])
                 issue["labels"] = list(dict.fromkeys(
@@ -273,7 +274,9 @@ def wip_case(governance_bundle: GovernanceBundle, tmp_path: Path) -> WipCase:
     fake_bin = tmp_path / "bin"
     fake_bin.mkdir()
     bd = fake_bin / "bd"
-    bd.write_text(_BD_STUB, encoding="utf-8")
+    # Each tracker request launches a fresh standard-library-only fixture.
+    # The packaged processor and its converter still run in the project runtime.
+    bd.write_text(f"#!{sys.executable} -S\n{_BD_STUB}", encoding="utf-8")
     bd.chmod(0o755)
     (tmp_path / "calls.jsonl").write_text("", encoding="utf-8")
     environment = {

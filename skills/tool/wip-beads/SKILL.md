@@ -118,22 +118,19 @@ EOF
   Every mode re-reads the live ledger and compares; a `mutated=19` on collect means 19
   beads drifted since the CSV was generated — audit before applying, drift is often
   another lane's legitimate work.
-- **`bd show` per bead is the bottleneck**: ~3.5s/call x 100 beads ≈ 6min/mode. One
-  `bd list --all --flat --limit 0 --json` snapshot per mode cuts this to ~20s. See
-  Performance below.
+- **Bounded reads**: fetch only selected IDs. A full ledger scan also reads
+  unrelated ephemeral issues.
 - **Counter increments under `set -e`**: `((counter++))` exits 1 when the counter is 0
   and kills the script mid-batch. Use `((counter+=1)) || true`. (Kept here because any
   fork of this script tends to reintroduce it.)
 
 ## Performance
 
-At the start of each mode, make one SSOT ledger fetch:
-`bd list --all --flat --limit 0 --json` (the required form of
-`bd list --all --flat --json`), index it by id, and reuse that snapshot for the whole
-mode. Call `bd show --json` for a bead only when its id is absent. Refresh between
-modes; never reuse a stale snapshot.
-
-Measured effect on a 102-bead ledger: `classify` 6min → 20.4s.
+Each mode refreshes the selected records in bounded batches. Validate the
+returned IDs and serialize each record with ordered keys in the same pass.
+Compare the fresh record with the decision snapshot before every write and
+read it again afterward to verify the requested effect. Missing or changed
+records stop the operation.
 
 ## Worked example (dry-run → apply, one epic realign)
 

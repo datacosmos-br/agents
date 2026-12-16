@@ -299,9 +299,9 @@ mutate() {
   shift 4
   if [[ ${APPLY} -eq 1 ]]; then
     EFFECT="not_started"
-    before="$(jq -Sc '.' <<< "${BEAD_JSON_CACHE[${id}]}")"
+    before="${BEAD_JSON_CACHE[${id}]}"
     cache_batch "${id}"
-    current="$(jq -Sc '.' <<< "${BEAD_JSON_CACHE[${id}]}")"
+    current="${BEAD_JSON_CACHE[${id}]}"
     if [[ "${before}" != "${current}" ]]; then
       printf 'erro: bead %s mudou desde o snapshot; decisao nao aplicada\n' "${id}" >&2
       fail_mode 1 "${INVOCATION[@]}"
@@ -335,23 +335,23 @@ mutate() {
 declare -A BEAD_JSON_CACHE
 
 cache_batch() {
-  local snapshot requested entries id encoded
+  local snapshot entries id record
   local -a cmd=(bd)
   [[ "${ACTIVE_MODE}" == unblock ]] && cmd+=(--readonly)
   cmd+=(show "$@" --json)
   local query="if type != \"array\" then error(\"bd show JSON must be an array\")
-    elif ([.[].id] | sort) != (\$requested | sort) then
+    elif ([.[].id] | sort) != (\$ARGS.positional | sort) then
       error(\"bd show returned IDs do not match requested IDs\")
-    else .[] | [.id, (. | @base64)] | @tsv end"
-  requested="$(jq -cn --args '$ARGS.positional' -- "$@")"
+    else .[] | .id, . end"
   log_cmd "${ACTIVE_MODE}" "${cmd[@]}"
   if snapshot="$("${cmd[@]}")"; then
-    if entries="$(jq -er --argjson requested "${requested}" "${query}" <<< "${snapshot}")"; then
-      while IFS=$'\t' read -r id encoded; do
-        BEAD_JSON_CACHE["${id}"]="$(printf '%s' "${encoded}" | base64 --decode)"
+    # Compact, sorted JSON escapes embedded newlines and makes snapshots comparable.
+    if entries="$(jq -ercS --args "${query}" -- "$@" <<< "${snapshot}")"; then
+      while IFS= read -r id && IFS= read -r record; do
+        BEAD_JSON_CACHE["${id}"]="${record}"
       done <<< "${entries}"
     else
-      fail_mode "$?" jq -er --argjson requested "${requested}" "${query}"
+      fail_mode "$?" jq -ercS --args "${query}" -- "$@"
     fi
   else
     local status="$?"
