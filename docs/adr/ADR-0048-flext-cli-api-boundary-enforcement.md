@@ -1,6 +1,6 @@
 # ADR-0048 — Fronteira FLEXT de CLI/API: regra sempre-ativa, skills donas, varredura e gate
 
-**Status:** Proposed (operador, 2026-12-16); o texto da regra foi aprovado pelo operador em 2026-12-16.
+**Status:** Accepted (operador, 2026-12-16); o texto da regra foi aprovado pelo operador em 2026-12-16.
 **Scope:** `rules/architecture/cli-api-boundary.md`, `config/governance.json`, `skills/framework/{flext-cli,flext-service,flext-development}`, `skills/project-wide/architecture/{dep-injection,clean-architecture}`, `commands/governance/flext-boundary-sweep.md`, catálogo ast-grep e fixtures, `docs/adr/README.md`, projeção `~/.agents`.
 
 ## Contexto
