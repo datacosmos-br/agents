@@ -9,26 +9,26 @@
 
 ## Census (2026-09-21)
 
-| Store | Total beads | Non-closed | Open | In-progress | Blocked | Deferred | Unassigned |
-|---|---|---|---|---|---|---|---|
-| agents | 258 | 37 | 18 | 15 | 1 | 3 | 23 |
-| algar-oud-mig | 112 | 1 | 0 | 1 | 0 | 0 | 0 |
-| ai-hub | 2826 | 254 | 140 | 107 | 7 | 0 | 46 |
-| flext-infra | 3470 | 478 | 331 | 142 | 1 | 7 | 339 |
-| **Total** | **6666** | **770** | **489** | **265** | **9** | **10** | **408** |
+| Store         | Total beads | Non-closed | Open    | In-progress | Blocked | Deferred | Unassigned |
+| ------------- | ----------- | ---------- | ------- | ----------- | ------- | -------- | ---------- |
+| agents        | 258         | 37         | 18      | 15          | 1       | 3        | 23         |
+| algar-oud-mig | 112         | 1          | 0       | 1           | 0       | 0        | 0          |
+| ai-hub        | 2826        | 254        | 140     | 107         | 7       | 0        | 46         |
+| flext-infra   | 3470        | 478        | 331     | 142         | 1       | 7        | 339        |
+| **Total**     | **6666**    | **770**    | **489** | **265**     | **9**   | **10**   | **408**    |
 
 ## Categories
 
-| Category | Count | Stores | Description |
-|---|---|---|---|
-| gate-grind | 92 | agents 7, ai-hub 25, flext 60 | namespace, types, duplication, lint |
-| deploy/runtime | 55 | agents 10, ai-hub 31, flext 14 | hooks, timers, activation |
-| distribution | 25 | agents 1, ai-hub 9, flext 15 | projection, surface |
-| bug/fix | 25 | agents 2, ai-hub 9, flext 14 | bugs and hotfixes |
-| epic/child | 24 | ai-hub 13, flext 11 | structural hierarchy needed |
-| types | 37 | agents 1, ai-hub 9, flext 27 | pyrefly |
-| duplication | 18 | ai-hub 7, flext 11 | jscpd, dedup |
-| other | 491 | all stores | needs triage |
+| Category       | Count | Stores                         | Description                         |
+| -------------- | ----- | ------------------------------ | ----------------------------------- |
+| gate-grind     | 92    | agents 7, ai-hub 25, flext 60  | namespace, types, duplication, lint |
+| deploy/runtime | 55    | agents 10, ai-hub 31, flext 14 | hooks, timers, activation           |
+| distribution   | 25    | agents 1, ai-hub 9, flext 15   | projection, surface                 |
+| bug/fix        | 25    | agents 2, ai-hub 9, flext 14   | bugs and hotfixes                   |
+| epic/child     | 24    | ai-hub 13, flext 11            | structural hierarchy needed         |
+| types          | 37    | agents 1, ai-hub 9, flext 27   | pyrefly                             |
+| duplication    | 18    | ai-hub 7, flext 11             | jscpd, dedup                        |
+| other          | 491   | all stores                     | needs triage                        |
 
 ## Protocol de execução (por item)
 

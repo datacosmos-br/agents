@@ -3,12 +3,12 @@
 Leia ao implementar o servidor. Selecione Python ou TypeScript conforme o projeto
 e carregue o guia correspondente antes de criar infraestrutura e ferramentas.
 
-#### Phase 2: Implementation
+## Phase 2: Implementation
 
 Now that you have a comprehensive plan, begin implementation following language-specific
 best practices.
 
-##### 2.1 Set Up Project Structure
+### 2.1 Set Up Project Structure
 
 **For Python:**
 
@@ -25,7 +25,7 @@ best practices.
 - Use MCP TypeScript SDK
 - Define Zod schemas for input validation
 
-##### 2.2 Implement Core Infrastructure First
+#### 2.2 Implement Core Infrastructure First
 
 **To begin implementation, create shared utilities before implementing tools:**
 

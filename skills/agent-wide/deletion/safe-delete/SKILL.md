@@ -25,4 +25,3 @@ padrão de saída exigido.
   substituto ser provado (`rules/architecture/change-admission.md`).
 - Ao aposentar refs, branches ou lanes, nunca invente um OID a partir do sha curto:
   leia do `git rev-parse` ou do `headRefOid` da PR.
-
