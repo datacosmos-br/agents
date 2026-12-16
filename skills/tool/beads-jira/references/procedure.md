@@ -34,7 +34,7 @@ Exemplo real (2026-12-14): `gc-6ypns` ↔ `COSM206-794` (espelho do épico) e
 ## 4. Aplicar atualizações (revisadas)
 
 - **Beads**: `gc bd update <id> --append-notes "comando; cwd; exit; saída decisiva"`;
-  feche com `--reason` quando o contrato estiver satisfeito.
+  feche somente com `gc bd close <id> --reason "DONE: comando; cwd; exit; saída decisiva; commit SHA"` (ou `SUPERSEDED:`/`OBSOLETE:`), após verificar filhos e lanes ativos.
 - **Jira**: comentário com a correlação e links (o MCP escreve). Só transicione ou
   altere campos de um ticket quando o dono autorizou **por item**.
 - **Notion**: atualize a página canônica (índice/matriz/estado); marque satélites como
