@@ -13,6 +13,7 @@ from uuid import uuid4
 import pytest
 import yaml
 from flext_infra import u
+
 from tools.strict_subprocess import run_main
 from tools.sync_beads_activation import main
 

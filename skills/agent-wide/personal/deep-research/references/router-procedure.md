@@ -2,7 +2,8 @@
 
 ## Deep Research
 
-Produza relatórios de pesquisa completos e citados a partir de múltiplas fontes web usando as
+Produza relatórios de pesquisa completos e citados a partir de múltiplas fontes
+web usando as
 ferramentas MCP firecrawl e exa.
 
 ### Quando ativar
@@ -11,12 +12,14 @@ ferramentas MCP firecrawl e exa.
 - Análise competitiva, avaliação de tecnologia ou dimensionamento de mercado
 - Due diligence sobre empresas, investidores ou tecnologias
 - Qualquer pergunta que exija síntese de múltiplas fontes
-- O usuário diz "research", "deep dive", "investigate", "what's the current state of" ou "qual é o estado atual de"
+- O usuário diz "research", "deep dive", "investigate", "what's the current
+  state of" ou "qual é o estado atual de"
 
 ### Pré-verificação das ferramentas de pesquisa
 
 Selecione a toolchain de pesquisa declarada completa antes de buscar. Valide toda
-capacidade exigida de busca, crawl, autenticação e publicação antes da primeira chamada de
+capacidade exigida de busca, crawl, autenticação e publicação antes da primeira
+chamada de
 rede. Firecrawl e Exa são suportados quando o ambiente ativo os declara; a falha de qualquer
 ferramenta selecionada interrompe a pesquisa sem trocar para outro provedor ou conjunto
 reduzido de fontes.

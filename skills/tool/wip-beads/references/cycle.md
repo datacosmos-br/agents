@@ -38,6 +38,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 ```
 
 ### 2. Collect workspace evidence
+
 `scripts/wip-beads.sh --mode collect --csv ./wip-beads-open.csv`
 
 - Scans root repo + submodules (declared submodules of the active workspace) + active worktrees
@@ -45,6 +46,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 - Output: updated CSV with `workspace_evidence` column
 
 ### 3. Classify bugfix/hotfix/bug (no epic)
+
 `scripts/wip-beads.sh --mode classify --csv ./wip-beads-open.csv`
 
 - Reports beads with `issue_type` in {bugfix,hotfix,bug} that have a parent epic
@@ -52,6 +54,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 - Law: `bugfix`/`hotfix`/`bug` beads NEVER have epic parent
 
 ### 4. Align tasks/features to canonical epics
+
 `scripts/wip-beads.sh --mode align --csv ./wip-beads-open.csv`
 
 - Re-parents `task`/`feature` beads under FEW canonical epic families
@@ -59,6 +62,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 - One canonical survivor per concept (ADR/plan-defined)
 
 ### 5. Unblock dependencies
+
 `scripts/wip-beads.sh --mode unblock --csv ./wip-beads-open.csv`
 
 - Prints dependency chains and ready count (zero deps = ready)
@@ -66,6 +70,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 - Output: ready list for next execution wave
 
 ### 6. Improve titles/tags
+
 `scripts/wip-beads.sh --mode title --csv ./wip-beads-open.csv`
 
 - Normalizes titles to pattern: `[area] <imperative verb> <object>`
@@ -73,6 +78,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 - Removes stale/duplicate tags
 
 ### 7. Adjust deferred statuses
+
 `scripts/wip-beads.sh --mode deferred --csv ./wip-beads-open.csv`
 
 - Deferred (❄) beads get revalidation notes, not silent reopening
@@ -80,6 +86,7 @@ bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
 - If scope gone → close `OBSOLETE` with proof
 
 ### 8. Doctor deep-clean (test pollution + orphans)
+
 ```bash
 bd doctor --check=validate --json
 bd doctor --check=pollution --json
