@@ -15,7 +15,7 @@ Não ative para composição de Result (`$flext-result`), portas de serviço
 Carregue `$solid`, `$py-dev` e `$flext-development` antes desta skill. Confirme o lock
 e a fachada pública do consumidor. Leia [o procedimento](references/procedure.md)
 para escolher o binding nativo. Leia [a referência de serviços como comandos](references/model-as-command.md)
-quando o projeto expõe operações de serviço ou usa o serviço como input model.
+ao expor um subcomando ou migrar um serviço usado como entrada da CLI.
 Leia [execução e processos](references/execution.md) ao criar apps, escolher a
 fronteira de execução ou invocar binários externos.
 
@@ -25,9 +25,9 @@ fronteira de execução ou invocar binários externos.
    superfície deriva das operações públicas do serviço; use `ResultCommandRoute`
    quando o projeto declara comandos próprios; use `run_result_command` para um
    comando único. Aplique somente APIs presentes na revisão instalada.
-2. Deixe a fachada validar argv em um modelo. O handler recebe essa instância e
-   retorna `p.Result`. Injete seus serviços na raiz de composição; não resolva
-   colaboradores por nomes, registro ou global dentro do handler.
+2. Valide argv uma vez no request. Ligue cada subcomando ao handler do serviço
+   que retorna `p.Result`. Siga `$flext-service` para injetar portas na raiz de
+   composição. Quem usa CLI ou API fornece dados, sem montar implementações.
 3. Reutilize `result_route` para ligar request, operação e formatador tipados quando
    esse binding já atende ao contrato. Registre rotas pela fachada e preserve ordem,
    aliases, mensagem, tipo de saída e lazy loading definidos pelo consumidor.
@@ -36,7 +36,8 @@ fronteira de execução ou invocar binários externos.
    mantenha apresentação e saída com seus donos.
 5. Use `u.Cli.run*` somente para executáveis externos. Preserve saída, ambiente,
    timeout e sinais exigidos pela operação. Não execute o próprio app por subprocess.
-6. Prove help, entrada inválida, sucesso e falha pela CLI real antes dos gates Make.
+6. Prove help, entrada inválida, sucesso e falha pela CLI real e confira os efeitos
+   pela API afetada antes dos gates Make.
 
 Mantenha `typer` e `click` no adapter privado do framework. Não analise argv, imprima
 sucesso ou chame `sys.exit` dentro de rotas e handlers. Se faltar modelo, handler,
