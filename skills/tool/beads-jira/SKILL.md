@@ -2,7 +2,7 @@
 name: beads-jira
 description: "Alinha beads com Jira e Notion por MCP direto (sem bd jira). USE FOR: correlacionar bead com issue Jira, conciliar tema/épico e documentar no Notion. DO NOT USE FOR: configurar credenciais jira no bd, sync automático bd jira ou transição de tickets alheios sem instrução por item."
 metadata:
-  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-14","route:agent","subject:beads","subject:jira","usage:router"]'
+  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-14","route:agent","subject:beads","subject:mcp","usage:router"]'
 ---
 
 # Beads ↔ Jira ↔ Notion alignment
