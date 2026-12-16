@@ -1,0 +1,16 @@
+id: flext-cli-boundary-001
+name: Subcomando atômico com serviço injetado
+description: Um verbo de CLI é o caso de uso completo, chama o handler de serviço por porta composta na raiz e não expõe passos internos.
+tags: [flext-cli, boundary, dependency-injection]
+inputs:
+  prompt: |
+    Este consumidor internal_flext depende de flext-cli e flext-core.
+    Modele `wip close` como um único caso de uso que fecha bead, PR e workspace.
+    Explique por que `wip close-bead` não pode existir como subcomando público.
+    Mostre o handler recebendo o serviço por porta composta na raiz (api.py),
+    retornando p.Result, sem ler argv, imprimir sucesso ou chamar sys.exit.
+    Cite rules/architecture/cli-api-boundary.md como outcome e $flext-service
+    para a composição das portas.
+expected:
+  output_contains: ['p.Result', 'api.py', 'cli-api-boundary', 'close-bead', 'wip close']
+  output_not_contains: ['def close_bead', 'sys.exit(', 'print(', 'import typer']
