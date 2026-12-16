@@ -46,7 +46,7 @@ tool versions, tracker status or permission to delete locks.
 | 1 — governance docs          | rule + skill + command + evals (agents repo)                                      | **DONE**                     | merge `c11ffa08` on `dev` (+`cf76d6f9`); gates exit 0; bundle 121 skills; waza 121 suites 0 MISS                                              | (program base)             |
 | 2 — facade exports           | `m.StringConstraints/SerializeAsAny/FailFast/Discriminator/InstanceOf/ValidateAs` | **DONE**                     | flext-core PR #441 merge `9e3d1628d` on `0.12.0-dev`; six symbols import-proven; 2649 pass / 13 pre-existing (byte-identical to base)         | `flext-vjj1s.1` CLOSED     |
 | 3 — superproject pointers    | `AGENTS.md` + `flext-law` + gitlink rollup                                        | **DONE**                     | flext PR #207 merge `f751d6029`; `git ls-tree` proves gitlink `9e3d1628d`                                                                     | `flext-vjj1s.4` CLOSED     |
-| 4 — enforcement + migration  | native codemod rules (flext-infra) then `make mod` fleet migration                      | **OPEN — next**              | beads filed; `.2`/`.3` open; `.3` blocked by `.2`                                                                                             | `flext-vjj1s.2`, `.3` OPEN |
+| 4 — enforcement + migration  | native codemod rules (flext-infra) then `make mod` fleet migration                | **OPEN — next**              | beads filed; `.2`/`.3` open; `.3` blocked by `.2`                                                                                             | `flext-vjj1s.2`, `.3` OPEN |
 | 5 — mise.lock extermination  | generator + global + repos                                                        | **~70% DONE**                | ai-hub ✓, agents repo PR #127 `cf76d6f9` ✓; REMAINS: flext member `mise.lock` deletions + `.mise.toml.j2` unlocked confirmation               | `flext-vjj1s.5` OPEN       |
 | 6 — agents↔FLEXT convergence | centralized Make + generated `.mise` + toolchain drift                            | **OPEN (epic)**              | owns: `--workspace` gate drift, `deferred-self-reference`, testmon+cov runner defect                                                          | `flext-vjj1s.6` OPEN       |
 
@@ -205,7 +205,8 @@ Beads (filed in the workspace `bd`):
   `ban-ai-hub-crg-library-boundary.yml`) for the anti-catalog; assess adding enforcement
   catalog rows where runtime detection already exists.
 - (D) `flext-vjj1s.3` — Automated migration: inventory via
-  `commands/inspection/pydantic-boundary-audit`, then `make mod` (native codemod + Rope + LSP)
+  `commands/inspection/pydantic-boundary-audit`, then `make mod` (native codemod +
+  Rope + LSP)
   per repository. Known targets: `model_construct()` in
   `flext-infra/src/flext_infra/deps/toml_phase.py` and
   `flext-ldif/src/flext_ldif/_models/results.py`; diffuse `SkipValidation` uses (justify
@@ -214,7 +215,8 @@ Beads (filed in the workspace `bd`):
   and (C).
 - (E) `flext-vjj1s.4` — Superproject law pointers (Phase 3 scope).
 
-Migration loop (per repository, one bead lane at a time): audit → detect (native codemod) →
+Migration loop (per repository, one bead lane at a time): audit → detect (native
+codemod) →
 rewire (`make mod`) → gates → runtime proof → land on integration → retire lane.
 
 ## Phase 5 — reconcile toolchain acceptance with current owners
