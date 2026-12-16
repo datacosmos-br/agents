@@ -52,10 +52,13 @@ sessões donas. Para repositório sem tracker local, o fluxo de lane cria a
 worktree a partir da base declarada. O executor acompanha verbos longos
 destacados na worktree e comunica o término, sem loop de shell
 (`operator-order-2026-11-22-long-verbs-detached`). Um gate de pull request cabe em
-`gates.pr_budget_minutes` (`config/governance.json`). Toda operação, inclusive
-espera e suíte completa, tem limite de 120 s ou o prazo menor declarado pelo
-projeto (`operator-order-2026-10-24-make-always-with-timeout`). Exceder o limite
-é falha gravíssima. Meça e corrija a causa no dono sem reduzir o escopo da prova.
+`gates.pr_budget_minutes` (`config/governance.json`). O prazo de execução de cada
+comando é de 120 s ou o menor declarado pelo projeto
+(`operator-order-2026-10-24-make-always-with-timeout`). A suíte nativa completa
+tem prazo técnico de 240 s, sujeito a prazo mais estrito. Toda operação acima
+de 120 s, inclusive espera e suíte completa, é falha gravíssima (`ag-xwvs`).
+Essa classificação não interrompe a execução nem altera os prazos técnicos.
+Meça e corrija a causa no dono sem abandonar o ciclo nem reduzir o escopo da prova.
 Verbos de teste: o incremental roda
 Testmon no banco persistente, substituído só pela migração de schema; o full roda sem ele e
 sozinho declara o tempo da suíte. Execução vazia é cache hit com integridade checada.
