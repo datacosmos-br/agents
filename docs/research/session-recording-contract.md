@@ -11,15 +11,15 @@ in exactly one canonical surface, and the handoff lists the surfaces by exact
 path. Mutable references are revalidated at effect time; state is measured,
 never inferred.
 
-| Artifact kind | Canonical surface | What belongs there | What never belongs there |
-| --- | --- | --- | --- |
-| Command evidence | Tracker bead (note) | Command + output (or digest), pointers by path | The full narrative; status claims without output |
-| Durable decision | ADR (`docs/adr/`) | Measured context, numbered decision, consequences, approval lineage | Execution status; TODOs |
-| Ordered execution | Cursor plan (`.kilo/plans/<date>-<slug>/00-index.md` or `docs/plans/`) | Tracker keys of the operator decisions in force, measured state table, ordered steps, acceptance | Decisions (link the ADR) |
-| Session boundary | Handoff (`docs/handoffs/` or the lane root) | Pointers to the surfaces, owning session, "do not re-derive" list | Primary facts |
-| Reusable procedure | Skill (`skills/<category>/<slug>/`) with its evals suite | Activation router + references procedure | Project-specific incident detail |
-| Acting rules | Rule (`rules/<category>/<slug>.md`) | Generalized laws with approval lineage (ADR) | Per-defect catalogs |
-| Critique | Critical retrospective table inside the cursor plan | One row per hit or miss with its evidence, consequence and rule for resuming | Blame without evidence |
+| Artifact kind      | Canonical surface                                                      | What belongs there                                                                               | What never belongs there                         |
+| ------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Command evidence   | Tracker bead (note)                                                    | Command + output (or digest), pointers by path                                                   | The full narrative; status claims without output |
+| Durable decision   | ADR (`docs/adr/`)                                                      | Measured context, numbered decision, consequences, approval lineage                              | Execution status; TODOs                          |
+| Ordered execution  | Cursor plan (`.kilo/plans/<date>-<slug>/00-index.md` or `docs/plans/`) | Tracker keys of the operator decisions in force, measured state table, ordered steps, acceptance | Decisions (link the ADR)                         |
+| Session boundary   | Handoff (`docs/handoffs/` or the lane root)                            | Pointers to the surfaces, owning session, "do not re-derive" list                                | Primary facts                                    |
+| Reusable procedure | Skill (`skills/<category>/<slug>/`) with its evals suite               | Activation router + references procedure                                                         | Project-specific incident detail                 |
+| Acting rules       | Rule (`rules/<category>/<slug>.md`)                                    | Generalized laws with approval lineage (ADR)                                                     | Per-defect catalogs                              |
+| Critique           | Critical retrospective table inside the cursor plan                    | One row per hit or miss with its evidence, consequence and rule for resuming                     | Blame without evidence                           |
 
 ## Startup contract
 
