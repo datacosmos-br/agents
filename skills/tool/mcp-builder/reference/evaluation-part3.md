@@ -6,7 +6,8 @@
 
 ```xml
 <qa_pair>
-   <question>Find the repository that was archived in Q3 2023 and had previously been the most forked project in the organization. What was the primary programming language used in that repository?</question>
+   <question>Find the repository that was archived in Q3 2023 and had previously been the most forked project in the organization. What was the primary programming language used in that
+   repository?</question>
    <answer>Python</answer>
 </qa_pair>
 ```
@@ -24,7 +25,8 @@ MCP)**
 
 ```xml
 <qa_pair>
-   <question>Locate the initiative focused on improving customer onboarding that was completed in late 2023. The project lead created a retrospective document after completion. What was the lead's role title at that time?</question>
+   <question>Locate the initiative focused on improving customer onboarding that was completed in late 2023. The project lead created a retrospective document after completion. What was the lead's
+   role title at that time?</question>
    <answer>Product Manager</answer>
 </qa_pair>
 ```
@@ -43,7 +45,8 @@ This question is good because:
 
 ```xml
 <qa_pair>
-   <question>Among all bugs reported in January 2024 that were marked as critical priority, which assignee resolved the highest percentage of their assigned bugs within 48 hours? Provide the assignee's username.</question>
+   <question>Among all bugs reported in January 2024 that were marked as critical priority, which assignee resolved the highest percentage of their assigned bugs within 48 hours? Provide the
+   assignee's username.</question>
    <answer>alex_eng</answer>
 </qa_pair>
 ```

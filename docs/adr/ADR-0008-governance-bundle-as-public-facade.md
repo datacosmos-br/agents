@@ -1,5 +1,14 @@
 # ADR-0008 — GovernanceBundle is the read-only semantic boundary
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+- [Amendment 2026-11-27 — development generation runs inside make check](#amendment-2026-11-27-development-generation-runs-inside-make-check)
+
+<!-- TOC END -->
+
 - **Status:** Amended by ADR-0038
 - **Date:** 2026-09-03
 - **Scope:** Package ownership, public API, validation, and delivery boundary; the

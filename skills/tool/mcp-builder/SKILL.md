@@ -42,13 +42,13 @@ expostas.
 Carregue o recurso quando a fase ou a linguagem o exigir. Os detalhes, exemplos,
 comandos e checklists permanecem nas referências.
 
-| Quando ler | Recurso |
-| --- | --- |
-| Pesquisa inicial | [Especificação MCP](https://modelcontextprotocol.io/llms-full.txt) e [boas práticas](reference/mcp_best_practices-part1.md) |
-| Pesquisa e implementação do SDK | [URLs oficiais dos SDKs](references/sdk-docs.md) |
-| Implementação e revisão em Python | [Guia Python/FastMCP](reference/python_mcp_server-part1.md) |
-| Implementação e revisão em TypeScript | [Guia Node/TypeScript](reference/node_mcp_server-part1.md) |
-| Criação e execução da avaliação | [Guia de avaliação](reference/evaluation-part1.md) |
+| Quando ler                            | Recurso                                                                                                                     |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Pesquisa inicial                      | [Especificação MCP](https://modelcontextprotocol.io/llms-full.txt) e [boas práticas](reference/mcp_best_practices-part1.md) |
+| Pesquisa e implementação do SDK       | [URLs oficiais dos SDKs](references/sdk-docs.md)                                                                            |
+| Implementação e revisão em Python     | [Guia Python/FastMCP](reference/python_mcp_server-part1.md)                                                                 |
+| Implementação e revisão em TypeScript | [Guia Node/TypeScript](reference/node_mcp_server-part1.md)                                                                  |
+| Criação e execução da avaliação       | [Guia de avaliação](reference/evaluation-part1.md)                                                                          |
 
 As quatro referências de procedimento preservam o detalhe do guia original em
 inglês. A [biblioteca de documentação](references/planning.md#reference-files)

@@ -14,7 +14,6 @@ outward protocol; do not assume that every dump returns a mapping.
   owner's reusable adapter. Runtime construction belongs to `u`; `t.TypeAdapter[T]`
   is an annotation, not a callable factory. Do not recreate an adapter per item,
   invent a `t.TypeAdapters` catalog, or add a consumer cache beside its owner.
-
 - `TypedDict` never crosses a public boundary as a contract; if an upstream API hands
   one over, convert at the edge through a `t.*` alias + adapter into a model. Same for
   plain `dict` payloads: they are ingress data, not contracts.
@@ -34,11 +33,11 @@ The adapter uses the library's native representation at its outward boundary; th
 domain receives the owning validated contract. Runtime collaborators and library-local
 mappings do not become another payload model or a public FLEXT mapping contract.
 
-| Library output | Ingress | Never |
-| --- | --- | --- |
-| JSON text/bytes | `Model.model_validate_json(raw)` / `adapter.validate_json(raw)` | `json.loads` then validate |
-| Captured YAML/TOML document | the existing `u.Cli.config_decode` source grammar and owning model | `strict=False`, JSON readmission or consumer-side field conversion |
-| ORM / attribute objects | `model_validate(obj, from_attributes=True)` | hand-copying attributes |
+| Library output                                                     | Ingress                                                                                                                 | Never                                                                          |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| JSON text/bytes                                                    | `Model.model_validate_json(raw)` / `adapter.validate_json(raw)`                                                         | `json.loads` then validate                                                     |
+| Captured YAML/TOML document                                        | the existing `u.Cli.config_decode` source grammar and owning model                                                      | `strict=False`, JSON readmission or consumer-side field conversion             |
+| ORM / attribute objects                                            | `model_validate(obj, from_attributes=True)`                                                                             | hand-copying attributes                                                        |
 | Mapping required by a library (processor event or settings source) | its declared native representation inside the adapter; select the owning payload's dump mode when serialization applies | promoting a library-local mapping to a FLEXT contract or forcing JSON coercion |
 
 Select Python or JSON serialization according to that outward contract. A Python
@@ -71,7 +70,6 @@ defaults stay with the [field owner](composition.md#10-minimal-models-maximal-re
   `Field(gt=0, pattern=..., min_length=...)`, `StringConstraints` (v2.13 adds
   `ascii_only`), and reusable aliases declared in `t`. Use only capabilities
   present at the selected dependency floor and exposed by its public facade.
-
 - Validator modes: prefer typed `after` invariants; use `before` only for the declared
   raw ingress shape, without loose public contracts. A required `wrap` delegates to
   the native handler; profile its cost rather than assuming a universal ranking.

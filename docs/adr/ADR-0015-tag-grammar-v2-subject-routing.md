@@ -1,5 +1,15 @@
 # ADR-0015: Tag grammar v2 — subject routing and versioned managed projections
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Amendment 2026-09-19 — host facts are detectors, and content is gated](#amendment-2026-09-19-host-facts-are-detectors-and-content-is-gated)
+- [Consequences](#consequences)
+- [Amendment 2026-10-28 — retirement requires ownership](#amendment-2026-10-28-retirement-requires-ownership)
+
+<!-- TOC END -->
+
 Date: 2026-09-07 Status: Amended by ADR-0038 Amends: ADR-0002 (validated tag namespaces)
 Scope: `config/skills.json` and `src/agents_governance/catalog.py` own the tag grammar;
 AI Hub owns projection

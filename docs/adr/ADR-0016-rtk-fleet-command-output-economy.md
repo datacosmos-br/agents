@@ -1,5 +1,13 @@
 # ADR-0016 — rtk is the fleet command and output economy layer
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 - **Status:** Accepted
 - **Date:** 2026-09-07
 - **Scope:** Skill routing, capability tags, and the bundle-side contract for

@@ -36,14 +36,17 @@ Para documentos de negócio, relatórios, propostas e decks de estratégia.
 
 - Use linguagem de negócio, não jargão técnico
 - Toda frase deve ajudar o leitor a tomar uma decisão
-- Se você não consegue declarar a conclusão em uma frase, o material de origem pode estar pouco claro
+- Se você não consegue declarar a conclusão em uma frase, o material de origem pode
+  estar pouco claro
   — sinalize isso
-- Inclua números específicos, não qualificadores vagos ("a receita cresceu 23%", não "a receita cresceu
+- Inclua números específicos, não qualificadores vagos ("a receita cresceu 23%", não "a
+  receita cresceu
   significativamente")
 
 ### Resumo técnico
 
-Para documentos técnicos, documentos de arquitetura, RFCs, revisões de código e documentação.
+Para documentos técnicos, documentos de arquitetura, RFCs, revisões de código e
+documentação.
 
 **Estrutura:**
 
@@ -80,7 +83,8 @@ Para papers de pesquisa, estudos, whitepapers e relatórios analíticos.
 
 - Distinga correlação de causalidade
 - Inclua tamanhos de amostra e níveis de confiança quando disponíveis
-- Anote se os resultados são estatisticamente significativos vs. praticamente significativos
+- Anote se os resultados são estatisticamente significativos vs. praticamente
+  significativos
 - Preserve a nuance — não exagere os achados
 - Sinalize se a metodologia tem limitações notáveis
 
@@ -114,7 +118,8 @@ Para diffs de código, pull requests, notas de versão e changelogs.
 1. **O que mudou**: Descrição em alto nível das mudanças
 2. **Por quê**: A motivação (correção de bug, funcionalidade, refatoração, desempenho)
 3. **Impacto**: O que usuários/desenvolvedores vão notar
-4. **Mudanças que quebram compatibilidade**: Qualquer coisa que exija migração ou adaptação
+4. **Mudanças que quebram compatibilidade**: Qualquer coisa que exija migração ou
+   adaptação
 5. **Detalhes notáveis**: Escolhas de implementação interessantes ou ressalvas
 
 **Diretrizes para resumos de código:**
