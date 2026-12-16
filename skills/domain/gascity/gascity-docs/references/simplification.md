@@ -2,19 +2,19 @@
 
 Read this when you're trimming a page or a whole section — "simplify the guides", "this
 page is a wall of text", "continue the trim + pictures pattern", "cut this down".
-SKILL.md §5–§7 define the _moves_ (convert to a cheaper carrier, delete dead load,
-emphasis, diagrams). This file is the _process_: how to run those moves across real
+SKILL.md §5–§7 define the *moves* (convert to a cheaper carrier, delete dead load,
+emphasis, diagrams). This file is the *process*: how to run those moves across real
 pages without dropping facts or drifting from the code.
 
 ## The goal
 
-Remove **redundancy and unnecessary words**, and make the point _sharper_, not thinner.
+Remove **redundancy and unnecessary words**, and make the point *sharper*, not thinner.
 **Word count is the output, not the target** — never trim toward a number. The win is
 almost never deleting information; it's moving it to a cheaper carrier (a table, an
 accordion, a diagram, or a link to the page that already owns it) and deleting what was
-only restatement. A reader should land on a leaner page and understand _more_, faster.
+only restatement. A reader should land on a leaner page and understand *more*, faster.
 
-How much a page sheds depends entirely on how much _genuine redundancy_ it carries — not
+How much a page sheds depends entirely on how much *genuine redundancy* it carries — not
 on a target percentage. Measured against `main@head`, the same pass produced wildly
 different cuts, and that's correct:
 
@@ -45,7 +45,7 @@ Two corollaries that bite if you forget them:
    - **dedup-by-link** — prose that re-teaches what a linked spec/reference/ concept
      page already owns. This is the biggest lever in a reference-heavy corpus: replace
      the restatement with one sentence + the link. Keep a fact when the page is
-     _applying_ the spec to a decision; cut it when the page is _re-teaching_ the spec.
+     *applying* the spec to a decision; cut it when the page is *re-teaching* the spec.
    - **prose→table** — a set of parallel options, fields, verbs, or comparisons.
    - **prose→accordion** — deep mechanics, power-user detail, "in the wild" digressions.
      Keep the 80% inline; fold the 20%.
@@ -56,7 +56,7 @@ Two corollaries that bite if you forget them:
    - **delete** — throat-clearing openers, hedge chains, said-then-explained-
      then-summarized restatement, narration of an artifact a snippet or table already
      shows.
-3. **Apply** the moves in the page's own voice. Never reflow prose you are _not_
+3. **Apply** the moves in the page's own voice. Never reflow prose you are *not*
    simplifying — it buries the real change in the diff.
 4. **Loss-check** (below) — did you drop anything important?
 5. **Fact-check** (below) — does everything you kept or rewrote still match the code?
@@ -74,7 +74,7 @@ its pre-trim version (or `origin/main` on a branch) and walk the removed lines:
 > behavior, or worked example** — and is it **preserved nowhere else** (`rg` across
 > `docs/` to check for relocation)?
 
-Most removals are _not_ losses. Separate them honestly:
+Most removals are *not* losses. Separate them honestly:
 
 - **Intentional cuts** (leave them gone): terminology migration, hedge/ restatement
   deletion, a page or section relocated to a better carrier (with a redirect), and
@@ -82,15 +82,15 @@ Most removals are _not_ losses. Separate them honestly:
 - **Genuine losses** (restore): a real detail dropped with no home elsewhere.
 
 Restore a genuine loss as a **sharpened clause, not restored bulk** — fold the missing
-_why_ back into a sentence you kept rather than re-adding the paragraph you cut.
+*why* back into a sentence you kept rather than re-adding the paragraph you cut.
 Condensing a three-term distinction into a two-row table is good; if the table drops
-_the reason the distinction matters_, put that reason back in the lead sentence, not the
+*the reason the distinction matters*, put that reason back in the lead sentence, not the
 table.
 
 At section scale, run the loss-check as a fan-out: one agent per page or cluster reads
 its `git diff origin/main HEAD -- <files>` and flags unpreserved removals, then a
 second, independent agent re-checks each flag against the whole corpus to kill false
-positives. **Tell the confirm pass to judge _intent_, not just absence** — a checker
+positives. **Tell the confirm pass to judge *intent*, not just absence** — a checker
 that only asks "is it absent from `docs/`?" will re-flag every intentional cut (the
 retired design doc, the migrated terminology) as a loss.
 
@@ -107,7 +107,7 @@ defaults.
 This is not optional polish. In practice, carefully-authored doc prose is wrong often
 enough that a verification pass routinely catches several errors per rewrite — stale
 versions, a flag that moved, a "designed" feature that already shipped. Verify
-**adversarially**: have a checker try to prove each claim _false_ against a `file:line`,
+**adversarially**: have a checker try to prove each claim *false* against a `file:line`,
 defaulting to "unverified" rather than "fine". For a single new or rewritten page, one
 thorough pass; for a corpus sweep, fan out per cluster with an adversarial confirm to
 filter false positives. Generated reference (`cli.md`, `config.md`, `schema/*`) is

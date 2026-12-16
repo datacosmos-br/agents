@@ -1,5 +1,13 @@
 # Alinhamento de sincronização de superfícies de agente — 2026-09-18
 
+<!-- TOC START -->
+
+- [Regras acordadas](#regras-acordadas)
+- [Estado apurado (evidência S5)](#estado-apurado-evidencia-s5)
+- [Ação pendente (dona: ai-hub)](#acao-pendente-dona-ai-hub)
+
+<!-- TOC END -->
+
 **Partes**: catálogo `~/.agents` (agents-governance, autoridade provider-neutral) ·
 ai-hub (dono de discovery/selection/composição/deploy) · repositórios FLEXT
 (algar-oud-mig etc., donos das superfícies de workspace) · operador.

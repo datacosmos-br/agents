@@ -15,7 +15,8 @@ canonical tracker; refuse to start when none names one. Read the active reposito
 instructions and branch-matched domain law, and continue the living sweep plan when one
 exists instead of forking it. Before any mutation, open one tracker item for the delta
 with exact revisions and one per discovered red with its failing site, hypothesis and
-trigger; every later step records evidence there. A documentation-only scope authorizes documentary correction; an implementation
+trigger; every later step records evidence there. A documentation-only scope authorizes
+documentary correction; an implementation
 finding does not silently expand it.
 
 Compose `$conformance-sweep-loop` for class-wave work and `$make-check` for native
@@ -44,7 +45,8 @@ sweep sequence, not another copy of those obligations.
 6. Review and land through `rules/git/gitflow-branch-pr.md` without rewriting shared
    history (`rules/law.md` item 11), rerun the gates on the merged revision and retain
    source, PR head, integration and installed-artifact evidence separately (done is
-   defined in the [delivery doctrine](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)).
+   defined in the [delivery
+doctrine](../../rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega)).
    Continue the next unit from the newly verified state; never infer fleet stability
    from a sampled repository.
 
@@ -52,5 +54,6 @@ Report the covered population, per-unit before/after findings, owner and consume
 changes, removed residue, command/cwd/exit evidence, integration disposition and each
 remaining obligation. The active tracker owns work state; this command creates no
 parallel queue. A procedural failure mode found during the sweep is recorded on
-its tracker item for the owning skill. Release, deployment and activation require their own proofs when the
+its tracker item for the owning skill. Release, deployment and activation require their
+own proofs when the
 scope includes them.

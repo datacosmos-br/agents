@@ -94,7 +94,7 @@ Here's how to define tools with annotations for different scenarios:
 
 <Tabs>
   <Tab title="TypeScript">
-    ```typescript
+  ```typescript
     server.setRequestHandler(ListToolsRequestSchema, async () => {
       return {
         tools: [{
@@ -116,29 +116,33 @@ Here's how to define tools with annotations for different scenarios:
         }]
       };
     });
-    ```
+  ```
+
   </Tab>
 
   <Tab title="Python">
-    ```python
+  ```python
     from mcp.server.fastmcp import FastMCP
 
-    mcp = FastMCP("example-server")
+```text
+mcp = FastMCP("example-server")
 
 
-    @mcp.tool(
-        annotations={"title": "Calculate Sum", "readOnlyHint": True, "openWorldHint": False}
-    )
-    async def calculate_sum(a: float, b: float) -> str:
-        """Add two numbers together.
+@mcp.tool(
+    annotations={"title": "Calculate Sum", "readOnlyHint": True, "openWorldHint": False}
+)
+async def calculate_sum(a: float, b: float) -> str:
+    """Add two numbers together.
 
-        Args:
-            a: First number to add
-            b: Second number to add
-        """
-        result = a + b
-        return str(result)
-    ```
+    Args:
+        a: First number to add
+        b: Second number to add
+    """
+    result = a + b
+    return str(result)
+```
+
+  ```text
 
   </Tab>
 </Tabs>
@@ -175,3 +179,4 @@ A comprehensive testing strategy for MCP tools should cover:
   cleanup
 - **Error handling**: Ensure tools properly report errors through the MCP protocol and
   clean up resources
+  ```

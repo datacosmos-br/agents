@@ -7,9 +7,11 @@ metadata:
 
 # codemod
 
-Author the native codemod rules a repository applies through its declared verb (`make mod` in
+Author the native codemod rules a repository applies through its declared verb (`make
+mod` in
 FLEXT, whose workspace guide `docs/guides/codemod-rules.md` owns the engine's keys and
-verbs). Each rule is one law, stated once, built only from what the native codemod sees, with its
+verbs). Each rule is one law, stated once, built only from what the native codemod sees,
+with its
 test (`rules/law.md` 7). Anatomy and techniques: [authoring](references/authoring.md);
 running an existing catalog over a repository: [applying](references/applying.md).
 
@@ -23,7 +25,8 @@ running an existing catalog over a repository: [applying](references/applying.md
 
 - A unique edit at one site: fix it at its source.
 - A finding inside a generated file: fix its generator.
-- A law that needs facts the native codemod cannot see in the file: it is not a native codemod rule.
+- A law that needs facts the native codemod cannot see in the file: it is not a native
+  codemod rule.
 - Applying rules outside the repository's declared verb.
 
 ## Outcomes
@@ -37,7 +40,8 @@ running an existing catalog over a repository: [applying](references/applying.md
 - Snapshots change only through the repository's snapshot verb, reviewed in the same
   commit.
 - Applying the rule a second time changes nothing, and the affected tests pass.
-- A superseded law, or a migration that no longer matches anything, leaves with its rule,
+- A superseded law, or a migration that no longer matches anything, leaves with its
+  rule,
   test and snapshot in the same change.
 
 Record the rule id, the verb, its applied counts and the test result on the change.

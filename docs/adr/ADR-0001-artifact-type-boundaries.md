@@ -1,5 +1,13 @@
 # ADR-0001 — Preserve semantic artifact-type boundaries
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 - **Status:** Amended by ADR-0038
 - **Date:** 2026-08-27
 - **Scope:** Canonical skills, commands, agent profiles, and rules; the cleanup order is

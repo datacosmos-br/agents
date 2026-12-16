@@ -8,7 +8,8 @@ metadata:
 
 # Rigs
 
-**UTILITY SKILL** · INVOKES: `gc-work` (beads do rig), `gc-mail` (coordenação) · FOR SINGLE OPERATIONS: use o verbo nativo (`gc rig list`, `gc rig status`).
+**UTILITY SKILL** · INVOKES: `gc-work` (beads do rig), `gc-mail` (coordenação) · FOR
+SINGLE OPERATIONS: use o verbo nativo (`gc rig list`, `gc rig status`).
 
 Um rig é um projeto registrado na city: cada um tem seu próprio store de beads com
 prefixo único, é alvo de escopo de agentes e é onde o trabalho executa. `gc rig --help`

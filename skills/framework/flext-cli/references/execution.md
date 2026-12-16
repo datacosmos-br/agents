@@ -18,25 +18,25 @@ app. As opções seguem o nome do programa, sem token de subcomando. `args=None`
 de mensagem do valor ou `success_message` pertence às
 [rotas declaradas](procedure.md#saída-e-falhas). Não construa outro app para repetir isso.
 
-| Necessidade | Fronteira pública |
-| --- | --- |
-| App próprio | `cli.execute_app` → `u.Cli.framework_execute` |
-| Command Click externo | `cli.execute_external_command` → `u.Cli.framework_execute_external` |
-| Expor app como command externo | `cli.external_command` → `u.Cli.framework_external_command` |
+| Necessidade                       | Fronteira pública                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| App próprio                       | `cli.execute_app` → `u.Cli.framework_execute`                                    |
+| Command Click externo             | `cli.execute_external_command` → `u.Cli.framework_execute_external`              |
+| Expor app como command externo    | `cli.external_command` → `u.Cli.framework_external_command`                      |
 | Dirigir a CLI real em verificação | `cli.invoke_app` → `u.Cli.framework_invoke`, com `NO_COLOR` controlado pelo dono |
-| Binário externo | `u.Cli.run*`, com argv como dados |
+| Binário externo                   | `u.Cli.run*`, com argv como dados                                                |
 
 ## Processos externos
 
 Selecione a API pelo dado que a operação precisa preservar:
 
-| API | Resultado relevante |
-| --- | --- |
-| `u.Cli.run_raw` | `CommandOutput` com stdout, stderr e `ProcessOutcome`, inclusive exit não zero quando o ciclo termina sem falha de infraestrutura. |
-| `u.Cli.run` | Exige exit zero, sem timeout nem sinal encaminhado; falha mantém os campos de outcome em `error_data`. |
-| `u.Cli.run_checked` | Mesma exigência, sucesso como `bool`. |
-| `u.Cli.run_live` | Streams herdados; não fornece uma captura completa para inspeção posterior. |
-| `u.Cli.capture` | stdout com `strip()`; inadequado para preservar bytes ou espaços exatos. |
+| API                 | Resultado relevante                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `u.Cli.run_raw`     | `CommandOutput` com stdout, stderr e `ProcessOutcome`, inclusive exit não zero quando o ciclo termina sem falha de infraestrutura. |
+| `u.Cli.run`         | Exige exit zero, sem timeout nem sinal encaminhado; falha mantém os campos de outcome em `error_data`.                             |
+| `u.Cli.run_checked` | Mesma exigência, sucesso como `bool`.                                                                                              |
+| `u.Cli.run_live`    | Streams herdados; não fornece uma captura completa para inspeção posterior.                                                        |
+| `u.Cli.capture`     | stdout com `strip()`; inadequado para preservar bytes ou espaços exatos.                                                           |
 
 No pin `02162526c9844ea0ba40f7ad3afd7345c33f17e9`, `run` usa stderr ou stdout como
 detalhe da falha. A

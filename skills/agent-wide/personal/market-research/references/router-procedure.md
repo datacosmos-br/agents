@@ -20,9 +20,12 @@ Produza pesquisa que sustenta decisões, não teatro de pesquisa.
 4. Traduza os achados em uma decisão, não apenas um resumo.
 5. Separe claramente fato, inferência e recomendação.
 
-Antes de chamadas de pesquisa ou da redação, valide a decisão, a audiência, a geografia, a
-definição de cliente, os requisitos de fonte, as ferramentas de pesquisa selecionadas e as seções
-obrigatórias do relatório. A falha de uma fonte/ferramenta selecionada encerra o relatório; não a substitua por
+Antes de chamadas de pesquisa ou da redação, valide a decisão, a audiência, a geografia,
+a
+definição de cliente, os requisitos de fonte, as ferramentas de pesquisa selecionadas e
+as seções
+obrigatórias do relatório. A falha de uma fonte/ferramenta selecionada encerra o
+relatório; não a substitua por
 outro provedor, fato desatualizado ou análise reduzida.
 
 ### Modos comuns de pesquisa
@@ -47,8 +50,11 @@ Colete:
 - pistas de distribuição e precificação
 - forças, fraquezas e lacunas de posicionamento
 
-Para um benchmark competitivo de nível de decisão, leia o [procedimento de análise competitiva](competitive-analysis.md). Ele é dono do escopo, da pontuação calibrada por evidência, dos controles de viés e da
-montagem do relatório. Use um briefing de posicionamento confirmado do `brand-discovery` quando a decisão
+Para um benchmark competitivo de nível de decisão, leia o [procedimento de análise
+competitiva](competitive-analysis.md). Ele é dono do escopo, da pontuação calibrada por
+evidência, dos controles de viés e da
+montagem do relatório. Use um briefing de posicionamento confirmado do `brand-discovery`
+quando a decisão
 depender da posição pretendida do cliente; não invente um.
 
 #### Dimensionamento de mercado
@@ -56,7 +62,8 @@ depender da posição pretendida do cliente; não invente um.
 Use:
 
 - estimativas top-down de relatórios ou datasets públicos
-- verificações de sanidade bottom-up a partir de premissas realistas de aquisição de clientes
+- verificações de sanidade bottom-up a partir de premissas realistas de aquisição de
+  clientes
 - premissas explícitas para cada salto de lógica
 
 #### Pesquisa de tecnologia / fornecedor

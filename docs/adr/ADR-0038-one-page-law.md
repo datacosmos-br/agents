@@ -1,5 +1,14 @@
 # ADR-0038 - One-page law of outcomes
 
+<!-- TOC START -->
+
+- [Authority](#authority)
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Accepted **Date:** 2026-11-03 **Scope:** `rules/law.md`, `AGENTS.md` prelude,
 every rule, skill, command and evaluation that restated a law
 

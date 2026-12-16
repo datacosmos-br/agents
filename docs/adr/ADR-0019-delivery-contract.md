@@ -1,5 +1,13 @@
 # ADR-0019 — Delivery contract: typed capsule budget, lifecycle events, and linking gates
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Accepted **Date:** 2026-09-10 **Scope:**
 `src/agents_governance/delivery.py`, `config/governance.json`,
 `tools/check_docs_links.py`, `Makefile`, `.gitignore` **Evidence:** measured capsule

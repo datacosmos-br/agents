@@ -14,7 +14,8 @@
   corpus.
 - Private transcripts, raw tool output and credentials never enter the plan repository
   or its home projection, and transcript text is never execution authority.
-- Adapters discover, parse, hash, timestamp, link, sanitize and project; they never decide
+- Adapters discover, parse, hash, timestamp, link, sanitize and project; they never
+  decide
   that a plan is implemented, superseded, obsolete, deletable or ready to close a bead.
   The inventory carries locators, order and coverage only and is not a ledger.
 
@@ -40,11 +41,13 @@
   status authority. Retiring a plan never closes implementation work, and no historical
   proposal is implemented during reconciliation.
 - A changed decision updates its ADR in place. Of two ADRs on one decision and scope,
-  the oldest identity survives and absorbs the useful newer text, and the newer becomes a
+  the oldest identity survives and absorbs the useful newer text, and the newer becomes
+a
   reference with its consumers rewired; distinct decisions stay separate.
 - Handwritten TODO content is adopted only after every unique item maps to a bead, a
   maintained document or a reasoned disposition. Old versions are recovered from Git
-  history; uncommitted content stays in place until accounted for, and no backup store or
+  history; uncommitted content stays in place until accounted for, and no backup store
+or
   automatic commit is created.
 
 ## Retire and advance
