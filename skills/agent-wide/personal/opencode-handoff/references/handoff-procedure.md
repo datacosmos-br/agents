@@ -22,23 +22,28 @@ ai-hub run -- python scripts/export_session_snapshot.py <session-id>
 ```
 
 Plugins podem imprimir avisos contendo JSON antes do documento da sessão. Não presuma
-que o primeiro `{` inicia a exportação, e nunca descarte um erro de provider ou de
-credencial apenas para fazer o parsing ter sucesso.
+que o primeiro `{` inicia a exportação, e nunca descarte um erro de provider ou de credencial apenas
+para fazer o parsing ter sucesso.
 
-O script resolve o dono de dados do OpenCode com `opencode debug paths`, grava stdout e
-stderr nativos diretamente em arquivos privados, valida o documento nativo completo e
-mantém um resultado inválido com um nome `.invalid` explícito. Ele abre o `opencode.db`
-reportado por meio da URI SQLite `mode=ro`, habilita `query_only`, valida uma allowlist
-estrita de tabelas/colunas e exporta o JSON completo de mensagens e partes da sessão
-exata, incluindo texto, raciocínio, entrada de ferramenta, saída de ferramenta e erro de
-ferramenta. O diretório é publicado atomicamente abaixo do caminho
-`exports/<session-id>/` do dono de dados do OpenCode com modo `0700`; todo arquivo tem
-modo `0600` e toda origem tem um digest SHA-256 em `manifest.json`.
+O script resolve o dono de dados do OpenCode com `opencode debug paths`, grava stdout e stderr nativos
+diretamente em arquivos privados, valida o documento nativo completo e
+mantém um resultado inválido com um nome `.invalid` explícito. Ele abre o
+`opencode.db` reportado por meio da URI SQLite `mode=ro`, habilita `query_only`, valida uma
+allowlist estrita de tabelas/colunas e exporta o JSON completo de mensagens e partes da sessão exata,
+incluindo texto, raciocínio, entrada de ferramenta, saída de ferramenta e erro de ferramenta. Ele lê o
+schema V2 (`session_v2`, `session_message`, `session_part`, ordenado por `seq` e `ordinal`) quando
+ele é dono da sessão; as mensagens presentes só no V2 e só no legado são unidas por id com a ordem
+cronológica restaurada, e se o V2 não tiver partes para aquela sessão e o legado tiver, as partes vêm
+do schema legado (`session`, `message`, `part`) em vez de se perderem. Sem nenhum dos dois, o
+diretório de evidência é publicado com a exportação nativa preservada e o erro do banco registrado no
+manifesto, saindo diferente de zero. O diretório é
+publicado atomicamente abaixo do caminho `exports/<session-id>/` do dono de dados do OpenCode com
+modo `0700`; todo arquivo tem modo `0600` e toda origem tem um digest SHA-256 em
+`manifest.json`.
 
-O snapshot do banco de dados e os logs nativos são privados e podem conter saída bruta
-de ferramentas. Apenas `handoff.sanitised.md` oculta chaves de segredo e texto com
-formato de credencial para revisão do operador. Uma exportação nativa com falha ou
-inválida torna o comando diferente de zero após a publicação do diretório de evidência;
+O snapshot do banco de dados e os logs nativos são privados e podem conter saída bruta de ferramentas. Apenas
+`handoff.sanitised.md` oculta chaves de segredo e texto com formato de credencial para revisão do operador.
+Uma exportação nativa com falha ou inválida torna o comando diferente de zero após a publicação do diretório de evidência;
 o sucesso do banco de dados nunca altera esse status nativo.
 
 Para uma sessão grande, leia apenas o handoff sanitizado gerado e consulte o snapshot

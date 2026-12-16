@@ -203,19 +203,11 @@ When exposing tools:
 
 ### Access control
 
-- Implement authentication where needed
-- Use appropriate authorization checks
-- Audit tool usage
-- Rate limit requests
-- Monitor for abuse
+> Consolidated: this guidance is owned by `mcp_best_practices-part2.md` (single copy there).
 
 ### Error handling
 
-- Don't expose internal errors to clients
-- Log security-relevant errors
-- Handle timeouts appropriately
-- Clean up resources after errors
-- Validate return values
+> Consolidated: this guidance is owned by `mcp_best_practices-part2.md` (single copy there).
 
 ## Tool discovery and updates
 

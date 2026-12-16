@@ -18,13 +18,23 @@ conclusão. Leia o [procedimento completo](references/procedure.md). Para execut
 qualquer ação de plano com gitflow nas classes épico, hotfix e bugfix, com Gas City,
 Beads e subagentes por fatia, siga [execução de plano](references/plan-execution.md).
 
+## Cursor do plano
+
+Mantenha o objetivo e o cursor do plano em até 4k tokens: fase atual, próximo passo e
+ponteiros de evidência (bead, SHA, `path:linha`). O detalhe vive na bead (`$wip-beads`)
+e cada fatia vai a um subagente (`$dispatch-agent`); o pai mantém objetivo, review,
+merge e fechamento.
+
 Uma fase só é DONE quando o item 10 de `rules/law.md` vale com evidência fresca: runtime
 real, gates nativos, PR revisado mesclado na branch de integração, runtime pós-merge, zero
 resíduo e fechamento do tracker. Toda fronteira de fase e o fim do plano aplicam isto; uma
 fase sem seu PR integrado fica aberta
 (`operator-order-2026-11-21-integration-pr-every-phase`). Um passo faltando mantém a fase
 aberta, nada começa ao lado dela, e trabalho incompleto é empurrado só para uma ref de
-preservação.
+preservação. Um gate de runtime bloqueado - serviço falho, tarefa morta, arquivo pinado,
+deploy recusado - é trabalho dentro da fase: repare a causa no dono ou reporte o comando
+exato que o operador executa e o que ele libera; a evidência inclui o runtime que serve a
+mudança, não só testes verdes.
 
 Orçamento e estado: o goal declara o fim em <= 4k; cada fase cabe em <= 10 linhas e
 roda em um subagente; o bead carrega o estado durável (fase, evidência, cursor,

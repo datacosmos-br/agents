@@ -347,6 +347,13 @@ class Catalog:
         )
         for path in textual:
             text = source_text(path, self._captured)
+            if path == skill_file:
+                # Metadata is a machine contract shared by every bundle (the
+                # aihub.tags namespace, semantic routing tags); the portability
+                # rule governs distributed prose, so scan the description and
+                # body instead of the structured header.
+                frontmatter, body = parse_frontmatter(path, text=text)
+                text = f"{frontmatter.get('description', '')}\n{body}"
             if project_distributed and NON_PORTABLE_PROJECT_REFERENCE.search(text):
                 msg = f"project-distributed skill is not portable: {path}"
                 raise ValueError(msg)

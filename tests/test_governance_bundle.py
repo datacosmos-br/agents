@@ -23,6 +23,7 @@ from agents_governance import (
     CatalogResource,
     EvalPolicy,
     GovernanceBundle,
+    SkillCategory,
     __version__,
     catalog_resources,
     published_sha,
@@ -261,6 +262,39 @@ def test_catalog_rejects_a_real_symlink_substitution(
     assert catalog_resources(bundle) == original
     with pytest.raises(ValueError, match="physical"):
         GovernanceBundle.load(governance_source_fixture)
+
+
+def test_project_distributed_metadata_is_portable(
+    governance_source_fixture: Path,
+) -> None:
+    """Structured metadata keys and semantic tags are not host references."""
+    root = governance_source_fixture
+    skill = next(
+        record
+        for record in GovernanceBundle.load(root).skills
+        if record.category is SkillCategory.PROJECT_WIDE
+    )
+    header = (skill.directory / "SKILL.md").read_text(encoding="utf-8")
+    assert "aihub.tags" in header
+
+
+def test_project_distributed_body_reference_is_rejected(
+    governance_source_fixture: Path,
+) -> None:
+    """A host path in distributed prose stays non-portable."""
+    root = governance_source_fixture
+    skill = next(
+        record
+        for record in GovernanceBundle.load(root).skills
+        if record.category is SkillCategory.PROJECT_WIDE
+    )
+    path = skill.directory / "SKILL.md"
+    path.write_text(
+        path.read_text(encoding="utf-8") + "\nSee ~/private for details.\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="not portable"):
+        GovernanceBundle.load(root)
 
 
 @pytest.mark.parametrize(

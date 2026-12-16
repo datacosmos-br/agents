@@ -4,7 +4,7 @@ description: "Preserva o plano ativo diante de interrupções, drift de contexto
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:context-canary","supersedes:skill:plan-focus-recovery","supersedes:skill:strategic-compact","usage:router"]'
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Recuperação de foco do plano
@@ -15,9 +15,12 @@ compactação o ameaça, ou quando uma sessão longa precisa de uma fronteira de
 durável. Preserve esta skill como workflow pessoal de agente; nunca a projete como lei
 de projeto ou tecnologia.
 
-Antes do desvio, salve um cursor de execução: objetivo, passo atual, próximo passo
-inacabado, paths sob responsabilidade do plano, evidência mais recente e gates
-invalidados pelo novo trabalho. Classifique o pedido recebido uma vez:
+Antes do desvio, salve um cursor de execução em disco, no plano persistido - não só no
+contexto: objetivo, passo atual, próximo passo inacabado, paths sob responsabilidade do
+plano, evidência mais recente, gates invalidados pelo novo trabalho, a superfície de estado
+compartilhado (bead, lane, PR, tip) e o que foi assumido sem pedido do operador. Atualize o
+cursor a cada passo e integre o desvio antes de retomar o passo salvo.
+Classifique o pedido recebido uma vez:
 
 - Uma substituição supera o plano anterior; atualize o plano explicitamente.
 - Um ajuste exigido vira o menor desvio limitado necessário ao objetivo ativo. Mude só
@@ -48,8 +51,10 @@ de devolução traz commits, uma linha por gate, decisões a revisar e, por item
 arquivos, linhas e decisões aprendidas, para que nada seja lido duas vezes. Não releia o
 que já está no contexto; leia arquivo grande pela faixa que importa.
 
-Dois procedimentos de continuidade pertencem a este dono. Leia
-[context canary](references/context-canary.md) para detectar cedo drift de instrução,
-perda por compactação ou podridão de contexto, e [compaction](references/compaction.md)
-quando uma sessão longa precisa de fronteira de contexto durável ou pacote de
-recuperação.
+Três procedimentos de continuidade pertencem a este dono. Leia
+[context canary](references/context-canary.md) para detectar cedo drift de instrução, perda
+por compactação ou podridão de contexto, [compaction](references/compaction.md) quando
+uma sessão longa precisa de fronteira de contexto durável ou pacote de recuperação, e
+[plan execution](references/plan-execution.md) para conduzir um plano longo (épico,
+hotfix, bugfix) com gitflow, beads, Gas City e subagentes até o fim, mantendo um handoff
+de goal ≤ 4k tokens.

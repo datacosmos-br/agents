@@ -19,6 +19,13 @@ failure classes the script closes — skipped beads (no inventory), silent half-
 processes an inventory, prints per-bead decisions, and ends with a countable resumo.
 Everything runs dry-run until you pass `--apply`.
 
+## Bead as durable plan state
+
+The bead, not the conversation, is the resumable state of a plan: current phase,
+decision, SHA, proof and pending item. Keep the plan cursor within 4k tokens and
+return every phase result to the bead; context pressure and the subagent handoff
+belong to `$focus-recovery` and `$dispatch-agent`.
+
 ## Canonical tool
 
 `scripts/wip-beads.sh` (in this skill bundle) — CSV-driven, batches of `--limits`,

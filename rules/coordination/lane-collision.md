@@ -5,7 +5,7 @@ capsule_summary: |
   `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; o bead é reivindicado
   antes de editar. O checkout primário e `dev` são só integração: mudanças entram
   por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
-  push na lane de outra sessão; adotar com `git merge --no-ff`. Worktree/branch só é
+  push na lane de outra sessão. Adoção por merge sem fast-forward. Worktree/branch só é
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados. Toda execução de agente, sessão ou subagente
   roda com nice ≥ 10 e paralelismo nunca acima de 4; mais só pedindo ao operador com o
@@ -46,10 +46,31 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    permanece.
 5. **Mudança compartilhada é PR.** Arquivos globais (`AGENTS.md`, governança,
    `dev`, locks) mudam por PR com review; nenhuma sessão os reescreve direto.
-6. **Locks são compartilhados.** O gate de admissão e os locks de infra
-   (`flext-infra.lock`, `.beads`) não são burlados; espera-se a vez ou pede-se ao
-   operador.
-7. **Fim de lane.** Ao terminar, a branch é empurrada, o manifesto atualizado e a
-   worktree só é retirada depois de `PRESERVED`/`CLEAN`. Lane ativa = bead
-   `in_progress`.
+6. **Locks são compartilhados.** Respeite o gate de admissão e os locks da
+   infraestrutura e do tracker. Aguarde a vez ou consulte o operador.
+7. **Fim de lane.** A lane ativa mantém o bead `in_progress`. O comando de
+   encerramento da aplicação coordena PR, branches, worktree, manifesto e bead
+   no mesmo ciclo obrigatório.
+   - Publique a branch e atualize o manifesto. Antes de qualquer retirada, prove
+     a preservação no forge. Para branch local sem cópia remota, publique o HEAD
+     no namespace de preservação declarado pelo repositório. Confirme no forge
+     a referência e o SHA exatos do item 4. Sem essa prova, mantenha a lane.
+   - Integre o PR na ponta por merge sem fast-forward. Só a autoridade de merge
+     administrativo pode preservar conteúdo já superado por **merge-null** em
+     lane própria. Essa autoridade usa o orquestrador para comparar a árvore do
+     commit de merge (`HEAD`) com a da ponta remota atualizada
+     (`origin/<integração>`). Só ela pode autorizar a publicação, com
+     igualdade comprovada (código de saída 0). Diferença (1), erro ou ausência
+     de resultado bloqueiam a publicação.
+   - Antes de contar ou retirar branches, atualize as referências remotas, descarte
+     referências obsoletas e sincronize a base local apenas por fast-forward.
+     Em caso de divergência, preserve primeiro os commits locais.
+   - O orquestrador verifica se o SHA da branch é ancestral da ponta remota
+     de integração. Só o resultado afirmativo (código de saída 0) permite
+     retirar a branch integrada no SHA verificado. Qualquer outro resultado ou
+     mudança de SHA bloqueia a remoção local e remota, inclusive forçada.
+     Retire a worktree apenas com `PRESERVED` ou `CLEAN`.
+   - Registre comando, diretório, código de saída e SHA no bead e feche-o com
+     a entrega comprovada. Se o tracker estiver indisponível, mantenha o item
+     aberto e a evidência no PR até completar o encerramento.
 8. **Conflito de autoridade** vira pergunta precisa ao operador; o resto prossegue.
