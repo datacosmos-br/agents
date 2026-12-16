@@ -17,3 +17,13 @@ vez de cópias de backup e preserva WIP atual e efeitos publicados (`rules/law.m
 e 11); estado não rastreado, estrangeiro, vivo ou de propriedade ambígua mantém suas
 próprias checagens exatas de propriedade e recuperação. Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de evidência, propagação de falha e
 padrão de saída exigido.
+
+## Limite e evidência da remoção
+
+- Mapeie os consumidores antes de apagar (inclusive chamadas internas no mesmo dono) e
+  declare o limite: uma tool de uso manual e um MCP publicado permanecem até o
+  substituto ser provado (`rules/architecture/change-admission.md`).
+- Ao aposentar refs, branches ou lanes, nunca invente um OID a partir do sha curto:
+  leia do `git rev-parse` ou do `headRefOid` da PR.
+- Probe temporário usado para provar a remoção sai no mesmo turno que entrou.
+
