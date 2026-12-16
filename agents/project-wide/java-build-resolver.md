@@ -49,10 +49,10 @@ Use `make audit` to report the typed framework and build owner.
 Run these in order:
 
 ```bash
-make audit
-make lint
-make test
-make build
+flext-infra run -- make audit
+flext-infra run -- make lint
+flext-infra run -- make test
+flext-infra run -- make build
 ```
 
 ## Resolution Workflow
@@ -117,64 +117,64 @@ make build
 
 ```bash
 # Check dependency tree for conflicts
-make lint
+flext-infra run -- make lint
 
 # Force update snapshots and re-download
-make build
+flext-infra run -- make build
 
 # Analyse dependency conflicts
-make lint
+flext-infra run -- make lint
 
 # Check effective POM (resolved inheritance)
-make lint
+flext-infra run -- make lint
 
 # Debug annotation processors
-make build
+flext-infra run -- make build
 
 # Compile through Maven's compile phase; test gates remain mandatory afterward
-make build
+flext-infra run -- make build
 
 # Check Java version in use
-make lint
-java -version
+flext-infra run -- make lint
+flext-infra run -- java -version
 ```
 
 ## Gradle Troubleshooting
 
 ```bash
 # Check dependency tree for conflicts
-make lint
+flext-infra run -- make lint
 
 # Force refresh dependencies
-make build
+flext-infra run -- make build
 
 # Rebuild without reusing the project build cache
-make build
+flext-infra run -- make build
 
 # Run with debug output
-make build
+flext-infra run -- make build
 
 # Check dependency insight
-make lint
+flext-infra run -- make lint
 
 # Check Java toolchain
-make lint
+flext-infra run -- make lint
 ```
 
 ## [SPRING] Spring Boot Specific Commands
 
 ```bash
 # Verify application context loads
-make test
+flext-infra run -- make test
 
 # Check for missing beans or circular dependencies
-make test
+flext-infra run -- make test
 
 # Verify Lombok is configured as annotation processor (not just dependency)
-grep -A5 "annotationProcessorPaths\|annotationProcessor" pom.xml build.gradle
+flext-infra run -- grep -A5 "annotationProcessorPaths\|annotationProcessor" pom.xml build.gradle
 
 # Check Spring Boot version alignment
-make lint
+flext-infra run -- make lint
 ```
 
 ## [QUARKUS] Quarkus Specific Commands
@@ -183,54 +183,54 @@ make lint
 
 ```bash
 # Verify Quarkus build augmentation
-make build
+flext-infra run -- make build
 
 # Run in dev mode to surface runtime errors
-make lint
+flext-infra run -- make lint
 
 # List installed extensions
-make build
+flext-infra run -- make build
 
 # Add a missing extension
-make lint
+flext-infra run -- make lint
 
 # Check Quarkus BOM version alignment
-make lint
+flext-infra run -- make lint
 
 # Verify native build prerequisites (GraalVM)
-make build
+flext-infra run -- make build
 
 # Debug build-time augmentation failures
-make build
+flext-infra run -- make build
 ```
 
 ### Gradle
 
 ```bash
 # Verify Quarkus build augmentation
-make build
+flext-infra run -- make build
 
 # Run in dev mode to surface runtime errors
-make lint
+flext-infra run -- make lint
 
 # List installed extensions
-make lint
+flext-infra run -- make lint
 
 # Add a missing extension
-make lint
+flext-infra run -- make lint
 
 # Check Quarkus dependency alignment
-make lint
+flext-infra run -- make lint
 
 # Verify native build prerequisites (GraalVM)
-make test
+flext-infra run -- make test
 ```
 
 ### Common (both build tools)
 
 ```bash
 # Check for reflection issues (native image)
-grep -rn "@RegisterForReflection" src/main/java --include="*.java"
+flext-infra run -- grep -rn "@RegisterForReflection" src/main/java --include="*.java"
 
 # Verify CDI bean discovery (run dev mode first, then check output)
 # Maven: ./mvnw quarkus:dev | Gradle: ./gradlew quarkusDev

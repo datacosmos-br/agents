@@ -9,25 +9,27 @@ import importlib.util
 import shutil
 import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
 from agents_governance import GovernanceBundle
 
 
-def test_optional_tool_description_is_not_normalized(
-    governance_bundle: GovernanceBundle,
-    tmp_path: Path,
-    capfd: pytest.CaptureFixture[str],
-) -> None:
-    """Keep an absent description distinct from an explicit empty string."""
+@pytest.fixture
+def connections(governance_bundle: GovernanceBundle, tmp_path: Path) -> ModuleType:
+    """Load the exact packaged client into a private directory.
+
+    Returns:
+        The staged MCP client module.
+
+    """
     skill = next(
         item for item in governance_bundle.skills if item.name == "mcp-builder"
     )
     resource = next(
         item for item in skill.resources if item.path.name == "connections.py"
     )
-    server = Path(__file__).parent / "fixtures" / "mcp_metadata_server.py"
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     staged = scripts / resource.path.name
@@ -38,6 +40,15 @@ def test_optional_tool_description_is_not_normalized(
     assert spec.loader is not None
     connections = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(connections)
+    return connections
+
+
+def test_optional_tool_description_is_not_normalized(
+    connections: ModuleType,
+    capfd: pytest.CaptureFixture[str],
+) -> None:
+    """Keep an absent description distinct from an explicit empty string."""
+    server = Path(__file__).parent / "fixtures" / "mcp_metadata_server.py"
 
     async def list_metadata() -> list[dict[str, object]]:
         async with (

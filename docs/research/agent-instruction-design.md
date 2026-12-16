@@ -1,5 +1,19 @@
 # Instruction-layer design: how rules, capsules, skills, and events shape agent behavior
 
+<!-- TOC START -->
+
+- [Executive summary](#executive-summary)
+- [1. Authority resolution (→ rules/law.md)](#1-authority-resolution-ruleslawmd)
+- [2. Prompt structure effects (→ capsule budget, advance phrasing)](#2-prompt-structure-effects-capsule-budget-advance-phrasing)
+- [3. Progressive disclosure and skills (→ skill routing, advance)](#3-progressive-disclosure-and-skills-skill-routing-advance)
+- [4. Continuity: resume, compaction, memory (→ advance Phases 1-2, ADR-0019 events)](#4-continuity-resume-compaction-memory-advance-phases-1-2-adr-0019-events)
+- [5. Verification and orchestration (→ advance Phases 3-5)](#5-verification-and-orchestration-advance-phases-3-5)
+- [6. Lifecycle events (→ ADR-0019 delivery contract)](#6-lifecycle-events-adr-0019-delivery-contract)
+- [Sources](#sources)
+- [Methodology](#methodology)
+
+<!-- TOC END -->
+
 **Version:** 1.0 **Last updated:** 2026-09-10 **Author:** delivery-contract program
 (bead ag-p4a, WS-D) **Related:** `docs/adr/ADR-0017`, `docs/adr/ADR-0018`,
 `docs/adr/ADR-0019`, `docs/adr/ADR-0020` **Status:** Evidence document. Records

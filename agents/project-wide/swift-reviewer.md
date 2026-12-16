@@ -128,9 +128,9 @@ When invoked:
 ## Diagnostic Commands
 
 ```bash
-swift build
-swift test
-swift package resolve
+flext-infra run -- swift build
+flext-infra run -- swift test
+flext-infra run -- swift package resolve
 # Run the exact lint and format commands declared by Package.swift, plugins,
 # Make, CI, or project instructions. A missing required tool is a blocker.
 ```

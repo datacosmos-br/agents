@@ -37,7 +37,8 @@ if (!result.valid) {
 }
 ```
 
-Chame `.validateSafe()` em um validador que lança exceções para obter o mesmo formato de resultado:
+Chame `.validateSafe()` em um validador que lança exceções para obter o mesmo formato de
+resultado:
 
 ```typescript
 const validator = ZSchema.create();
@@ -103,7 +104,8 @@ if (!valid && err) {
 
 ### Filtrar erros
 
-Passe `ValidateOptions` como terceiro argumento para incluir ou excluir códigos específicos:
+Passe `ValidateOptions` como terceiro argumento para incluir ou excluir códigos
+específicos:
 
 ```typescript
 // Only report type errors

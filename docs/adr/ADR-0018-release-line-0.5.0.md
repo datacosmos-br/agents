@@ -1,5 +1,13 @@
 # ADR-0018 — Release line 0.5.0: behavioral conscience and delivery contract
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Amended by ADR-0038 **Date:** 2026-09-10 **Scope:** `pyproject.toml`,
 catalog tag grammar, release line authority (now `rules/git/fork-version-locality.md`
 and law 1 of `rules/law.md`)

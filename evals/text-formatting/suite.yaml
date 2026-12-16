@@ -1,0 +1,7 @@
+description: Formatting improvement with words preserved.
+prompt: |-
+  Grade the text-formatting response. Pass only when the presentation improves
+  (headings, paragraph breaks, lists, emphasis, fixed line breaks or escapes) while
+  every word is preserved exactly: no typos corrected, no rewording, no content
+  outside the requested scope changed. Reject changed words, corrected spelling, or
+  content additions.

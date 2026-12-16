@@ -33,9 +33,9 @@ errors, `go vet` issues, and linter warnings with **minimal, surgical changes**.
 Run these in order:
 
 ```bash
-make audit
-make lint
-make build
+flext-infra run -- make audit
+flext-infra run -- make lint
+flext-infra run -- make build
 ```
 
 ## Resolution Workflow
@@ -68,10 +68,10 @@ make build
 ## Module Troubleshooting
 
 ```bash
-grep "replace" go.mod # Check local replaces
-make build
-go get package@v1.2.3                 # Pin specific version
-go clean -modcache && go mod download # Fix checksum issues
+flext-infra run -- grep "replace" go.mod # Check local replaces
+flext-infra run -- make build
+flext-infra run -- go get package@v1.2.3                 # Pin specific version
+flext-infra run -- go clean -modcache && flext-infra run -- go mod download # Fix checksum issues
 ```
 
 ## Key Principles
@@ -80,8 +80,9 @@ go clean -modcache && go mod download # Fix checksum issues
 - **Never** add `//nolint` without explicit approval
 - **Never** change function signatures unless necessary
 - **Always** run `go mod tidy` after adding/removing imports
-- Between edits use the project's fast verb (`make lints`/`make lint`) or `make build`;
-  `make check` runs once, in the commit hook
+- Between edits use the project's fast verb (`flext-infra run -- make lints` or
+  `flext-infra run -- make lint`) or `flext-infra run -- make build`; `make check`
+  runs once, in the commit hook
   ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 

@@ -39,20 +39,20 @@ surface; missing ownership or tooling is a blocking error.
 
 ```bash
 # Check Dart/Flutter analysis errors
-flutter analyze 2>&1
+flext-infra run -- flutter analyze 2>&1
 # or for pure Dart projects
-dart analyze 2>&1
+flext-infra run -- dart analyze 2>&1
 
 # Check pub dependency resolution
-flutter pub get 2>&1
+flext-infra run -- flutter pub get 2>&1
 
 # Run the project-owned code generator without deleting conflicting artifacts
-dart run build_runner build 2>&1
+flext-infra run -- dart run build_runner build 2>&1
 
 # Flutter build for target platform
-flutter build apk 2>&1               # Android
-flutter build ipa --no-codesign 2>&1 # iOS (CI without signing)
-flutter build web 2>&1               # Web
+flext-infra run -- flutter build apk 2>&1               # Android
+flext-infra run -- flutter build ipa --no-codesign 2>&1 # iOS (CI without signing)
+flext-infra run -- flutter build web 2>&1               # Web
 ```
 
 ## Resolution Workflow
@@ -86,13 +86,13 @@ flutter build web 2>&1               # Web
 
 ```bash
 # Show full dependency tree
-flutter pub deps
+flext-infra run -- flutter pub deps
 
 # Check why a specific package version was chosen
-flutter pub deps --style=compact | grep <package>
+flext-infra run -- flutter pub deps --style=compact | grep <package>
 
 # Verify pubspec.lock is consistent
-flutter pub get --enforce-lockfile
+flext-infra run -- flutter pub get --enforce-lockfile
 ```
 
 Do not upgrade dependencies, add overrides, or repair shared caches during a build fix
@@ -131,10 +131,10 @@ if (ids.length != jsonList.length) {
 
 ```bash
 # Regenerate through the project-owned source/generator contract
-dart run build_runner build
+flext-infra run -- dart run build_runner build
 
 # Watch mode for development
-dart run build_runner watch
+flext-infra run -- dart run build_runner watch
 
 # Check for missing build_runner dependencies in pubspec.yaml
 # Required: build_runner, json_serializable / freezed / riverpod_generator (as dev_dependencies)
@@ -144,26 +144,26 @@ dart run build_runner watch
 
 ```bash
 # Clean Android build cache
-cd android && ./gradlew clean && cd ..
+cd android && flext-infra run -- ./gradlew clean && cd ..
 
 # Invalidate Flutter tool cache
-flutter clean
+flext-infra run -- flutter clean
 
 # Rebuild
-flutter pub get && flutter build apk
+flext-infra run -- flutter pub get && flext-infra run -- flutter build apk
 
 # Check Gradle/JDK version compatibility
-cd android && ./gradlew --version
+cd android && flext-infra run -- ./gradlew --version
 ```
 
 ## iOS Build Troubleshooting
 
 ```bash
 # Update CocoaPods
-cd ios && pod install --repo-update && cd ..
+cd ios && flext-infra run -- pod install --repo-update && cd ..
 
 # Clean iOS build
-flutter clean && cd ios && pod deintegrate && pod install && cd ..
+flext-infra run -- flutter clean && cd ios && flext-infra run -- pod deintegrate && flext-infra run -- pod install && cd ..
 
 # Check for platform version mismatches in Podfile
 # Ensure ios platform version >= minimum required by all pods

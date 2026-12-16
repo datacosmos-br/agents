@@ -1,5 +1,19 @@
 # ADR-0011: Learning loop — history to findings to governance edits
 
+<!-- TOC START -->
+
+- [Status](#status)
+- [Context](#context)
+- [Decision](#decision)
+  - [Owners and contract](#owners-and-contract)
+  - [Findings](#findings)
+  - [External projects](#external-projects)
+  - [Residue removed in the same cutover](#residue-removed-in-the-same-cutover)
+- [Consequences](#consequences)
+- [Approval](#approval)
+
+<!-- TOC END -->
+
 ## Status
 
 Accepted — 2026-09-05 (amended 2026-09-06: owners aligned to ADR-0008)
@@ -132,9 +146,9 @@ check `Run Evaluations` now names the real job, `Runtime-first governance valida
 
 ## Consequences
 
-- Every session leaves a typed record and telemetry; every week the loop proposes edits
-  with evidence, and every promoted finding is proven or corrected forward by measurement rather
-  than opinion.
+- Every session leaves a typed record and telemetry; every week the loop proposes
+    edits with evidence, and every promoted finding is proven or corrected forward by
+    measurement rather than opinion.
 - This distribution stays read-only; AI Hub grows one verb family and all knobs live in
   its `config/learning.yaml`. The bundle's guarantee keys are the only coupling between
   the two repositories.

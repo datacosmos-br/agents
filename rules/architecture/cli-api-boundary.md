@@ -5,7 +5,7 @@ capsule_summary: |
   de composição, retorna Result e não lê argv, imprime sucesso ou chama sys.exit.
   Domínio não importa CLI/API. Migração de fronteira é atômica, sem compatibilidade.
 metadata:
-  aihub.tags: '["decision:ADR-0047","effective:2026-12-16","route:both"]'
+  aihub.tags: '["decision:ADR-0048","effective:2026-12-16","route:both"]'
 ---
 
 # Fronteira de CLI e API

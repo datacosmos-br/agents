@@ -1,0 +1,6 @@
+description: Structure quality, information preservation, and restraint.
+prompt: |-
+  Grade the text-structuring response. Pass only when the dispersed content becomes
+  clearly named sections in a logical order, related ideas are grouped, and every
+  original fact, name, number, and code block survives unchanged. Reject added ideas,
+  changed meaning, dropped information, or decorative over-formatting.

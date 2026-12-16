@@ -1,5 +1,9 @@
 # Security triage contract
 
+<!-- TOC START -->
+
+<!-- TOC END -->
+
 This semantic document owns the evidence standard referenced by the governance map. It
 is not a scanner runner, tracker, historical ledger, or green-status record.
 

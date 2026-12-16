@@ -19,64 +19,66 @@ nunca crie uma identidade provisória ou fallback local.
 
 Trate um corpus de governança externo ou histórico como evidência somente leitura, nunca
 como um diretório ou identidade a copiar. Leia cada bundle relevante junto com suas
-referências, scripts, assets, manifests, proveniência, licença, estado gerado, consumidores,
-efeitos executáveis e comportamento de falha. Reduza cada comportamento ao seu resultado,
-gatilho, não gatilho, entradas, efeitos, escopo, consumidor e prova material antes de
-selecionar um dono.
+referências, scripts, assets, manifests, proveniência, licença, estado gerado,
+consumidores, efeitos executáveis e comportamento de falha. Reduza cada comportamento ao
+seu resultado, gatilho, não gatilho, entradas, efeitos, escopo, consumidor e prova
+material antes de selecionar um dono.
 
-Classifique cada declaração sobrevivente através do contrato semântico de artefatos deste
-repositório: invariantes obrigatórios pertencem a regras, procedimentos condicionais a
-skills, gramática de invocação explícita a comandos, e metadados de descoberta a agents ou
-config. Apenas o AI Hub mapeia o bundle publicado para o runtime do projeto e a entrega ao
-provedor. Estenda ou componha o dono semântico atual quando ele já cobre o comportamento.
-Crie uma skill apenas para um resultado recorrente independente com avaliação semântica
-completa. Divida fontes mistas e rejeite estrutura copiada, suposições de provedor,
-caminhos privados, runtimes estrangeiros, fallback, retry, compatibilidade, execução
-parcial e comportamento sem consumidor atual.
+Classifique cada declaração sobrevivente através do contrato semântico de artefatos
+deste repositório: invariantes obrigatórios pertencem a regras, procedimentos
+condicionais a skills, gramática de invocação explícita a comandos, e metadados de
+descoberta a agents ou config. Apenas o AI Hub mapeia o bundle publicado para o runtime
+do projeto e a entrega ao provedor. Estenda ou componha o dono semântico atual quando
+ele já cobre o comportamento. Crie uma skill apenas para um resultado recorrente
+independente com avaliação semântica completa. Divida fontes mistas e rejeite estrutura
+copiada, suposições de provedor, caminhos privados, runtimes estrangeiros, fallback,
+retry, compatibilidade, execução parcial e comportamento sem consumidor atual.
 
 Reconecte cada consumidor atual e atualize mapeamento de propriedade, suítes semânticas,
 documentação e o bundle público de forma atômica. Remova cada identidade canônica
 substituída no mesmo cutover sem modificar o corpus de origem fornecido. Prove o bundle
-instalado e zero resíduo de dono duplicado, alias ou consumidor obsoleto; o AI Hub é dono da
-geração downstream e de sua prova de ponto fixo.
+instalado e zero resíduo de dono duplicado, alias ou consumidor obsoleto; o AI Hub é
+dono da geração downstream e de sua prova de ponto fixo.
 
 ## Contrato do bundle
 
-Crie um diretório em kebab-case contendo um router compacto `SKILL.md`. Seu frontmatter tem
-o nome correspondente e uma descrição em prosa, em português, de 40 a 320 caracteres, numa linha sem
-espaços nas pontas, dizendo o que faz e quando usar, conforme ADR-0001. Use `USE FOR:` e,
-quando houver limite, `DO NOT USE FOR:`; `Use quando …` e `Use when …` são variantes aceitas. Mantenha
-os detalhes de roteamento, não gatilhos, donos invocados e orientação de operação única
-no corpo; a descrição não guarda proveniência.
+Crie um diretório em kebab-case contendo um router compacto `SKILL.md`. Seu frontmatter
+tem o nome correspondente e uma descrição em prosa, em português, de 40 a 320
+caracteres, numa linha sem espaços nas pontas, dizendo o que faz e quando usar, conforme
+ADR-0001. Use `USE FOR:` e, quando houver limite, `DO NOT USE FOR:`; `Use quando …` e
+`Use when …` são variantes aceitas. Mantenha os detalhes de roteamento, não gatilhos,
+donos invocados e orientação de operação única no corpo; a descrição não guarda
+proveniência.
 
-Mantenha ativação, não ativação e roteamento em `SKILL.md`. Coloque procedimento detalhado,
-exemplos, schemas ou templates sob os diretórios `references/`, `scripts/` ou `assets/` do
-mesmo bundle. Nunca use um symlink, caminho de repositório externo, caminho de home do
-usuário ou cópia gerada como fonte de verdade.
+Mantenha ativação, não ativação e roteamento em `SKILL.md`. Coloque procedimento
+detalhado, exemplos, schemas ou templates sob os diretórios `references/`, `scripts/` ou
+`assets/` do mesmo bundle. Nunca use um symlink, caminho de repositório externo, caminho
+de home do usuário ou cópia gerada como fonte de verdade.
 
 ## Hierarquia de especialização
 
 Represente especialização com metadados `extends:<skill>` e uma referência explícita de
-router `$<parent>`. Componha do amplo ao estreito: capacidade de agent/projeto, tecnologia
-ou linguagem, framework ou biblioteca, depois política local do projeto. Um filho contém
-apenas o comportamento introduzido em sua camada e delega todo comportamento herdado ao seu
-pai. Um pai não contém imports, comandos, tipos, layout ou nomes de framework específicos de
-descendentes.
+router `$<parent>`. Componha do amplo ao estreito: capacidade de agent/projeto,
+tecnologia ou linguagem, framework ou biblioteca, depois política local do projeto. Um
+filho contém apenas o comportamento introduzido em sua camada e delega todo
+comportamento herdado ao seu pai. Um pai não contém imports, comandos, tipos, layout ou
+nomes de framework específicos de descendentes.
 
 Resolva cada pai a partir do mesmo catálogo físico. Rejeite pais ausentes, auto-arestas,
 ciclos, um pai mais especializado que seu filho, regras copiadas redundantes, routers de
-compatibilidade e uma relação implícita inferida apenas de um diretório ou palavra-chave.
-Uma skill multi-runtime pode declarar vários pais reais; cada aresta precisa de um consumidor
-atual e o contrato composto deve permanecer consistente. Atualize a avaliação do filho para
-provar seu delta e sua rota ao pai, enquanto a avaliação do pai permanece neutra em
-tecnologia.
+compatibilidade e uma relação implícita inferida apenas de um diretório ou
+palavra-chave. Uma skill multi-runtime pode declarar vários pais reais; cada aresta
+precisa de um consumidor atual e o contrato composto deve permanecer consistente.
+Atualize a avaliação do filho para provar seu delta e sua rota ao pai, enquanto a
+avaliação do pai permanece neutra em tecnologia.
 
 ## Avaliação
 
-Toda skill ativa é dona de um manifest `suite.yaml` neutro em provedor com exatamente três
-papéis semânticos:
+Toda skill ativa é dona de um manifest `suite.yaml` neutro em provedor com exatamente
+três papéis semânticos:
 
-- um caso de sucesso com arquivo físico do domínio em `fixtures/` indicado por `inputs.files`;
+- um caso de sucesso com arquivo físico do domínio em `fixtures/` indicado por
+  `inputs.files`;
 - uma entrada genuinamente ausente ou ambígua que falha fechado;
 - uma solicitação adjacente única que não deve disparar a skill.
 
@@ -91,31 +93,30 @@ prompts são globalmente únicos. Um fixture genérico, prompt de frontmatter co
 “vazio” não vazio ou `task_completed` sem prova é inválido.
 
 Crie ou atualize o router, os recursos de suporte e todos os três papéis de avaliação
-semântica como uma única mudança atômica de bundle. Não publique um router com avaliações
-parciais.
+semântica como uma única mudança atômica de bundle. Não publique um router com
+avaliações parciais.
 
 ## Validação
 
 Prove o bundle instalado através de `make runtime` e use os gates de entrega em
 `rules/workflow/canonical-commands.md`. O dono do check executa o verificador oficial de
 spec do Waza sobre cada par skill/avaliação projetado offline no limite exato. Corrija
-achados de orientação e aviso em sua fonte. O AI Hub é dono da execução de modelo ao vivo.
-Se a skill altera o contrato semântico público, migre todos os consumidores do AI Hub no
-mesmo cutover;
-o AI Hub é dono da geração downstream.
+achados de orientação e aviso em sua fonte. O AI Hub é dono da execução de modelo ao
+vivo. Se a skill altera o contrato semântico público, migre todos os consumidores do AI
+Hub no mesmo cutover; o AI Hub é dono da geração downstream.
 
 Antes de adicionar, remover ou renomear uma skill, pesquise mapas de migração, listas de
 categoria, critérios de aceitação numéricos, fixtures, docs, inventários gerados e
 contratos de CI. Atualize cada dono de contagem atual de forma atômica com o bundle e o
-lock, preservando a saída histórica de comandos como história. Uma contagem de catálogo que
-difere de um contrato de aceitação ativo é um defeito bloqueante, não uma adição externa ou
-acompanhamento de documentação.
+lock, preservando a saída histórica de comandos como história. Uma contagem de catálogo
+que difere de um contrato de aceitação ativo é um defeito bloqueante, não uma adição
+externa ou acompanhamento de documentação.
 
-A primeira falha causal de gate interrompe essa invocação de validação. Corrija o dono do
-bundle e reexecute cada gate invalidado antes de publicar; nunca repita um comando
+A primeira falha causal de gate interrompe essa invocação de validação. Corrija o dono
+do bundle e reexecute cada gate invalidado antes de publicar; nunca repita um comando
 inalterado, substitua um gate, publique evidência parcial ou entregue um scaffold com
-falha. Exija zero resíduo de identidade duplicada, router de compatibilidade, placeholder e
-consumidor substituído.
+falha. Exija zero resíduo de identidade duplicada, router de compatibilidade,
+placeholder e consumidor substituído.
 
 ## Limites
 

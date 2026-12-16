@@ -1,5 +1,14 @@
 # ADR-0002 — Derive skill semantics from paths and tags
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+- [Amendment 2026-11-25 — primary group follows the subject family](#amendment-2026-11-25-primary-group-follows-the-subject-family)
+
+<!-- TOC END -->
+
 - **Status:** Accepted
 - **Date:** 2026-08-27
 - **Scope:** Skill identity, classification, discovery, and validation

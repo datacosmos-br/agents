@@ -1,0 +1,12 @@
+id: text-structuring-notes-001
+name: Structure dispersed meeting notes
+description: Exercise grouping and ordering without losing facts.
+tags: [text-structuring, happy-path, notes]
+inputs:
+  prompt: Organize notas.md into clear sections, grouping related ideas, keeping all
+    facts unchanged. Return only the structured version.
+  files:
+  - path: notas.md
+expected:
+  output_contains: [Ana, "2027-01-15", reprocessamento]
+  output_not_contains: [nova decisão, interpretação, removi]

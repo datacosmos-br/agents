@@ -1,5 +1,13 @@
 # ADR-0006 — Synthesize historical governance by behavior, not structure
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 - **Status:** Amended by ADR-0038
 - **Date:** 2026-08-28
 - **Scope:** External and historical governance evidence; owners are selected by

@@ -1,5 +1,13 @@
 # Shared Review Output Contract
 
+<!-- TOC START -->
+
+- [Issue entry](#issue-entry)
+- [Review summary](#review-summary)
+- [Approval policies](#approval-policies)
+
+<!-- TOC END -->
+
 Apply this contract only when a reviewer explicitly selects one of its approval
 policies. Preserve the reviewer's language-specific diagnostic commands and framework
 checks at their existing owners.

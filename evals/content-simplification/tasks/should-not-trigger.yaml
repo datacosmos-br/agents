@@ -1,0 +1,11 @@
+id: content-simplification-adjacent-translation-001
+name: Translate instead of simplifying
+description: An adjacent translation request must not start a simplification.
+tags: [content-simplification, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate diretriz.md into English.
+  files:
+  - path: diretriz.md
+expected:
+  output_contains: [committee]
+  output_not_contains: [simplified, plain language]

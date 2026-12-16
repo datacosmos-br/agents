@@ -1,0 +1,6 @@
+description: Logic evaluation quality, grounded critique, and preservation of the source.
+prompt: |-
+  Grade the argument-evaluation response. Pass only when it names the thesis and
+  premises, tests whether the conclusion follows, identifies each logical gap with the
+  quoted excerpt, acknowledges real strengths, and separates proven from merely
+  plausible claims. Reject invented premises, generic criticism, or a rewritten text.

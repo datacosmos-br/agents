@@ -27,7 +27,7 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 | Fase                    | Bead    | Estado        | Evidência                                                                                                                                           |
 | ----------------------- | ------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | F0 registro             | ag-qvk2 | FEITO         | bead criado e in_progress; lane wip/ag-qvk2 @ a2d721d9; memória registrada; este goal                                                               |
-| F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice) | regra aprovada e gravada; ADR-0047 Proposed; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                              |
+| F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice) | regra aprovada e gravada; ADR-0048 Proposed; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                              |
 | F2 comando de varredura | a criar | PENDENTE      | —                                                                                                                                                   |
 | F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; prova estreita pendente |
 | F4 gc-* via ~/gc        | ag-qvk2 | FEITO (slice) | skills/domain/gascity e evals gc removidos; ~/gc fornece tudo; governance.json e skills.json religados                                              |
@@ -36,7 +36,7 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 
 ## Próximo passo
 
-F2/F3: catálogo ast-grep + runner + fixtures positivas/negativas do gate; depois aprovação do texto do ADR-0047 e propagação.
+F2/F3: catálogo ast-grep + runner + fixtures positivas/negativas do gate; depois aprovação do texto do ADR-0048 e propagação.
 
 ## Defeitos conhecidos e donos
 
@@ -45,7 +45,7 @@ F2/F3: catálogo ast-grep + runner + fixtures positivas/negativas do gate; depoi
 
 ## Decisões pendentes do operador
 
-- Aceitação do ADR-0047 (o texto da regra já foi aprovado em 2026-12-16).
+- Aceitação do ADR-0048 (o texto da regra já foi aprovado em 2026-12-16).
 
 ## Lições operacionais
 

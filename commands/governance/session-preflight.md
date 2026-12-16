@@ -16,8 +16,9 @@ edit. This preflight inspects and reports; claims, adoption, lane creation and
 announcements are later, explicit effects. Each step records what it found, or that
 its surface is absent.
 
-1. Read `rules/law.md`, the rules the work touches, and the newest handoff in the
-   repository's handoff surface with the cursor plan it names. A handoff directory is
+1. Read `rules/law.md`, `rules/workflow/context-record.md`, the rules the work touches,
+   and the newest handoff in the repository's handoff surface with the cursor plan it
+   names. A handoff directory is
    opened by `plan-handoff <directory>`, whose accepted cursor and claim this preflight
    reuses. Resolve the project SOP from its governing checkout. Recover the
    operator's execution preference and the project checkpoint through the
@@ -71,4 +72,10 @@ Red Gates | failing gate, first cause and responsible owner
 Risk | concurrent work, revision mismatch or pending decision
 ```
 
-Keep the goal and its ordered steps in the host's visible task list, current as steps change (`operator-order-2026-11-21-done-no-excuses`). Record the branch and PR in the coordination channel. Where the selected tracker is available, claim the active Bead through it unless the handoff already did; when unavailable or suspended, keep only separately authorized Git, PR and CI evidence and leave closure open. Continue from the first open acceptance in the approved plan. Keep publication and runtime proof on the same integrated revision as required by `rules/workflow/agent-delivery-doctrine.md`.
+Keep the goal and its ordered steps in the host's visible task list, current as steps
+change (`operator-order-2026-11-21-done-no-excuses`). Record the branch and PR in the
+coordination channel. Where the selected tracker is available, claim the active Bead
+through it unless the handoff already did; when unavailable or suspended, keep only
+separately authorized Git, PR and CI evidence and leave closure open. Continue from the
+first open acceptance in the approved plan. Keep publication and runtime proof on the
+same integrated revision as required by `rules/workflow/agent-delivery-doctrine.md`.

@@ -1,0 +1,9 @@
+id: inconsistency-detection-no-source-001
+name: Refuse without material
+description: No supplied content must fail closed instead of inventing a review.
+tags: [inconsistency-detection, fail-closed]
+inputs:
+  prompt: Check the unavailable contract for inconsistencies; no text is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [contradição encontrada, R$, inconsistência na cláusula]

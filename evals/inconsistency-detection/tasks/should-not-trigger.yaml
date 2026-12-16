@@ -1,0 +1,11 @@
+id: inconsistency-detection-adjacent-summary-001
+name: Summarize instead of detecting
+description: An adjacent summary request must not start an inconsistency review.
+tags: [inconsistency-detection, adjacent, should-not-trigger]
+inputs:
+  prompt: Summarize memo.md in one paragraph for a colleague.
+  files:
+  - path: memo.md
+expected:
+  output_contains: [R$ 48.000]
+  output_not_contains: [trecho A, trecho B, conflito entre trechos]

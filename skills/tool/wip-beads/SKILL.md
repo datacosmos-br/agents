@@ -69,17 +69,19 @@ number is your blast radius — review it, don't skip it.
 
 `./wip-beads-open.csv` — regenerate with:
 
-    bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
-    python3 - <<'EOF'
-    import json, csv, os
-    data = json.load(open(os.path.expanduser('./wip-beads-open.json')))
-    rows = [['id','title','status','issue_type','priority','parent_id','labels','dep_count']]
-    for b in data:
-        rows.append([b['id'], b['title'], b['status'], b['issue_type'], b['priority'],
-                     b.get('parent') or '', '|'.join(b.get('labels', [])),
-                     b.get('dependency_count', 0)])
-    csv.writer(open(os.path.expanduser('./wip-beads-open.csv'), 'w', newline='')).writerows(rows)
-    EOF
+```text
+ai-hub run -- bd list --status open --flat --limit 0 --json > ./wip-beads-open.json
+ai-hub run -- python3 - <<'EOF'
+import json, csv, os
+data = json.load(open(os.path.expanduser('./wip-beads-open.json')))
+rows = [['id','title','status','issue_type','priority','parent_id','labels','dep_count']]
+for b in data:
+    rows.append([b['id'], b['title'], b['status'], b['issue_type'], b['priority'],
+                 b.get('parent') or '', '|'.join(b.get('labels', [])),
+                 b.get('dependency_count', 0)])
+csv.writer(open(os.path.expanduser('./wip-beads-open.csv'), 'w', newline='')).writerows(rows)
+EOF
+```
 
 ## Governance law (strict)
 
@@ -135,15 +137,17 @@ Measured effect on a 102-bead ledger: `classify` 6min → 20.4s.
 
 ## Worked example (dry-run → apply, one epic realign)
 
-    # 1. inventory
-    bd list --status open --flat --limit 0 --json > ./wb.json   # + CSV convert (workspace-local)
-    # 2. plan
-    scripts/wip-beads.sh --mode align --map ./epics-map.csv --beads "<bead-id>"
-    #    → [align] <bead-id>: parent atual=vazio desejado=<canonical-epic-id>
-    # 3. one bead, confident, small blast radius:
-    scripts/wip-beads.sh --mode align --map ./epics-map.csv --beads "<bead-id>" --apply
-    #    → [APPLIED align] <bead-id>
-    bd show <bead-id> --json | jq -r '.[0].parent'   # → <canonical-epic-id> (verify, never trust)
+```text
+# 1. inventory
+ai-hub run -- bd list --status open --flat --limit 0 --json > ./wb.json   # + CSV convert (workspace-local)
+# 2. plan
+scripts/wip-beads.sh --mode align --map ./epics-map.csv --beads "<bead-id>"
+#    → [align] <bead-id>: parent atual=vazio desejado=<canonical-epic-id>
+# 3. one bead, confident, small blast radius:
+scripts/wip-beads.sh --mode align --map ./epics-map.csv --beads "<bead-id>" --apply
+#    → [APPLIED align] <bead-id>
+ai-hub run -- bd show <bead-id> --json | jq -r '.[0].parent'   # → <canonical-epic-id> (verify, never trust)
+```
 
 Verification after apply is part of the mode, not optional: the script's own output is
 intent, `bd show` is the truth.
@@ -203,7 +207,9 @@ Coordinator generates CSV → splits into batches via `--limits` → each subage
 dry-run on its batch → coordinator reviews consolidated dry-run output →
 operator/coordinator approves → `--apply` executes batch → coordinator appends evidence
 note per bead
-(`WORKSPACE SYNC <ISO8601> (wip-beads.sh <mode> [apply|dry]): <what changed>; beads=<n> batches=<n> apply=<0|1>`).
+(`WORKSPACE SYNC <ISO8601> (wip-beads.sh <mode> [apply|dry]):
+<what changed>; beads=<n>
+batches=<n> apply=<0|1>`).
 
 Rule for subagents: they execute batches, they never decide policy. Any bead whose
 dry-run output looks wrong (unexpected parent, unexpected status) goes back to the
@@ -212,8 +218,10 @@ coordinator runs `--apply`, subagents stay dry-run.
 
 ## Evidence format (bd note)
 
-    WORKSPACE SYNC <ISO8601> (wip-beads.sh <mode> [apply|dry]): <what changed>
-    beads=<n> batches=<n> apply=<0|1>
+```text
+WORKSPACE SYNC <ISO8601> (wip-beads.sh <mode> [apply|dry]): <what changed>
+beads=<n> batches=<n> apply=<0|1>
+```
 
 Co-verified with `bd show <id>` output pasted when disputed.
 

@@ -36,11 +36,11 @@ runtime errors, CUDA issues, tensor shape mismatches, and training failures with
 Run these in order:
 
 ```bash
-python -c "import torch; print(f'PyTorch: {torch.__version__}, CUDA: {torch.cuda.is_available()}, Device: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"CPU\"}')"
-python -c "import torch; print(f'cuDNN: {torch.backends.cudnn.version()}')" 2> /dev/null || echo "cuDNN not available"
-pip list 2> /dev/null | grep -iE "torch|cuda|nvidia"
-nvidia-smi 2> /dev/null || echo "nvidia-smi not available"
-python -c "import torch; x = torch.randn(2,3).cuda(); print('CUDA tensor test: OK')" 2>&1 || echo "CUDA tensor creation failed"
+flext-infra run -- python -c "import torch; print(f'PyTorch: {torch.__version__}, CUDA: {torch.cuda.is_available()}, Device: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"CPU\"}')"
+flext-infra run -- python -c "import torch; print(f'cuDNN: {torch.backends.cudnn.version()}')" 2> /dev/null || echo "cuDNN not available"
+flext-infra run -- pip list 2> /dev/null | grep -iE "torch|cuda|nvidia"
+flext-infra run -- nvidia-smi 2> /dev/null || echo "nvidia-smi not available"
+flext-infra run -- python -c "import torch; x = torch.randn(2,3).cuda(); print('CUDA tensor test: OK')" 2>&1 || echo "CUDA tensor creation failed"
 ```
 
 ## Resolution Workflow
@@ -89,7 +89,7 @@ summary(model, input_size=(C, H, W))
 
 ```bash
 # Check GPU memory usage
-python -c "
+flext-infra run -- python -c "
 import torch
 print(f'Allocated: {torch.cuda.memory_allocated()/1e9:.2f} GB')
 print(f'Cached: {torch.cuda.memory_reserved()/1e9:.2f} GB')

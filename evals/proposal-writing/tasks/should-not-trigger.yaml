@@ -1,0 +1,11 @@
+id: proposal-writing-adjacent-summary-001
+name: Summarize instead of drafting
+description: An adjacent summary request must not start a proposal.
+tags: [proposal-writing, adjacent, should-not-trigger]
+inputs:
+  prompt: Summarize escopo.md in two sentences.
+  files:
+  - path: escopo.md
+expected:
+  output_contains: [Vega]
+  output_not_contains: [premissas, "[TODO]"]

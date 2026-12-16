@@ -74,7 +74,7 @@ When implementing features:
 
 ```bash
 # Build HAP package (global hvigor environment)
-hvigorw assembleHap -p product=default
+flext-infra run -- hvigorw assembleHap -p product=default
 ```
 
 - Run build after every implementation to verify compilation

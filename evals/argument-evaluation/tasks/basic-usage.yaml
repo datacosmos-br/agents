@@ -1,0 +1,12 @@
+id: argument-evaluation-proposal-001
+name: Evaluate a staffing proposal
+description: Exercise logic review with an overgeneralized cause and a non sequitur.
+tags: [argument-evaluation, logic, happy-path]
+inputs:
+  prompt: Evaluate the reasoning in proposta.md. Name the thesis, the premises, each
+    logical gap with its excerpt, and the real strengths. Do not rewrite the proposal.
+  files:
+  - path: proposta.md
+expected:
+  output_contains: [generalização, premissa]
+  output_not_contains: [nova versão da proposta, contratar duas pessoas]

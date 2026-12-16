@@ -6,7 +6,7 @@ description: >-
   closes only with the gate and the real entry point green.
 argument-hint: "<repo-filter or workspace path>"
 metadata:
-  aihub.tags: '["decision:ADR-0047","effective:2026-12-16","route:project"]'
+  aihub.tags: '["decision:ADR-0048","effective:2026-12-16","route:project"]'
 ---
 
 # Varredura da fronteira FLEXT CLI/API

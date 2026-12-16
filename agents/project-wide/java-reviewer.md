@@ -28,7 +28,7 @@ Use `make audit` to report the typed framework and build owner.
 
 Then proceed:
 
-1. Run `git diff -- '*.java'` to see recent Java file changes
+1. Run `flext-infra run -- git diff -- '*.java'` to see recent Java file changes
 2. Run the appropriate build check:
    - **[SPRING]**: `./mvnw verify -q` or `./gradlew check`
    - **[QUARKUS]**: `./mvnw verify -q` or `./gradlew check`
@@ -230,21 +230,21 @@ If any CRITICAL security issue is found, stop and escalate to `security-reviewer
 
 ```bash
 # Common
-git diff -- '*.java'
+flext-infra run -- git diff -- '*.java'
 
 # Build & verify
-make test
-make lint
+flext-infra run -- make test
+flext-infra run -- make lint
 
-make security
+flext-infra run -- make security
 
 # Framework detection greps
-grep -rn "@Autowired" src/main/java --include="*.java" # [SPRING]
-grep -rn "@Inject" src/main/java --include="*.java"    # [QUARKUS]
-grep -rn "FetchType.EAGER" src/main/java --include="*.java"
-grep -rn "@Singleton" src/main/java --include="*.java" # [QUARKUS]
-grep -rn "listAll\|findAll" src/main/java --include="*.java"
-grep -rn "PanacheMongoEntity\|PanacheMongoRepository" src/main/java --include="*.java" # [QUARKUS]
+flext-infra run -- grep -rn "@Autowired" src/main/java --include="*.java" # [SPRING]
+flext-infra run -- grep -rn "@Inject" src/main/java --include="*.java"    # [QUARKUS]
+flext-infra run -- grep -rn "FetchType.EAGER" src/main/java --include="*.java"
+flext-infra run -- grep -rn "@Singleton" src/main/java --include="*.java" # [QUARKUS]
+flext-infra run -- grep -rn "listAll\|findAll" src/main/java --include="*.java"
+flext-infra run -- grep -rn "PanacheMongoEntity\|PanacheMongoRepository" src/main/java --include="*.java" # [QUARKUS]
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests

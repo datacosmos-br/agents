@@ -9,10 +9,11 @@ import os
 import sys
 import tempfile
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 from typing import TYPE_CHECKING
+
+from flext_infra import u
 
 if TYPE_CHECKING or __package__:
     from tools.strict_subprocess import (
@@ -116,9 +117,8 @@ def _verify_suites(
             msg = f"projected skill owner is not unique: {name}"
             raise ValueError(msg)
         jobs.append((name, _spec_command(owners[0], evaluation)))
-    workers = max(1, min(len(jobs), os.cpu_count() or 1))
     verified = 0
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with u.Infra.bounded_pool(len(jobs)) as pool:
         futures = [
             pool.submit(capture_strict, command, repository, f"WAZA spec {name}")
             for name, command in jobs

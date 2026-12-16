@@ -35,20 +35,21 @@ surgical changes**.
 Run these in order:
 
 ```bash
-swift build 2>&1
-swift package resolve 2>&1
-swift package show-dependencies 2>&1
-swift test 2>&1
+flext-infra run -- swift build 2>&1
+flext-infra run -- swift package resolve 2>&1
+flext-infra run -- swift package show-dependencies 2>&1
+flext-infra run -- swift test 2>&1
 # Run every lint/format gate declared by the project; stop if its tool is absent.
 ```
 
 For Xcode projects:
 
 ```bash
-xcodebuild -list 2>&1
-xcrun simctl list devices available 2>&1 | head -20 # find an available simulator
-xcodebuild -scheme 'generic/platform=iOS Simulator' build < Scheme > -destination 2>&1 | tail -50
-xcodebuild -showBuildSettings 2>&1 | grep -E 'SWIFT_VERSION|CODE_SIGN|PRODUCT_BUNDLE_IDENTIFIER'
+set -o pipefail
+flext-infra run -- xcodebuild -list 2>&1
+flext-infra run -- xcrun simctl list devices available 2>&1 | head -20 # find an available simulator
+flext-infra run -- xcodebuild -scheme 'generic/platform=iOS Simulator' build < Scheme > -destination 2>&1 | tail -50
+flext-infra run -- xcodebuild -showBuildSettings 2>&1 | grep -E 'SWIFT_VERSION|CODE_SIGN|PRODUCT_BUNDLE_IDENTIFIER'
 ```
 
 ## Resolution Workflow
@@ -85,57 +86,57 @@ xcodebuild -showBuildSettings 2>&1 | grep -E 'SWIFT_VERSION|CODE_SIGN|PRODUCT_BU
 
 ```bash
 # Check resolved dependency versions
-cat Package.resolved | head -40
+flext-infra run -- cat Package.resolved | head -40
 
 # Clear package caches
-swift package reset
-swift package resolve
+flext-infra run -- swift package reset
+flext-infra run -- swift package resolve
 
 # Show full dependency tree
-swift package show-dependencies --format json
+flext-infra run -- swift package show-dependencies --format json
 
 # Update a specific dependency
-swift package update <PackageName>
+flext-infra run -- swift package update <PackageName>
 
 # Check for version conflicts
-swift package resolve 2>&1 | grep -i "conflict\\|error"
+flext-infra run -- swift package resolve 2>&1 | grep -i "conflict\\|error"
 
 # Verify Package.swift syntax
-swift package dump-package
+flext-infra run -- swift package dump-package
 ```
 
 ## Xcode Build Troubleshooting
 
 ```bash
 # Clean build folder
-xcodebuild clean -scheme <Scheme>
+flext-infra run -- xcodebuild clean -scheme <Scheme>
 
 # List available schemes and destinations
-xcodebuild -list
-xcrun simctl list devices available
+flext-infra run -- xcodebuild -list
+flext-infra run -- xcrun simctl list devices available
 
 # Check Swift version
-xcrun --find swift
-swift --version
-grep 'swift-tools-version' Package.swift
+flext-infra run -- xcrun --find swift
+flext-infra run -- swift --version
+flext-infra run -- grep 'swift-tools-version' Package.swift
 
 # Code signing issues
-security find-identity -v -p codesigning
-xcodebuild -showBuildSettings | grep CODE_SIGN
+flext-infra run -- security find-identity -v -p codesigning
+flext-infra run -- xcodebuild -showBuildSettings | grep CODE_SIGN
 
 # Module map / framework issues
-xcodebuild -scheme <Scheme> build 2>&1 | grep -E 'module|framework|import'
+flext-infra run -- xcodebuild -scheme <Scheme> build 2>&1 | grep -E 'module|framework|import'
 ```
 
 ## Swift Version and Toolchain Issues
 
 ```bash
 # Check active toolchain
-xcrun --find swift
-swift --version
+flext-infra run -- xcrun --find swift
+flext-infra run -- swift --version
 
 # Check swift-tools-version in Package.swift
-head -1 Package.swift
+flext-infra run -- head -1 Package.swift
 
 # Common fix: update tools version for new syntax
 # // swift-tools-version: 6.0  (requires Xcode 16+)

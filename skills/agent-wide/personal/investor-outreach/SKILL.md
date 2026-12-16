@@ -7,6 +7,6 @@ metadata:
 
 # Contato com investidores
 
-Escreva comunicação para investidores curta, concreta e fácil de colocar em prática. Siga o
-[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de
-evidência, propagação de falha e padrão de saída exigido.
+Escreva comunicação para investidores curta, concreta e fácil de colocar em prática.
+Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos,
+contratos de evidência, propagação de falha e padrão de saída exigido.

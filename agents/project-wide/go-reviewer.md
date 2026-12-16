@@ -74,10 +74,10 @@ When invoked:
 ## Diagnostic Commands
 
 ```bash
-make runtime
-make lint
-make security
-make test
+flext-infra run -- make runtime
+flext-infra run -- make lint
+flext-infra run -- make security
+flext-infra run -- make test
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
