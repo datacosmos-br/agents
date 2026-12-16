@@ -31,6 +31,13 @@ Use esta skill quando:
 - "divulgação progressiva para minhas instruções"
 - "limpe minha configuração de agente"
 
+## Fronteira com projeções geradas
+
+Em projetos FLEXT/ai-hub, `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` instalados são **projeções
+geradas** pelo `ai-hub deploy` a partir do repositório de governança. Refatore a fonte
+canônica (no dono da governança) e regenere; nunca edite a cópia instalada. Um arquivo
+sem marcador de geração pode ser autorado, e aí esta skill se aplica diretamente.
+
 ---
 
 ## Referência Rápida
