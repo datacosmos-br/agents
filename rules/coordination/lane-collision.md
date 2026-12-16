@@ -51,5 +51,20 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    operador.
 7. **Fim de lane.** Ao terminar, a branch é empurrada, o manifesto atualizado e a
    worktree só é retirada depois de `PRESERVED`/`CLEAN`. Lane ativa = bead
-   `in_progress`.
+   `in_progress`. Fechar a lane é obrigatório, não opcional:
+   - a PR da lane é integrada na tip (`merge --no-ff`) ou, quando o conteúdo está
+     superado pela tip, preservada por **merge-null** (`git merge -s ours --no-ff
+     <branch>` numa lane própria) cuja árvore é provada idêntica à integração
+     (`git diff --stat origin/<integração> HEAD` vazio) antes de publicar;
+   - só depois da integração a branch remota é apagada; a local também, quando sua
+     tip é ancestral da integração (`git branch -D`);
+   - branch local não integrada sem cópia remota é publicada em ref autorizado
+     (`refs/wip/checkpoint/...`) antes de ser apagada — nunca se apaga trabalho
+     sem preservação provada no forge;
+   - `git fetch --prune` e a sincronização da branch local de integração
+     (`git branch -f <integração> origin/<integração>`) precedem qualquer
+     contagem de pendências (`workspace fleet-gaps` conta branches locais e lê a
+     base local);
+   - a bead correlata é fechada ou anotada com a evidência (comando, cwd, exit,
+     SHA) no mesmo ciclo.
 8. **Conflito de autoridade** vira pergunta precisa ao operador; o resto prossegue.
