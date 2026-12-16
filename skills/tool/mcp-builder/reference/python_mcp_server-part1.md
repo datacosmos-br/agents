@@ -59,23 +59,17 @@ Python MCP servers must follow this naming pattern:
 
 The name should be:
 
-- General (not tied to specific features)
-- Descriptive of the service/API being integrated
-- Easy to infer from the task description
-- Without version numbers or dates
+> Consolidated: this guidance is owned by `mcp_best_practices-part1.md` (single copy there).
 
 ## Tool Implementation
 
 ### Tool Naming
 
-Use snake_case for tool names (e.g., "search_users", "create_project",
-"get_channel_info") with clear, action-oriented names.
+> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy there).
 
 **Avoid Naming Conflicts**: Include the service context to prevent overlaps:
 
-- Use "slack_send_message" instead of just "send_message"
-- Use "github_create_issue" instead of just "create_issue"
-- Use "asana_list_tasks" instead of just "list_tasks"
+> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy there).
 
 ### Tool Structure with FastMCP
 
@@ -209,9 +203,7 @@ class UserSearchInput(BaseModel):
 
 **JSON format**:
 
-- Return complete, structured data suitable for programmatic processing
-- Include all available fields and metadata
-- Use consistent field names and types
+> Consolidated: this guidance is owned by `node_mcp_server-part3.md` (single copy there).
 
 ## Pagination Implementation
 
