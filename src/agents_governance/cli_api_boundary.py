@@ -112,17 +112,35 @@ class BoundaryConfig:
             msg = f"boundary config is not a mapping: {path}"
             raise TypeError(msg)
         paths = {
-            str(name): tuple(str(item) for item in globs)
+            str(name): cls._names(globs, field="paths")
             for name, globs in document["paths"].items()
         }
         rules = {
             str(code): RuleScope(
-                applies_to=tuple(str(item) for item in scope["applies_to"]),
-                exempt=tuple(str(item) for item in scope.get("exempt", ())),
+                applies_to=cls._names(scope["applies_to"], field="applies_to"),
+                exempt=cls._names(scope.get("exempt", ()), field="exempt"),
             )
             for code, scope in document["rules"].items()
         }
         return cls(paths=paths, rules=rules)
+
+    @staticmethod
+    def _names(value: object, *, field: str) -> tuple[str, ...]:
+        """Normalize one scalar-or-list class name field to a tuple.
+
+        Returns:
+            The declared class names.
+
+        Raises:
+            TypeError: The field is neither text nor a list of names.
+
+        """
+        if isinstance(value, str):
+            return (value,)
+        if not isinstance(value, list | tuple):
+            msg = f"boundary config {field} must be text or a list of names"
+            raise TypeError(msg)
+        return tuple(str(item) for item in value)
 
 
 @dataclass(frozen=True, slots=True)
