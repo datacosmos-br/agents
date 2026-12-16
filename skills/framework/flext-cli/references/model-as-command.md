@@ -30,7 +30,9 @@ falha; `execute()` sozinho não vira operação. Não invente métodos para cont
 
 Se a CLI constrói o serviço como modelo de entrada, identifique os dados públicos
 da operação e use seu request tipado. Substitua a chamada ao `execute` não ligado
-pelo handler do serviço. CLI e API acessam a operação pelo contrato público.
+pelo handler do serviço, que recebe o request validado e retorna `p.Result`.
+Use `cli.result_route` para entregar o recibo tipado ao formatador sem apagar
+o tipo no handler. CLI e API acessam a operação pelo contrato público.
 A CLI formata o resultado e decide a saída. A API propaga o resultado e a causa.
 
 A raiz de composição injeta os adapters nas portas do serviço conforme o contrato

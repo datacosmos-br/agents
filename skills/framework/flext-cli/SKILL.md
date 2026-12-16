@@ -25,9 +25,11 @@ fronteira de execução ou invocar binários externos.
    superfície deriva das operações públicas do serviço; use `ResultCommandRoute`
    quando o projeto declara comandos próprios; use `run_result_command` para um
    comando único. Aplique somente APIs presentes na revisão instalada.
-2. Valide argv uma vez no request. Ligue cada subcomando ao handler do serviço
-   que retorna `p.Result`. Siga `$flext-service` para injetar portas na raiz de
-   composição. Quem usa CLI ou API fornece dados, sem montar implementações.
+2. Deixe a fachada validar argv uma vez. Cada subcomando chama o handler de
+   serviço que recebe o request e retorna `p.Result`. A gramática própria e o
+   comando único mudam o registro da rota, sem deslocar a operação para a CLI.
+   Siga `$flext-service` para injetar as dependências na raiz de composição.
+   Quem usa CLI ou API fornece dados, sem montar implementações.
 3. Reutilize `result_route` para ligar request, operação e formatador tipados quando
    esse binding já atende ao contrato. Registre rotas pela fachada e preserve ordem,
    aliases, mensagem, tipo de saída e lazy loading definidos pelo consumidor.
