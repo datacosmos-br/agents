@@ -62,16 +62,16 @@ Modelo mínimo de captura:
 
 Associe a falha a um padrão conhecido antes de mudar qualquer coisa.
 
-| Padrão                                     | Causa provável                                  | Verificação                                                            |
-| ------------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------- |
-| Máximo de chamadas de ferramenta / mesmo comando repetido | loop ou caminho de observador sem saída | inspecione as últimas N chamadas de ferramenta em busca de repetição |
-| Overflow de contexto / raciocínio degradado | notas ilimitadas, planos repetidos, logs superdimensionados | inspecione o contexto recente em busca de duplicação e volume de baixo sinal |
-| `ECONNREFUSED` / timeout                   | caminho de serviço selecionado falhou            | preserve o erro causal e verifique o endpoint configurado em modo somente leitura |
-| `429` / esgotamento de cota                | caminho externo selecionado está indisponível    | preserve a resposta e pare sem outra solicitação                       |
-| arquivo ausente após escrita / diff obsoleto | corrida, cwd errado ou deriva de branch        | reverifique caminho, cwd, git status e existência real do arquivo      |
-| testes ainda falhando após a "correção"    | hipótese errada                                  | isole o teste exato que falha e refaça a derivação do bug              |
-| loop longo com mensagens repetidas        | a mensagem de progresso não prova mudança de estado | compare o estado real antes e depois de cada fase                   |
-| loop que reinicia o próprio guard de ciclo | a iteração descartada remove o estado já visitado    | prove se a iteração seguinte muda as entradas; senão nunca converge |
+| Padrão                                                    | Causa provável                                              | Verificação                                                                       |
+| --------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Máximo de chamadas de ferramenta / mesmo comando repetido | loop ou caminho de observador sem saída                     | inspecione as últimas N chamadas de ferramenta em busca de repetição              |
+| Overflow de contexto / raciocínio degradado               | notas ilimitadas, planos repetidos, logs superdimensionados | inspecione o contexto recente em busca de duplicação e volume de baixo sinal      |
+| `ECONNREFUSED` / timeout                                  | caminho de serviço selecionado falhou                       | preserve o erro causal e verifique o endpoint configurado em modo somente leitura |
+| `429` / esgotamento de cota                               | caminho externo selecionado está indisponível               | preserve a resposta e pare sem outra solicitação                                  |
+| arquivo ausente após escrita / diff obsoleto              | corrida, cwd errado ou deriva de branch                     | reverifique caminho, cwd, git status e existência real do arquivo                 |
+| testes ainda falhando após a "correção"                   | hipótese errada                                             | isole o teste exato que falha e refaça a derivação do bug                         |
+| loop longo com mensagens repetidas                        | a mensagem de progresso não prova mudança de estado         | compare o estado real antes e depois de cada fase                                 |
+| loop que reinicia o próprio guard de ciclo                | a iteração descartada remove o estado já visitado           | prove se a iteração seguinte muda as entradas; senão nunca converge               |
 
 Sondagem de loop, antes de qualquer corte de custo:
 
