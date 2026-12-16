@@ -50,21 +50,26 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    infraestrutura e do tracker. Aguarde a vez ou consulte o operador.
 7. **Fim de lane.** A lane ativa mantém o bead `in_progress`. O comando de
    encerramento da aplicação coordena PR, branches, worktree, manifesto e bead
-   no mesmo ciclo obrigatório, conforme os [comandos canônicos](../workflow/canonical-commands.md).
+   no mesmo ciclo obrigatório.
    - Publique a branch e atualize o manifesto. Antes de qualquer retirada, prove
      a preservação no forge. Para branch local sem cópia remota, publique o HEAD
-     no namespace de preservação declarado pelo repositório.
+     no namespace de preservação declarado pelo repositório. Confirme no forge
+     a referência e o SHA exatos do item 4. Sem essa prova, mantenha a lane.
    - Integre o PR na ponta por merge sem fast-forward. Só a autoridade de merge
      administrativo pode preservar conteúdo já superado por **merge-null** em
-     lane própria. O orquestrador compara a árvore do commit de merge (`HEAD`)
-     com a da ponta remota atualizada (`origin/<integração>`). Só publica com
+     lane própria. Essa autoridade usa o orquestrador para comparar a árvore do
+     commit de merge (`HEAD`) com a da ponta remota atualizada
+     (`origin/<integração>`). Só ela pode autorizar a publicação, com
      igualdade comprovada (código de saída 0). Diferença (1), erro ou ausência
      de resultado bloqueiam a publicação.
-   - Remova a branch remota só após integração e a local só após provar que é
-     ancestral da integração. Retire a worktree apenas com `PRESERVED` ou `CLEAN`.
-   - Antes de contar branches locais, atualize as referências remotas, descarte
+   - Antes de contar ou retirar branches, atualize as referências remotas, descarte
      referências obsoletas e sincronize a base local apenas por fast-forward.
      Em caso de divergência, preserve primeiro os commits locais.
+   - O orquestrador verifica se o SHA da branch é ancestral da ponta remota
+     de integração. Só o resultado afirmativo (código de saída 0) permite
+     retirar a branch integrada no SHA verificado. Qualquer outro resultado ou
+     mudança de SHA bloqueia a remoção local e remota, inclusive forçada.
+     Retire a worktree apenas com `PRESERVED` ou `CLEAN`.
    - Registre comando, diretório, código de saída e SHA no bead e feche-o com
      a entrega comprovada. Se o tracker estiver indisponível, mantenha o item
      aberto e a evidência no PR até completar o encerramento.

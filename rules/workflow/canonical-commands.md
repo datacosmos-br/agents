@@ -56,7 +56,7 @@ destacados na worktree e comunica o término, sem loop de shell
 comando é de 120 s ou o menor declarado pelo projeto
 (`operator-order-2026-10-24-make-always-with-timeout`). A suíte nativa completa
 tem prazo técnico de 240 s, sujeito a prazo mais estrito. Toda operação acima
-de 120 s, inclusive espera e suíte completa, é falha gravíssima (`ag-xwvs`).
+de 120 s, inclusive espera e suíte completa, é falha gravíssima.
 Essa classificação não interrompe a execução nem altera os prazos técnicos.
 Meça e corrija a causa no dono sem abandonar o ciclo nem reduzir o escopo da prova.
 Verbos de teste: o incremental roda
@@ -80,7 +80,12 @@ comando de lane roda no worktree ou pelo verbo de lane, com direnv e rtk automat
 aninhado (`sh -c`, `bash -c`) não é comando simples. Corrija recusas de hooks e
 classificadores no dono, sem contorno. Controle de versão, forge, tracker e
 observação de checks passam exclusivamente pelo fluxo de lane
-(`operator-order-2026-11-21-no-forbidden-command-forms`).
+(`operator-order-2026-11-21-no-forbidden-command-forms`). Para aguardar a CI,
+use a espera nativa do verbo de verificação da lane. O adaptador do forge
+acompanha os checks do SHA do PR até o resultado final e informa progresso
+e duração. Sem essa capacidade, corrija o verbo no dono antes de prosseguir.
+Resultado pendente, ausente ou de outro SHA não autoriza merge.
+O verbo de encerramento segue o [procedimento de fim de lane](../coordination/lane-collision.md).
 Ferramentas declaradas (`python`, `uv`, `pytest`, etc.) rodam pelo verbo do projeto;
 capacidade faltando estende esse dono. `make setup` é o único verbo que publica (registro de ferramentas do host
 incluído) e `make upg` o único que muda versão
