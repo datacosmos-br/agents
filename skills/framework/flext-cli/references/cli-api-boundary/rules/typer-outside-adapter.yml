@@ -1,0 +1,12 @@
+id: cli-api-boundary.typer-outside-adapter
+language: Python
+severity: error
+message: >-
+  typer/click pertence ao adapter privado do framework; a CLI e o handler usam a
+  fachada.
+rule:
+  any:
+    - pattern: import typer
+    - pattern: from typer import $$$
+    - pattern: import click
+    - pattern: from click import $$$

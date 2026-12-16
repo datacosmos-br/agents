@@ -1,8 +1,0 @@
-city: harbor
-root: city/harbor
-rigs:
-  registered: 3
-  running: 2
-candidate_project: /work/acme/widgets
-requested_transition: register the candidate at the canonical location then report rig status
-teardown_authorized: false

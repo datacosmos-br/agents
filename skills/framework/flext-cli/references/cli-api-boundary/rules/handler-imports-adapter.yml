@@ -1,0 +1,11 @@
+id: cli-api-boundary.handler-imports-adapter
+language: Python
+severity: error
+message: O handler depende da porta, não do adapter concreto.
+rule:
+  any:
+    - pattern: from $MODULE import $$$
+    - pattern: import $MODULE
+constraints:
+  MODULE:
+    regex: "(^|\\.)_?adapters?(\\.|$)"
