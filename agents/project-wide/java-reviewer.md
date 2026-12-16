@@ -28,7 +28,7 @@ Use `make audit` to report the typed framework and build owner.
 
 Then proceed:
 
-1. Run `git diff -- '*.java'` to see recent Java file changes
+1. Run `flext-infra run -- git diff -- '*.java'` to see recent Java file changes
 2. Run the appropriate build check:
    - **[SPRING]**: `./mvnw verify -q` or `./gradlew check`
    - **[QUARKUS]**: `./mvnw verify -q` or `./gradlew check`

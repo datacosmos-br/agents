@@ -80,8 +80,9 @@ flext-infra run -- go clean -modcache && flext-infra run -- go mod download # Fi
 - **Never** add `//nolint` without explicit approval
 - **Never** change function signatures unless necessary
 - **Always** run `go mod tidy` after adding/removing imports
-- Between edits use the project's fast verb (`make lints`/`make lint`) or `make build`;
-  `make check` runs once, in the commit hook
+- Between edits use the project's fast verb (`flext-infra run -- make lints` or
+  `flext-infra run -- make lint`) or `flext-infra run -- make build`; `make check`
+  runs once, in the commit hook
   ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 

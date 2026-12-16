@@ -45,6 +45,7 @@ flext-infra run -- swift test 2>&1
 For Xcode projects:
 
 ```bash
+set -o pipefail
 flext-infra run -- xcodebuild -list 2>&1
 flext-infra run -- xcrun simctl list devices available 2>&1 | head -20 # find an available simulator
 flext-infra run -- xcodebuild -scheme 'generic/platform=iOS Simulator' build < Scheme > -destination 2>&1 | tail -50

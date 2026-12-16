@@ -38,3 +38,8 @@ Never cap, downgrade, substitute, or suppress a released scanner to avoid its fi
 Review one ordered defect at a time. Correct and revalidate the first unclosed defect
 before advancing; reporting it never closes or transfers the review. Do not claim the
 remaining surface clean without executing its declared gates.
+
+Concrete patterns for each surface (secrets, input validation, SQL injection,
+auth, XSS, CSRF, rate limiting, data exposure, dependencies) are in
+[checklist.md](checklist.md). They are checkable patterns, not a substitute for
+the owner correction and evidence above.

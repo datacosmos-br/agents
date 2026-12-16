@@ -131,9 +131,13 @@ cd PROJECT_DIR
 flext-infra run -- git log --oneline
 # Any unexpected commit or unreachable source provenance is a failure.
 
-# Search history for potential secrets
-flext-infra run -- git log -p | grep -iE '(password|secret|api.?key|token)'
+# Search history for potential secrets: capture outside the project, then grep it.
+# If the wrapper fails, stop: an empty or stale capture is not a clean history.
+history_capture="$(mktemp)"
+flext-infra run -- git log -p > "${history_capture}" || { rm -f "${history_capture}"; echo "history capture failed"; exit 1; }
+grep -iE '(password|secret|api.?key|token)' "${history_capture}"
 # Inspect every match; do not truncate findings or turn grep status into success.
+rm -f "${history_capture}"
 ```
 
 ## Output Format
