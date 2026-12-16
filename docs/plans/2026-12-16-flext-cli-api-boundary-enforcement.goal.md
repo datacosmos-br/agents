@@ -31,7 +31,7 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 | F2 comando de varredura | a criar | PENDENTE      | —                                                                                                                                                   |
 | F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; prova estreita pendente |
 | F4 gc-* via ~/gc        | ag-qvk2 | FEITO (slice) | skills/domain/gascity e evals gc removidos; ~/gc fornece tudo; governance.json e skills.json religados                                              |
-| F5 propagação+merge     | a criar | PENDENTE      | —                                                                                                                                                   |
+| F5 propagação+merge     | ag-qvk2 | EM EXECUÇÃO   | lane sincronizada com a tip (ade7ec97 via merge b8f7c438); PR #635 draft; suíte estreita em background; propagação ~/.agents pendente |
 | F6 ai-hub consumidor    | a criar | PENDENTE      | máximo CA/DI, config genérica, adapters reutilizáveis, extermínio de customizações; `wip close` atômico (bead+PR+workspace), sem `close-bead`       |
 
 ## Próximo passo
