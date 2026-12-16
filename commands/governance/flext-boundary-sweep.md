@@ -1,9 +1,6 @@
 ---
 name: flext-boundary-sweep
-description: >-
-  Audit and exterminate CLI/API boundary violations across one authorized FLEXT
-  population: each finding keeps its cause, owner and consumer rewiring, and a bead
-  closes only with the gate and the real entry point green.
+description: Audit and fix CLI/API boundary violations in the authorized FLEXT scope.
 argument-hint: "<repo-filter or workspace path>"
 metadata:
   aihub.tags: '["decision:ADR-0048","effective:2026-12-16","route:project"]'

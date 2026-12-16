@@ -16,6 +16,7 @@ from typing import Any, Protocol
 import yaml
 
 from agents_governance._process import run_process
+from agents_governance.frontmatter import string_array
 
 _DEFAULT_RULES = Path("skills/framework/flext-cli/references/cli-api-boundary/rules")
 _DEFAULT_CONFIG = Path(
@@ -104,7 +105,7 @@ class BoundaryConfig:
             The typed config.
 
         Raises:
-            TypeError: The document is not a mapping.
+            TypeError: The document or a scope list has the wrong type.
 
         """
         document: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -112,13 +113,19 @@ class BoundaryConfig:
             msg = f"boundary config is not a mapping: {path}"
             raise TypeError(msg)
         paths = {
-            str(name): tuple(str(item) for item in globs)
+            str(name): string_array(globs, f"paths.{name}")
             for name, globs in document["paths"].items()
         }
         rules = {
             str(code): RuleScope(
-                applies_to=tuple(str(item) for item in scope["applies_to"]),
-                exempt=tuple(str(item) for item in scope.get("exempt", ())),
+                applies_to=string_array(
+                    scope["applies_to"], f"rules.{code}.applies_to"
+                ),
+                exempt=(
+                    string_array(scope["exempt"], f"rules.{code}.exempt")
+                    if "exempt" in scope
+                    else ()
+                ),
             )
             for code, scope in document["rules"].items()
         }

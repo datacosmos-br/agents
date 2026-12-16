@@ -10,9 +10,20 @@ conforms without test edits.
 from __future__ import annotations
 
 import compileall
+import cProfile
+import pstats
 from pathlib import Path
 
-from agents_governance import GovernanceBundle
+from agents_governance import Catalog, GovernanceBundle, parse_frontmatter
+
+
+def test_catalog_reads_each_header_once(governance_bundle: GovernanceBundle) -> None:
+    """Profile one real load and compare header parses with its inventory."""
+    with cProfile.Profile() as profile:
+        catalog = Catalog(governance_bundle.root)
+    functions = pstats.Stats(profile).get_stats_profile().func_profiles
+    parses = int(functions[parse_frontmatter.__name__].ncalls)
+    assert parses == len(catalog.records())
 
 
 def test_skill_extends_graph_resolves_and_is_acyclic(

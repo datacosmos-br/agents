@@ -474,11 +474,25 @@ def audit_skill_evals(
         msg = f"skill evaluation root supports only physical directories: {eval_root}"
         raise ValueError(msg)
     skill_names = {skill.name for skill in skills}
-    if {path.name for path in entries} != skill_names:
-        msg = "skill evaluation suites must exactly equal the skill inventory"
+    suites = tuple(
+        path
+        for path in entries
+        if path.name in skill_names
+        or any(
+            member.is_symlink() or not member.is_dir()
+            for member in catalog_members(path)
+        )
+    )
+    suite_names = {path.name for path in suites}
+    if suite_names != skill_names:
+        msg = (
+            "skill evaluation suites must exactly equal the skill inventory"
+            f": missing={sorted(skill_names - suite_names)}, "
+            f"orphaned={sorted(suite_names - skill_names)}"
+        )
         raise ValueError(msg)
     seen = _SeenTasks(set(), set())
-    for suite in entries:
+    for suite in suites:
         _audit_suite(suite, seen, policy, captured)
     return policy
 

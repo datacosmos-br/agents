@@ -259,14 +259,10 @@ def _build(repository: Path, destination: Path) -> None:
     evals.mkdir()
     eval_policy = bundle.eval_policy
     defaults = _projection_config(repository, destination, bundle.skills, eval_policy)
-    skills = {skill.name: skill for skill in bundle.skills}
-    for suite in sorted((repository / "evals").iterdir(), key=lambda path: path.name):
+    for skill in sorted(bundle.skills, key=lambda item: item.name):
+        suite = repository / "evals" / skill.name
         if suite.is_symlink() or not suite.is_dir():
             msg = f"semantic suite must be a physical directory: {suite}"
-            raise ValueError(msg)
-        skill = skills.get(suite.name)
-        if skill is None:
-            msg = f"semantic suite has no skill owner: {suite}"
             raise ValueError(msg)
         _copy_suite(suite, evals / suite.name, defaults, eval_policy, skill)
 

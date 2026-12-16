@@ -39,6 +39,11 @@ Estado medido nesta lane (`wip/ag-qvk2`, base `origin/dev` `a2d721d9`):
 - O gate vive no dono nativo do consumidor; a governança empacota as regras e a varredura, sem criar um segundo motor.
 - A projeção `~/.agents` e a cápsula de sessão crescem com a nova regra; o orçamento `delivery.capsule_budget_chars` (10000) é o gate.
 - As skills `gc-*` saem da governança quando a autoridade de `~/gc` for provada; nenhuma cópia fica para trás.
+- A transferência inclui a suíte em `evals/<nome>`, mesmo quando o nome não tem o prefixo do domínio. Na mesma revisão, `make runtime` verifica a igualdade entre skills e suítes na origem e carrega o catálogo do wheel construído a partir do sdist.
+- O inventário considera os arquivos distribuídos. Pastas vazias sem skill não constituem uma suíte. Arquivos órfãos, links simbólicos e suítes ausentes continuam inválidos.
+- A projeção Waza percorre as skills do catálogo validado para selecionar as suítes.
+- O catálogo interpreta o cabeçalho de cada skill uma vez por carga. Portabilidade e referências locais usam o mesmo conteúdo, preservando a verificação física dos destinos.
+- O catálogo da fronteira declara as classes em listas, inclusive `applies_to: [all]`. A leitura rejeita um escalar com o nome da regra e do campo antes de executar o scanner.
 - O ciclo FLEXT SOP DONE muda orientação de uso, documentação e skills juntos; nada pousa parcial.
 
 ## Testes que devem existir antes do pouso (por nome)
