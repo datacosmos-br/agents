@@ -61,8 +61,12 @@ class BeadsMetadata(m.FrozenModel):
 
 def project(root: Path) -> None:
     """Publish only byte changes after validating both tracked owners."""
+    # YAML is a document boundary: its native grammar (arrays, scalar tokens)
+    # decodes here while the model keeps its strict Python constructor contract.
+    beads_path = root / "config/beads.yaml"
     spec = m.Infra.BeadsProjectSpec.model_validate(
-        yaml.safe_load((root / "config/beads.yaml").read_text(encoding="utf-8"))
+        yaml.safe_load(beads_path.read_text(encoding="utf-8")),
+        strict=False,
     )
     activation = BeadsActivation.model_validate(
         yaml.safe_load(

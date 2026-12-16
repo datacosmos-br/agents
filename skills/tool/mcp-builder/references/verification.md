@@ -3,11 +3,11 @@
 Leia após implementar e antes de declarar o servidor validado. Os procedimentos
 incluem o ciclo de vida do processo, build e checklists de cada linguagem.
 
-#### Phase 3: Review and Refine
+## Phase 3: Review and Refine
 
 After initial implementation:
 
-##### 3.1 Code Quality Review
+### 3.1 Code Quality Review
 
 To ensure quality, review the code for:
 
@@ -18,7 +18,7 @@ To ensure quality, review the code for:
 - **Type Safety**: Full type coverage (Python type hints, TypeScript types)
 - **Documentation**: Every tool has comprehensive docstrings/descriptions
 
-##### 3.2 Test and Build
+#### 3.2 Test and Build
 
 **Important:** MCP servers are long-running processes that wait for requests over
 stdio/stdin or sse/http. Running them directly in your main process (e.g.,

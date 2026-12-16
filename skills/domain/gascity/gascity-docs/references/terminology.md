@@ -8,7 +8,7 @@ docs rename a string the binary still prints, the docs now lie.
 ## The discipline
 
 1. **Survey first.** Count occurrences in `docs/`, `engdocs/`, `AGENTS.md`, and `*.go`.
-   Read enough to tell _prose_ (the concept) from _literals_.
+   Read enough to tell *prose* (the concept) from *literals*.
 2. **Rename prose only**, with judgment per occurrence — fix articles and grammar so it
    reads naturally ("an SDK" → "a platform").
 3. **Preserve literals:**
@@ -17,7 +17,7 @@ docs rename a string the binary still prints, the docs now lie.
      against `cmd/` / `internal/` source; if the binary prints it, the doc must match.
    - JSON field names / API fields (e.g. the `controller` field — `json:"controller"`),
      config keys, flags, file paths, and any backticked code identifier.
-   - A _different_ thing with the same word ("provider SDKs", Claude Code's SDK — not
+   - A *different* thing with the same word ("provider SDKs", Claude Code's SDK — not
      Gas City).
    - **Generated files** (`docs/reference/cli.md`, `config.md`, `schema/*`): never
      hand-edit. If the term must change there, change it in the Go source and run
