@@ -29,11 +29,3 @@ warning, alternate command, or partial convergence. Correct the owner and rerun
 invalidated gates in the same cutover. Publish only the complete verified result and
 require zero extinct-command, copied-schema, stale-fixture, and generated-output
 residue. Tool-specific drift belongs to its owner.
-
-Working forms: one owner per fact (a command, schema or default repeated across docs is
-a clone, decided by `$dry-refactoring` as helper, FLEXT pattern or LEGITIMATE - never by
-suppressing the detector); the refactor shrinks (the cutover removes the extinct
-contract and its old consumer instead of leaving two live docs); adopt the current state
-and fix forward (`$fix-forward`) instead of reverting concurrent documentation; and use
-the harness fully - load every affected claim, owner and consumer in one batch, decide
-in batches, and read remote docs through the connected MCPs.

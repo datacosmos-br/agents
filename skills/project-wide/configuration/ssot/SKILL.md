@@ -10,9 +10,9 @@ metadata:
 # SSOT
 
 Enforce exactly one writable authority for each necessary fact, policy, schema,
-contract, configuration value, or generation contract - the v3.3 form *one owner per
-fact*. Every other form is a typed consumer, deterministic projection, disposable
-cache, or evidence - never a competing writer or fallback owner.
+contract, configuration value, or generation contract. Every other form is a typed
+consumer, deterministic projection, disposable cache, or evidence—never a competing
+writer or fallback owner.
 
 A canonical calculated default is one owned fact. Declare and validate it once at the
 typed owner; consumers omit equal environment variables, settings, parameters,
@@ -25,7 +25,3 @@ owns the global route.
 Missing ownership, precedence, generator, consumer, or runtime evidence blocks mutation.
 File names, docs, tests, caches, and runtime observations do not become owners by
 convenience.
-
-Convergence shrinks: the competing owner, its defaults, aliases and projections are
-deleted in the same cutover. Two live owners behind a compatibility path are a defect,
-not a migration.

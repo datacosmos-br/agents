@@ -7,38 +7,33 @@ floor. Resolve the project gate before ad-hoc flags. Changing its threshold, mod
 formats, ignores, or reviewed file set invalidates prior green output and requires
 complete triage.
 
-Record the before count from the campaign baseline at
-`~/tmp/opencode/campaign/jscpd/<scope>/jscpd-report.json` - working state, never
-authority - for the same scope and configuration; a different scope or flag set makes
-the comparison invalid.
-
 For cross-repository work, materialize committed integration refs into a worktree
 sibling snapshot on the destination filesystem. Archive each recorded submodule commit
 from its own object database. Never substitute dirty checkout state, another branch,
 `/tmp`, or a local default. Report the exact ref or commit used for every snapshot.
 
 After integration, rerun the exact comparison with the selected executable's documented
-nonzero-on-clone option. Any clone without a recorded decision is red. A baseline or
-threshold suppression is not a completion mechanism. Textual reduction alone is not
-success: record the merged commit, command, working directory, exit code, before/after
-counts, and runtime proof before closing the increment.
+nonzero-on-clone option. Any clone is red until eliminated. A baseline or threshold
+suppression is not a completion mechanism. Textual reduction alone is not success:
+record the merged commit, command, working directory, exit code, before/after counts,
+and runtime proof before closing the increment.
 
 ## Triage
 
-Classify every reported pair before editing and end in exactly one decision:
+Classify every reported pair before editing:
 
-- **helper** - semantic duplication: same behavior, contract, error policy, and current
-  consumers; extract at the existing canonical owner;
-- **FLEXT pattern** - the copy is a canonical projection or a generated/historical
-  shape: adopt the canonical pattern, edit or regenerate the writable owner, and never
-  patch a generated copy;
-- **LEGITIMATE** - intentional similarity: distinct fixture (tests may differ in setup,
-  error, or invariant), preserved historical evidence, or tokenizer false positive
-  (unrelated Markdown, YAML, configuration, or prose shape). Keep both copies and write
-  the reason.
+- **semantic** — same behavior, contract, error policy, and current consumers; extract
+  at the existing canonical owner;
+- **canonical projection** — edit or regenerate the writable owner; never patch a
+  generated copy;
+- **historical/generated** — preserve evidence and regenerate only through its owner;
+- **distinct fixture** — tests may differ intentionally in setup, error, or invariant;
+  do not merge them merely to satisfy the detector;
+- **tokenizer false positive** — unrelated Markdown, YAML, configuration, or prose
+  shape.
 
-LEGITIMATE entries remain documented evidence outside detector suppression. If triage
-is incomplete, fail closed with zero edits.
+Entries in the last four classes remain documented evidence outside detector
+suppression. If triage is incomplete, fail closed with zero edits.
 
 **Extract function** — the duplicate is a block of logic: move it to one shared function
 called from both sites.
@@ -54,8 +49,5 @@ Always:
 
 - update all call sites, not just the two jscpd reported;
 - keep tests passing after the refactoring;
-- give the extracted abstraction a clear, descriptive name;
-- keep the refactor shrinking: the extracted owner deletes at least as many lines as it
-  adds, otherwise re-decide;
-- rerun with the exact comparison configuration and prove a recorded decision for every
-  clone, with no undecided or new clone.
+- give the extracted abstraction a clear, descriptive name.
+- rerun with the exact comparison configuration and prove `new clones: 0`.

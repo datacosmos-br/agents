@@ -45,17 +45,3 @@ branch.
 
 For an evidence-bearing document, retain the source, measurement context, decisive
 values, and limits. If a reader cannot verify a claim, qualify it or remove it.
-
-## Formas de trabalho v3.3
-
-- Um dono por fato: cite o documento, comando ou configuração que possui um fato em vez
-  de copiá-lo; a mesma afirmação não aparece em dois lugares.
-- Bloco textual repetido é clone: aplique a decisão de `$dry-refactoring` (helper,
-  padrão FLEXT ou LEGITIMATE com motivo), nunca supressão do detector.
-- Refactor encolhe: a revisão reduz ou mantém o texto; mover parágrafo sem apagar o
-  antigo ou reescrever para crescer é rejeitado.
-- Adote o estado atual e corrija para frente (`$fix-forward`): edite no lugar, sem
-  reescrever o arquivo inteiro e sem reverter edição concorrente.
-- Harness máximo: carregue todas as fontes afetadas de uma vez (MCPs conectados para
-  docs remotos), decida em lote e agrupe chamadas independentes; sondagem extensa vai
-  a subagente read-only.

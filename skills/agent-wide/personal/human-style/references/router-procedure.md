@@ -123,14 +123,6 @@ nem carregue uma referência ausente.
 
 ---
 
-### Formas v3.3
-
-Um dono por fato: cite o dono em vez de repetir. Refactor encolhe: edite no lugar,
-adotando o texto atual e corrigindo para frente. Harness máximo: carregue o corpus de
-uma vez, decida em lote e agrupe chamadas independentes.
-
----
-
 ### Orientação de tom por contexto
 
 **Artigos / Posts de blog / Ensaios:** Neutro, específico, voltado a fatos. Deixe o material

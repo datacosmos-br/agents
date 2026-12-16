@@ -35,9 +35,8 @@ Do not copy schemas, defaults, error maps, or business rules between layers.
 1. Trace the real query and mutation graph before selecting a change.
 2. Remove N+1 access by using the existing owner's bounded batch/join primitive; keep
    tenant and authorization predicates on the owning query.
-3. Make multi-write invariants one atomic transaction, and make a retried effect
-   idempotent at the owning write (natural key, unique constraint or upsert). No success
-   may be returned until the complete effect is committed.
+3. Make multi-write invariants one atomic transaction. No success may be returned until
+   the complete effect is committed.
 4. Add cache or asynchronous execution only when current workload, consistency,
    invalidation, durability, and observability contracts prove necessity.
 5. Propagate the first database, child-process, timeout, signal, enqueue, or publication

@@ -153,8 +153,3 @@ links, and update any nav/IA references.
   reviewed in a text diff.
 - Group commits by audience for reviewability: contributor (`AGENTS.md` + `engdocs/`)
   separate from user docs (`docs/`).
-
-### 11. Working forms v3.3
-
-One owner per fact (the canonical page owns the model); every pass shrinks; adopt the
-current docs and fix forward; read the affected corpus in one batch.

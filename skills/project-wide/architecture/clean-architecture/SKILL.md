@@ -18,6 +18,4 @@ Applies to every change in an internal project; a third-party fork follows its u
   external input once, and the composition root at the executable edge wires both.
 - No empty layer, generic repository or interface without a current consumer.
 - A boundary change rewires every consumer, deletes the old construction path and is
-  proven by the real entry point and the import direction; no second live path remains.
-- The refactor shrinks: a split that only relocates a duplicate, or that grows the code
-  without deleting its predecessor, is rejected.
+  proven by the real entry point and the import direction.

@@ -38,6 +38,3 @@ the workflow unchanged.
   finding counts only when the installed dependency commit (`direct_url.json`
   `vcs_info.commit_id`) equals the commit the lock resolves; on mismatch, sync through
   the declared upgrade verb and recompute before planning.
-- Root ownership: binaries, virtualenvs and activated tools belong to the workspace
-  root, never to a subproject checkout; a toolchain pin is declared once in mise/locks
-  and every other copy or installer is deleted in the same cutover.

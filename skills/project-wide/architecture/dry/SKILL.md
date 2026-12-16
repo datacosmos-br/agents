@@ -19,8 +19,10 @@ LEGITIMATE with a written reason) belong to `$dry-refactoring`.
 - Duplication is shared meaning or repeated work, not similar text: read both copies
   before merging them.
 - A clone of a generated declaration surface, a module header or a license block is
-  adjudicated LEGITIMATE with its reason; an unadjudicated measured clone is an open
-  defect, never a silent pass.
+  adjudicated once: extract to the owner, adopt the FLEXT pattern, or record
+  LEGITIMATE with its reason (license and module headers only). A generated surface is
+  decided at its generator, never by editing the projection. An unadjudicated measured
+  clone is an open defect, never a silent pass.
 - Merge into the existing owner, never into a new utility bag, registry, framework or
   generated copy.
 - A repeated value equal to its owner's default is a copy; consumers keep only real

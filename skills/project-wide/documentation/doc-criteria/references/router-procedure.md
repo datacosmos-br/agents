@@ -48,14 +48,3 @@ dependent draft, alternate template, or stale superseded file.
 Verify links, traceability, measurable acceptance, owner identity, and absence of
 unnecessary documents. Never mark implementation or phase completion from a document
 status alone.
-
-### Formas de trabalho v3.3
-
-- Um dono por fato: cada artefato declara só a autoridade que lhe pertence; schema,
-  política, configuração e estado de tracker são linkados, não copiados.
-- Refactor encolhe: selecione o menor conjunto; um documento novo só entra apagando ou
-  substituindo o existente no mesmo cutover.
-- Adote o estado atual e corrija para frente: um documento aprovado não é reaberto por
-  reescrita total; a mudança é incremental e preserva a decisão anterior.
-- Harness máximo: resolva o preflight inteiro em uma leitura (fontes, donos,
-  consumidores) e decida em lote; use os MCPs conectados para docs remotos.

@@ -16,7 +16,9 @@ esta skill como workflow pessoal de agente; nunca a projete como lei de projeto 
 tecnologia.
 
 Antes do desvio, salve um cursor de execução: objetivo, passo atual, próximo passo
-inacabado, paths sob responsabilidade do plano, evidência mais recente e gates invalidados pelo novo trabalho.
+inacabado, paths sob responsabilidade do plano, evidência mais recente, gates invalidados
+pelo novo trabalho, a superfície de estado compartilhado (bead, lane, PR, tip) e o que foi
+assumido sem pedido do operador.
 Classifique o pedido recebido uma vez:
 
 - Uma substituição supera o plano anterior; atualize o plano explicitamente.
@@ -52,5 +54,5 @@ Três procedimentos de continuidade pertencem a este dono. Leia
 por compactação ou podridão de contexto, [compaction](references/compaction.md) quando
 uma sessão longa precisa de fronteira de contexto durável ou pacote de recuperação, e
 [plan execution](references/plan-execution.md) para conduzir um plano longo (épico,
-hotfix, bugfix) com gitflow, beads, Gas City, subagentes e uso máximo do harness até o
-fim, mantendo um handoff de goal ≤ 4k tokens.
+hotfix, bugfix) com gitflow, beads, Gas City e subagentes até o fim, mantendo um handoff
+de goal ≤ 4k tokens.

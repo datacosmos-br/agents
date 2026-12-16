@@ -15,13 +15,10 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 ## Regras
 
 1. Beads/Dolt é a verdade de execução; Jira é coordenação externa. Correlação só
-   por `external_ref` canônico e único: a URL `<site>/browse/<KEY>`, por exemplo
-   `https://datacosmos.atlassian.net/browse/COSM206-123`. Um bead tem no máximo um
-   `external_ref` e cada `external_ref` identifica no máximo um bead; título igual
-   não prova identidade nem parentesco. Chave nua (`COSM206-123`) ou prefixada
-   (`jira-COSM206-123`) é defeito, não identidade: a CLI não a reconhece e um push
-   futuro a sobrescreveria. Normalizar toda chave crua para a URL canônica faz parte
-   do ciclo (auditar, normalizar, deduplicar, read-back), não é limpeza opcional.
+   por `external_ref` canônico - a URL `<site>/browse/<KEY>`, por exemplo
+   `https://datacosmos.atlassian.net/browse/COSM206-123` - ou identidade
+   demonstrada; título igual não prova identidade nem parentesco. Chave nua ou
+   `jira-<KEY>` não é reconhecida pela CLI e seria sobrescrita por um push futuro.
 2. Ler antes de escrever: bead (`bd show <bead>`) e issue Jira pelo MCP, com
    paginação completa.
 3. Caminho único de escrita da identidade: após o read-back verificado da issue,
@@ -36,17 +33,11 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 7. Hierarquia: feature → Task under Epic; task → Subtask; bug não é espelhado.
 8. Proibido: `bd jira sync/status`, `bd config set jira.*`, token Jira em
    env/arquivo/script, duplicar página ou ticket.
-9. Política Jira-native: o Jira conserva seu modelo nativo (tipo, hierarquia,
-   workflow, responsável) e o espelho não força 1:1. Exceções - N:1, issue sem bead,
-   bead sem issue, tipo divergente - são documentadas no ticket e no bead com dono e
-   motivo; exceção não documentada é defeito.
 
 ## Procedimento
 
 - Localizar o tema em todas as fontes: bead(s), issue(s) Jira, página Notion,
   docs/ADR, código e PRs.
-- Antes de escrever: auditar os `external_ref` do escopo, normalizar chave crua para a
-  URL canônica e adjudicar duplicata por evidência (regra 1); registrar o read-back.
 - Atualizar cada fonte no seu dono, desduplicado e relacionado.
 - Registrar no bead: fontes lidas, mudanças aplicadas, read-back e pendências.
 
