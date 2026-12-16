@@ -101,6 +101,9 @@ class BoundaryConfig:
     def load(cls, path: Path) -> BoundaryConfig:
         """Read the generic config document.
 
+        Duplicate paths, applies_to or exempt entries propagate ValueError
+        from string_array. An empty exempt list means no exemptions.
+
         Returns:
             The typed config.
 
@@ -123,7 +126,7 @@ class BoundaryConfig:
                 ),
                 exempt=(
                     string_array(scope["exempt"], f"rules.{code}.exempt")
-                    if "exempt" in scope
+                    if scope.get("exempt", []) != []
                     else ()
                 ),
             )

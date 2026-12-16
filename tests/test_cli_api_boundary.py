@@ -58,18 +58,38 @@ def test_config_declares_every_packaged_rule() -> None:
         assert document["id"] in config.rules, rule_file.name
 
 
-def test_scope_rejects_scalar_before_scanning(tmp_path: Path) -> None:
+@pytest.mark.parametrize("field", ["paths", "applies_to", "exempt"])
+def test_scope_rejects_scalar_before_scanning(tmp_path: Path, field: str) -> None:
     """Report the malformed scope at the configuration boundary."""
     source = _CATALOG / "config.yaml"
     config = BoundaryConfig.load(source)
-    code, scope = next(iter(config.rules.items()))
     document = yaml.safe_load(source.read_text(encoding="utf-8"))
-    document["rules"][code]["applies_to"] = scope.applies_to[0]
+    if field == "paths":
+        code, globs = next(iter(config.paths.items()))
+        document["paths"][code] = globs[0]
+    else:
+        code, scope = next(iter(config.rules.items()))
+        document["rules"][code][field] = scope.applies_to[0]
     invalid = tmp_path / source.name
     invalid.write_text(yaml.safe_dump(document), encoding="utf-8")
-    with pytest.raises(TypeError, match="applies_to") as error:
+    with pytest.raises(TypeError, match=field) as error:
         BoundaryConfig.load(invalid)
     assert code in str(error.value)
+
+
+def test_empty_exempt_matches_omitted_field(tmp_path: Path) -> None:
+    """An explicit empty list and an omitted field both mean no exemptions."""
+    source = _CATALOG / "config.yaml"
+    document = yaml.safe_load(source.read_text(encoding="utf-8"))
+    code = next(iter(BoundaryConfig.load(source).rules))
+    rule = document["rules"][code]
+    rule.pop("exempt", None)
+    path = tmp_path / source.name
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    omitted = BoundaryConfig.load(path)
+    rule["exempt"] = []
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    assert BoundaryConfig.load(path) == omitted
 
 
 def test_gate_accepts_conforming_fixture(tmp_path: Path) -> None:
