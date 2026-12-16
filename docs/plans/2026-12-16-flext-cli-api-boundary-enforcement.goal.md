@@ -31,7 +31,7 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 | F2 comando de varredura | ag-qvk2 | FEITO (slice) | commands/governance/flext-boundary-sweep.md no PR #635; eval de comportamento da fronteira na suíte da skill flext-cli (evals/flext-cli/tasks/boundary-atomic-command.yaml); uso em população real no F6 |
 | F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; uma invocação ast-grep por população (09294cf8); suíte estreita verde: 3 passed em 1.60s (tests/test_cli_api_boundary.py) |
 | F4 gc-* via ~/gc        | ag-qvk2 | FEITO (provado) | 8/8 skills removidas resolvem em ~/gc: core.gc-{agents,city,dispatch,mail,rigs,work} e gascity.mayor pelo pack; gascity-docs em ~/gc/.claude/skills; governança sem duplicata |
-| F5 propagação+merge     | ag-qvk2 | FEITO (merge) | PR #635 pousado em origin/dev (2952e4c8); lane alinhada à tip (merge 654df0fe); propagação ~/.agents fica na lane do ai-hub (bump agents-governance + make setup) |
+| F5 propagação+merge     | ag-qvk2 | EM EXECUÇÃO   | PR #635 pousado (2952e4c8); lane alinhada (a667ea34..e334c529); ponta dev pina agents-governance 3c43c1db (contém a regra); publicando ~/.agents por worktree limpa de dev (`make setup` em background) |
 | F6 ai-hub consumidor    | a criar | PENDENTE      | máximo CA/DI, config genérica, adapters reutilizáveis, extermínio de customizações; `wip close` atômico (bead+PR+workspace), sem `close-bead`       |
 
 ## Próximo passo
