@@ -47,6 +47,10 @@ Use esta skill quando:
 
 ## Processo
 
+Antes de editar, leia a lane do repositório-alvo: um checkout em `wip/<outro-bead>`
+pertence a outra sessão. Refatore o dono canônico - o fonte do catálogo -, nunca a
+projeção instalada; a mudança só vale depois de publicada pelo gerador.
+
 ### Fase 1: Encontrar Contradições
 
 Identifique quaisquer instruções que entrem em conflito entre si.

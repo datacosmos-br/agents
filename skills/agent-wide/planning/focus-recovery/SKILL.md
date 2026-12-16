@@ -4,7 +4,7 @@ description: "Preserva o plano ativo diante de interrupções, drift de contexto
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:context-canary","supersedes:skill:plan-focus-recovery","supersedes:skill:strategic-compact","usage:router"]'
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Recuperação de foco do plano
@@ -15,8 +15,11 @@ o ameaça, ou quando uma sessão longa precisa de uma fronteira de contexto dur�
 esta skill como workflow pessoal de agente; nunca a projete como lei de projeto ou
 tecnologia.
 
-Antes do desvio, salve um cursor de execução: objetivo, passo atual, próximo passo
-inacabado, paths sob responsabilidade do plano, evidência mais recente e gates invalidados pelo novo trabalho.
+Antes do desvio, salve um cursor de execução em disco, no plano persistido - não só no
+contexto: objetivo, passo atual, próximo passo inacabado, paths sob responsabilidade do
+plano, evidência mais recente e gates invalidados pelo novo trabalho. Atualize o cursor a
+cada passo. Um pedido novo não substitui o passo salvo até o desvio integrar; nunca abra
+uma segunda lane antes de a primeira pousar.
 Classifique o pedido recebido uma vez:
 
 - Uma substituição supera o plano anterior; atualize o plano explicitamente.
