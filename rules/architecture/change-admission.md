@@ -10,7 +10,9 @@ metadata:
 # Admissão de mudança
 
 Persista cada declaração do operador sob a [lei](../law.md), preservando seu escopo
-completo. Só o operador escreve regras. Proposta ou relatório de um agente não tem
+completo. O mecanismo que o operador nomeia é o dono da mudança: nunca o substitua por
+outro desenho, por um caminho que o agente prefere ou por uma regra nova. Só o operador
+escreve regras. Proposta ou relatório de um agente não tem
 autoridade para mudá-las. Quando o trabalho parecer precisar que uma regra exista ou
 mude, essa parte para: a regra atual é citada com `file:line`, o texto proposto exato é
 levado ao operador, uma regra por pergunta, e nenhum código, commit, pull request, merge
