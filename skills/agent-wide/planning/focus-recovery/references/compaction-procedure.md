@@ -40,7 +40,8 @@ Preserve só fatos verificados:
 Mantenha o registro mínimo e apoiado em referências: identifique cada dono canônico, path
 e revisão da fonte atual, checkout e ref de integração atuais, comando/cwd/exit do gate
 medido e a próxima ação exata. Para fatos mutáveis registre quando e contra qual revisão
-foram verificados; fonte, ref ou entrada mudada invalida só a evidência dependente. Link a
+foram verificados; fonte, ref ou entrada mudada invalida só a evidência
+dependente. Link a
 evidência completa em vez de copiar transcrições ou inventários. Reuse o tracker
 selecionado ou a superfície de plano/PR já autorizada pelo operador; nunca introduza um
 ledger de status paralelo.
@@ -48,7 +49,8 @@ ledger de status paralelo.
 Após a compactação, recarregue a lei do projeto, o registro durável e o estado vivo do
 repositório. Trate resumos como navegação, nunca como substituto de arquivos atuais ou
 evidência de runtime. Recarregue donos referenciados e cheque frescor primeiro; repita
-descoberta só onde uma dependência mudou, evidência falta ou uma alegação não casa mais com
+descoberta só onde uma dependência mudou, evidência falta ou uma alegação
+não casa mais com
 o estado medido.
 
 Persista o registro completo antes da compactação como uma fronteira atômica. Se essa

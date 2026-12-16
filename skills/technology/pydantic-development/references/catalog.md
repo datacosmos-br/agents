@@ -24,21 +24,21 @@ against the selected project before use.
 The inventory routes each capability to its detailed owner; source mechanics are
 versioned in [internals](internals.md) and [runtime](runtime.md).
 
-| Capability family | Use and detailed reference |
-| --- | --- |
-| `ConfigDict`, `Field`, factories | [Presets](presets.md), field-specific defaults/aliases/constraints in [boundary](boundary.md) |
-| `Annotated`, `StringConstraints`, before/after/wrap metadata | Reusable `t` constraints and [validation](boundary.md#2-validation-practice--centralized-owners) |
-| `field_validator`, `model_validator`, `computed_field` | Native invariants and derived output; [composition](composition.md), no I/O |
-| Plain/wrap and field/model serializers, polymorphic output | Owned shape and subclass exposure in [serialization](serialization.md) |
-| Discriminators, `Tag`, `StrEnum`, narrow `Literal` | Actual variant/domain contracts in [composition](composition.md#9-closed-domains-are-strenum-members-of-c) |
-| `InstanceOf`, DI `t.Port`, payload schema hooks | Distinct static/runtime/schema obligations in [composition](composition.md#8-protocol-typed-fields) |
-| `RootModel`, parameterized models | Root or generic payloads; preserve specialization and [output shape](serialization.md) |
-| `TypeAdapter`, direct JSON validation, `from_attributes` | `t` annotations, existing `u` runtime adapter and native [ingress](boundary.md#1-conversions--dict-typeddict-dataclass-json) |
-| Validation/serialization context | Boundary facts in [validation](boundary.md), output facts in [serialization](serialization.md); no globals |
-| `SecretStr`, `SecretBytes` | Sensitive representations; versioned source `pydantic/types.py:1819-1858@v2.14.1` |
-| `FailFast`, `validate_call` | Explicit trade-offs at the declared [boundary](boundary.md#2-validation-practice--centralized-owners) |
-| Settings sources | Native source precedence and merge in [runtime](runtime.md#8-pydantic-settings-source-pipeline) |
-| `MISSING` and experimental APIs | Explicit absence and the admission policy below, not silent defaults |
+| Capability family                                            | Use and detailed reference                                                                                                   |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `ConfigDict`, `Field`, factories                             | [Presets](presets.md), field-specific defaults/aliases/constraints in [boundary](boundary.md)                                |
+| `Annotated`, `StringConstraints`, before/after/wrap metadata | Reusable `t` constraints and [validation](boundary.md#2-validation-practice--centralized-owners)                             |
+| `field_validator`, `model_validator`, `computed_field`       | Native invariants and derived output; [composition](composition.md), no I/O                                                  |
+| Plain/wrap and field/model serializers, polymorphic output   | Owned shape and subclass exposure in [serialization](serialization.md)                                                       |
+| Discriminators, `Tag`, `StrEnum`, narrow `Literal`           | Actual variant/domain contracts in [composition](composition.md#9-closed-domains-are-strenum-members-of-c)                   |
+| `InstanceOf`, DI `t.Port`, payload schema hooks              | Distinct static/runtime/schema obligations in [composition](composition.md#8-protocol-typed-fields)                          |
+| `RootModel`, parameterized models                            | Root or generic payloads; preserve specialization and [output shape](serialization.md)                                       |
+| `TypeAdapter`, direct JSON validation, `from_attributes`     | `t` annotations, existing `u` runtime adapter and native [ingress](boundary.md#1-conversions--dict-typeddict-dataclass-json) |
+| Validation/serialization context                             | Boundary facts in [validation](boundary.md), output facts in [serialization](serialization.md); no globals                   |
+| `SecretStr`, `SecretBytes`                                   | Sensitive representations; versioned source `pydantic/types.py:1819-1858@v2.14.1`                                            |
+| `FailFast`, `validate_call`                                  | Explicit trade-offs at the declared [boundary](boundary.md#2-validation-practice--centralized-owners)                        |
+| Settings sources                                             | Native source precedence and merge in [runtime](runtime.md#8-pydantic-settings-source-pipeline)                              |
+| `MISSING` and experimental APIs                              | Explicit absence and the admission policy below, not silent defaults                                                         |
 
 ## 2. Performance within the existing contract
 

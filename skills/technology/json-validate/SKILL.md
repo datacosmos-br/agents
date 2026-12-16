@@ -37,12 +37,12 @@ validator.validate({ name: "Alice", age: 30 }, schema);
 
 Combine `async` e `safe` conforme o contrato da operação.
 
-| Modo | Criação | Retorno | Aplicação |
-| --- | --- | --- | --- |
-| Síncrono com exceção | `ZSchema.create()` | `true` ou `ValidateError` | Scripts e middleware sem formatos assíncronos |
-| Síncrono seguro | `ZSchema.create({ safe: true })` | `{ valid, err? }` | Inspecionar falhas sem try/catch |
-| Assíncrono com exceção | `ZSchema.create({ async: true })` | `Promise<true>` ou rejeição | Usar validadores de formato assíncronos |
-| Assíncrono seguro | `ZSchema.create({ async: true, safe: true })` | `Promise<{ valid, err? }>` | Combinar async e resultado sem exceção |
+| Modo                   | Criação                                       | Retorno                     | Aplicação                                     |
+| ---------------------- | --------------------------------------------- | --------------------------- | --------------------------------------------- |
+| Síncrono com exceção   | `ZSchema.create()`                            | `true` ou `ValidateError`   | Scripts e middleware sem formatos assíncronos |
+| Síncrono seguro        | `ZSchema.create({ safe: true })`              | `{ valid, err? }`           | Inspecionar falhas sem try/catch              |
+| Assíncrono com exceção | `ZSchema.create({ async: true })`             | `Promise<true>` ou rejeição | Usar validadores de formato assíncronos       |
+| Assíncrono seguro      | `ZSchema.create({ async: true, safe: true })` | `Promise<{ valid, err? }>`  | Combinar async e resultado sem exceção        |
 
 Consulte [modos e erros](references/validation-modes.md) para os exemplos completos
 dos quatro modos e para usar `validateSafe()` em um validador comum.
@@ -62,15 +62,15 @@ dos quatro modos e para usar `validateSafe()` em um validador comum.
 
 ## Leitura sob demanda
 
-| Necessidade | Referência |
-| --- | --- |
-| Escolher throw/safe, sync/async, filtrar ou percorrer erros | [Modos e erros](references/validation-modes.md) |
-| Pré-compilar schemas, registrar `$ref`, carregar schemas ou diagnosticar referências ausentes | [Schemas e formatos](references/schemas-and-formats.md) |
-| Registrar formatos globais, por instância, nas opções ou assíncronos; listar formatos | [Schemas e formatos](references/schemas-and-formats.md) |
-| Selecionar draft, consultar opções comuns, validar subschemas, usar UMD ou importar tipos | [Configuração e integração](references/integration.md) |
-| Consultar todos os tipos, padrões e efeitos das opções | [Opções](references/options.md) |
-| Comparar recursos e migrações de draft | [Comparação de drafts](references/draft-comparison.md) |
-| Interpretar códigos específicos de erro | [Parte 1](references/error-codes-part1.md), [parte 2](references/error-codes-part2.md), [parte 3](references/error-codes-part3.md), [parte 4](references/error-codes-part4.md) |
+| Necessidade                                                                                   | Referência                                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Escolher throw/safe, sync/async, filtrar ou percorrer erros                                   | [Modos e erros](references/validation-modes.md)                                                                                                                                |
+| Pré-compilar schemas, registrar `$ref`, carregar schemas ou diagnosticar referências ausentes | [Schemas e formatos](references/schemas-and-formats.md)                                                                                                                        |
+| Registrar formatos globais, por instância, nas opções ou assíncronos; listar formatos         | [Schemas e formatos](references/schemas-and-formats.md)                                                                                                                        |
+| Selecionar draft, consultar opções comuns, validar subschemas, usar UMD ou importar tipos     | [Configuração e integração](references/integration.md)                                                                                                                         |
+| Consultar todos os tipos, padrões e efeitos das opções                                        | [Opções](references/options.md)                                                                                                                                                |
+| Comparar recursos e migrações de draft                                                        | [Comparação de drafts](references/draft-comparison.md)                                                                                                                         |
+| Interpretar códigos específicos de erro                                                       | [Parte 1](references/error-codes-part1.md), [parte 2](references/error-codes-part2.md), [parte 3](references/error-codes-part3.md), [parte 4](references/error-codes-part4.md) |
 
 ## Proveniência
 

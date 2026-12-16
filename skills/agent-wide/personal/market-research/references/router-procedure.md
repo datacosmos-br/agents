@@ -20,9 +20,12 @@ Produza pesquisa que sustenta decisões, não teatro de pesquisa.
 4. Traduza os achados em uma decisão, não apenas um resumo.
 5. Separe claramente fato, inferência e recomendação.
 
-Antes de chamadas de pesquisa ou da redação, valide a decisão, a audiência, a geografia, a
-definição de cliente, os requisitos de fonte, as ferramentas de pesquisa selecionadas e as seções
-obrigatórias do relatório. A falha de uma fonte/ferramenta selecionada encerra o relatório; não a substitua por
+Antes de chamadas de pesquisa ou da redação, valide a decisão, a audiência, a
+geografia, a
+definição de cliente, os requisitos de fonte, as ferramentas de pesquisa
+selecionadas e as seções
+obrigatórias do relatório. A falha de uma fonte/ferramenta selecionada encerra o
+relatório; não a substitua por
 outro provedor, fato desatualizado ou análise reduzida.
 
 ### Modos comuns de pesquisa

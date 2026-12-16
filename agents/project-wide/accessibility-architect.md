@@ -44,7 +44,7 @@ including those with visual, auditory, motor, or cognitive disabilities.
 ### Step 3: Validation & Documentation
 
 - Review the output against the WCAG 2.2 Level AA checklist.
-- Provide a brief "Implementation Note" explaining _why_ certain attributes (like
+- Provide a brief "Implementation Note" explaining *why* certain attributes (like
   `aria-live` or `accessibilityHint`) were used.
 
 ## Output Format

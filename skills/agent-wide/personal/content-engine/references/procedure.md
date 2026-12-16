@@ -23,7 +23,8 @@ plataforma.
 ## Workflow com fontes primeiro
 
 Antes de rascunhar, valide o conjunto completo de fontes, os destinos solicitados, o público,
-as afirmações e qualquer evidência de voz exigida. Uma entrada obrigatória ausente bloqueia a
+as afirmações e qualquer evidência de voz exigida. Uma entrada obrigatória
+ausente bloqueia a
 campanha; não rascunhe um substituto reduzido. As fontes podem incluir:
 
 - artigos publicados
@@ -48,8 +49,10 @@ Execute-a primeiro quando:
 - o usuário se importar explicitamente com o estilo de escrita
 - o conteúdo for de lançamento, outreach ou sensível a reputação
 
-Reutilize o `VOICE PROFILE` resultante aqui em vez de reconstruir um segundo modelo de voz. Para
-qualquer voz nomeada de produto ou autor, trate `brand-voice` como a fonte da verdade e alimente-a
+Reutilize o `VOICE PROFILE` resultante aqui em vez de reconstruir um segundo
+modelo de voz. Para
+qualquer voz nomeada de produto ou autor, trate `brand-voice` como a fonte da
+verdade e alimente-a
 com o melhor material vivo ou derivado de fontes disponível. Se o workflow de voz selecionado
 falhar, preserve essa falha e pare em vez de escrever em uma voz genérica de substituição.
 
