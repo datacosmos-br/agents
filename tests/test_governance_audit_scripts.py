@@ -14,10 +14,10 @@ import sys
 from pathlib import Path
 
 import pytest
-from docs.audit.inventory import get_git_info, source_revision
 from flext_infra import c, m, p, u
 
 from agents_governance import ApprovedArtifact, audit_precedence
+from docs.audit.inventory import get_git_info, source_revision
 
 
 @pytest.fixture

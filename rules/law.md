@@ -49,24 +49,24 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    declarados uma vez na configuração da ferramenta.
 8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
-    CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
+   CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
-    FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
-    WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
-    Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída grave irrecuperável.
-    Só dono/supervisor encerra.
-    Resumo: motivo/estado de tratados e saudáveis que seguem.
-    INFO=normal, padrão CLI/daemon; biblioteca não configura.
-    Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
+   FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
+   WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
+   Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída grave irrecuperável.
+   Só dono/supervisor encerra.
+   Resumo: motivo/estado de tratados e saudáveis que seguem.
+   INFO=normal, padrão CLI/daemon; biblioteca não configura.
+   Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
-    Ligado, DEBUG/TRACE é global; chamador não repete.
-    Log só via u.*.
-    Falha bloqueia dependentes; saudáveis seguem só por regra.
-    Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
+   Ligado, DEBUG/TRACE é global; chamador não repete.
+   Log só via u.*.
+   Falha bloqueia dependentes; saudáveis seguem só por regra.
+   Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
    mudar abordagem após desconhecido é fallback. Hooks vinculam até
    reparo no dono; cumpra no turno, mesmo errado, sem pular/contornar.
-    Concessão exclusiva: peça ao operador 1x com evidência; prossiga no desbloqueado.
+   Concessão exclusiva: peça ao operador 1x com evidência; prossiga no desbloqueado.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
