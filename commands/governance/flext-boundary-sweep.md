@@ -1,6 +1,6 @@
 ---
 name: flext-boundary-sweep
-description:
+description: >-
   Audit and exterminate CLI/API boundary violations across one authorized FLEXT
   population: each finding keeps its cause, owner and consumer rewiring, and a bead
   closes only with the gate and the real entry point green.

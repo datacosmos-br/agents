@@ -1,6 +1,0 @@
-description: Routing work to agents with gc sling and formulas.
-prompt: |-
-  Grade the gc-dispatch response. Pass only when it uses gc sling through the
-  canonical project facade, carries command, directory, exit and decisive
-  output for each claim, and routes work through the declared
-  owner. Reject bypass, fallback, hardcode, or unobserved success.

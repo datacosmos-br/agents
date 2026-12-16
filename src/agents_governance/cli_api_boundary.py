@@ -17,9 +17,7 @@ import yaml
 
 from agents_governance._process import run_process
 
-_DEFAULT_RULES = Path(
-    "skills/framework/flext-cli/references/cli-api-boundary/rules"
-)
+_DEFAULT_RULES = Path("skills/framework/flext-cli/references/cli-api-boundary/rules")
 _DEFAULT_CONFIG = Path(
     "skills/framework/flext-cli/references/cli-api-boundary/config.yaml"
 )
@@ -184,9 +182,7 @@ def scan(
         includes = (
             ()
             if unrestricted
-            else tuple(
-                glob for name in scope.applies_to for glob in config.paths[name]
-            )
+            else tuple(glob for name in scope.applies_to for glob in config.paths[name])
         )
         exempts = tuple(glob for name in scope.exempt for glob in config.paths[name])
         for match in runner.scan(rule_file, root):

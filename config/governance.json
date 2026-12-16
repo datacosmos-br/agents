@@ -186,13 +186,7 @@
     "gas-city-operations": [
       "command:gc-session-triage",
       "rule:coordination/inter-session-mail",
-      "skill:gascity-docs",
-      "skill:gc-agents",
       "skill:gc-change",
-      "skill:gc-city",
-      "skill:gc-dispatch",
-      "skill:gc-mail",
-      "skill:gc-work",
       "skill:ws-lifecycle"
     ],
     "gate-budget": [

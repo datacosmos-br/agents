@@ -28,17 +28,15 @@ _CATALOG = (
     / "cli-api-boundary"
 )
 
-_EXPECTED_VIOLATIONS = frozenset(
-    {
-        "cli-api-boundary.argv-in-handler",
-        "cli-api-boundary.concrete-collaborator-in-handler",
-        "cli-api-boundary.handler-imports-adapter",
-        "cli-api-boundary.inner-imports-cli-api",
-        "cli-api-boundary.print-in-handler",
-        "cli-api-boundary.sys-exit-in-handler",
-        "cli-api-boundary.typer-outside-adapter",
-    }
-)
+_EXPECTED_VIOLATIONS = frozenset({
+    "cli-api-boundary.argv-in-handler",
+    "cli-api-boundary.concrete-collaborator-in-handler",
+    "cli-api-boundary.handler-imports-adapter",
+    "cli-api-boundary.inner-imports-cli-api",
+    "cli-api-boundary.print-in-handler",
+    "cli-api-boundary.sys-exit-in-handler",
+    "cli-api-boundary.typer-outside-adapter",
+})
 
 
 def _materialize(name: str, destination: Path) -> Path:

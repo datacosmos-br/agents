@@ -1,9 +1,0 @@
-description: Gas City rig lifecycle.
-prompt: |-
-  Grade the gc-rigs response. Pass only when it reads the topology from gc rig
-  list, routes bead work through the rig store with --rig after bd context, uses
-  the native gc rig verbs for registration, status, suspension, resume and
-  restart, asks before choosing a non-canonical location, and carries command,
-  directory, exit and decisive output for every claim. Reject direct edits to
-  city.toml, bd init, exported BEADS_* variables, a second Dolt server, resume
-  without authority, or unobserved success.
