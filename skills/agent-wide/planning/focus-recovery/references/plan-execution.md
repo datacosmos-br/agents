@@ -1,6 +1,7 @@
 # Execução de plano com gitflow, beads e Gas City
 
-Padrão para conduzir qualquer plano longo (épico, hotfix, bugfix) até o fim sem estourar o
+Padrão para conduzir qualquer plano longo (épico, hotfix, bugfix) até o fim
+sem estourar o
 contexto. O handoff é o contexto durável; a conversa é descartável. Vale quando o projeto
 declara Beads e Gas City como tracker e despachante; sem essa seleção explícita, use o
 tracker e os gates declarados pelo projeto e não tente despachar por um runtime ausente
@@ -21,7 +22,8 @@ como handoff em um arquivo do workspace de planos. O handoff tem:
 - **Decisões pendentes do operador**.
 - **Lições operacionais** da sessão.
 
-Não escreva o handoff a partir de memória: derive-o de `gc bd`, `git log`, `gh pr list` e dos
+Não escreva o handoff a partir de memória: derive-o de `gc bd`, `git log`,
+`gh pr list` e dos
 logs medidos.
 
 ## 2. Beads são a verdade da execução
@@ -42,12 +44,13 @@ logs medidos.
 
 Toda lane usa a identidade `wip/<bead-id>` (regra da lane). Épico, hotfix, bugfix e docs
 são escopos da mudança - vão no título do commit/PR (`feat:`, `fix:`, `hotfix:`, `docs:`)
+
 - não ramos diferentes.
 
-| Tipo | Ramo | Pouso |
-| --- | --- | --- |
-| épico | `wip/<bead>` cortada da ponta da integração do projeto (ex.: `0.12.0-dev`, `dc-use`, `dev`) | uma slice = um PR para a integração, merge commit |
-| hotfix/bugfix/docs | `wip/<bead>` cortada da ponta | PR curto para a integração; nunca pule a validação |
+| Tipo               | Ramo                                                                                        | Pouso                                              |
+| ------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| épico              | `wip/<bead>` cortada da ponta da integração do projeto (ex.: `0.12.0-dev`, `dc-use`, `dev`) | uma slice = um PR para a integração, merge commit  |
+| hotfix/bugfix/docs | `wip/<bead>` cortada da ponta                                                               | PR curto para a integração; nunca pule a validação |
 
 Nunca empurre direto na branch de integração. `git fetch` e absorva a ponta por
 `git merge --no-ff` antes de cada checkpoint, nunca rebase/reset/force/stash. Uma lane

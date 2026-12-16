@@ -109,4 +109,3 @@ As skills usam três níveis de carregamento para gerenciar o contexto com efici
 3. **Recursos incluídos** - Conforme a necessidade do agente (sem limite*)
 
 *Sem limite porque os scripts podem ser executados sem leitura na janela de contexto.
-

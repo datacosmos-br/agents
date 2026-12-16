@@ -3,7 +3,7 @@
 Leia ao criar a avaliação do servidor. Preserve os requisitos das dez perguntas,
 a verificação das respostas e o formato XML usados pelo harness.
 
-#### Phase 4: Create Evaluations
+## Phase 4: Create Evaluations
 
 After implementing your MCP server, create comprehensive evaluations to test its
 effectiveness.
@@ -11,12 +11,12 @@ effectiveness.
 **Load [✅ Evaluation Guide](../reference/evaluation-part1.md) for complete evaluation
 guidelines.**
 
-##### 4.1 Understand Evaluation Purpose
+### 4.1 Understand Evaluation Purpose
 
 Evaluations test whether LLMs can effectively use your MCP server to answer realistic,
 complex questions.
 
-##### 4.2 Create 10 Evaluation Questions
+#### 4.2 Create 10 Evaluation Questions
 
 To create effective evaluations, follow the process outlined in the evaluation guide:
 
