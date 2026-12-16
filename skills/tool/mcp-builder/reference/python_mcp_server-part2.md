@@ -104,8 +104,6 @@ async def search_users(params: UserSearchInput) -> str:
     """
     Search for users in the Example system by name, email, or team.
 
-> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy there).
-
     Args:
         params (UserSearchInput): Validated input parameters containing:
             - query (str): Search string to match against names/emails (e.g., "john", "@example.com", "team:marketing")
