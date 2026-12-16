@@ -29,3 +29,6 @@ warning, alternate command, or partial convergence. Correct the owner and rerun
 invalidated gates in the same cutover. Publish only the complete verified result and
 require zero extinct-command, copied-schema, stale-fixture, and generated-output
 residue. Tool-specific drift belongs to its owner.
+
+Registro histórico (ADR, CHANGELOG, planos datados) preserva o nome histórico da
+ferramenta ou do módulo; só o texto que descreve o estado atual é reescrito.
