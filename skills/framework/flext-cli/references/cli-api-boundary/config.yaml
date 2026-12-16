@@ -20,7 +20,7 @@ paths:
     - "**/core/**"
 rules:
   cli-api-boundary.typer-outside-adapter:
-    applies_to: all
+    applies_to: [all]
     exempt: [adapters]
   cli-api-boundary.sys-exit-in-handler:
     applies_to: [handlers]

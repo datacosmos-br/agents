@@ -240,12 +240,23 @@ class Catalog:
         Returns:
             The validated header for subsequent catalog-specific tag checks.
 
+        """
+        header, _ = Catalog._skill_document(path, source_text(path, captured))
+        return header
+
+    @staticmethod
+    def _skill_document(path: Path, text: str) -> tuple[dict[str, object], str]:
+        """Parse and validate the skill source once.
+
+        Returns:
+            The validated header and its original body.
+
         Raises:
             ValueError: The declared identity or metadata is invalid.
             TypeError: An optional field has the wrong type.
 
         """
-        frontmatter, _ = parse_frontmatter(path, text=source_text(path, captured))
+        frontmatter, body = parse_frontmatter(path, text=text)
         if "name" not in frontmatter:
             msg = f"{path}: name is required"
             raise ValueError(msg)
@@ -268,7 +279,7 @@ class Catalog:
             if not isinstance(value, str) or not value or value != value.strip():
                 msg = f"{path}: {field} must be a non-empty trimmed string"
                 raise TypeError(msg)
-        return frontmatter
+        return frontmatter, body
 
     @staticmethod
     def _require_description(value: object, path: Path) -> None:
@@ -316,20 +327,16 @@ class Catalog:
                 raise ValueError(msg)
         return paths
 
-    def _require_local_links(self, directory: Path, markdown: Path) -> None:
-        text = source_text(markdown, self._captured)
+    def _require_local_links(self, directory: Path, markdown: Path, text: str) -> None:
         for target in local_reference_targets(markdown, text):
             resolved = resolve_physical_reference(directory, markdown, target)
             resolved.relative_to(self.root)
 
-    def _validate_record(self, record: SkillRecord) -> None:
+    def _validate_record(self, record: SkillRecord, source: str, body: str) -> None:
         directory = record.directory
         skill_file = directory / "SKILL.md"
         budgets = cast(dict[str, int], self._policy["budgets"])
-        if (
-            len(source_text(skill_file, self._captured).splitlines())
-            > budgets["max_lines"]
-        ):
+        if len(source.splitlines()) > budgets["max_lines"]:
             msg = f"{skill_file}: skill exceeds max_lines"
             raise ValueError(msg)
         project_distributed = record.category is SkillCategory.PROJECT_WIDE or (
@@ -346,19 +353,14 @@ class Catalog:
             ),
         )
         for path in textual:
-            text = source_text(path, self._captured)
-            if path == skill_file:
-                # Metadata is a machine contract shared by every bundle (the
-                # aihub.tags namespace, semantic routing tags); the portability
-                # rule governs distributed prose, so scan the description and
-                # body instead of the structured header.
-                frontmatter, body = parse_frontmatter(path, text=text)
-                text = f"{frontmatter.get('description', '')}\n{body}"
-            if project_distributed and NON_PORTABLE_PROJECT_REFERENCE.search(text):
+            text = source if path == skill_file else source_text(path, self._captured)
+            # Portability covers prose. Link validation covers the whole source.
+            prose = f"{record.description}\n{body}" if path == skill_file else text
+            if project_distributed and NON_PORTABLE_PROJECT_REFERENCE.search(prose):
                 msg = f"project-distributed skill is not portable: {path}"
                 raise ValueError(msg)
             if path.suffix == ".md":
-                self._require_local_links(directory, path)
+                self._require_local_links(directory, path, text)
 
     def _validate_tree(self) -> None:
         skills_root = self.root / "skills"
@@ -383,8 +385,6 @@ class Catalog:
         )
         for category_root in sorted(category_roots):
             self._validate_category(category_root, owners)
-        for record in self._records:
-            self._validate_record(record)
 
     @staticmethod
     def _validate_category(category_root: Path, owners: frozenset[Path]) -> None:
@@ -559,7 +559,8 @@ class Catalog:
     def _record(
         self, skill_file: Path, category: SkillCategory, slug: str
     ) -> SkillRecord:
-        frontmatter = self.read_skill_header(skill_file, self._captured)
+        source = source_text(skill_file, self._captured)
+        frontmatter, body = self._skill_document(skill_file, source)
         tags = self._skill_tags(skill_file, frontmatter)
         usage = self._one_tag(skill_file, tags, "usage", self._usage_tags)
 
@@ -575,7 +576,7 @@ class Catalog:
         routes, activation, subjects, detectors = self._routing(
             skill_file, category, tags
         )
-        return SkillRecord(
+        record = SkillRecord(
             slug,
             category,
             skill_file.parent,
@@ -593,6 +594,8 @@ class Catalog:
                 if path.is_file() and path != skill_file
             ),
         )
+        self._validate_record(record, source, body)
+        return record
 
     def _discover(self) -> tuple[SkillRecord, ...]:
         skills_root = self.root / "skills"

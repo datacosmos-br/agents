@@ -16,6 +16,7 @@ from typing import Any, Protocol
 import yaml
 
 from agents_governance._process import run_process
+from agents_governance.frontmatter import string_array
 
 _DEFAULT_RULES = Path("skills/framework/flext-cli/references/cli-api-boundary/rules")
 _DEFAULT_CONFIG = Path(
@@ -100,11 +101,14 @@ class BoundaryConfig:
     def load(cls, path: Path) -> BoundaryConfig:
         """Read the generic config document.
 
+        Duplicate paths, applies_to or exempt entries propagate ValueError
+        from string_array. An empty exempt list means no exemptions.
+
         Returns:
             The typed config.
 
         Raises:
-            TypeError: The document is not a mapping.
+            TypeError: The document or a scope list has the wrong type.
 
         """
         document: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -112,35 +116,23 @@ class BoundaryConfig:
             msg = f"boundary config is not a mapping: {path}"
             raise TypeError(msg)
         paths = {
-            str(name): cls._names(globs, field="paths")
+            str(name): string_array(globs, f"paths.{name}")
             for name, globs in document["paths"].items()
         }
         rules = {
             str(code): RuleScope(
-                applies_to=cls._names(scope["applies_to"], field="applies_to"),
-                exempt=cls._names(scope.get("exempt", ()), field="exempt"),
+                applies_to=string_array(
+                    scope["applies_to"], f"rules.{code}.applies_to"
+                ),
+                exempt=(
+                    string_array(scope["exempt"], f"rules.{code}.exempt")
+                    if scope.get("exempt", []) != []
+                    else ()
+                ),
             )
             for code, scope in document["rules"].items()
         }
         return cls(paths=paths, rules=rules)
-
-    @staticmethod
-    def _names(value: object, *, field: str) -> tuple[str, ...]:
-        """Normalize one scalar-or-list class name field to a tuple.
-
-        Returns:
-            The declared class names.
-
-        Raises:
-            TypeError: The field is neither text nor a list of names.
-
-        """
-        if isinstance(value, str):
-            return (value,)
-        if not isinstance(value, list | tuple):
-            msg = f"boundary config {field} must be text or a list of names"
-            raise TypeError(msg)
-        return tuple(str(item) for item in value)
 
 
 @dataclass(frozen=True, slots=True)
