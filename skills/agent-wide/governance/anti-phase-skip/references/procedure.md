@@ -66,17 +66,20 @@ Complete estes passos em ordem, repetindo evidência invalidada após cada ediç
 8. Feche o item canônico do tracker com o SHA mesclado e evidência decisiva de
    runtime/gate. Só então o estado da fase pode virar DONE e a próxima tarefa começar.
 
-O mesmo ciclo roda entre cada par de fases do plano e mais uma vez no fim do plano: após a
+O mesmo ciclo roda entre cada par de fases do plano e mais uma vez no fim do plano:
+após a
 última fase, os passos 6–8 se repetem no SHA de integração final para todo o escopo do
 plano, e só então o plano é DONE (ordem do operador 2026-11-21).
 
 ## Requisito de runtime
 
-A validação de runtime é obrigatória antes dos gates gerais, após mudanças de integração e
+A validação de runtime é obrigatória antes dos gates gerais, após mudanças de
+integração e
 após o merge no SHA de integração. Deve chamar o CLI, API, serviço, daemon ou superfície
 de import entregue com entrada representativa e verificar o artefato material ou transição
 de estado. Autenticação, cota, timeout, dependência faltando ou serviço indisponível num
-workflow invocado continua falha explícita com exit code diferente de zero; nunca selecione runtime alternativo ou
+workflow invocado continua falha explícita com exit code diferente de zero; nunca
+selecione runtime alternativo ou
 declare testes equivalentes. Um runtime de token externo excluído no preflight de
 aplicabilidade é reportado como não executado e não fornece evidência de runtime própria.
 

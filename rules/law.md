@@ -17,11 +17,11 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
 1. **Verdade.** Aja e fale só sobre fatos checados. Leia o dono e os docs da ferramenta
    antes de editar. Sustente toda alegação com evidência (comando, exit e saída decisiva,
    ou `file:line`); compare contagens só sob a mesma ferramenta, revisão e escopo;
-   "funciona" precisa de execução do mesmo turno, e o não checado é dito não verificado. O
-   agente decide, mescla e registra Beads, perguntando só sobre regra, acordo, arquitetura
-   ou risco de runtime, ou lacuna que a pesquisa não fecha
-   (`operator-ruling-2026-11-14-agent-autonomy`). Bloqueio é nomeado no dono e para só o que
-   bloqueia; afirmação errada é corrigida onde foi feita.
+   "funciona" precisa de execução do mesmo turno, e o não checado é dito não verificado.
+   O agente decide, mescla e registra Beads, perguntando só sobre regra, acordo,
+   arquitetura ou risco de runtime, ou lacuna que a pesquisa não fecha
+   (`operator-ruling-2026-11-14-agent-autonomy`). Bloqueio é nomeado no dono e
+   para só o que bloqueia; afirmação errada é corrigida onde foi feita.
 2. **Caminho correto mais simples.** Crescer código é risco grave para todo padrão
    (FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, YAGNI).
    Capacidade nova: prove ausência no projeto/camadas anteriores; estenda o único
@@ -32,8 +32,9 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    adicionada à ferramenta na forma do upstream; um adapter só chama sua ferramenta.
 4. **Resultados e portas.** Orquestradores, regras e coordenadores declaram o que
    deve ser verdade e chamam capacidades por portas injetadas numa raiz de composição,
-   nunca sabem como, nunca por registro, localizador ou global; dependências apontam para dentro. Cada classe é dona
-   de um domínio; código mal posicionado é movido ao dono ou apagado no mesmo toque.
+   nunca sabem como, nunca por registro, localizador ou global; dependências apontam
+   para dentro. Cada classe é dona de um domínio; código mal posicionado é movido
+   ao dono ou apagado no mesmo toque.
 5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra; dentro,
    passe valores tipados e confie no modelo compartilhado. O gate de check declarado pelo
    repositório roda uma vez por fatia, no fecho.
@@ -44,29 +45,29 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
    reverta; exterminado fica exterminado
    (`operator-order-2026-12-04-fix-at-responsible-owner`).
 7. **Leis são dados.** Uma lei checável é uma regra autoral para sua ferramenta, com sua
-   fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica uma lei. Uma
-   correção recorrente roda como uma regra sobre toda ocorrência; exceções são axiomas
-   declarados uma vez na configuração da ferramenta.
+   fixture; nada gera regras ou suas entradas, e nenhum ramo de código codifica
+   uma lei. Uma correção recorrente roda como uma regra sobre toda ocorrência;
+   exceções são axiomas declarados uma vez na configuração da ferramenta.
 8. **Erro no dono.** Serviço/CLI trata conhecido/esperado por regra; API propaga.
    Preserve causa/código/dados/exceção/contexto/estado/exit.
-    CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
+   CLI: FATAL único na saída falha, inclusive exit≠0 controlado.
    Recuperação do fluxo ≠ sucesso da operação. Sem regra, propague.
-    FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
-    WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
-    Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída grave irrecuperável.
-    Só dono/supervisor encerra.
-    Resumo: motivo/estado de tratados e saudáveis que seguem.
-    INFO=normal, padrão CLI/daemon; biblioteca não configura.
-    Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
+   FLEXT: só u.trace/debug/info/warning/error/fatal, 1x na fronteira do impacto.
+   WARNING=anomalia sem impacto; ERROR=falha recuperada por regra.
+   Daemon: ERROR no loop se a regra deixa seguir; FATAL na saída grave irrecuperável.
+   Só dono/supervisor encerra.
+   Resumo: motivo/estado de tratados e saudáveis que seguem.
+   INFO=normal, padrão CLI/daemon; biblioteca não configura.
+   Dispatcher: DEBUG na entrada de cada handler. TRACE opt-in=DEBUG+pilha.
    Exceção original intacta; causa/traceback em todo nível; traceback só log/verboso.
-    Ligado, DEBUG/TRACE é global; chamador não repete.
-    Log só via u.*.
-    Falha bloqueia dependentes; saudáveis seguem só por regra.
-    Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
+   Ligado, DEBUG/TRACE é global; chamador não repete.
+   Log só via u.*.
+   Falha bloqueia dependentes; saudáveis seguem só por regra.
+   Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
    Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
    mudar abordagem após desconhecido é fallback. Hooks vinculam até
    reparo no dono; cumpra no turno, mesmo errado, sem pular/contornar.
-    Concessão exclusiva: peça ao operador 1x com evidência; prossiga no desbloqueado.
+   Concessão exclusiva: peça ao operador 1x com evidência; prossiga no desbloqueado.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na revisão
    alegada, faz o alegado no menor comando; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro;
@@ -84,14 +85,15 @@ Destruição/conflito de autoridades: pergunta precisa, custo medido; resto segu
     antes de commitar numa árvore compartilhada.
 12. **Governança curta.** Cada lei é dita uma vez. Nenhum texto guarda ordens datadas,
     citações, histórias, procedimentos ou registros à mão; uma skill guarda só o
-    procedimento da tarefa; as palavras do
-    operador vivem no tracker e o texto cita a chave; registros superados não governam. Uma
-    correção substitui texto, nunca o alonga. O texto é português a menos que um projeto
-    declare outra coisa (FLEXT inglês); docs mudam com o comportamento. Antes do
-    código, corrija o texto que a mudança contradiria, e remova texto aposentado de toda
-    cópia entregue na mesma mudança.
+    procedimento da tarefa; as palavras do operador vivem no tracker e o texto
+    cita a chave; registros superados não governam. Uma correção substitui texto,
+    nunca o alonga. O texto é português a menos que um projeto declare outra coisa
+    (FLEXT inglês); docs mudam com o comportamento. Antes do código, corrija o texto
+    que a mudança contradiria, e remova texto aposentado de toda cópia entregue na
+    mesma mudança.
 13. **O ambiente nunca é suspeito.** Todo runtime, ferramenta, biblioteca e método é
     presumido saudável. Falha pertence ao consumidor e é corrigida ali, nunca
-    culpada no ambiente, ferramenta ou verbo Make; quando o consumidor é nosso, o upstream é
-    corrigido no seu dono. Uma falha de ambiente é alegada só quando reproduzida,
-    evidenciada e isolada (lei 1); o agente a repara na causa e continua (lei 8).
+    culpada no ambiente, ferramenta ou verbo Make; quando o consumidor é nosso, o
+    upstream é corrigido no seu dono. Uma falha de ambiente é alegada só quando
+    reproduzida, evidenciada e isolada (lei 1); o agente a repara na causa e continua
+    (lei 8).

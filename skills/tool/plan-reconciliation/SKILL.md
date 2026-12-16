@@ -12,7 +12,8 @@ Activate for an explicit request to reconcile a project's accumulated plans, the
 attachments, implementation evidence and tracker links (`/reconcile-plans`); never for a
 single document translation, a plan review without reconciliation or an isolated code
 defect. Compose $doc-criteria for artifact selection, $arch-docs for decision evidence,
-$beads (revalidation role) for tracker revalidation and $focus-recovery for interruption continuity,
+$beads (revalidation role) for tracker revalidation and $focus-recovery for
+interruption continuity,
 from the same catalog.
 
 An approved plan owns its topic: reconciling it adopts every correlated owner, WIP,

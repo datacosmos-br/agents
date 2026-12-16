@@ -56,7 +56,8 @@ audit. Read-only: this command never edits files.
    config/settings flags and source reads outside the composition owner, without
    inventing another settings freeze or source-precedence policy.
 4. For each finding report: file:line, violation class, proposed owner-correct
-   replacement, and whether `make mod` (native codemod/Rope) can rewire it mechanically or a
+   replacement, and whether `make mod` (native codemod/Rope) can rewire it
+   mechanically or a
    semantic owner fix is required.
 5. Classify the result: counts per violation class, mechanical vs semantic split, and
    the ordered migration queue. Missing detection for a class is a finding too — name

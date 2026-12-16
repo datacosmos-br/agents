@@ -31,7 +31,8 @@ Se números conflitantes aparecerem, pare e resolva-os antes de redigir.
 
 1. inventarie os fatos canônicos
 2. identifique premissas ausentes
-3. valide o conjunto completo de fatos, o destino, o tipo de ativo, a aritmética e o contrato de
+3. valide o conjunto completo de fatos, o destino, o tipo de ativo, a aritmética e
+   o contrato de
    publicação antes de redigir
 4. redija o ativo completo com lógica explícita
 5. faça o cross-check de cada número contra a fonte de verdade e publique atomicamente
@@ -86,7 +87,8 @@ Inclua:
 
 - números realizados vêm do sistema primário com um corte declarado; a previsão
   cobre apenas o período aberto e nunca se sobrepõe a dias realizados
-- rotule a base de receita (faturada, caixa, competência); nunca misture bases em um único índice ou
+- rotule a base de receita (faturada, caixa, competência); nunca misture bases em
+  um único índice ou
   resultado
 - mostre qualquer índice de custo sobre receita com impostos ao lado e seu ponto de equilíbrio
 - negócio de revenda ou repasse entra por comissão líquida ou margem, nunca por preço

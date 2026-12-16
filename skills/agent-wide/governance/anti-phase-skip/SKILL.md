@@ -24,7 +24,8 @@ fase sem seu PR integrado fica aberta
 aberta, nada começa ao lado dela, e trabalho incompleto é empurrado só para uma ref de
 preservação. Um gate de runtime bloqueado - serviço falho, tarefa morta, arquivo pinado,
 deploy recusado - é trabalho dentro da fase: repare a causa no dono ou reporte o comando
-exato que o operador executa e o que ele libera; a evidência inclui o runtime que serve a
+exato que o operador executa e o que ele libera; a evidência inclui o runtime que
+serve a
 mudança, não só testes verdes.
 
 Orçamento e estado: o goal declara o fim em <= 4k; cada fase cabe em <= 10 linhas e

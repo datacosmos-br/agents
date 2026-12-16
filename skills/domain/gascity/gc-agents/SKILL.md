@@ -17,7 +17,9 @@ container, etc). Follow the complete [procedure](references/router-procedure.md)
 owners, evidence contracts, failure propagation, and required output standard.
 
 For session state, the controller reconciliation tick, the drain/restart handshake, pool
-capacity keys, and claim identity, read [lifecycle reconciliation](references/lifecycle-reconciliation.md) before diagnosing a session that will not start, will not stop, restarts in a
+capacity keys, and claim identity, read
+[lifecycle reconciliation](references/lifecycle-reconciliation.md) before
+diagnosing a session that will not start, will not stop, restarts in a
 loop, or ignores a drain.
 
 Managed availability is proven by `systemctl --user`, `gc order check`, supervisor log,

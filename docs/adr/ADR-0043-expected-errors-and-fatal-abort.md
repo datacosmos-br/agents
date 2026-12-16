@@ -15,9 +15,9 @@ Ordem do operador em 2026-12-07, na sessão de integração do AI Hub:
 > sem impacto no funcionamento, ERROR - falha, recuperada por regras, FATAL - processo
 > abortado, isso tb tem que fazer parte das regras fundamentais, o tratamento é sempre
 > nos services ou cli, o propagada pela api, depende do local de uso
-
+>
 > sim, e aplique sempre
-
+>
 > veja que erros conhecidos ou esperados (sem silenciamento), serviços e cli tem que
 > tratar, e não abortar o programa se não for algo grave, coloque isso como regra
 > fundamental, regras e tem que usar u.Cli.logging , WARNING - mero aviso de coisa errada
@@ -27,7 +27,7 @@ Ordem do operador em 2026-12-07, na sessão de integração do AI Hub:
 > trace -> debug + trace stack (se excessao em todos logging ), isso tb tem que fazer
 > parte das regras fundamentais, o tratamento é sermpre nos services ou cli, o propagada
 > pela api, depende do local de uso
-
+>
 > correção: regras e tem que deixar de usar u.Cli.logging e usar
 > u.(trace|debug|info|warning|error|fatal)
 

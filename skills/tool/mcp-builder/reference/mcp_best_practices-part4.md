@@ -123,6 +123,7 @@ Here's how to define tools with annotations for different scenarios:
     ```python
     from mcp.server.fastmcp import FastMCP
 
+```python
     mcp = FastMCP("example-server")
 
 
@@ -138,7 +139,7 @@ Here's how to define tools with annotations for different scenarios:
         """
         result = a + b
         return str(result)
-    ```
+```
 
   </Tab>
 </Tabs>

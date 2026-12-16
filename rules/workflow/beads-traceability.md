@@ -40,7 +40,8 @@ Para os projetos do Marlon, OpenViking é a memória primária. No início de se
 retomada e revisão de plano, recupere a preferência global e o checkpoint do projeto.
 Forks seguem o workflow e CI do upstream. Para nossos projetos FLEXT, aplique o SOP e
 DONE do FLEXT. Reconcilie memória, ADRs, o tracker selecionado e docs de operações com
-Git, CI e runtime observado. Pouse esse alinhamento primeiro na ponta de integração com um
+Git, CI e runtime observado. Pouse esse alinhamento primeiro na ponta de integração
+com um
 merge não-fast-forward. Use o CI projetado pelo flext-infra gen para cada projeto FLEXT.
 Corrija drift no dono do gerador e regenere. Verifique setup, check primário rápido e
 testes offline rápidos no SHA integrado. Registre o SHA, a execução de CI e a próxima bead

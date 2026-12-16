@@ -20,7 +20,8 @@ receive the migration law of the projects they import.
 1. Rules are generalized laws, not defect catalogs: one rule per engineering principle (single
    ownership, zero residue, fail-loud completeness, declared public fixtures), with file
    scoping expressed in the rule.
-2. Rules are layered. The canonical governance owner holds provider-neutral law; engine packages own
+2. Rules are layered. The canonical governance owner holds provider-neutral law;
+   engine packages own
    executable rule implementations and schemas. Their context-free layer, framework
    layers and project overlays compose without competing writable copies. Children
    strengthen; never re-allow.

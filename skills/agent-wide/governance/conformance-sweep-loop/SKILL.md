@@ -23,7 +23,8 @@ $verification-loop para evidência; este procedimento não introduz rota de ferr
    inferior. Remova wrappers de passagem, conversões duplicadas e caminhos superados.
    Aplique o contrato de tipagem e composição do próprio projeto; esta skill global não
    impõe estrutura de facade FLEXT a outro projeto.
-3. Execute pelos verbos declarados de reparo/geração da raiz. Resolva recursos de regra do
+3. Execute pelos verbos declarados de reparo/geração da raiz. Resolva recursos de
+   regra do
    seu catálogo tipado atual. Nem seletores CLI históricos, diretórios pessoais de regra
    nem um comando de profiling inventado são entradas.
 4. Exercite comportamento público, ponto fixo de geração e gates nativos exigidos. CRG
@@ -33,11 +34,13 @@ $verification-loop para evidência; este procedimento não introduz rota de ferr
    Classes independentes podem ir a makers paralelos por $dispatch-agent, uma classe por
    agente.
 5. Revise e integre a fatia validada completa pelo contrato Git global. Mantenha um
-   candidato atual e retenha evidência causal quando um gate falha. Continue a correção no
+   candidato atual e retenha evidência causal quando um gate falha. Continue a
+   correção no
    dono dentro da mesma unidade autorizada.
 
 Para defeito de dependência, inspecione a revisão upstream declarada antes de criar outra
-implementação. Faça upgrade só pelo dono de upgrade do projeto consumidor, depois prove o
+implementação. Faça upgrade só pelo dono de upgrade do projeto consumidor,
+depois prove o
 artefato instalado e a identidade do interpretador. Um cache velho presumido não justifica
 exclusão incondicional de cache ou outro instalador.
 

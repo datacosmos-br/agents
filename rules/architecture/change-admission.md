@@ -43,9 +43,9 @@ seu dono casado com a branch com `file:line`, nunca da memória, de um resumo ou
 relatório de outro agente; dois textos que discordam são ambos citados e a ordem de
 autoridade decide. O que um check reporta carrega seu comando, diretório, versão da
 ferramenta, configuração selecionada, exit e receipt, e nunca é estendido além do
-repositório, fase e gates que rodaram. O que uma configuração de check é ou deveria ser é
-lido da sua fonte da verdade e da projeção renderizada, ambos citados; mudá-la precisa
-desta admissão e da decisão do operador sobre aquela chave.
+repositório, fase e gates que rodaram. O que uma configuração de check é ou deveria
+ser é lido da sua fonte da verdade e da projeção renderizada, ambos citados;
+mudá-la precisa desta admissão e da decisão do operador sobre aquela chave.
 
 Uma afirmação sem esta prova é rotulada não verificada onde é feita e não justifica
 edição, merge, fechamento ou mudança de regra. Afrouxar uma regra que falha, pular uma

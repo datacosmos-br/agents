@@ -18,15 +18,15 @@ ou planejar uma migração.
 
 ## Opções comuns
 
-| Opção                  | Padrão  | Finalidade                                                               |
-| ---------------------- | ------- | ------------------------------------------------------------------------ |
-| `breakOnFirstError`    | `false` | Interromper a validação no primeiro erro                                       |
-| `noEmptyStrings`       | `false` | Rejeitar strings vazias do tipo `string`                                    |
-| `noEmptyArrays`        | `false` | Rejeitar arrays vazios do tipo `array`                                      |
+| Opção                  | Padrão  | Finalidade                                                                    |
+| ---------------------- | ------- | ----------------------------------------------------------------------------- |
+| `breakOnFirstError`    | `false` | Interromper a validação no primeiro erro                                      |
+| `noEmptyStrings`       | `false` | Rejeitar strings vazias do tipo `string`                                      |
+| `noEmptyArrays`        | `false` | Rejeitar arrays vazios do tipo `array`                                        |
 | `strictMode`           | `false` | Ativar todas as verificações estritas                                         |
-| `ignoreUnknownFormats` | `false` | Suprimir erros de formato desconhecido (drafts modernos sempre ignoram)             |
+| `ignoreUnknownFormats` | `false` | Suprimir erros de formato desconhecido (drafts modernos sempre ignoram)       |
 | `formatAssertions`     | `null`  | `null`=sempre validar, `true`=respeitar vocabulário, `false`=somente anotação |
-| `reportPathAsArray`    | `false` | Relatar caminhos como arrays em vez de strings JSON Pointer             |
+| `reportPathAsArray`    | `false` | Relatar caminhos como arrays em vez de strings JSON Pointer                   |
 
 Consulte [todas as opções](options.md) para tipos, padrões e comportamento completo.
 

@@ -27,8 +27,10 @@ Inspirado pela abordagem de exploração visual apresentada no trabalho de
    aparência de template.
 5. **Qualidade de produção**: mantenha o código comentado, acessível, responsivo e performático.
 
-Antes de gerar qualquer arquivo, valide o conteúdo, o destino de saída, o modo do artefato, os assets,
-a seleção de estilo, a matriz de viewport e as ferramentas de validação necessárias. Em seguida, leia
+Antes de gerar qualquer arquivo, valide o conteúdo, o destino de saída, o modo do
+artefato, os assets,
+a seleção de estilo, a matriz de viewport e as ferramentas de validação
+necessárias. Em seguida, leia
 [predefinições de estilo](STYLE_PRESETS.md) para o contrato canônico de apresentação.
 
 ### Workflow
@@ -73,14 +75,16 @@ Produza uma das opções:
 - `presentation.html`
 - `[presentation-name].html`
 
-Use uma pasta `assets/` apenas quando o deck contiver imagens extraídas ou fornecidas pelo usuário.
+Use uma pasta `assets/` apenas quando o deck contiver imagens extraídas ou
+fornecidas pelo usuário.
 
 Estrutura obrigatória:
 
 - seções semânticas de slide
 - uma base CSS segura para viewport de [CSS base](BASE_CSS.md)
 - propriedades customizadas de CSS para valores de tema
-- uma classe de controlador de apresentação para navegação por teclado, roda do mouse e toque
+- uma classe de controlador de apresentação para navegação por teclado, roda do
+  mouse e toque
 - Intersection Observer para animações de revelação
 - suporte a movimento reduzido
 
@@ -116,7 +120,8 @@ transborda e que a navegação por teclado funciona.
 
 Antes do handoff:
 
-- remova todo preview atribuível, a menos que o usuário o tenha selecionado explicitamente como
+- remova todo preview atribuível, a menos que o usuário o tenha selecionado
+  explicitamente como
   entregável; a limpeza é concluída antes do sucesso
 - abra o deck apenas quando o usuário pediu explicitamente e o abridor da plataforma
   selecionada passou no preflight
@@ -173,14 +178,14 @@ Inclua:
 Use estes máximos, a menos que o usuário peça explicitamente slides mais densos e a legibilidade ainda
 se mantenha:
 
-| Tipo de slide | Limite                                        |
-| ------------- | --------------------------------------------- |
-| Título        | 1 heading + 1 subtítulo + tagline opcional    |
-| Conteúdo      | 1 heading + 4-6 bullets ou 2 parágrafos curtos |
-| Grade de recursos | no máximo 6 cards                         |
-| Código        | no máximo 8-10 linhas                         |
-| Citação       | 1 citação + atribuição                        |
-| Imagem        | 1 imagem limitada pelo viewport               |
+| Tipo de slide     | Limite                                         |
+| ----------------- | ---------------------------------------------- |
+| Título            | 1 heading + 1 subtítulo + tagline opcional     |
+| Conteúdo          | 1 heading + 4-6 bullets ou 2 parágrafos curtos |
+| Grade de recursos | no máximo 6 cards                              |
+| Código            | no máximo 8-10 linhas                          |
+| Citação           | 1 citação + atribuição                         |
+| Imagem            | 1 imagem limitada pelo viewport                |
 
 ### Antipadrões
 

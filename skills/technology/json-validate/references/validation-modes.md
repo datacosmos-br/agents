@@ -37,7 +37,8 @@ if (!result.valid) {
 }
 ```
 
-Chame `.validateSafe()` em um validador que lança exceções para obter o mesmo formato de resultado:
+Chame `.validateSafe()` em um validador que lança exceções para obter o mesmo
+formato de resultado:
 
 ```typescript
 const validator = ZSchema.create();

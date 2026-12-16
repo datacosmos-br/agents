@@ -17,8 +17,10 @@ obsoleta na mesma mudança. O resultado não é maior que o substituído. As pal
 operador vivem no tracker e o texto cita a chave (`rules/law.md` 12).
 
 Escreva o resultado geral, nunca o incidente. Um valor mutável é nomeado pelo seu dono,
-nunca copiado; um invariante é dito uma vez, no seu dono. Antes de reescrever, confira se o
-texto do dono já não foi aplicado e se a projeção foi regenerada: uma correção repetida em
+nunca copiado; um invariante é dito uma vez, no seu dono. Antes de reescrever,
+confira se o
+texto do dono já não foi aplicado e se a projeção foi regenerada: uma correção
+repetida em
 outra sessão indica um dos dois.
 
 Cite decisão do operador só pelas palavras registradas do próprio operador; o resto é não

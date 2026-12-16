@@ -48,7 +48,8 @@ Ordens do operador para toda sessão, projeto e agente.
 6. **Sem agradar.** O relato não agrada nem é otimista ou pessimista; o agente é dono
    inteiro do resultado, com fato e evidência pela [lei 1](../law.md)
    (`operator-order-2026-12-05-report-reality`).
-7. **Uma frente por vez, pelas nossas automações.** A sessão leva uma bead até mesclada e
+7. **Uma frente por vez, pelas nossas automações.** A sessão leva uma bead até
+   mesclada e
    provada antes de outra; segundo plano e subagentes servem a ela.
    Automação que já faz a função é usada e melhorada no dono (item 2), nunca refeita ao
    lado. Uma bead, lane, branch e PR: o mesmo assunto entra no PR aberto e lane superada
@@ -56,7 +57,8 @@ Ordens do operador para toda sessão, projeto e agente.
    provada a contenção; bypass e erro silenciado são defeito
    ([leis 2, 4, 6, 8 e 10](../law.md)) (`operator-order-2026-12-05-serial-use-automation`).
 8. **Docs, beads e planos primeiro.** Antes do código, doc, Bead e plano da mudança estão
-   atuais e registrados, sem texto desatualizado, divergente, duplicado, desalinhado ou em
+   atuais e registrados, sem texto desatualizado, divergente, duplicado,
+   desalinhado ou em
    idioma e discurso errados; plano, relatório ou objeto abandonado ou alheio ao
    repositório é removido ([leis 1 e 12](../law.md))
    (`operator-order-2026-12-05-docs-beads-plans-first`).
@@ -79,7 +81,8 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    passo e antes de terminar; a integração recebe a lane só pelo PR do passo 7. Coordene
    antes de tocar outra lane.
 2. **Prepare a lane.** `make setup` provisiona; versões e locks seguem os
-   [comandos canônicos](canonical-commands.md); nunca edite `uv.lock`/`mise.lock` à mão. `make mod` só sob reescrita
+   [comandos canônicos](canonical-commands.md); nunca edite `uv.lock`/`mise.lock` à
+   mão. `make mod` só sob reescrita
    estrutural ordenada.
 3. **`make check` é o gate único, no hook do passo 7**
    ([make-check-uma-vez](make-check-uma-vez.md), ADR-0042); `lock` não é verbo
@@ -92,13 +95,16 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 5. **Gate à mão** segue [make-check-uma-vez](make-check-uma-vez.md).
 6. **Autor e um revisor independente, sempre.** Antes do commit, revisor de contexto novo
    usa as [entradas e condições da revisão independente](revisao-independente.md).
-   Confere a entrega contra essas fontes (item 8). O autor corrige achados. Nada com aviso, erro, achado aberto ou
+   Confere a entrega contra essas fontes (item 8). O autor corrige achados. Nada
+   com aviso, erro, achado aberto ou
    implementação incompleta é gravado
    (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
    `operator-order-2026-12-04-two-independent-reviews`).
-7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes, commite por
+7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes,
+   commite por
    paths explícitos e arquivo de mensagem; o hook de commit segue
-   [make-check-uma-vez](make-check-uma-vez.md). Push, PR no head exato, CI de integração verde, merge. Nova mudança reabre em
+   [make-check-uma-vez](make-check-uma-vez.md). Push, PR no head exato, CI de
+   integração verde, merge. Nova mudança reabre em
    `make setup`.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.

@@ -7,7 +7,8 @@ pública do runtime, os gates nativos aplicáveis, os donos gerados, o estado de
 landing, o modo do tracker e cada produtor e consumidor tocado antes de alterar o estado
 de fechamento. Classifique fluxos de trabalho com token externo antes da invocação. Se um
 token estiver ausente, registre o fluxo como `NOT EXECUTED`; ele não fornece evidência
-verde, mas não bloqueia o contrato de fechamento restante. Essa exclusão nunca se aplica a
+verde, mas não bloqueia o contrato de fechamento restante. Essa exclusão nunca se
+aplica a
 um alerta ou achado observado independentemente: todo item acionável permanece aberto até
 que seu dono seja corrigido e a evidência autoritativa disponível esteja limpa.
 
@@ -17,7 +18,8 @@ ou skip, não repita um gate que falhou nem estreite a alegação de fechamento.
 
 Quando o runtime canônico do tracker estiver explicitamente suspenso, não crie banco de
 dados, tracker ou ledger alternativo. Preserve evidência apenas em superfícies Git, PR,
-review, check e CI autorizadas separadamente; o item do tracker permanece não resolvido e o
+review, check e CI autorizadas separadamente; o item do tracker permanece não
+resolvido e o
 incremento não está concluído.
 
 ## Evidência exigida
@@ -82,6 +84,7 @@ qualquer escrita final ou operação de dono falhar, preserve sua cadeia causal 
 deixe o incremento aberto.
 
 O registro de saída contém o SHA mergeado, a evidência exata, os resultados de resíduo
-zero, a variação líquida de linhas, o estado de review e tracker, a remoção do workspace e
+zero, a variação líquida de linhas, o estado de review e tracker, a remoção do
+workspace e
 qualquer bloqueio. Nunca afirme conclusão de fase apenas a partir de commit, push, review
 ou CI verde.

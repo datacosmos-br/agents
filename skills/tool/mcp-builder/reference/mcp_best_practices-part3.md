@@ -14,6 +14,7 @@ Here's an example of implementing a basic tool in an MCP server:
       }
     });
 
+```typescript
     // Define available tools
     server.setRequestHandler(ListToolsRequestSchema, async () => {
       return {
@@ -47,7 +48,7 @@ Here's an example of implementing a basic tool in an MCP server:
       }
       throw new Error("Tool not found");
     });
-    ```
+```
 
   </Tab>
 
@@ -55,7 +56,7 @@ Here's an example of implementing a basic tool in an MCP server:
     ```python
     app = Server("example-server")
 
-
+```python
     @app.list_tools()
     async def list_tools() -> list[types.Tool]:
         return [
@@ -81,7 +82,7 @@ Here's an example of implementing a basic tool in an MCP server:
             result = a + b
             return [types.TextContent(type="text", text=str(result))]
         raise ValueError(f"Tool not found: {name}")
-    ```
+```
 
   </Tab>
 </Tabs>
@@ -268,12 +269,13 @@ Here's an example of proper error handling for tools:
  )
 ```
 
+```python
     except Exception as error:
         return types.CallToolResult(
             isError=True,
             content=[types.TextContent(type="text", text=f"Error: {str(error)}")],
         )
-    ```
+```
 
   </Tab>
 </Tabs>

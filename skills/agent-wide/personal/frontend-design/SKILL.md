@@ -58,7 +58,8 @@ Case complexidade com a visão. Direções maximalistas precisam de execução e
 direções minimalistas precisam de precisão em espaçamento, tipo e detalhe. Elegância é
 executar bem a visão escolhida.
 
-Considere conteúdo escrito com cuidado. Muitas vezes um brief não contém conteúdo real, e
+Considere conteúdo escrito com cuidado. Muitas vezes um brief não contém conteúdo
+real, e
 cabe a você criar copy. Copy pode fazer um design parecer tão template quanto o design em
 si. Veja a seção de escrita abaixo.
 
@@ -111,7 +112,8 @@ algo novo; se tiver espaço para anotar o que tentou, isso ajuda em passadas fut
 ## Mais sobre escrita no design
 
 Palavras aparecem num design por um motivo: tornar mais fácil entender e, portanto, usar.
-São material de design, não decoração. Traga a mesma intencionalidade à copy que traria ao
+São material de design, não decoração. Traga a mesma intencionalidade à copy que
+traria ao
 espaçamento e à cor. Antes de escrever, pergunte o que o design precisa dizer e como isso
 pode ser dito para ajudar a pessoa a navegar a experiência.
 
@@ -121,7 +123,8 @@ configuração de webhook. Descreva o que algo faz em termos simples em vez de v
 específico é sempre melhor que ser esperto.
 
 Use voz ativa por padrão. Um controle deve dizer exatamente o que acontece quando usado:
-"Salvar alterações", não "Enviar". Uma ação mantém o mesmo nome por todo o fluxo, então o
+"Salvar alterações", não "Enviar". Uma ação mantém o mesmo nome por todo o fluxo,
+então o
 botão "Publicar" produz um toast "Publicado". O vocabulário de uma interface é a
 sinalização para quem navega o produto. Coesão e consistência são como as pessoas aprendem
 a se orientar.

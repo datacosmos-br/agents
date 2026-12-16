@@ -36,9 +36,11 @@ Para documentos de negócio, relatórios, propostas e decks de estratégia.
 
 - Use linguagem de negócio, não jargão técnico
 - Toda frase deve ajudar o leitor a tomar uma decisão
-- Se você não consegue declarar a conclusão em uma frase, o material de origem pode estar pouco claro
+- Se você não consegue declarar a conclusão em uma frase, o material de origem
+  pode estar pouco claro
   — sinalize isso
-- Inclua números específicos, não qualificadores vagos ("a receita cresceu 23%", não "a receita cresceu
+- Inclua números específicos, não qualificadores vagos ("a receita cresceu 23%",
+  não "a receita cresceu
   significativamente")
 
 ### Resumo técnico

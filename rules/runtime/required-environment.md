@@ -14,7 +14,8 @@ metadata:
 Só valores que nenhum dono tipado consegue derivar são obrigatórios. Cada um é lido uma
 vez do ambiente do processo na fronteira tipada; um valor ausente, em branco, conflitante,
 não expandido, inválido ou não autorizado falha antes de qualquer efeito, nunca é aparado,
-reparado, substituído ou preenchido com default, e evidência nunca mostra um segredo, fingerprint ou
+reparado, substituído ou preenchido com default, e evidência nunca mostra um segredo,
+fingerprint ou
 ambiente inteiro. Um serviço externo tem uma variável de credencial para todo projeto e
 ferramenta; uma credencial ausente é a falha declarada da ferramenta, nunca um modo
 degradado. Serviços recebem só seu subconjunto declarado de credenciais pelo seu dono de
@@ -23,7 +24,8 @@ credencial ausente falha a unit no startup, e serviços nunca abrem o keyring do
 nem exportam variáveis de sessão estaticamente.
 
 Só o dono de credenciais do AI Hub reconcilia contas de proxy inscritas com o keyring
-nativo na sessão desbloqueada do operador. O keyring retém a última revisão OAuth ou de API
+nativo na sessão desbloqueada do operador. O keyring retém a última revisão OAuth ou
+de API
 confirmada; o proxy é dono do uso operacional e da renovação. Atualizações de qualquer lado
 exigem o predecessor confirmado; revisões conflitantes param a reconciliação. Revogação
 não pode restaurar um valor mais antigo. Um keyring trancado deixa a sincronização pendente
@@ -41,7 +43,8 @@ revisão que serve, cada evento de hook e cada MCP no seu consumidor real. Falha
 runtime, hook ou MCP bloqueia trabalho dependente até ser reparada no seu dono.
 
 O único proxy de modelos é o CLIProxyAPI, rodado pelo serviço de proxy do AI Hub a partir
-do seu binário lançado mais novo instalado pelo mise; o proxy CCS, seu CLI, perfis e skills são
+do seu binário lançado mais novo instalado pelo mise; o proxy CCS, seu CLI, perfis e
+skills são
 removidos, e qualquer processo ou regra que ainda os invoque é defeito no seu dono.
 Interpretadores de hook resolvem para o runtime governado do projeto, nunca um
 interpretador de sistema ou o caminho de outro checkout.

@@ -8,7 +8,8 @@ metadata:
 
 # Refatoração de MD de Agente
 
-Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md etc.) para
+Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md,
+COPILOT.md etc.) para
 seguir os **princípios de divulgação progressiva** - mantendo o essencial na raiz e organizando
 o restante em arquivos vinculados e categorizados.
 
@@ -33,12 +34,18 @@ Use esta skill quando:
 
 ## Fronteira com projeções geradas
 
-Uma projeção instalada (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) pertence ao gerador que a declara.
-Em projetos FLEXT/ai-hub, refatore a fonte canônica no repositório de governança e regenere quando
-o arquivo prova propriedade gerenciada (marcador de geração ou declaração do dono); nunca edite a
-cópia instalada. A ausência de marcador **não** prova que o arquivo seja autorável: confirme com o
-dono e com o estado atual do projeto antes de aplicar esta skill diretamente — um `CLAUDE.md` sem
-marcador pode ser só um ponteiro para `@AGENTS.md`, e `AGENTS.md` e o código pertencem ao projeto
+Uma projeção instalada (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) pertence ao gerador
+que a declara.
+Em projetos FLEXT/ai-hub, refatore a fonte canônica no repositório de governança e
+regenere quando
+o arquivo prova propriedade gerenciada (marcador de geração ou declaração do
+dono); nunca edite a
+cópia instalada. A ausência de marcador **não** prova que o arquivo seja
+autorável: confirme com o
+dono e com o estado atual do projeto antes de aplicar esta skill diretamente — um
+`CLAUDE.md` sem
+marcador pode ser só um ponteiro para `@AGENTS.md`, e `AGENTS.md` e o código
+pertencem ao projeto
 a que pertencem.
 
 ---

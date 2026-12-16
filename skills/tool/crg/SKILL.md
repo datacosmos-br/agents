@@ -30,7 +30,8 @@ installation, watchers, MCP routing, hooks and generated instruction surfaces.
 `impact --files`; `architecture`; `flows`; `large-functions`; `dead-code --json`;
 `detect-changes`; `refactor` preview; `wiki`; `context-history`; worktree graph readiness.
 
-**DO NOT USE FOR:** editing or mutating code; rebuilding `shared.db` by hand; launching a
+**DO NOT USE FOR:** editing or mutating code; rebuilding `shared.db` by hand;
+launching a
 per-session collector or `update` loop; repairing AI Hub watch/maintain/MCP engines.
 
 ## Freshness gate

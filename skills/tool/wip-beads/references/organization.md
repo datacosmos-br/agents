@@ -13,7 +13,8 @@ tracker write.
 - Start every reorganization session from the canonical snapshot: `bd list --all --flat
   --status open,in_progress,blocked,deferred --limit 0 --json
   > <project>.json`; derive the control CSV with columns `id,title,status,priority,type,parent,reval_tag,action,notes_head`.
-- Any `bd list` without `--all --flat --limit 0` truncates silently or renders the tree: a truncated listing
+- Any `bd list` without `--all --flat --limit 0` truncates silently or renders the
+  tree: a truncated listing
   never authorizes conclusions about population. `--limit 0` is reserved for this
   explicitly requested complete population; bounded, reviewed slices go through
   `reconcile-inventory.sh` below.

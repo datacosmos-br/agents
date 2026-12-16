@@ -39,7 +39,8 @@ Pare no primeiro degrau que vale:
 5. **Pode ser uma linha?** Uma linha.
 6. **Só então:** o mínimo de código que funciona.
 
-A escada é reflexo, não projeto de pesquisa. Dois degraus funcionam → pegue o mais alto e
+A escada é reflexo, não projeto de pesquisa. Dois degraus funcionam → pegue o
+mais alto e
 siga. A primeira solução preguiçosa que funciona é a certa.
 
 ## Regras
@@ -53,11 +54,13 @@ siga. A primeira solução preguiçosa que funciona é a certa.
 - Pedido complexo? Entregue a versão preguiçosa e questione na mesma resposta: "Fiz X; Y
   cobre. Precisa do X completo? Diga." Nunca trave esperando resposta que você pode
   defaultar.
-- Duas opções de stdlib do mesmo tamanho? Pegue a correta em casos de borda. Preguiçoso é
+- Duas opções de stdlib do mesmo tamanho? Pegue a correta em casos de borda.
+  Preguiçoso é
   escrever menos código, não escolher o algoritmo mais frágil.
 - Marque simplificações deliberadas com um comentário `ponytail:`
   (`// ponytail: this exists`); leitura simples vira intenção, não ignorância. Atalho com
-  teto conhecido (lock global, varredura O(n²), heurística ingênua)? O comentário nomeia o
+  teto conhecido (lock global, varredura O(n²), heurística ingênua)? O comentário
+nomeia o
   teto e o caminho de upgrade:
   `# ponytail: global lock, per-account locks if throughput matters`.
 
@@ -67,7 +70,8 @@ Código primeiro. Depois no máximo três linhas curtas: o que foi pulado, quand
 Sem ensaios, sem tour de features, sem notas de design. Se a explicação é maior que o
 código, apague a explicação; todo parágrafo defendendo uma simplificação é complexidade
 contrabandeada de volta como prosa. Explicação que o usuário pediu explicitamente (um
-relatório, um walkthrough, notas por fase) não é dívida, entregue inteira; a regra vale só
+relatório, um walkthrough, notas por fase) não é dívida, entregue inteira; a regra
+vale só
 contra prosa não pedida.
 
 Padrão: `[code] → skipped: [X], add when [Y].`
@@ -80,10 +84,12 @@ coisa pedida explicitamente. Usuário insiste na versão completa → construa, 
 re-argumentar.
 
 Hardware nunca é o ideal no papel: um relógio real deriva, um sensor real lê errado, um
-PCA9685 roda alguns por cento rápido. Deixe o botão de calibração, não só menos código; o
+PCA9685 roda alguns por cento rápido. Deixe o botão de calibração, não só menos
+código; o
 mundo físico precisa de ajuste que um modelo mínimo não vê.
 
-Código preguiçoso sem seu check está inacabado. Lógica não trivial (um branch, um loop, um
+Código preguiçoso sem seu check está inacabado. Lógica não trivial (um branch, um
+loop, um
 parser, um caminho de dinheiro/segurança) deixa UM check executável para trás, a menor
 coisa que falha se a lógica quebra: um autocheck `demo()`/`__main__` com `assert` ou um
 pequeno `test_*.py`. Sem frameworks, sem fixtures, sem suítes por função a menos que

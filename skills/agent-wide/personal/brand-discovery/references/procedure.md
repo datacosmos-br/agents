@@ -15,7 +15,8 @@ genéricos.
 
 Trabalhe no menor módulo útil e resuma o estado atual antes de retomar uma sessão posterior:
 
-1. **Propósito e fronteiras:** convicção fundadora, comportamento que ela exige e o que a
+1. **Propósito e fronteiras:** convicção fundadora, comportamento que ela exige e
+   o que a
    marca se recusa a fazer.
 2. **Posicionamento:** situação-alvo, alternativas, valor diferenciado, prova crível e a
    posição que a organização pretende ocupar.

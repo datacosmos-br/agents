@@ -40,26 +40,31 @@ host em prioridade idle (`operator-order-2026-11-21-long-runs-in-background`); c
 host, recusa de admissão, fila e cota de API esgotada nunca param uma fatia: o agente
 continua e corrige a causa medida no dono, coordenando com as outras sessões, sem
 enfraquecer regras FLEXT nem mudar o que lint, CI e verbos make checam
-(`operator-decision-2026-11-22-aggregate-prs-own-load`). Recusa ou verbo lento é defeito de
+(`operator-decision-2026-11-22-aggregate-prs-own-load`). Recusa ou verbo lento é
+defeito de
 custo: perfile e pouse otimização com os mesmos achados e contrato Make, anunciada às
 sessões donas. Repositório sem `.beads/` não tem
-lane do projeto; sua lane é `git worktree add` da base declarada. Verbo longo de terminal de agente roda destacado no worktree (`setsid nohup make <verbo>`, saída em
+lane do projeto; sua lane é `git worktree add` da base declarada. Verbo longo de
+terminal de agente roda destacado no worktree (`setsid nohup make <verbo>`, saída em
 `<worktree>/nohup.out`) e é aguardado por um
 `tail --pid=<pid> -n 0 -f <worktree>/nohup.out` em background, nunca loop de shell
 (`operator-order-2026-11-22-long-verbs-detached`). Um gate de pull request cabe em
 `gates.pr_budget_minutes` (`config/governance.json`). Todo comando roda sob o deadline de
 120 s de `operator-order-2026-10-24-make-always-with-timeout` a menos que o projeto declare
 mais apertado, e timeout é falha corrigida na causa. Verbos de teste: o incremental roda
-Testmon no banco persistente, substituído só pela migração de schema; o full roda sem ele e
+Testmon no banco persistente, substituído só pela migração de schema; o full roda
+sem ele e
 sozinho declara o tempo da suíte. Execução vazia é cache hit com integridade checada.
 Testes automatizados usam estado privado gravável sem acesso à config viva,
-credenciais, sockets de runtime ou controle de serviço. O ponto de entrada de teste falha se não
+credenciais, sockets de runtime ou controle de serviço. O ponto de entrada de teste
+falha se não
 estabelecer isolamento. Aceitação de runtime usa candidato separado e publica evidência.
 Publicação de hook, sandbox e MCP vale só para a coorte autorizada. Aceitação de hook prova
 que o executável inicia na plataforma destinatária. A suíte nativa completa termina em
 240 s, sujeita a deadline mais estrito. Teste individual acima de
 2 s, com setup e teardown, exige profiling causal e otimização verificada. Todo teste tem
-limite duro de 20 s (`operator-order-2026-11-15-ci-test-budget`). Arquivo gerado nomeia seu
+limite duro de 20 s (`operator-order-2026-11-15-ci-test-budget`). Arquivo gerado
+nomeia seu
 escritor e comando de regeneração; bloco escrito por ferramenta muda só por ela e perde
 para qualquer regra contrária. Texto para tracker, forge ou mail vem de arquivo
 (`--file`, `--body-file`, ou `xargs -0 -a <arquivo>` sem flag de arquivo). Invocações de
@@ -69,17 +74,22 @@ redirecionamentos, `cd`, `env -C` ou `-C` de ferramenta (`git -C`, `go -C`, `mak
 comando de lane roda no worktree ou pelo verbo de lane, com direnv e rtk automatizando;
 `operator-order-2026-11-21-worktree-cwd-only`), ou fallback `||`, e nunca burla hook. Shell
 aninhado (`sh -c`, `bash -c`) não é comando simples; stage, commit e push são chamadas
-separadas. Negação de hook ou classificador é respondida na forma da mensagem e dos docs do dono, nunca por retry reescrito ou fallback
-cru; verbo recusado é reparado no dono. `git`/`gh`/beads via o verbo de lane; sem subverbo, avise o dono do verbo e use direto; uma espera é um comando nativo de observação (`gh pr checks --watch`,
+separadas. Negação de hook ou classificador é respondida na forma da mensagem e
+dos docs do dono, nunca por retry reescrito ou fallback
+cru; verbo recusado é reparado no dono. `git`/`gh`/beads via o verbo de lane; sem
+subverbo, avise o dono do verbo e use direto; uma espera é um comando nativo de
+observação (`gh pr checks --watch`,
 `gh run watch`), nunca loop de shell
 (`operator-order-2026-11-21-no-forbidden-command-forms`).
 Ferramentas declaradas (`python`, `uv`, `pytest`, etc.) rodam pelo verbo do projeto;
-capacidade faltando estende esse dono. `make setup` é o único verbo que publica (registro de ferramentas do host
+capacidade faltando estende esse dono. `make setup` é o único verbo que publica
+(registro de ferramentas do host
 incluído) e `make upg` o único que muda versão
 (`operator-decision-2026-11-21-setup-publishes-upg-bumps-monopoly`); setup confia,
 sincroniza e faz `direnv allow` de novo worktree, carga do host nunca o recusa, e todo verbo
 ou ferramenta que reescreve `.envrc` o reautoriza
-(`operator-order-2026-11-21-setup-self-sufficient`); nunca rode comando silencioso acima de
+(`operator-order-2026-11-21-setup-self-sufficient`); nunca rode comando silencioso
+acima de
 10 s sem progresso, e use o verbo de varredura de worktree do projeto para limpar
 worktree/branch.
 
@@ -93,7 +103,8 @@ ou subagente, e seu fim acorda a sessão. Trabalho de outra lane é integrado, n
 adote a branch com merge `--no-ff`, conforme a [doutrina de entrega](agent-delivery-doctrine.md).
 Fatias relacionadas podem
 mesclar `--no-ff` numa lane, ser validadas juntas e pousar como um PR com um CI verde, cada
-Bead registrando sua evidência (`operator-decision-2026-11-22-aggregate-prs-own-load`). Done
+Bead registrando sua evidência
+(`operator-decision-2026-11-22-aggregate-prs-own-load`). Done
 é mesclado na ponta e ativo em runtime com prova.
 Teste, warning ou achado vermelho na ponta é corrigido no mesmo ciclo por quem o
 encontra; "pré-existente" e "de outra lane" nunca o adiam, e um commit é nomeado pelo SHA

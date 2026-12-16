@@ -27,7 +27,8 @@ rota vem dos próprios sinais de cota e cooldown do proxy, e uma sonda é uma re
 mínima por modelo, protocolo e domínio de cota. Nenhuma opção fast, priority ou
 service-tier é projetada para qualquer agente, e um free tier serve só o agente que seu
 provedor nomeia. Cada agente consumidor recebe rotas dedicadas nos protocolos OpenAI e
-Anthropic, e todo consumidor, incluindo testes e servidores de memória, nomeia uma rota da
+Anthropic, e todo consumidor, incluindo testes e servidores de memória, nomeia uma rota
+da
 configuração, nunca o modelo real. Um modelo local compartilhado serve só os consumidores
 que o operador nomeia, pelo proxy, com sua taxa e threads declaradas na configuração.
 Enquanto a decisão temporária de free tier do operador valer, o proxy admite só modelos

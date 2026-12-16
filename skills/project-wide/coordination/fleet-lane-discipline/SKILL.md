@@ -50,7 +50,9 @@ and parallel actors.
   just-fetched base. Never remove adopted primary, integration, shared or foreign
   contexts. Account for the authorized lane only, not an empty global worktree list.
 - Prove zero residue (`*.bak`, `*.tmp`, generated backups) through the generator itself
-  — a green fixed point of the project's generation verb — `make check`, which absorbs gen/fix/fmt; see the delivery doctrine — never through a manual `find` after failed or
+  — a green fixed point of the project's generation verb — `make check`, which
+  absorbs gen/fix/fmt; see the delivery doctrine — never through a manual `find`
+  after failed or
   partial runs, and never through literal-grep heuristics (a literal environment probe
   cannot prove a grouped-Make variable test).
 - Join another actor's live lane through its owner; adopt a stopped owner's lane only
@@ -79,7 +81,8 @@ and parallel actors.
 Use the declared automation surface instead of manual bulk edits; every step below is
 evidence-producing and stays within the project Make dispatcher.
 
-- `make mod` is the only sanctioned structural mutation: it composes the native codemod rule
+- `make mod` is the only sanctioned structural mutation: it composes the native
+  codemod rule
   plan (universal → runtime-transitive → local layers, rules inherited through installed
   distributions, so consumers inherit the fleet rule library automatically). Run
   `make mod` from the repository root; its fixed point ("zero findings") is the
@@ -88,7 +91,8 @@ evidence-producing and stays within the project Make dispatcher.
   owner.
 - Convergence to a fixed point happens in the commit hook's `make check`, never in a
   manual run; in CI `make check` only
-  verifies the committed bytes (no convergence). Never rerun it to prove that. A run that emits unstable diffs is a defect at the generator,
+  verifies the committed bytes (no convergence). Never rerun it to prove that. A
+  run that emits unstable diffs is a defect at the generator,
   never a projection to hand-fix.
 - Language-level native codemod rules (agent-law contract, hardcoded-value bands, boundary
   bans) are reusable across repos; verify rule ownership and layer scope before assuming

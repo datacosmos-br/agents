@@ -1,6 +1,7 @@
 # Brand Voice — Procedimento
 
-Construa um perfil de voz durável a partir de material de origem real e depois use esse perfil
+Construa um perfil de voz durável a partir de material de origem real e depois
+use esse perfil
 em todo lugar, em vez de rederivar o estilo do zero ou cair no texto genérico de IA.
 
 ## Quando ativar
@@ -8,7 +9,8 @@ em todo lugar, em vez de rederivar o estilo do zero ou cair no texto genérico d
 - o usuário quer conteúdo ou outreach em uma voz específica
 - escrever para X, LinkedIn, e-mail, posts de lançamento, threads ou atualizações de produto
 - adaptar o tom de um autor conhecido entre canais
-- a faixa de conteúdo existente precisa de um sistema de estilo reutilizável em vez de mímica pontual
+- a faixa de conteúdo existente precisa de um sistema de estilo reutilizável em
+  vez de mímica pontual
 
 ## Prioridade de fontes
 
@@ -26,7 +28,8 @@ Não use exemplares genéricos de plataforma como material de origem.
 1. Exija um conjunto de fontes representativo antes de produzir um perfil; evidência ausente
    bloqueia a criação do perfil em vez de selecionar exemplos genéricos.
 2. Reúna de 5 a 20 amostras representativas quando disponíveis.
-3. Prefira material recente ao antigo, a menos que o usuário diga que a escrita mais velha é
+3. Prefira material recente ao antigo, a menos que o usuário diga que a escrita
+   mais velha é
    mais canônica.
 4. Separe "voz pública de lançamento" de "voz de trabalho privada" se o conjunto de fontes
    claramente se dividir.
@@ -51,7 +54,8 @@ Não use exemplares genéricos de plataforma como material de origem.
 Produza um bloco `VOICE PROFILE` reutilizável que skills downstream possam consumir
 diretamente. Use o esquema em [perfil de voz](voice-profile-schema.md).
 
-Mantenha o perfil estruturado e curto o bastante para reutilizar no contexto da sessão. O ponto
+Mantenha o perfil estruturado e curto o bastante para reutilizar no contexto da
+sessão. O ponto
 não é crítica literária. O ponto é reuso operacional.
 
 ## Proibições rígidas

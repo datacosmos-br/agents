@@ -29,7 +29,8 @@ Antes do pouso, a mudança substantiva passa por um revisor de contexto limpo de
 $code-review, e a suíte completa roda uma vez sobre o estado combinado de todas as
 fatias; vermelho volta a um maker por $dispatch-agent.
 
-O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta do
+O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência
+direta do
 GitHub para threads de review não resolvidas e checks falhando. Responda cada um com
 evidência de runtime e pouse antes de alegar fechamento. Nunca invoque helper removido ou
 script Python direto.
@@ -40,7 +41,8 @@ invocadas, sua falha crua de credencial ou runtime bloqueia o fechamento normalm
 exclusão vale só para o workflow indisponível: todo alerta, achado, PR aberto ou outro
 resíduo acionável observado independentemente continua bloqueando até ser corrigido e
 revalidado frescamente. Nunca rotule trabalho como completo enquanto lista trabalho
-pendente. Uma versão quebrada ou incompleta nunca deve ser entregue: o fechamento precisa de checks
+pendente. Uma versão quebrada ou incompleta nunca deve ser entregue: o fechamento
+precisa de checks
 verdes no estado entregue, defeitos pré-existentes incluídos (`rules/law.md` itens 6 e 10).
 
 Ative antes de pousar uma branch de integração: commits de gitlink do superprojeto,
@@ -49,7 +51,8 @@ workspace.
 
 ## Auditoria de push-sync de membro antes de commits de gitlink
 
-Use `ai-hub wip status` do workspace para verificar cada membro tocado. Avance o gitlink do
+Use `ai-hub wip status` do workspace para verificar cada membro tocado. Avance
+o gitlink do
 superprojeto só quando o SHA exato do membro estiver publicado na sua branch de integração.
 Use o receipt de publicação WIP do membro como evidência.
 
@@ -79,7 +82,8 @@ apply: todo verbo roda direto, sem seletor de apply ou guarda de mutação.
 - Todo o resto: decida por arquivo, prefira fix-forward (preserve o trabalho legítimo da
   outra lane), e registre toda resolução.
 - Commite com mensagem de merge explícita listando as classes de resolução na lane de
-  release e faça push; o hook de commit e o CI de integração validam esse SHA, e a branch de
+  release e faça push; o hook de commit e o CI de integração validam esse SHA, e a
+  branch de
   integração o recebe só pelo PR revisado (`rules/git/gitflow-branch-pr.md`), nunca por
   push direto.
 
@@ -103,9 +107,11 @@ fechamento, e cada uma carrega seu receipt na Bead: rastreie trabalho recém-des
 
 ## Gates de ambiente do runner (fechamento de CI)
 
-- Runners GitHub fazem checkout com 0664 (umask 002), que gates de modo exato rejeitam; o
+- Runners GitHub fazem checkout com 0664 (umask 002), que gates de modo exato
+  rejeitam; o
   template de workflow de CI normaliza modos uma vez após o checkout, antes de qualquer
   gate, e a verificação canônica nunca é enfraquecida.
 - Uma falha de gate remota é reproduzida localmente sob o umask do runner antes de ser
-  corrigida; só uma falha que casa com o log de CI prova a causa, e um clone sob o umask do
+  corrigida; só uma falha que casa com o log de CI prova a causa, e um clone sob
+  o umask do
   próprio desenvolvedor não prova nada sobre o runner.

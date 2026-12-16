@@ -53,4 +53,5 @@ Diretrizes:
 - Use marcadores curtos, não parágrafos de ensaio.
 - Todo movimento proibido deve ser observável no conjunto de fontes ou explicitamente
   solicitado pelo usuário.
-- Se o conjunto de fontes entrar em conflito, aponte a divisão em vez de tirar a média em uma papa.
+- Se o conjunto de fontes entrar em conflito, aponte a divisão em vez de tirar a
+  média em uma papa.

@@ -7,9 +7,11 @@ metadata:
 
 # codemod
 
-Author the native codemod rules a repository applies through its declared verb (`make mod` in
+Author the native codemod rules a repository applies through its declared verb
+(`make mod` in
 FLEXT, whose workspace guide `docs/guides/codemod-rules.md` owns the engine's keys and
-verbs). Each rule is one law, stated once, built only from what the native codemod sees, with its
+verbs). Each rule is one law, stated once, built only from what the native codemod
+sees, with its
 test (`rules/law.md` 7). Anatomy and techniques: [authoring](references/authoring.md);
 running an existing catalog over a repository: [applying](references/applying.md).
 
@@ -23,7 +25,8 @@ running an existing catalog over a repository: [applying](references/applying.md
 
 - A unique edit at one site: fix it at its source.
 - A finding inside a generated file: fix its generator.
-- A law that needs facts the native codemod cannot see in the file: it is not a native codemod rule.
+- A law that needs facts the native codemod cannot see in the file: it is not a
+  native codemod rule.
 - Applying rules outside the repository's declared verb.
 
 ## Outcomes

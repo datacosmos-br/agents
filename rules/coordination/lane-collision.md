@@ -34,11 +34,12 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    preservado no forge, ou comprovadamente limpo) e integração pela
    [doutrina de entrega](../workflow/agent-delivery-doctrine.md); nunca se
    adota um snapshot parcial de dono vivo nem se deixa WIP não commitado para trás.
-   Antes da integração, todo WIP da dona está capturado em commit: o merge transfere apenas commits,
-   então toda alteração não commitada é preservada primeiro em ref autorizado no forge
-   (`preserve/<data>/...`), empurrado antes da integração; um
-   commit de preservação local, sozinho, não autoriza a adoção, e o ref de adoção
-   aponta para esse HEAD. WIP não commitado nunca fica só no diretório.
+   Antes da integração, todo WIP da dona está capturado em commit: o merge
+   transfere apenas commits, então toda alteração não commitada é preservada
+   primeiro em ref autorizado no forge (`preserve/<data>/...`), empurrado antes
+   da integração; um commit de preservação local, sozinho, não autoriza a adoção,
+   e o ref de adoção aponta para esse HEAD. WIP não commitado nunca fica só no
+   diretório.
 4. **WIP alheio é dado, não lixo.** Antes de remover qualquer worktree ou branch,
    o ref de preservação precisa existir **no forge** (`preserve/<data>/<worktree>`)
    e estar ligado ao item do tracker e ao manifesto com o worktree e o HEAD exatos.

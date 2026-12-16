@@ -11,7 +11,8 @@ diagnosis of the distribution rework approved on 18/09 (section §6, F6) measure
 switch in the source can delete the home; hooks from two owners (ai-hub x Gas City) coexist
 in the same projected JSONs. Full separation (home as an ai-hub transaction) is
 F6 of the rework and presupposes ai-hub F1–F3 — currently red. Meanwhile, all
-catalog-side consumption (session-router, global skills, waza) resolves through `~/.agents` and is
+catalog-side consumption (session-router, global skills, waza) resolves through
+`~/.agents` and is
 exposed to this coupling.
 
 Operator decision (2026-09-18, this campaign): the home stops being a symlink **in this
@@ -21,7 +22,8 @@ alias of the checkout.
 
 ## Decision
 
-1. **Universal read projection, single semantic source in the SDK.** `~/.agents` materializes the
+1. **Universal read projection, single semantic source in the SDK.** `~/.agents`
+   materializes the
    semantic catalog through the SDK public API `catalog_resources(bundle)`, not by
    copying the checkout or overriding the data root in the controller (`skills/`,
    `rules/`, `commands/`, `agents/`,
@@ -77,7 +79,8 @@ alias of the checkout.
 - The checkout's `make check` goes back to writing only the checkout's own surfaces; the
   user's live config (Gas City x ai-hub hooks) leaves the side-effect radius.
 - Catalog x home drift becomes visible when ai-hub takes over verification
-  (`projection_identity_gate` already fail-closed); in the interim, the staleness is known and
+  (`projection_identity_gate` already fail-closed); in the interim, the staleness is
+  known and
   accepted as a declared transitional state.
 - Final transactional management belongs to ai-hub (F6 of the rework); the boundary
   **flext ⊄ private / private ⊇ flext** remains: nothing here creates a dependency of

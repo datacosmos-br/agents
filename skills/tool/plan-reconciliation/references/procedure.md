@@ -40,7 +40,8 @@
   status authority. Retiring a plan never closes implementation work, and no historical
   proposal is implemented during reconciliation.
 - A changed decision updates its ADR in place. Of two ADRs on one decision and scope,
-  the oldest identity survives and absorbs the useful newer text, and the newer becomes a
+  the oldest identity survives and absorbs the useful newer text, and the newer
+  becomes a
   reference with its consumers rewired; distinct decisions stay separate.
 - Handwritten TODO content is adopted only after every unique item maps to a bead, a
   maintained document or a reasoned disposition. Old versions are recovered from Git

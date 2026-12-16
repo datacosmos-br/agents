@@ -22,8 +22,10 @@ Escreva comunicação para investidores que seja curta, concreta e fácil de agi
 
 ### Tratamento de voz
 
-Se a voz do usuário importa, execute `brand-voice` primeiro e reutilize seu `VOICE PROFILE`. Esta
-skill deve manter a estrutura específica de investidores e a disciplina do pedido, não recriar seu
+Se a voz do usuário importa, execute `brand-voice` primeiro e reutilize seu
+`VOICE PROFILE`. Esta
+skill deve manter a estrutura específica de investidores e a disciplina do pedido,
+não recriar seu
 próprio sistema de voz paralelo. Se esse workflow de voz selecionado falhar, pare sem redigir
 em uma voz genérica.
 
@@ -55,8 +57,10 @@ Referencie um ou mais de:
 - uma conexão em comum
 - um fit claro de mercado ou produto com o foco do investidor
 
-Valide a identidade do investidor, a evidência de fit, a prova da empresa, o pedido, o contrato de voz e o
-conjunto de mensagens solicitado antes de redigir. Contexto obrigatório ausente bloqueia todo o
+Valide a identidade do investidor, a evidência de fit, a prova da empresa, o
+pedido, o contrato de voz e o
+conjunto de mensagens solicitado antes de redigir. Contexto obrigatório ausente
+bloqueia todo o
 conjunto de envios; não retorne um rascunho genérico ou parcial.
 
 ### Cadência de follow-up
