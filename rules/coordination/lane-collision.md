@@ -5,7 +5,7 @@ capsule_summary: |
   `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; o bead é reivindicado
   antes de editar. O checkout primário e `dev` são só integração: mudanças entram
   por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
-  push na lane de outra sessão; adotar com `git merge --no-ff`. Worktree/branch só é
+  push na lane de outra sessão. Adoção por merge sem fast-forward. Worktree/branch só é
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados. Toda execução de agente, sessão ou subagente
   roda com nice ≥ 10 e paralelismo nunca acima de 4; mais só pedindo ao operador com o
@@ -46,32 +46,24 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    permanece.
 5. **Mudança compartilhada é PR.** Arquivos globais (`AGENTS.md`, governança,
    `dev`, locks) mudam por PR com review; nenhuma sessão os reescreve direto.
-6. **Locks são compartilhados.** O gate de admissão e os locks de infra
-   (`flext-infra.lock`, `.beads`) não são burlados; espera-se a vez ou pede-se ao
-   operador.
-7. **Fim de lane.** Ao terminar, a branch é empurrada, o manifesto atualizado e a
-   worktree só é retirada depois de `PRESERVED`/`CLEAN`. Lane ativa = bead
-   `in_progress`. Fechar a lane é obrigatório, não opcional:
-   - a PR da lane é integrada na tip (`merge --no-ff`) ou, quando o conteúdo está
-     superado pela tip, preservada por **merge-null** (`git merge -s ours --no-ff
-     <branch>` numa lane própria, executado por quem detém a autoridade de merge
-     administrativo) cuja árvore é provada idêntica à integração com
-     `git diff --quiet origin/<integração> HEAD` (exit 1 = diferente; só exit 0
-     publica);
-   - só depois da integração a branch remota é apagada; a local também, depois de
-     provada ancestral da integração (`git merge-base --is-ancestor <branch>
-     origin/<integração>` antes de `git branch -d`; `-D` só após essa prova);
-   - branch local não integrada sem cópia remota é publicada antes de ser apagada
-     no namespace de preservação declarado do repositório
-     (`refs/wip/checkpoint/<origem>/<branch>`, como o sweep do ai-hub, ou
-     `refs/ai-hub/wip/*`) — nunca se apaga trabalho sem preservação provada no
-     forge;
-   - `git fetch --prune` e a sincronização da branch local de integração precedem
-     qualquer contagem: checked out, `git merge --ff-only origin/<integração>`;
-     senão, `git branch -f` SÓ se `git merge-base --is-ancestor <integração>
-     origin/<integração>` (caso contrário há commits locais a preservar primeiro).
-     `workspace fleet-gaps` conta branches locais e lê a base local;
-   - a bead correlata é fechada ou anotada com a evidência (comando, cwd, exit,
-     SHA) quando o tracker está disponível; indisponível, o item permanece aberto
-     com a evidência apenas em Git/PR.
+6. **Locks são compartilhados.** Respeite o gate de admissão e os locks da
+   infraestrutura e do tracker. Aguarde a vez ou consulte o operador.
+7. **Fim de lane.** A lane ativa mantém o bead `in_progress`. O comando de
+   encerramento da aplicação coordena PR, branches, worktree, manifesto e bead
+   no mesmo ciclo obrigatório, conforme os [comandos canônicos](../workflow/canonical-commands.md).
+   - Publique a branch e atualize o manifesto. Antes de qualquer retirada, prove
+     a preservação no forge. Para branch local sem cópia remota, publique o HEAD
+     no namespace de preservação declarado pelo repositório.
+   - Integre o PR na ponta por merge sem fast-forward. Só a autoridade de merge
+     administrativo pode preservar conteúdo já superado por **merge-null** em
+     lane própria, com commit de merge e prova de árvore idêntica à integração
+     antes de publicar.
+   - Remova a branch remota só após integração e a local só após provar que é
+     ancestral da integração. Retire a worktree apenas com `PRESERVED` ou `CLEAN`.
+   - Antes de contar branches locais, atualize as referências remotas, descarte
+     referências obsoletas e sincronize a base local apenas por fast-forward.
+     Em caso de divergência, preserve primeiro os commits locais.
+   - Registre comando, diretório, código de saída e SHA no bead e feche-o com
+     a entrega comprovada. Se o tracker estiver indisponível, mantenha o item
+     aberto e a evidência no PR até completar o encerramento.
 8. **Conflito de autoridade** vira pergunta precisa ao operador; o resto prossegue.
