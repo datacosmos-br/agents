@@ -20,8 +20,10 @@ from agents_governance import GovernanceBundle
 _SESSION = "ses_Synthetic"
 _PRIVATE_FILE = 0o600
 _PRIVATE_DIRECTORY = 0o700
-_V2_ROWS = 2
+_V2_MESSAGES = 2
+_V2_PARTS = 2
 _V2_SCHEMA_VERSION = 2
+_DATABASE_FAILURE = 3
 
 
 def _create_database(path: Path) -> None:
@@ -60,18 +62,40 @@ def _create_v2_database(path: Path) -> None:
             INSERT INTO session_v2 VALUES(
                 'ses_Synthetic', 'demo', NULL, 'work', 'title', '1', 'agent',
                 'model', 1, 2);
+            INSERT INTO todo VALUES('ses_Synthetic', 1, 'todo', 'high', 'task', 1, 2);
+            INSERT INTO todo VALUES('ses_Other', 1, 'todo', 'low', 'other', 1, 2);
             INSERT INTO session_message VALUES(
-                'm2', 'ses_Synthetic', 'assistant', 2, 2, 3,
+                'm-a', 'ses_Synthetic', 'assistant', 2, 2, 3,
                 '{"text":"second","token":"synthetic-value"}');
             INSERT INTO session_message VALUES(
-                'm1', 'ses_Synthetic', 'assistant', 1, 1, 2, '{"text":"first"}');
-            INSERT INTO session_part VALUES(
-                'm2', 'ses_Synthetic', 2, 'text', 2, 3, '{"text":"tail"}');
-            INSERT INTO session_part VALUES(
-                'm1', 'ses_Synthetic', 1, 'text', 1, 2, '{"text":"head"}');
+                'm-z', 'ses_Synthetic', 'assistant', 1, 1, 2, '{"text":"first"}');
             INSERT INTO session_message VALUES(
                 'other', 'ses_Other', 'assistant', 1, 1, 2,
                 '{"text":"unrelated"}');
+            INSERT INTO session_part VALUES(
+                'm-a', 'ses_Synthetic', 1, 'text', 2, 3, '{"text":"tail"}');
+            INSERT INTO session_part VALUES(
+                'm-z', 'ses_Synthetic', 9, 'text', 1, 2, '{"text":"head"}');
+            INSERT INTO session_part VALUES(
+                'other', 'ses_Other', 1, 'text', 1, 2, '{"text":"unrelated"}');
+        """)
+
+
+def _create_dual_database(path: Path) -> None:
+    _create_database(path)
+    with closing(sqlite3.connect(path)) as database:
+        database.executescript("""
+            CREATE TABLE session_v2(id, project_id, parent_id, directory, title,
+                                    version, agent, model, time_created, time_updated);
+            CREATE TABLE session_message(id, session_id, type, seq,
+                                         time_created, time_updated, data);
+            CREATE TABLE session_part(message_id, session_id, ordinal, type,
+                                      time_created, time_updated, data);
+            INSERT INTO session_v2 VALUES(
+                'ses_Synthetic', 'demo', NULL, 'work', 'title', '1', 'agent',
+                'model', 1, 2);
+            INSERT INTO session_message VALUES(
+                'm', 'ses_Synthetic', 'assistant', 1, 1, 2, '{"text":"v2"}');
         """)
 
 
@@ -171,18 +195,55 @@ def test_export_reads_the_v2_session_message_and_part_tables(
     assert result.exit_code == 0, result.stderr
     assert not result.stderr
     manifest = json.loads((output / "manifest.json").read_bytes())
-    assert manifest["database_snapshot"]["messages"] == _V2_ROWS
-    assert manifest["database_snapshot"]["parts"] == _V2_ROWS
+    assert manifest["database_snapshot"]["messages"] == _V2_MESSAGES
+    assert manifest["database_snapshot"]["parts"] == _V2_PARTS
     private = (output / manifest["database_snapshot"]["file"]).read_bytes()
     snapshot = json.loads(private)
     assert snapshot["schema_version"] == _V2_SCHEMA_VERSION
     assert snapshot["source_schema"] == "v2"
-    assert [message["id"] for message in snapshot["messages"]] == ["m1", "m2"]
-    assert [part["ordinal"] for part in snapshot["parts"]] == [1, 2]
+    assert [message["id"] for message in snapshot["messages"]] == ["m-z", "m-a"]
+    assert [part["ordinal"] for part in snapshot["parts"]] == [9, 1]
+    assert manifest["database_snapshot"]["todos"] == 1
     assert b"unrelated" not in private
     clean = (output / manifest["sanitised_handoff"]["file"]).read_bytes()
     assert b"synthetic-value" not in clean
     assert b"[REDACTED]" in clean
+
+
+def test_dual_schema_session_without_v2_parts_falls_back_to_legacy(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Keep parts visible when V2 owns the session but only legacy parts exist."""
+    database = tmp_path / "opencode.db"
+    _create_dual_database(database)
+    output = tmp_path / "exports" / _SESSION
+    output.parent.mkdir()
+    result = _run(governance_bundle, tmp_path, "valid")
+    assert result.exit_code == 0, result.stderr
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert manifest["database_snapshot"]["parts"] == 1
+    snapshot = json.loads((output / manifest["database_snapshot"]["file"]).read_bytes())
+    assert snapshot["source_schema"] == "legacy"
+
+
+def test_unsupported_schema_keeps_native_evidence_and_fails_explicitly(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Publish the native export with the database failure recorded."""
+    database = tmp_path / "opencode.db"
+    with closing(sqlite3.connect(database)) as connection:
+        connection.execute("CREATE TABLE unrelated(id)")
+    output = tmp_path / "exports" / _SESSION
+    output.parent.mkdir()
+    result = _run(governance_bundle, tmp_path, "valid")
+    assert result.exit_code == _DATABASE_FAILURE, result.stderr
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert manifest["database_snapshot"] is None
+    assert manifest["sanitised_handoff"] is None
+    assert "no supported schema" in manifest["database_error"]
+    native = manifest["native_export"]
+    assert (output / native["stdout_file"]).read_bytes() == b'{"export":true}\n'
+    assert not (output / "database-snapshot.private.json").exists()
 
 
 def test_nonzero_native_export_preserves_diagnostics_without_database_access(

@@ -81,6 +81,7 @@ V2_TABLE_COLUMNS = {
     "session_message": frozenset({
         "id",
         "session_id",
+        "type",
         "seq",
         "time_created",
         "time_updated",
@@ -90,6 +91,7 @@ V2_TABLE_COLUMNS = {
         "message_id",
         "session_id",
         "ordinal",
+        "type",
         "time_created",
         "time_updated",
         "data",
@@ -106,15 +108,17 @@ _MESSAGE_QUERY = {
     "legacy": "SELECT id, time_created, time_updated, data FROM message "
     "WHERE session_id=? ORDER BY time_created, id",
     "v2": "SELECT id, type, seq, time_created, time_updated, data "
-    "FROM session_message WHERE session_id=? ORDER BY seq",
+    "FROM session_message WHERE session_id=? ORDER BY seq, id",
 }
 _PART_QUERY = {
     "legacy": "SELECT id, message_id, time_created, time_updated, data "
     "FROM part WHERE session_id=? ORDER BY time_created, id",
     "v2": "SELECT p.message_id, p.session_id, p.ordinal, p.type, "
     "p.time_created, p.time_updated, p.data FROM session_part AS p "
-    "JOIN session_message AS m ON m.id = p.message_id "
-    "WHERE p.session_id=? ORDER BY m.seq, p.ordinal",
+    "LEFT JOIN session_message AS m "
+    "ON m.id = p.message_id AND m.session_id = p.session_id "
+    "WHERE p.session_id=? "
+    "ORDER BY m.seq IS NULL, m.seq, p.ordinal, p.message_id",
 }
 _TODO_QUERY = (
     "SELECT position, status, priority, content, time_created, "
@@ -186,25 +190,53 @@ def _database(data_root: Path) -> sqlite3.Connection:
     return database
 
 
-def _schema_mode(database: sqlite3.Connection) -> str:
+_SESSION_PROBES = {
+    "session_v2": "SELECT count(*) FROM session_v2 WHERE id=?",
+    "session": "SELECT count(*) FROM session WHERE id=?",
+    "session_part": "SELECT count(*) FROM session_part WHERE session_id=?",
+}
+
+
+def _table_count(database: sqlite3.Connection, probe: str, value: str) -> int:
+    statement = _SESSION_PROBES[probe]
+    row = database.execute(statement, (value,)).fetchone()
+    if row is None:
+        msg = f"OpenCode schema probe returned no row for {probe}"
+        raise LookupError(msg)
+    return int(row[0])
+
+
+def _schema_mode(database: sqlite3.Connection, session_id: str) -> str:
     present = {
         str(row[0])
         for row in database.execute("SELECT name FROM sqlite_master WHERE type='table'")
     }
-    for mode, tables in (
-        ("v2", V2_TABLE_COLUMNS),
-        ("legacy", LEGACY_TABLE_COLUMNS),
+    v2 = set(V2_TABLE_COLUMNS) <= present
+    legacy = set(LEGACY_TABLE_COLUMNS) <= present
+    if not v2 and not legacy:
+        missing_v2 = sorted(set(V2_TABLE_COLUMNS) - present)
+        missing_legacy = sorted(set(LEGACY_TABLE_COLUMNS) - present)
+        msg = (
+            "OpenCode database has no supported schema "
+            f"(missing V2: {', '.join(missing_v2)}; "
+            f"missing legacy: {', '.join(missing_legacy)})"
+        )
+        raise ValueError(msg)
+    v2_session = _table_count(database, "session_v2", session_id) if v2 else 0
+    legacy_session = _table_count(database, "session", session_id) if legacy else 0
+    # The V2 schema is authoritative only when it owns this session and either
+    # no legacy copy exists or V2 already carries its parts: older sessions
+    # have V2 messages but their parts only in the legacy table.
+    if v2_session and (
+        not legacy_session or _table_count(database, "session_part", session_id)
     ):
-        if set(tables) <= present:
-            return mode
-    missing_v2 = sorted(set(V2_TABLE_COLUMNS) - present)
-    missing_legacy = sorted(set(LEGACY_TABLE_COLUMNS) - present)
-    msg = (
-        "OpenCode database has no supported schema "
-        f"(missing V2: {', '.join(missing_v2)}; "
-        f"missing legacy: {', '.join(missing_legacy)})"
-    )
-    raise ValueError(msg)
+        return "v2"
+    if legacy_session:
+        return "legacy"
+    if v2_session:
+        return "v2"
+    msg = f"expected exactly one OpenCode session for {session_id}"
+    raise LookupError(msg)
 
 
 def _validate_schema(
@@ -212,8 +244,9 @@ def _validate_schema(
 ) -> None:
     for table, required in tables.items():
         # PRAGMA takes no bound parameters; the identifier comes only from the
-        # module-level TABLE_COLUMNS literals, and this guard keeps any future
-        # edit from interpolating anything that is not a plain table name.
+        # module-level schema literals (V2_TABLE_COLUMNS/LEGACY_TABLE_COLUMNS),
+        # and this guard keeps any future edit from interpolating anything that
+        # is not a plain table name.
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table):
             msg = f"Unsafe schema probe identifier: {table!r}"
             raise ValueError(msg)
@@ -244,7 +277,7 @@ def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, object]]:
 
 def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
     with closing(_database(data_root)) as database:
-        mode = _schema_mode(database)
+        mode = _schema_mode(database, session_id)
         _validate_schema(
             database,
             V2_TABLE_COLUMNS if mode == "v2" else LEGACY_TABLE_COLUMNS,
@@ -439,7 +472,43 @@ def _export(session_id: str, destination: Path) -> int:
             )
             return native_manifest["exit_code"]
 
-        snapshot = _snapshot(session_id, _data_root())
+        try:
+            snapshot = _snapshot(session_id, _data_root())
+        except (
+            LookupError,
+            TypeError,
+            ValueError,
+            ChildProcessError,
+            sqlite3.Error,
+        ) as error:
+            # Native evidence is already on disk: publish it with the database
+            # failure recorded instead of deleting the stage.
+            _private_write(
+                stage / "manifest.json",
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "session_id": session_id,
+                        "native_export": native_manifest,
+                        "database_snapshot": None,
+                        "sanitised_handoff": None,
+                        "database_error": str(error),
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                ).encode()
+                + b"\n",
+            )
+            stage.replace(destination)
+            sys.stdout.write(
+                json.dumps({
+                    "destination": str(destination),
+                    "native_status": native_status,
+                    "database_error": str(error),
+                })
+                + "\n"
+            )
+            return 3 if native_status == "valid" else 2
         snapshot_bytes = (
             json.dumps(snapshot, indent=2, ensure_ascii=False).encode() + b"\n"
         )
