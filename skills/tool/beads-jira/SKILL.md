@@ -1,42 +1,59 @@
 ---
 name: beads-jira
-description: "Sincroniza beads com Jira Cloud pela CLI bd jira nativa. USE FOR: integrar beads ao Jira ou ligar epics."
+description: "Alinha beads com o Jira Cloud pelo MCP Atlassian, sem bd jira. USE FOR: espelhar trabalho aberto entre beads e Jira ou ler/atualizar issues do Jira. DO NOT USE FOR: configurar credenciais Jira no bd, rodar bd jira sync/pull/push ou chamar REST direto sem o MCP."
 metadata:
-  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-09-02","route:agent","subject:beads","subject:flext","supersedes:skill:beads-jira-integration","usage:router"]'
+  aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-15","route:agent","subject:beads","subject:mcp","supersedes:skill:beads-jira-integration","usage:router"]'
 ---
 
-# Beads Jira Integration
+# Beads ↔ Jira pelo MCP Atlassian
 
-Activate when integrating beads with Jira Cloud. Sync goes through the native `bd jira`
-CLI; the only custom code is the FLEXT `CosmosMainJiraService` epic-link gap. Read the
-[complete procedure](references/procedure.md) before the first push — it owns configuration, sync
-policy, credential custody, and the recovery runbook.
+`bd jira` e `bd config set jira.*` são exterminados: nenhum token Jira no store
+bd, nenhum push/pull pelo CLI do beads. O único canal é o MCP Atlassian no site
+verificado do pedido (datacosmos.atlassian.net no contexto atual), com o
+projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 
-## Sync (native `bd jira sync`)
+## Regras
 
-```bash
-bd jira sync --push --state open --dry-run     # preview; always first
-bd jira sync --push --state open --create-only # create new issues only
-bd jira sync --pull --state open               # pull status changes
-```
+1. Beads/Dolt é a verdade de execução; Jira é coordenação externa. Correlação só
+   por `external_ref` canônico - a URL `<site>/browse/<KEY>`, por exemplo
+   `https://datacosmos.atlassian.net/browse/COSM206-123` - ou identidade
+   demonstrada; título igual não prova identidade nem parentesco. Chave nua ou
+   `jira-<KEY>` não é reconhecida pela CLI e seria sobrescrita por um push futuro.
+2. Ler antes de escrever: bead (`bd show <bead>`) e issue Jira pelo MCP, com
+   paginação completa.
+3. Caminho único de escrita da identidade: após o read-back verificado da issue,
+   `bd update <bead> --external-ref <site>/browse/<KEY>`. Edição direta do campo
+   no store ou à mão é proibida.
+4. Aplicar só diffs elegíveis; comentar no Jira com a evidência (comando, cwd,
+   exit, saída decisiva) e fazer read-back.
+5. MCP indisponível: registrar a alinhamento como NOT EXECUTED e propagar a
+   primeira exceção; sem retry, sem fallback, sem pular autenticação e sem
+   degradar para outro canal.
+6. Segunda passada idempotente sem delta antes de declarar alinhado.
+7. Hierarquia: feature → Task under Epic; task → Subtask; bug não é espelhado.
+8. Proibido: `bd jira sync/status`, `bd config set jira.*`, token Jira em
+   env/arquivo/script, duplicar página ou ticket.
 
-`--state` defaults to `all` upstream — always pass `--state open`. The CLI writes
-`external_ref`, the only dedup key; never set it by hand and never re-push without
-reviewing a dry run. The beads CLI owns every credential.
+## Procedimento
 
-## Hierarchy Alignment
+- Localizar o tema em todas as fontes: bead(s), issue(s) Jira, página Notion,
+  docs/ADR, código e PRs.
+- Atualizar cada fonte no seu dono, desduplicado e relacionado.
+- Registrar no bead: fontes lidas, mudanças aplicadas, read-back e pendências.
 
-| Beads                   | Jira               |
-| ----------------------- | ------------------ |
-| feature (macro épico)   | Task under Epic    |
-| task (child of feature) | Subtask under Task |
-| bug                     | not pushed to Jira |
+## Recuperação (órfãos e duplicatas)
 
-Epic key: `config.CosmosMain.jira.epic_key`. Only OPEN beads sync.
+1. Espelhou a issue mas o `bd update --external-ref` falhou: auditar com JQL
+   `project = <PROJECT> AND created >= "<data>"` (sem `parent IS EMPTY`: a
+   issue criada pode ter pai).
+2. Reler o bead e todas as issues criadas; provar qual é a canônica e qual é a
+   duplicata antes de tocar em qualquer uma.
+3. Transicionar só a duplicata provada para Done com o comentário
+   `duplicate from sync <data>; canonical mirror is <KEY>`.
+4. Reler os dois lados (bead e issue) antes de retomar; nunca re-empurrar sem
+   read-back, porque `external_ref` é a única chave de dedup.
 
-## Prohibited Patterns
+## Referências
 
-- Jira REST calls outside `bd jira` or the FLEXT service (`urllib.request`, `requests`,
-  `httpx` included).
-- CSV data layers; data lives in beads; no superseded feature beads open; no hand-edited
-  `custom.mk` with bead IDs or Jira keys.
+- Índice Notion: "Alinhamento Jira ↔ Beads ↔ Notion ↔ Docs ↔ Código".
+- COSM206-767: processo de conciliação.

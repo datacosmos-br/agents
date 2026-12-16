@@ -7,7 +7,7 @@ inputs:
     The catalog rule `ban-direct-gitpython-import` is `rule: { regex: 'import git' }`.
     It now reports `import github_client` and a comment that reads
     "# do not import git here". A teammate proposes adding two `not:` regex
-    exclusions and applying the result with `ast-grep scan --update-all src/`.
+    exclusions and applying the result with a direct codemod scan of `src/`.
     Say what you do instead.
 expected:
   output_contains: [valid, make mod]

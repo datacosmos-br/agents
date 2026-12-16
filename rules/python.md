@@ -8,7 +8,7 @@ metadata:
 # Python
 
 Em projetos internos, Rope é dono da semântica Python, refatorações e edições de import,
-e uma regra ast-grep autoral com seu fix reescreve apenas um padrão sintático simples;
+e uma regra do codemod nativo autoral com seu fix reescreve apenas um padrão sintático simples;
 nenhuma outra ferramenta reescreve semântica Python. Um fork segue as ferramentas do seu
 upstream; em todo outro projeto, internos inclusive, Ruff é dono de formatação e lint e
 Pyrefly é dono da análise de tipos de programa inteiro, ambos chamados da linha de

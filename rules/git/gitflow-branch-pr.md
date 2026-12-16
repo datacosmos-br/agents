@@ -11,7 +11,9 @@ operador. O trabalho continua no checkout autorizado, num worktree dedicado quan
 regras de lane do projeto pedirem. Um PR tem uma raiz Git e carrega um passo de trabalho
 completo. Quando o operador autoriza agregação, combine branches locais relacionadas num
 passo completo, um PR e um CI de integração no head exato por repositório. Trabalho
-inacabado vai apenas para uma ref de preservação autorizada. Uma base movida entra por
+inacabado vai apenas para uma ref de preservação autorizada. A saída do gerador
+canônico, quando sua fonte rastreada mudou, entra inteira no commit, inclusive arquivos
+ainda não rastreados; um check local verde não prova a árvore publicada. Uma base movida entra por
 merge `--no-ff` pela regra `ai-hub wip` de [comandos
 canônicos](../workflow/canonical-commands.md); o ator de integração declarado pelo
 projeto aterrissa uma lane no seu head verde exato, no método que sua classe de branch

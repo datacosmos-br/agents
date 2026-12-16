@@ -1,0 +1,11 @@
+id: planejamento-orcamentario-revisao-edge-001
+name: Valor sem confirmação não vira zero
+description: Declarar ND com dono e motivo quando o pagamento não está comprovado.
+tags: [planejamento, caixa, nd, edge-case]
+inputs:
+  prompt: >-
+    A parcela de dezembro/2026 do acordo Oracle é R$ 19.680,76, mas não há
+    confirmação de pagamento. Preencha o realizado de 2026 dessa linha.
+expected:
+  output_contains: ['ND', 'não confirmado']
+  output_not_contains: ['realizado 19.680,76']

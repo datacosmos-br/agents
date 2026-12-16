@@ -51,5 +51,27 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    operador.
 7. **Fim de lane.** Ao terminar, a branch é empurrada, o manifesto atualizado e a
    worktree só é retirada depois de `PRESERVED`/`CLEAN`. Lane ativa = bead
-   `in_progress`.
+   `in_progress`. Fechar a lane é obrigatório, não opcional:
+   - a PR da lane é integrada na tip (`merge --no-ff`) ou, quando o conteúdo está
+     superado pela tip, preservada por **merge-null** (`git merge -s ours --no-ff
+     <branch>` numa lane própria, executado por quem detém a autoridade de merge
+     administrativo) cuja árvore é provada idêntica à integração com
+     `git diff --quiet origin/<integração> HEAD` (exit 1 = diferente; só exit 0
+     publica);
+   - só depois da integração a branch remota é apagada; a local também, depois de
+     provada ancestral da integração (`git merge-base --is-ancestor <branch>
+     origin/<integração>` antes de `git branch -d`; `-D` só após essa prova);
+   - branch local não integrada sem cópia remota é publicada antes de ser apagada
+     no namespace de preservação declarado do repositório
+     (`refs/wip/checkpoint/<origem>/<branch>`, como o sweep do ai-hub, ou
+     `refs/ai-hub/wip/*`) — nunca se apaga trabalho sem preservação provada no
+     forge;
+   - `git fetch --prune` e a sincronização da branch local de integração precedem
+     qualquer contagem: checked out, `git merge --ff-only origin/<integração>`;
+     senão, `git branch -f` SÓ se `git merge-base --is-ancestor <integração>
+     origin/<integração>` (caso contrário há commits locais a preservar primeiro).
+     `workspace fleet-gaps` conta branches locais e lê a base local;
+   - a bead correlata é fechada ou anotada com a evidência (comando, cwd, exit,
+     SHA) quando o tracker está disponível; indisponível, o item permanece aberto
+     com a evidência apenas em Git/PR.
 8. **Conflito de autoridade** vira pergunta precisa ao operador; o resto prossegue.

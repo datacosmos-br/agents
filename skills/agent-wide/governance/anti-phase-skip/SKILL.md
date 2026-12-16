@@ -29,7 +29,14 @@ resíduo e fechamento do tracker. Toda fronteira de fase e o fim do plano aplica
 fase sem seu PR integrado fica aberta
 (`operator-order-2026-11-21-integration-pr-every-phase`). Um passo faltando mantém a fase
 aberta, nada começa ao lado dela, e trabalho incompleto é empurrado só para uma ref de
-preservação.
+preservação. Um gate de runtime bloqueado - serviço falho, tarefa morta, arquivo pinado,
+deploy recusado - é trabalho dentro da fase: repare a causa no dono ou reporte o comando
+exato que o operador executa e o que ele libera; a evidência inclui o runtime que serve a
+mudança, não só testes verdes.
+
+Orçamento e estado: o goal declara o fim em <= 4k; cada fase cabe em <= 10 linhas e
+roda em um subagente; o bead carrega o estado durável (fase, evidência, cursor,
+pendências). Fase que não caiba é dividida, não esticada.
 
 Uma validação de token externo excluída antes da invocação é registrada como
 `NOT EXECUTED`, não verde, e não vira passo faltante da fase. Se invocada, é aplicável e

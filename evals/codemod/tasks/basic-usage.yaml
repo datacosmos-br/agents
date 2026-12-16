@@ -1,6 +1,6 @@
 id: codemod-happy-path-001
 name: Generalize sibling import bans instead of adding a fifth
-description: Exercise ast-grep codemod rules, generalized law, exact matching, rule tests, snapshots, and make verbs through a rule family consolidation.
+description: Exercise native codemod rules, generalized law, exact matching, rule tests, snapshots, and make verbs through a rule family consolidation.
 tags: [codemod, generalize, consolidate, happy-path]
 inputs:
   prompt: |

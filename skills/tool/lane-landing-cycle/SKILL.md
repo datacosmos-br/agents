@@ -74,3 +74,10 @@ evidence blocks the destructive retirement only, never authorizes forced removal
 - Where the base requires an up-to-date head and a required reviewer is slow, a fully
   green PR that falls behind takes the moved base at once and lands the moment it is
   clean; one watcher on the PR's merge state does both, a stop on conflict included.
+
+## 6. Budget and durable state
+
+A goal of at most 4k characters states the end and its acceptance; each phase fits in
+ten lines and runs in one subagent. The bead is the durable state for the phase, its
+evidence (command, cwd, exit, decisive output), the cursor and the open items. The chat
+is disposable; the bead is not.
