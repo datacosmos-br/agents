@@ -1,6 +1,6 @@
 ---
 name: fix-forward
-description: "Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado."
+description: "Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado. DO NOT USE FOR: lane própria sem sobreposição (segue o ciclo normal da lane), ou conflito de autoridade que exige pergunta exata ao operador."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---
@@ -27,8 +27,10 @@ grave.
 
 Alinhe uma lane integrando a branch de integração declarada com `git merge --no-ff`.
 Adote o trabalho de outra lane pela doutrina de entrega
-(`rules/workflow/agent-delivery-doctrine.md`), item 4, após cumprir posse e preservação do
-WIP em `rules/coordination/lane-collision.md`. Só rebase, force-push e reescrita ou
+(`rules/workflow/agent-delivery-doctrine.md`), item 4, após cumprir posse e preservação
+do WIP da lane doadora em `rules/coordination/lane-collision.md`; o fechamento da lane
+encerra o ciclo (item 7: merge-null provado quando superado, branch só apagada após
+integração, bead anotada com a evidência). Só rebase, force-push e reescrita ou
 substituição de branch (replay que reescreve o histórico compartilhado) são proibidos para
 trabalho compartilhado (`rules/law.md` item 11); destroem o histórico de merge que prova
 qual estado de integração foi validado.
