@@ -125,7 +125,7 @@ class BoundaryConfig:
         return cls(paths=paths, rules=rules)
 
     @staticmethod
-    def _names(value: Any, *, field: str) -> tuple[str, ...]:
+    def _names(value: object, *, field: str) -> tuple[str, ...]:
         """Normalize one scalar-or-list class name field to a tuple.
 
         Returns:
