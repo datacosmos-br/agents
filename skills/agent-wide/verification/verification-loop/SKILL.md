@@ -19,6 +19,9 @@ metadata:
    Para uma correção não trivial, prove que o teste falha com apenas a correção
    apartada em patch e passa após restaurá-la. Em projetos compilados confira a
    linha de build e recompile a cada estado. Se passar nos dois, a prova falhou.
+   A prova vale na árvore publicada: saída de gerador entra inteira no commit,
+   inclusive untracked; check local verde sobre untracked não reproduz no checkout
+   limpo.
 3. Confira os gates de `rules/workflow/canonical-commands.md` no hook e na CI.
    Diferencie teste executado, cache íntegro e execução sem prova. Um passo verde
    não corrige a saída vermelha do comando nem a recusa de um hook.

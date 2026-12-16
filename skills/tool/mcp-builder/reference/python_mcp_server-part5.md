@@ -4,11 +4,7 @@ Before finalizing your Python MCP server implementation, ensure:
 
 ### Strategic Design
 
-- [ ] Tools enable complete workflows, not just API endpoint wrappers
-- [ ] Tool names reflect natural task subdivisions
-- [ ] Response formats optimize for agent context efficiency
-- [ ] Human-readable identifiers used where appropriate
-- [ ] Error messages guide agents toward correct usage
+> Consolidated: this guidance is owned by `node_mcp_server-part5.md` (single copy there).
 
 ### Implementation Quality
 

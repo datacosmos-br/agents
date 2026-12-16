@@ -70,6 +70,20 @@ Associe a falha a um padrão conhecido antes de mudar qualquer coisa.
 | `429` / esgotamento de cota                | caminho externo selecionado está indisponível    | preserve a resposta e pare sem outra solicitação                       |
 | arquivo ausente após escrita / diff obsoleto | corrida, cwd errado ou deriva de branch        | reverifique caminho, cwd, git status e existência real do arquivo      |
 | testes ainda falhando após a "correção"    | hipótese errada                                  | isole o teste exato que falha e refaça a derivação do bug              |
+| loop longo com mensagens repetidas        | a mensagem de progresso não prova mudança de estado | compare o estado real antes e depois de cada fase                   |
+| loop que reinicia o próprio guard de ciclo | a iteração descartada remove o estado já visitado    | prove se a iteração seguinte muda as entradas; senão nunca converge |
+
+Sondagem de loop, antes de qualquer corte de custo:
+
+- instrumente o hash do estado nas fronteiras (antes/depois de cada fase e da
+  captura) e registre o chamador de cada comparação de estado; não conclua nada
+  pelas mensagens de progresso
+- se a iteração descartada apaga o próprio estado do guard de ciclo, prove que a
+  próxima iteração muda as entradas; caso contrário o loop é infinito por
+  construção
+- meça o custo por iteração com o perfil nativo antes de propor otimização, e
+  rejeite hipóteses por medição (por exemplo, idempotência de uma fase) em vez de
+  por leitura
 
 Perguntas de diagnóstico:
 

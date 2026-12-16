@@ -4,7 +4,7 @@ description: "Impede fechar uma fase sem o ciclo completo: runtime, gates, merge
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:router"]'
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Anti-pulo de fase
@@ -22,7 +22,10 @@ resíduo e fechamento do tracker. Toda fronteira de fase e o fim do plano aplica
 fase sem seu PR integrado fica aberta
 (`operator-order-2026-11-21-integration-pr-every-phase`). Um passo faltando mantém a fase
 aberta, nada começa ao lado dela, e trabalho incompleto é empurrado só para uma ref de
-preservação.
+preservação. Um gate de runtime bloqueado - serviço falho, tarefa morta, arquivo pinado,
+deploy recusado - é trabalho dentro da fase: repare a causa no dono ou reporte o comando
+exato que o operador executa e o que ele libera; a evidência inclui o runtime que serve a
+mudança, não só testes verdes.
 
 Orçamento e estado: o goal declara o fim em <= 4k; cada fase cabe em <= 10 linhas e
 roda em um subagente; o bead carrega o estado durável (fase, evidência, cursor,
