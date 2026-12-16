@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 from flext_infra import m, p, u
+
 from tools.strict_subprocess import CommandError, capture_strict
 
 _TOOLS = Path(__file__).resolve().parents[1] / "tools"

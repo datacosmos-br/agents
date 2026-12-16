@@ -13,21 +13,21 @@ branch to `main`.
 
 ## Stray worktrees (5) — all discarded
 
-| Worktree | Branch | Fork-point evidence | Verdict |
-|---|---|---|---|
-| `agents-worktrees/crg-skill` | `feat/crg-skill` | tip == fork, ancestor of `dev`, 0 unique commits | Delivered via #151; discarded (only a generated `uv.lock` inside) |
-| `agents-worktrees/crg-wiki-docs` | `docs/crg-wiki-cli` | `dev...branch` empty | Delivered via #153; discarded |
-| `agents-worktrees/rtk-guard-skills` | `docs/rtk-guard-skills` | tip == fork, 0 unique commits | Delivered via #152; discarded (generated `uv.lock` inside) |
-| `agents-worktrees/stage-guard` | `fix/stage-no-worktree-gitlink` | tip == fork, 0 unique commits; uncommitted `math.isclose` draft in `skill_evals.py` | Draft superseded: `dev` carries the stricter evolved form (numeric typecheck + `isclose` tol 0, `src/agents_governance/skill_evals.py`); delivered via #145; discarded |
-| `.flext-runtime/.../agents-skills` | `docs/bead-skills-fleet-protocol` | tip == fork, 0 unique commits; stale generated CLAUDE.md header | `dev` carries a newer generator output (`config/governance.json`, `make check`); delivered via #146/#147/#143; discarded |
+| Worktree                            | Branch                            | Fork-point evidence                                                                 | Verdict                                                                                                                                                                |
+| ----------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `agents-worktrees/crg-skill`        | `feat/crg-skill`                  | tip == fork, ancestor of `dev`, 0 unique commits                                    | Delivered via #151; discarded (only a generated `uv.lock` inside)                                                                                                      |
+| `agents-worktrees/crg-wiki-docs`    | `docs/crg-wiki-cli`               | `dev...branch` empty                                                                | Delivered via #153; discarded                                                                                                                                          |
+| `agents-worktrees/rtk-guard-skills` | `docs/rtk-guard-skills`           | tip == fork, 0 unique commits                                                       | Delivered via #152; discarded (generated `uv.lock` inside)                                                                                                             |
+| `agents-worktrees/stage-guard`      | `fix/stage-no-worktree-gitlink`   | tip == fork, 0 unique commits; uncommitted `math.isclose` draft in `skill_evals.py` | Draft superseded: `dev` carries the stricter evolved form (numeric typecheck + `isclose` tol 0, `src/agents_governance/skill_evals.py`); delivered via #145; discarded |
+| `.flext-runtime/.../agents-skills`  | `docs/bead-skills-fleet-protocol` | tip == fork, 0 unique commits; stale generated CLAUDE.md header                     | `dev` carries a newer generator output (`config/governance.json`, `make check`); delivered via #146/#147/#143; discarded                                               |
 
 ## Local branches without worktrees (3) — all discarded
 
-| Branch | Fork-point evidence | Verdict |
-|---|---|---|
-| `fix/bundle-load-performance` | tip `9d605b9d` ("wip") is ancestor of `dev`, 0 unique commits | Delivered via #141; deleted |
-| `fix/bundle-load-tree-validation` | tip `9eb0a69f` ancestor of `dev` | Delivered via #144; deleted |
-| `docs/governance-reconciliation` | tip `a0666c04` ("wip", origin branch deleted upstream) is ancestor of `dev` | Absorbed (CRG evals, lane-guard, ADR-0016 tweaks); deleted |
+| Branch                            | Fork-point evidence                                                         | Verdict                                                    |
+| --------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `fix/bundle-load-performance`     | tip `9d605b9d` ("wip") is ancestor of `dev`, 0 unique commits               | Delivered via #141; deleted                                |
+| `fix/bundle-load-tree-validation` | tip `9eb0a69f` ancestor of `dev`                                            | Delivered via #144; deleted                                |
+| `docs/governance-reconciliation`  | tip `a0666c04` ("wip", origin branch deleted upstream) is ancestor of `dev` | Absorbed (CRG evals, lane-guard, ADR-0016 tweaks); deleted |
 
 ## Closed, unmerged PRs (13) — all superseded, none carried unlanded improvement
 
@@ -35,17 +35,17 @@ Tip-ancestry proven absorbed (no action needed): #130, #74, #28, #24.
 
 Evaluated from fork point, content probed in `dev` (patch archived where non-empty):
 
-| PR | Branch-side content | Why superseded | Patch (lines) |
-|---|---|---|---|
-| #150 plan-reconciliation make contract | empty (head is a bare dev merge) | Lane landed via #148/#149 — merge commit `cfd84f8d` in `dev`, key files verified | 0 |
-| #120 project skill distribution | empty (branch emptied before close) | Theme delivered via #108, #84, #131, #63, #59 | 0 |
-| #119 retire hooks projection surface | 25 files, +758/-1526 | Goal delivered by the ADR-0022 materialized-projection lane; no `test_hook_projection.py` nor `hook_projection` refs remain in `dev` | 2853 |
-| #76 react-dom bump (dependabot) | empty | Absorbed with #77 | 0 |
-| #54 hotfix frontmatter v2 | 10 files, +192/-150 | `rules/coordination/beads-verification.md` exists in `dev` in a much stronger form (four independent sources); skills restructured since | 437 |
-| #53 restore frontmatter openers | 9 files, -9 | All touched skills open with `---` in `dev` | 81 |
-| #50 cosmos docgen retirement / direnv | empty | `dev` `.envrc` is generated from the same `base/.envrc.beads-workspace.j2` template | 0 |
-| #33 pr-sheriff mergeability | 1 file, +7/-1 | `pr_triage.py` surface retired in the skill cutover; mergeable/clean gate lives in `skills/tool/pr-sheriff/references/triage.md` | 26 |
-| #6 ai-hub primary contract (era artifact) | 187 files, +1291/-710 | Touched surfaces (`tests/test_waza_config.py`, `src/agents_governance/cli.py`) no longer exist; contract evolved via #139 + ADR-0022 | 5200 |
+| PR                                        | Branch-side content                 | Why superseded                                                                                                                           | Patch (lines) |
+| ----------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| #150 plan-reconciliation make contract    | empty (head is a bare dev merge)    | Lane landed via #148/#149 — merge commit `cfd84f8d` in `dev`, key files verified                                                         | 0             |
+| #120 project skill distribution           | empty (branch emptied before close) | Theme delivered via #108, #84, #131, #63, #59                                                                                            | 0             |
+| #119 retire hooks projection surface      | 25 files, +758/-1526                | Goal delivered by the ADR-0022 materialized-projection lane; no `test_hook_projection.py` nor `hook_projection` refs remain in `dev`     | 2853          |
+| #76 react-dom bump (dependabot)           | empty                               | Absorbed with #77                                                                                                                        | 0             |
+| #54 hotfix frontmatter v2                 | 10 files, +192/-150                 | `rules/coordination/beads-verification.md` exists in `dev` in a much stronger form (four independent sources); skills restructured since | 437           |
+| #53 restore frontmatter openers           | 9 files, -9                         | All touched skills open with `---` in `dev`                                                                                              | 81            |
+| #50 cosmos docgen retirement / direnv     | empty                               | `dev` `.envrc` is generated from the same `base/.envrc.beads-workspace.j2` template                                                      | 0             |
+| #33 pr-sheriff mergeability               | 1 file, +7/-1                       | `pr_triage.py` surface retired in the skill cutover; mergeable/clean gate lives in `skills/tool/pr-sheriff/references/triage.md`         | 26            |
+| #6 ai-hub primary contract (era artifact) | 187 files, +1291/-710               | Touched surfaces (`tests/test_waza_config.py`, `src/agents_governance/cli.py`) no longer exist; contract evolved via #139 + ADR-0022     | 5200          |
 
 ## Subprojects and orphans
 
