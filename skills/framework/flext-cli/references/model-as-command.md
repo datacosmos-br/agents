@@ -1,6 +1,6 @@
 # Serviços como comandos
 
-Leia ao expor operações de serviço ou ao usar um serviço como request model. O
+Leia ao expor ou migrar subcomandos de serviço. O
 [procedimento de rotas](procedure.md) possui os contratos de entrada, saída e execução.
 Confira o lock do consumidor antes de escolher o binding.
 
@@ -26,17 +26,18 @@ Esse contrato aceita serviços que atendem a `FlextService`, inclusive hierarqui
 irmãs que não herdam `FlextCliServiceBase`. Um serviço sem operações descobertas
 falha; `execute()` sozinho não vira operação. Não invente métodos para contornar isso.
 
-## Serviço usado como input model
+## Como separar entrada e implementação?
 
-Quando o projeto já declara o próprio serviço como input model, preserve a classe
-concreta e o binding do `execute` não ligado: o framework entrega a instância validada
-como `self`. Essa forma exige que a construção pelo CLI consiga preencher todos os
-campos necessários. Campos `exclude=True` não viram opções e precisam de default.
+Se a CLI constrói o serviço como modelo de entrada, identifique os dados públicos
+da operação e use seu request tipado. Substitua a chamada ao `execute` não ligado
+pelo handler do serviço, que recebe o request validado e retorna `p.Result`.
+Use `cli.result_route` para entregar o recibo tipado ao formatador sem apagar
+o tipo no handler. CLI e API acessam a operação pelo contrato público.
+A CLI formata o resultado e decide a saída. A API propaga o resultado e a causa.
 
-Portas obrigatórias não podem ser obtidas por argv, global ou default improvisado.
-Nesse caso, mantenha request e operação com seus donos e injete o serviço na raiz de
-composição, consumindo o binding público que já atende a essa operação. Preserve o
-receipt tipado por `result_route`; não adicione outro apagamento de tipos.
+A raiz de composição injeta os adapters nas portas do serviço conforme o contrato
+de `flext-core` em `$flext-service`. A troca de adapter fica nessa raiz.
+O usuário não fornece colaboradores por argv nem pelo payload da API.
 
 ## Consumidores existentes, incluindo flext-infra
 
@@ -45,7 +46,7 @@ check/codegen/deps/release/workspace/refactor/docs pertence ao `flext-infra`; no
 privados de classes, arquivos e helpers não são contrato do catálogo de skills.
 Não copie sua tabela, seletor de grupos, registry ou cache para outro projeto.
 
-Preserve modelos, aliases, ordem, handlers, mensagens, formatos, flags comuns e
+Preserve a gramática pública, ordem, mensagens, formatos, flags comuns e
 fronteiras já usados. Se uma operação como propagação de workspace depende de
 colaboradores montados pela fachada, mantenha esse caminho de composição; não ligue
 uma classe isolada que perde suas portas. Quando a revisão expõe uma operação pública
@@ -59,14 +60,17 @@ provider e importações no consumidor real antes de declarar melhora. Reutilize
 
 ## Alteração e prova
 
-1. Confirme a fonte dos requests e das operações no serviço ou na tabela declarada.
-2. Use o binding existente para ligar a operação e a composição das portas.
-3. Preserve grupo, ordem, aliases, help e sucesso. Retire a duplicação substituída.
-4. Prove a CLI pública: help, sucesso, erro de uso, falha causal e efeitos. Execute os
-   gates Make do consumidor. Ausência de contrato impede apenas a alteração sem prova.
+1. Antes do código, registre o contrato, os consumidores e a decisão nos documentos,
+   ADR, memória e Bead aplicáveis. Atualize os registros a cada etapa.
+2. Na mesma fase, ligue todos os consumidores ao handler e elimine a rota antiga,
+   sem fallback, placeholder ou camada de compatibilidade.
+3. Prove help, sucesso, erro de uso, falha causal e efeitos pela CLI real. Confira
+   resultado, causa e efeitos na API afetada. Rode os gates Make do consumidor.
+4. Integre por PR, sincronize a ponta e repita a prova real no SHA integrado.
+   Registre a evidência antes de iniciar outra fase.
 
 Contrato de `service_routes` verificado no
 [owner público pela fachada](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py)
 e em [test_service_routes.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_service_routes.py).
-Versão documental: 2.1. Data: 2026-12-07.
+Versão documental: 2.2. Data: 2026-12-16.
 Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.
