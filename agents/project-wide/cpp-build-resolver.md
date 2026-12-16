@@ -35,8 +35,8 @@ Run these in order:
 ```bash
 flext-infra run -- make build
 
-flext-infra run -- clang-tidy src/*.cpp -- -std=c++17 2> /dev/null || echo "clang-tidy not available"
-flext-infra run -- cppcheck --enable=all src/ 2> /dev/null || echo "cppcheck not available"
+flext-infra run -- clang-tidy src/*.cpp -- -std=c++17
+flext-infra run -- cppcheck --enable=all src/
 ```
 
 ## Resolution Workflow

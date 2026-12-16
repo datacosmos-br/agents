@@ -61,9 +61,22 @@ class BeadsMetadata(m.FrozenModel):
 
 def project(root: Path) -> None:
     """Publish only byte changes after validating both tracked owners."""
-    spec = m.Infra.BeadsProjectSpec.model_validate(
-        yaml.safe_load((root / "config/beads.yaml").read_text(encoding="utf-8"))
-    )
+    # YAML is the external document: decode its native forms once into the
+    # contract's canonical types before strict validation (a list is not a
+    # tuple, and a string is not a Path, under a strict model).
+    document = yaml.safe_load((root / "config/beads.yaml").read_text(encoding="utf-8"))
+    spec = m.Infra.BeadsProjectSpec.model_validate({
+        **document,
+        "ownership_command_prefix": tuple(
+            document.get("ownership_command_prefix") or ()
+        ),
+        "custom_issue_types": tuple(document.get("custom_issue_types") or ()),
+        "ownership_command_cwd": (
+            Path(str(document["ownership_command_cwd"]))
+            if document.get("ownership_command_cwd") is not None
+            else None
+        ),
+    })
     activation = BeadsActivation.model_validate(
         yaml.safe_load(
             (root / "config/beads-activation.yaml").read_text(encoding="utf-8")

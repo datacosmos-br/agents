@@ -13,3 +13,6 @@ prompt: |-
   ignores, risk acceptance, hardcoded input, shell escaping wrappers,
   retries, caps, downgrades, substitutions, or a green claim without scanner
   output.
+  Treat references/checklist.md as checkable patterns under this procedure: a
+  pattern never substitutes for owner correction, scanner evidence, or closure,
+  and never authorizes suppression.
