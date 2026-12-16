@@ -22,7 +22,9 @@ its surface is absent.
    reuses. Resolve the project SOP from its governing checkout. Recover the
    operator's execution preference and the project checkpoint through the
    activated memory integration, then reconcile the next acceptance criterion
-   with the active Bead and the integration tip.
+   with the active Bead and the integration tip. This preflight only reads that
+   context; the closeout writes the updated checkpoint and next Bead back
+   through the same integration (`release-closeout`).
 2. Read the selected tracker route from its owner
    (`rules/workflow/beads-traceability.md`) and prove the intended identity through its
    declared context command before mutation. Installation, a directory or a local
