@@ -33,10 +33,14 @@ Toda evidência deve descrever o mesmo SHA de integração mergeado:
 4. review independente concluída e registro de mudança mergeado;
 5. fechamento do tracker canônico quando seu runtime estiver disponível;
 6. remoção do workspace da lane do incremento após o landing; uma lane já mergeada
-   pode recusar `wip clean` ("no capture transactions"): aposente a worktree pelo
-   dono só depois de provar que a branch está contida no origin, preservar
-   qualquer conteúdo único como ref **no origin** (`refs/heads/preserve/...`),
-   nunca apenas em bundle local, e registrar o SHA final no bead;
+   pode recusar `wip clean` ("no capture transactions"): só com declaração
+   explícita do operador de concluída/obsoleta e depois de excluir os contextos
+   protegidos (checkout primário/compartilhado, worktree travada, processo vivo,
+   bead em andamento), aposente a worktree pelo dono. Antes disso: `git fetch` e
+   prove que a branch está contida em `origin/<branch de integração>`; como uma
+   ref Git aponta apenas para commits, capture o WIP não commitado primeiro,
+   publique `refs/heads/preserve/<data>/<repo>-<worktree>-<sha8>` **no origin**
+   (nunca apenas bundle local) e registre o SHA final no bead;
 7. variação líquida de linhas para uma substituição, ou uma classificação explícita de
    capacidade aditiva quando nada foi substituído.
 
