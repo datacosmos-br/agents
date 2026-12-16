@@ -1,7 +1,8 @@
 # ADR-0047 — Toda sessão lê, grava e atualiza o contexto do projeto
 
 **Status:** Accepted, 2026-12-16.
-**Escopo:** toda sessão de agente, manual ou Gas City, e as superfícies de contexto do catálogo (OpenViking, beads, docs, ADR, skills, AGENTS.md, regras).
+**Escopo:** toda sessão de agente, manual ou Gas City, e as superfícies de contexto
+do catálogo (OpenViking, beads, docs, ADR, skills, AGENTS.md, regras).
 **Beads:** `ag-l1u8`.
 
 ## Contexto
