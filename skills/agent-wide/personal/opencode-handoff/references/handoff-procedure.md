@@ -29,7 +29,10 @@ diretamente em arquivos privados, valida o documento nativo completo e
 mantém um resultado inválido com um nome `.invalid` explícito. Ele abre o
 `opencode.db` reportado por meio da URI SQLite `mode=ro`, habilita `query_only`, valida uma
 allowlist estrita de tabelas/colunas e exporta o JSON completo de mensagens e partes da sessão exata,
-incluindo texto, raciocínio, entrada de ferramenta, saída de ferramenta e erro de ferramenta. O diretório é
+incluindo texto, raciocínio, entrada de ferramenta, saída de ferramenta e erro de ferramenta. Ele lê o
+schema V2 (`session_v2`, `session_message`, `session_part`, ordenado por `seq` e `ordinal`) quando
+presente e mantém o schema legado (`session`, `message`, `part`) como alternativa; sem nenhum dos
+dois, falha de forma explícita sem tocar no banco. O diretório é
 publicado atomicamente abaixo do caminho `exports/<session-id>/` do dono de dados do OpenCode com
 modo `0700`; todo arquivo tem modo `0600` e toda origem tem um digest SHA-256 em
 `manifest.json`.

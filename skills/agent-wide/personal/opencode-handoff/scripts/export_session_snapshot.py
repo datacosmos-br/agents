@@ -32,7 +32,16 @@ SECRET_TEXT = (
         r"""["']?\s*[:=]\s*["']?)[^"',}\r\n]+"""
     ),
 )
-TABLE_COLUMNS = {
+_TODO_COLUMNS = frozenset({
+    "session_id",
+    "position",
+    "status",
+    "priority",
+    "content",
+    "time_created",
+    "time_updated",
+})
+LEGACY_TABLE_COLUMNS = {
     "session": frozenset({
         "id",
         "project_id",
@@ -45,15 +54,7 @@ TABLE_COLUMNS = {
         "time_created",
         "time_updated",
     }),
-    "todo": frozenset({
-        "session_id",
-        "position",
-        "status",
-        "priority",
-        "content",
-        "time_created",
-        "time_updated",
-    }),
+    "todo": _TODO_COLUMNS,
     "message": frozenset({"id", "session_id", "time_created", "time_updated", "data"}),
     "part": frozenset({
         "id",
@@ -64,10 +65,66 @@ TABLE_COLUMNS = {
         "data",
     }),
 }
+V2_TABLE_COLUMNS = {
+    "session_v2": frozenset({
+        "id",
+        "project_id",
+        "parent_id",
+        "directory",
+        "title",
+        "version",
+        "agent",
+        "model",
+        "time_created",
+        "time_updated",
+    }),
+    "session_message": frozenset({
+        "id",
+        "session_id",
+        "seq",
+        "time_created",
+        "time_updated",
+        "data",
+    }),
+    "session_part": frozenset({
+        "message_id",
+        "session_id",
+        "ordinal",
+        "time_created",
+        "time_updated",
+        "data",
+    }),
+    "todo": _TODO_COLUMNS,
+}
+_SESSION_QUERY = {
+    "legacy": "SELECT id, project_id, parent_id, directory, title, version, "
+    "agent, model, time_created, time_updated FROM session WHERE id=?",
+    "v2": "SELECT id, project_id, parent_id, directory, title, version, "
+    "agent, model, time_created, time_updated FROM session_v2 WHERE id=?",
+}
+_MESSAGE_QUERY = {
+    "legacy": "SELECT id, time_created, time_updated, data FROM message "
+    "WHERE session_id=? ORDER BY time_created, id",
+    "v2": "SELECT id, type, seq, time_created, time_updated, data "
+    "FROM session_message WHERE session_id=? ORDER BY seq",
+}
+_PART_QUERY = {
+    "legacy": "SELECT id, message_id, time_created, time_updated, data "
+    "FROM part WHERE session_id=? ORDER BY time_created, id",
+    "v2": "SELECT p.message_id, p.session_id, p.ordinal, p.type, "
+    "p.time_created, p.time_updated, p.data FROM session_part AS p "
+    "JOIN session_message AS m ON m.id = p.message_id "
+    "WHERE p.session_id=? ORDER BY m.seq, p.ordinal",
+}
+_TODO_QUERY = (
+    "SELECT position, status, priority, content, time_created, "
+    "time_updated FROM todo WHERE session_id=? ORDER BY position"
+)
 
 
 class _Snapshot(TypedDict):
     schema_version: int
+    source_schema: str
     session: list[dict[str, object]]
     todos: list[dict[str, object]]
     messages: list[dict[str, object]]
@@ -129,8 +186,31 @@ def _database(data_root: Path) -> sqlite3.Connection:
     return database
 
 
-def _validate_schema(database: sqlite3.Connection) -> None:
-    for table, required in TABLE_COLUMNS.items():
+def _schema_mode(database: sqlite3.Connection) -> str:
+    present = {
+        str(row[0])
+        for row in database.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    }
+    for mode, tables in (
+        ("v2", V2_TABLE_COLUMNS),
+        ("legacy", LEGACY_TABLE_COLUMNS),
+    ):
+        if set(tables) <= present:
+            return mode
+    missing_v2 = sorted(set(V2_TABLE_COLUMNS) - present)
+    missing_legacy = sorted(set(LEGACY_TABLE_COLUMNS) - present)
+    msg = (
+        "OpenCode database has no supported schema "
+        f"(missing V2: {', '.join(missing_v2)}; "
+        f"missing legacy: {', '.join(missing_legacy)})"
+    )
+    raise ValueError(msg)
+
+
+def _validate_schema(
+    database: sqlite3.Connection, tables: dict[str, frozenset[str]]
+) -> None:
+    for table, required in tables.items():
         # PRAGMA takes no bound parameters; the identifier comes only from the
         # module-level TABLE_COLUMNS literals, and this guard keeps any future
         # edit from interpolating anything that is not a plain table name.
@@ -164,46 +244,29 @@ def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, object]]:
 
 def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
     with closing(_database(data_root)) as database:
-        _validate_schema(database)
+        mode = _schema_mode(database)
+        _validate_schema(
+            database,
+            V2_TABLE_COLUMNS if mode == "v2" else LEGACY_TABLE_COLUMNS,
+        )
         session = [
-            dict(row)
-            for row in database.execute(
-                "SELECT id, project_id, parent_id, directory, title, version, "
-                "agent, model, time_created, time_updated FROM session WHERE id=?",
-                (session_id,),
-            )
+            dict(row) for row in database.execute(_SESSION_QUERY[mode], (session_id,))
         ]
         if len(session) != 1:
             msg = f"expected exactly one OpenCode session for {session_id}"
             raise LookupError(msg)
         return {
-            "schema_version": 1,
+            "schema_version": 2 if mode == "v2" else 1,
+            "source_schema": mode,
             "session": session,
             "todos": [
-                dict(row)
-                for row in database.execute(
-                    "SELECT position, status, priority, content, time_created, "
-                    "time_updated FROM todo WHERE session_id=? ORDER BY position",
-                    (session_id,),
-                )
+                dict(row) for row in database.execute(_TODO_QUERY, (session_id,))
             ],
             "messages": _decode_data(
-                list(
-                    database.execute(
-                        "SELECT id, time_created, time_updated, data FROM message "
-                        "WHERE session_id=? ORDER BY time_created, id",
-                        (session_id,),
-                    )
-                )
+                list(database.execute(_MESSAGE_QUERY[mode], (session_id,)))
             ),
             "parts": _decode_data(
-                list(
-                    database.execute(
-                        "SELECT id, message_id, time_created, time_updated, data "
-                        "FROM part WHERE session_id=? ORDER BY time_created, id",
-                        (session_id,),
-                    )
-                )
+                list(database.execute(_PART_QUERY[mode], (session_id,)))
             ),
         }
 
