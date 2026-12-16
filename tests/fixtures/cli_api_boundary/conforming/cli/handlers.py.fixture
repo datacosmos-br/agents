@@ -1,0 +1,7 @@
+from __future__ import annotations
+
+from app.services.report import ReportService
+
+
+def handle(service: ReportService) -> int:
+    return service.execute()
