@@ -47,7 +47,7 @@ delete, never an added rule, helper or checklist step.
 
 ## Output format
 
-```
+```text
 ## Post-mortem: <session id> (<bead>, <branch>, <PR>)
 ### Findings
 N. <violation> — rule: <path>; evidence: <command/SHA/log>; fix: <owner change>

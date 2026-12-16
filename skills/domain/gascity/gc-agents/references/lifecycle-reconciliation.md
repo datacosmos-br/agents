@@ -101,7 +101,7 @@ fi
 `request-restart` exits 0 when the controller kills the process tree, the runtime is
 already gone, or on SIGINT/SIGTERM. It exits **1 with a diagnostic** after
 `max(5 x patrol_interval, 5min)` (cap 30min) — that exit means _investigate controller
-health_, never _retry_. An interrupted request stays set for the next tick.
+health_, never *retry*. An interrupted request stays set for the next tick.
 
 `heartbeat` neither suspends the session nor changes sleep intent; wrap long silent
 operations that would otherwise trip a false-alarm idle kill.
@@ -121,7 +121,7 @@ replace `pool.min` / `pool.max`, which remain only as legacy override fields.
 | `max_session_age` (+ `_jitter`) | preemptive restart of long-lived sessions; idle-gated; jitter desynchronizes a fleet                   |
 
 **`scale_check` is additive under bead-backed reconciliation** — it reports only how
-many _new generic_ sessions to start, because assigned work is resumed separately.
+many *new generic* sessions to start, because assigned work is resumed separately.
 Legacy no-store evaluation reads it as the absolute desired count — the common
 misconfiguration.
 
