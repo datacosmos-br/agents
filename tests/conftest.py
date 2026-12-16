@@ -96,6 +96,17 @@ def governance_source_fixture(
         shutil.rmtree(root)
 
 
+@pytest.fixture
+def editable_bundle(governance_source_fixture: Path) -> GovernanceBundle:
+    """Prepare a private source tree for mutation tests.
+
+    Returns:
+        The snapshot captured before the test changes its sources.
+
+    """
+    return GovernanceBundle.load(governance_source_fixture)
+
+
 @pytest.fixture(params=[None, 0, 2])
 def cli_return_code(request: pytest.FixtureRequest) -> int | None:
     """Return a controlled exit code for the public CLI boundary."""

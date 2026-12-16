@@ -38,9 +38,9 @@ faster, lighter, and more responsive.
 ## Analysis Commands
 
 ```bash
-make audit
-make runtime
-make lint
+flext-infra run -- make audit
+flext-infra run -- make runtime
+flext-infra run -- make lint
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
@@ -140,8 +140,8 @@ const sortedItems = useMemo(
 **Bundle Analysis Checklist:**
 
 ```bash
-make audit
-make lint
+flext-infra run -- make audit
+flext-infra run -- make lint
 ```
 
 **Optimization Strategies:**
@@ -311,7 +311,7 @@ useEffect(() => {
 # 5. Look for detached DOM nodes, event listeners, closures
 
 # Node.js memory debugging
-make lint
+flext-infra run -- make lint
 # Open chrome://inspect
 # Take heap snapshots and compare
 ```
@@ -321,8 +321,8 @@ make lint
 ### Lighthouse Audits
 
 ```bash
-make runtime
-make lint
+flext-infra run -- make runtime
+flext-infra run -- make lint
 ```
 
 ### Performance Budgets

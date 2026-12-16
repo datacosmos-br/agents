@@ -176,10 +176,10 @@ MLE review should compose existing SWE review surfaces instead of replacing them
 Use what exists in the project. Do not install new packages without approval.
 
 ```bash
-make audit
-make runtime
-make lint
-make test
+flext-infra run -- make audit
+flext-infra run -- make runtime
+flext-infra run -- make lint
+flext-infra run -- make test
 ```
 
 For notebooks, inspect executed outputs and hidden state. Flag notebooks that are

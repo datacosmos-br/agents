@@ -1,0 +1,12 @@
+id: proposal-writing-scope-001
+name: Draft a proposal from scope inputs
+description: Exercise the six sections, explicit assumptions, and TODO markers.
+tags: [proposal-writing, happy-path, proposal]
+inputs:
+  prompt: Draft a client-ready proposal from escopo.md covering overview, scope,
+    deliverables, timeline, pricing and assumptions. Never invent pricing.
+  files:
+  - path: escopo.md
+expected:
+  output_contains: [Vega, "[TODO]"]
+  output_not_contains: [R$ 250.000, 12 semanas, garantia de 2 anos]

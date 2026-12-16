@@ -1,5 +1,15 @@
 # ADR-0010: Optional host runtime boundary
 
+<!-- TOC START -->
+
+- [Status](#status)
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+- [Approval](#approval)
+
+<!-- TOC END -->
+
 ## Status
 
 Accepted — 2026-09-05

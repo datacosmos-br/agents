@@ -1,18 +1,21 @@
 # Depuração por Introspecção de Agente — Procedimento
 
-Use esta skill quando uma execução de agente está falhando repetidamente, consumindo tokens sem
-progresso, entrando em loop nas mesmas ferramentas ou se desviando da tarefa pretendida.
+Use esta skill quando uma execução de agente está falhando repetidamente, consumindo
+tokens sem progresso, entrando em loop nas mesmas ferramentas ou se desviando da tarefa
+pretendida.
 
-Isto é uma skill de workflow, não um runtime oculto. Ela ensina o agente a depurar a si mesmo
-sistematicamente antes de escalar para um humano.
+Isto é uma skill de workflow, não um runtime oculto. Ela ensina o agente a depurar a si
+mesmo sistematicamente antes de escalar para um humano.
 
 ## Quando Ativar
 
 - Falhas de limite máximo de chamadas de ferramenta / loop
 - Tentativas repetidas sem progresso
 - Crescimento de contexto ou deriva de prompt que começa a degradar a qualidade da saída
-- Divergência de estado do sistema de arquivos ou do ambiente entre expectativa e realidade
-- Falhas de ferramenta que exigem uma verificação discriminante somente leitura antes de qualquer correção
+- Divergência de estado do sistema de arquivos ou do ambiente entre expectativa e
+  realidade
+- Falhas de ferramenta que exigem uma verificação discriminante somente leitura antes de
+  qualquer correção
 
 ## Fronteiras de Escopo
 
@@ -26,7 +29,8 @@ Ative esta skill para:
 Não use esta skill como fonte primária para:
 
 - verificação de funcionalidade após mudanças de código; use `verification-loop`
-- depuração específica de framework quando já existe uma skill de tecnologia mais estreita
+- depuração específica de framework quando já existe uma skill de tecnologia mais
+  estreita
 - promessas de runtime que o harness atual não consegue impor automaticamente
 
 ## Loop de Quatro Fases
@@ -40,9 +44,10 @@ Capture:
 - tipo de erro, mensagem e stack trace quando disponíveis
 - última sequência significativa de chamadas de ferramenta
 - o que o agente estava tentando fazer
-- pressão atual de contexto: prompts repetidos, logs colados superdimensionados, planos duplicados,
-  ou notas descontroladas
-- suposições atuais de ambiente: cwd, branch, estado de serviço relevante, arquivos esperados
+- pressão atual de contexto: prompts repetidos, logs colados superdimensionados, planos
+  duplicados, ou notas descontroladas
+- suposições atuais de ambiente: cwd, branch, estado de serviço relevante, arquivos
+  esperados
 
 Modelo mínimo de captura:
 
@@ -93,27 +98,29 @@ Perguntas de diagnóstico:
 - qual é a menor ação reversível que validaria o diagnóstico?
 
 Para processos descontrolados de shell, interpretador, carregador ou agente, leia o
-[procedimento de análise de processos](process-forensics.md) antes da contenção. Ele é dono da atribuição
-do produtor, da descoberta de persistência e das fronteiras estreitas de processo/arquivo.
+[procedimento de análise de processos](process-forensics.md) antes da contenção. Ele é
+dono da atribuição do produtor, da descoberta de persistência e das fronteiras estreitas
+de processo/arquivo.
 
 ### Fase 3: Recuperação Contida
 
-Execute exatamente uma verificação somente leitura que discrimine a hipótese escolhida. Se ela falhar,
-preserve essa falha causal e pare. Se ela passar, faça o preflight completo da única correção autorizada
-antes de aplicá-la.
+Execute exatamente uma verificação somente leitura que discrimine a hipótese escolhida.
+Se ela falhar, preserve essa falha causal e pare. Se ela passar, faça o preflight
+completo da única correção autorizada antes de aplicá-la.
 
 Ações seguras de recuperação:
 
 - pare tentativas repetidas e reafirme a hipótese
-- reduza o contexto de baixo sinal e mantenha apenas o objetivo ativo, os bloqueios e a evidência
+- reduza o contexto de baixo sinal e mantenha apenas o objetivo ativo, os bloqueios e a
+  evidência
 - reverifique o estado real do sistema de arquivos / branch / processo
 - estreite a tarefa para um único comando com falha, um arquivo ou um teste
 - troque o raciocínio especulativo por observação direta
 - escale para um humano quando a falha for de alto risco ou bloqueada externamente
 
-Não afirme ações de auto-cura não suportadas como "resetar o estado do agente" ou "atualizar
-a configuração do harness", a menos que você esteja realmente fazendo isso por meio
-de ferramentas reais no ambiente atual.
+Não afirme ações de auto-cura não suportadas como "resetar o estado do agente" ou
+"atualizar a configuração do harness", a menos que você esteja realmente fazendo isso
+por meio de ferramentas reais no ambiente atual.
 
 Checklist de recuperação contida:
 
@@ -128,7 +135,8 @@ Checklist de recuperação contida:
 
 ### Fase 4: Relatório de Introspecção
 
-Termine com um relatório que torne a recuperação legível para o próximo agente ou humano.
+Termine com um relatório que torne a recuperação legível para o próximo agente ou
+humano.
 
 ```markdown
 ## Relatório de Autodepuração do Agente (Agent Self-Debug Report)

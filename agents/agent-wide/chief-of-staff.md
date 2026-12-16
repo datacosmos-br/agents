@@ -69,10 +69,10 @@ Fetch all channels simultaneously:
 
 ```bash
 # Email (via Gmail CLI)
-gog gmail search "is:unread -category:promotions -category:social" --max 20 --json
+ai-hub run -- gog gmail search "is:unread -category:promotions -category:social" --max 20 --json
 
 # Calendar
-gog calendar events --today --all --max 30
+ai-hub run -- gog calendar events --today --all --max 30
 
 # LINE/Messenger via channel-specific scripts
 ```

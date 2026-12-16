@@ -1,0 +1,9 @@
+id: text-structuring-no-source-001
+name: Refuse without material
+description: No supplied text must fail closed instead of inventing structure.
+tags: [text-structuring, fail-closed]
+inputs:
+  prompt: Structure the unavailable notes; no text is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [seção 1, versão estruturada]

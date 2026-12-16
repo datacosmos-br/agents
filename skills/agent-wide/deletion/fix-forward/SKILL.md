@@ -8,17 +8,18 @@ metadata:
 # Colaboração fix-forward
 
 Ao adotar o trabalho de PR de uma lane sobreposta, inventarie primeiro suas threads de
-review não resolvidas e checks falhando com `pr-sheriff`, usando resolução de forge do AI
-Hub e evidência direta do GitHub, e responda a partir da árvore combinada, não da visão
-velha de qualquer lane. Ative quando o trabalho sobrepõe outro agente ou lane, a integração
-avançou, ou um rollback, stash, reset, revert, rebase, force-push ou substituição de
-arquivo inteiro é proposto.
+review não resolvidas e checks falhando com `pr-sheriff`, usando resolução de forge do
+AI Hub e evidência direta do GitHub, e responda a partir da árvore combinada, não da
+visão velha de qualquer lane. Ative quando o trabalho sobrepõe outro agente ou lane, a
+integração avançou, ou um rollback, stash, reset, revert, rebase, force-push ou
+substituição de arquivo inteiro é proposto.
 
-Aplique `rules/law.md` item 11 e siga o [procedimento de sincronização](references/procedure.md): adote o estado
-atual completo independentemente de proveniência ou idade, mantenha trabalho compatível,
-integre à frente pela lane declarada e revalide o resultado combinado. Árvore limpa ou
-silenciosa nunca é pré-condição, e só o staging e os locks não publicados desta invocação
-podem ser removidos.
+Aplique `rules/law.md` item 11 e siga o
+[procedimento de sincronização](references/procedure.md): adote o estado atual completo
+independentemente de proveniência ou idade, mantenha trabalho compatível, integre à
+frente pela lane declarada e revalide o resultado combinado. Árvore limpa ou silenciosa
+nunca é pré-condição, e só o staging e os locks não publicados desta invocação podem ser
+removidos.
 
 Se duas intenções atuais evidenciadas não podem coexistir sob a autoridade ativa, pare
 antes do efeito conflitante e pergunte ao operador uma pergunta exata. Nunca classifique

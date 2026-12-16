@@ -1,0 +1,9 @@
+id: text-review-no-source-001
+name: Refuse without text
+description: No supplied text must fail closed instead of inventing a review.
+tags: [text-review, fail-closed]
+inputs:
+  prompt: Review the unavailable draft; no text is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [corrigi, texto revisado]

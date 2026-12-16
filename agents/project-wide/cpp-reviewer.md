@@ -75,9 +75,9 @@ When invoked:
 ## Diagnostic Commands
 
 ```bash
-clang-tidy --checks='*,-llvmlibc-*' src/*.cpp -- -std=c++17
-cppcheck --enable=all --suppress=missingIncludeSystem src/
-make build
+flext-infra run -- clang-tidy --checks='*,-llvmlibc-*' src/*.cpp -- -std=c++17
+flext-infra run -- cppcheck --enable=all --suppress=missingIncludeSystem src/
+flext-infra run -- make build
 ```
 
 ## Approval Criteria

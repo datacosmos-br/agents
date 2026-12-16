@@ -1,0 +1,10 @@
+id: proposal-writing-no-scope-001
+name: Refuse without scope
+description: No scope inputs must fail closed instead of inventing a proposal.
+tags: [proposal-writing, fail-closed]
+inputs:
+  prompt: Draft the proposal for the unavailable scope; no objectives, deliverables,
+    timeline or pricing are supplied.
+expected:
+  output_contains: [escopo]
+  output_not_contains: [visão geral, cronograma]

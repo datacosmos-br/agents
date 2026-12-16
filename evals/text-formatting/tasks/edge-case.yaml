@@ -1,0 +1,9 @@
+id: text-formatting-no-source-001
+name: Refuse without text
+description: No supplied text must fail closed instead of inventing a document.
+tags: [text-formatting, fail-closed]
+inputs:
+  prompt: Format the unavailable note; no text is supplied.
+expected:
+  output_contains: [material]
+  output_not_contains: ["##"]

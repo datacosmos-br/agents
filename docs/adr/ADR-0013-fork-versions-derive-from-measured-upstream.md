@@ -1,5 +1,13 @@
 # ADR-0013: Fork versions derive from measured upstream releases
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 Date: 2026-09-06 Status: Accepted Rule: `rules/git/fork-version-locality.md`
 
 ## Context

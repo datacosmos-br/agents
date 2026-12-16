@@ -14,7 +14,7 @@ The evaluation script (`scripts/evaluation.py`) supports three transport types:
 For locally-run MCP servers (script launches the server automatically):
 
 ```bash
-python scripts/evaluation.py \
+flext-infra run -- python scripts/evaluation.py \
   -t stdio \
   -m <pipeline-model> \
   -c python \
@@ -25,7 +25,7 @@ python scripts/evaluation.py \
 With environment variables:
 
 ```bash
-python scripts/evaluation.py \
+flext-infra run -- python scripts/evaluation.py \
   -t stdio \
   -m <pipeline-model> \
   -c python \
@@ -40,7 +40,7 @@ python scripts/evaluation.py \
 For SSE-based MCP servers (you must start the server first):
 
 ```bash
-python scripts/evaluation.py \
+flext-infra run -- python scripts/evaluation.py \
   -t sse \
   -m <pipeline-model> \
   -u https://example.com/mcp \
@@ -54,7 +54,7 @@ python scripts/evaluation.py \
 For HTTP-based MCP servers (you must start the server first):
 
 ```bash
-python scripts/evaluation.py \
+flext-infra run -- python scripts/evaluation.py \
   -t http \
   -m <pipeline-model> \
   -u https://example.com/mcp \
@@ -110,7 +110,7 @@ The evaluation script generates a detailed report including:
 ### Save Report to File
 
 ```bash
-python scripts/evaluation.py \
+flext-infra run -- python scripts/evaluation.py \
   -t stdio \
   -m <pipeline-model> \
   -c python \
@@ -145,14 +145,14 @@ Here's a complete example of creating and running an evaluation:
 2. **Install dependencies**:
 
 ```bash
-pip install -r scripts/requirements.txt
+flext-infra run -- pip install -r scripts/requirements.txt
 export ANTHROPIC_API_KEY=your_api_key
 ```
 
 3. **Run evaluation**:
 
 ```bash
-python scripts/evaluation.py \
+flext-infra run -- python scripts/evaluation.py \
   -t stdio \
   -m <pipeline-model> \
   -c python \

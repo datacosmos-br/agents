@@ -24,7 +24,8 @@ MCP)**
 
 ```xml
 <qa_pair>
-   <question>Locate the initiative focused on improving customer onboarding that was completed in late 2023. The project lead created a retrospective document after completion. What was the lead's role title at that time?</question>
+    <question>Locate the initiative focused on improving customer onboarding that was completed in late 2023. The project lead created a retrospective
+    document after completion. What was the lead's role title at that time?</question>
    <answer>Product Manager</answer>
 </qa_pair>
 ```
@@ -43,7 +44,8 @@ This question is good because:
 
 ```xml
 <qa_pair>
-   <question>Among all bugs reported in January 2024 that were marked as critical priority, which assignee resolved the highest percentage of their assigned bugs within 48 hours? Provide the assignee's username.</question>
+    <question>Among all bugs reported in January 2024 that were marked as critical priority, which assignee resolved the highest percentage of their
+    assigned bugs within 48 hours? Provide the assignee's username.</question>
    <answer>alex_eng</answer>
 </qa_pair>
 ```
@@ -160,13 +162,13 @@ your MCP server.
 1. **Install Dependencies**
 
    ```bash
-   pip install -r scripts/requirements.txt
+   flext-infra run -- pip install -r scripts/requirements.txt
    ```
 
    Or install manually:
 
    ```bash
-   pip install anthropic mcp
+   flext-infra run -- pip install anthropic mcp
    ```
 
 2. **Set API Key**

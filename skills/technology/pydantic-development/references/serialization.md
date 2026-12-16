@@ -51,7 +51,6 @@ a different purpose: schema exclusion (for example `SkipJsonSchema`) and dump ex
 - The declared result/error boundary converts native validation failure while
   preserving the original cause. Resolve its actual public `u`/`e` capability at the
   selected supplier; a copied helper name is not runtime proof.
-
 - Catching `ValidationError` anywhere else to normalize, default, retry, or aggregate is
   a violation — the first exception escapes with its traceback.
 - Models annotate ports: `p` protocols + `r` outcomes + `m` payloads; `t` aliases carry

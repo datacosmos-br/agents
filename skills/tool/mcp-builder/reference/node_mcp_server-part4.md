@@ -284,13 +284,13 @@ Always build your TypeScript code before running:
 
 ```bash
 # Build the project
-npm run build
+flext-infra run -- npm run build
 
 # Run the server
-npm start
+flext-infra run -- npm start
 
 # Development with auto-reload
-npm run dev
+flext-infra run -- npm run dev
 ```
 
 Always ensure `npm run build` completes successfully before considering the

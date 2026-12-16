@@ -1,0 +1,7 @@
+description: Deduplication quality, unique-detail preservation, and uncertainty handling.
+prompt: |-
+  Grade the deduplication-review response. Pass only when it lists each duplicate with
+  a reason, recommends a consolidation that keeps the clearest complete wording,
+  separates genuinely unique information, and returns a cleaned version that preserves
+  meaning and unique details. Reject silent removals, invented content, and unlabeled
+  uncertain cases.

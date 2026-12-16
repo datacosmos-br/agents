@@ -1,5 +1,13 @@
 # ADR-0028 — Census and debt maps are evidence only against the locked runtime
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Amended by ADR-0038 **Date:** 2026-09-27 **Scope:** laws 1 and 9 of
 `rules/law.md`, `skills/project-wide/configuration/workspace-toolchain/SKILL.md`,
 `commands/governance/session-preflight.md`

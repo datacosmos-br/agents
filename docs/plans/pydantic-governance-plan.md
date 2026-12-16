@@ -1,6 +1,25 @@
 # Pydantic Governance Program — Living Plan
 
-**Revision:** 2026-11-29.1 · **Author:** Marlon Costa <marlon.costa@datacosmos.com.br> · Datacosmos.
+<!-- TOC START -->
+
+- [Current execution boundary — reconciled 2026-11-29](#current-execution-boundary-reconciled-2026-11-29)
+- [Historical status dashboard (2026-09-08, post-landing)](#historical-status-dashboard-2026-09-08-post-landing)
+- [Next actions (ordered queue, estimates are focused agent-work hours)](#next-actions-ordered-queue-estimates-are-focused-agent-work-hours)
+- [Goal](#goal)
+- [Discoveries (living)](#discoveries-living)
+- [Phase 1 — Governance documents (agents repo, lane feat/pydantic-governance)](#phase-1-governance-documents-agents-repo-lane-featpydantic-governance)
+- [Phase 2 — flext-core facade exports (lane in flext-core)](#phase-2-flext-core-facade-exports-lane-in-flext-core)
+- [Phase 3 — Superproject law pointers (lane in flext)](#phase-3-superproject-law-pointers-lane-in-flext)
+- [Phase 4 — Beads + automated migration](#phase-4-beads-automated-migration)
+- [Phase 5 — reconcile toolchain acceptance with current owners](#phase-5-reconcile-toolchain-acceptance-with-current-owners)
+- [Phase 6 — agents repo convergence with FLEXT](#phase-6-agents-repo-convergence-with-flext)
+- [Propagation protocol (every phase)](#propagation-protocol-every-phase)
+- [Change log](#change-log)
+
+<!-- TOC END -->
+
+**Revision:** 2026-11-29.1 · **Author:** Marlon Costa <marlon.costa@datacosmos.com.br> ·
+Datacosmos.
 
 > Status: ACTIVE · Owner: operator request 2026-09-08 · Coordinator session of
 > 2026-09-08 (landings below). This document is the execution reference base for the
@@ -13,11 +32,11 @@
 The remaining enforcement, migration and convergence requirements keep their existing
 `flext-vjj1s.*` owners. Their live state is not established by this document.
 [ADR-0042](../adr/ADR-0042-single-check-gate.md) and
-[canonical commands](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) supersede the old
-lock-removal procedure: setup consumes committed locks; only `make upg` changes them.
-Follow the active operator's cycle and each repository's declared native verbs.
-The September receipts below are historical evidence, not current tool versions,
-tracker status or permission to delete locks.
+[canonical commands](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+supersede the old lock-removal procedure: setup consumes committed locks; only
+`make upg` changes them. Follow the active operator's cycle and each repository's
+declared native verbs. The September receipts below are historical evidence, not current
+tool versions, tracker status or permission to delete locks.
 
 ## Historical status dashboard (2026-09-08, post-landing)
 
@@ -27,13 +46,13 @@ tracker status or permission to delete locks.
 | 1 — governance docs          | rule + skill + command + evals (agents repo)                                      | **DONE**                     | merge `c11ffa08` on `dev` (+`cf76d6f9`); gates exit 0; bundle 121 skills; waza 121 suites 0 MISS                                              | (program base)             |
 | 2 — facade exports           | `m.StringConstraints/SerializeAsAny/FailFast/Discriminator/InstanceOf/ValidateAs` | **DONE**                     | flext-core PR #441 merge `9e3d1628d` on `0.12.0-dev`; six symbols import-proven; 2649 pass / 13 pre-existing (byte-identical to base)         | `flext-vjj1s.1` CLOSED     |
 | 3 — superproject pointers    | `AGENTS.md` + `flext-law` + gitlink rollup                                        | **DONE**                     | flext PR #207 merge `f751d6029`; `git ls-tree` proves gitlink `9e3d1628d`                                                                     | `flext-vjj1s.4` CLOSED     |
-| 4 — enforcement + migration  | native codemod rules (flext-infra) then `make mod` fleet migration                      | **OPEN — next**              | beads filed; `.2`/`.3` open; `.3` blocked by `.2`                                                                                             | `flext-vjj1s.2`, `.3` OPEN |
+| 4 — enforcement + migration  | native codemod rules (flext-infra) then `make mod` fleet migration                | **OPEN — next**              | beads filed; `.2`/`.3` open; `.3` blocked by `.2`                                                                                             | `flext-vjj1s.2`, `.3` OPEN |
 | 5 — mise.lock extermination  | generator + global + repos                                                        | **~70% DONE**                | ai-hub ✓, agents repo PR #127 `cf76d6f9` ✓; REMAINS: flext member `mise.lock` deletions + `.mise.toml.j2` unlocked confirmation               | `flext-vjj1s.5` OPEN       |
 | 6 — agents↔FLEXT convergence | centralized Make + generated `.mise` + toolchain drift                            | **OPEN (epic)**              | owns: `--workspace` gate drift, `deferred-self-reference`, testmon+cov runner defect                                                          | `flext-vjj1s.6` OPEN       |
 
-Completion reported by that snapshot: foundation (docs/exports/pointers/runtime regime) **100% landed and
-active**; enforcement+migration is the remaining core (~40% of total effort);
-convergence is a separate follow-on epic.
+Completion reported by that snapshot: foundation (docs/exports/pointers/runtime regime)
+**100% landed and active**; enforcement+migration is the remaining core (~40% of total
+effort); convergence is a separate follow-on epic.
 
 > **Status update 2026-09-18 (measured, campaign agents):** every remaining item
 > (`.2`/`.3`/`.5` remainder/`.6`) lives in the flext tracker (`flext-vjj1s.*`, DB

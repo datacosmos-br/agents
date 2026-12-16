@@ -86,11 +86,11 @@ When invoked:
 ## Diagnostic Commands
 
 ```bash
-./vendor/bin/phpstan analyse --level max # Type safety and errors
-./vendor/bin/psalm --show-info=true      # Static analysis
-./vendor/bin/pint --test                 # PSR-12 formatting
-./vendor/bin/phpunit --coverage-text     # Test coverage
-composer audit                           # Dependency vulnerabilities
+flext-infra run -- ./vendor/bin/phpstan analyse --level max # Type safety and errors
+flext-infra run -- ./vendor/bin/psalm --show-info=true      # Static analysis
+flext-infra run -- ./vendor/bin/pint --test                 # PSR-12 formatting
+flext-infra run -- ./vendor/bin/phpunit --coverage-text     # Test coverage
+flext-infra run -- composer audit                           # Dependency vulnerabilities
 ```
 
 ## Review Output Format

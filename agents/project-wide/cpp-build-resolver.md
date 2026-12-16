@@ -33,10 +33,10 @@ build errors, CMake issues, and linker warnings with **minimal, surgical changes
 Run these in order:
 
 ```bash
-make build
+flext-infra run -- make build
 
-clang-tidy src/*.cpp -- -std=c++17 2> /dev/null || echo "clang-tidy not available"
-cppcheck --enable=all src/ 2> /dev/null || echo "cppcheck not available"
+flext-infra run -- clang-tidy src/*.cpp -- -std=c++17
+flext-infra run -- cppcheck --enable=all src/
 ```
 
 ## Resolution Workflow
@@ -67,7 +67,7 @@ cppcheck --enable=all src/ 2> /dev/null || echo "cppcheck not available"
 ## CMake Troubleshooting
 
 ```bash
-make build
+flext-infra run -- make build
 ```
 
 ## Key Principles

@@ -51,9 +51,9 @@ files through ad hoc shell commands.
 ## Diagnostic Commands
 
 ```bash
-make runtime
-make lint
-make build
+flext-infra run -- make runtime
+flext-infra run -- make lint
+flext-infra run -- make build
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
@@ -154,9 +154,9 @@ Common triggers:
 ### Dependency Issues
 
 ```bash
-npm ls react        # check for duplicates
-npm ls @types/react # check version alignment
-npm dedupe          # consolidate duplicates
+flext-infra run -- npm ls react        # check for duplicates
+flext-infra run -- npm ls @types/react # check version alignment
+flext-infra run -- npm dedupe          # consolidate duplicates
 # Only when `npm ls react` reports duplicates or a version mismatch with `@types/react`.
 # Upgrade react and react-dom as a pair (matching the major already in use) — never independently.
 # Replace <major> with the project's React major (17 / 18 / 19); jumping majors is a separate, deliberate change.

@@ -7,24 +7,24 @@ Run these before considering docs work complete. They are ordered cheapest-first
 ```bash
 # 1. Docs sync: nav<->file consistency + local markdown links resolve.
 #    This is the gate the pre-commit hook runs for docs changes.
-make check-docs # == go test ./test/docsync
+ai-hub run -- make check-docs # == go test ./test/docsync
 
 # 2. Diagrams: re-render any changed Excalidraw source to SVG (idempotent).
-make diagrams-excalidraw
+ai-hub run -- make diagrams-excalidraw
 
 # 3. Generated reference docs: regenerate after editing the Go source they
 #    come from (Cobra Long: strings, config struct doc comments).
-go run ./cmd/genschema # writes docs/reference/{cli.md,config.md,schema/*}
+ai-hub run -- go run ./cmd/genschema # writes docs/reference/{cli.md,config.md,schema/*}
 
 # 4. API / dashboard: required when you touch internal/api/, the OpenAPI spec,
 #    docs/reference/schema/openapi.*, or the dashboard. dashboard-check alone
 #    typechecks/builds/tests against whatever client is already on disk — it
 #    does not regenerate it, so it misses a client that's drifted from the
 #    spec. dashboard-ci adds that regen + fail-on-drift check.
-make dashboard-ci
+ai-hub run -- make dashboard-ci
 
 # 5. Live preview while editing.
-make docs-dev # or: ./mint.sh dev   -> http://localhost:3000
+ai-hub run -- make docs-dev # or: ./mint.sh dev   -> http://localhost:3000
 ```
 
 ## Principles the gates don't fully cover

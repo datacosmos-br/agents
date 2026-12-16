@@ -2,8 +2,8 @@
 
 Activate when continuously reconciling a selected Beads store against current
 integration, workspace, runtime, plan, documentation, code, or external-tracker
-evidence. Read the procedure in [organization procedure](organization-procedure.md) before any
-tracker write.
+evidence. Read the procedure in [organization procedure](organization-procedure.md)
+before any tracker write.
 
 ## Safety Contract
 
@@ -13,10 +13,10 @@ tracker write.
 - Start every reorganization session from the canonical snapshot: `bd list --all --flat
   --status open,in_progress,blocked,deferred --limit 0 --json
   > <project>.json`; derive the control CSV with columns `id,title,status,priority,type,parent,reval_tag,action,notes_head`.
-- Any `bd list` without `--all --flat --limit 0` truncates silently or renders the tree: a truncated listing
-  never authorizes conclusions about population. `--limit 0` is reserved for this
-  explicitly requested complete population; bounded, reviewed slices go through
-  `reconcile-inventory.sh` below.
+- Any `bd list` without `--all --flat --limit 0` truncates silently or renders the tree:
+  a truncated listing never authorizes conclusions about population. `--limit 0` is
+  reserved for this explicitly requested complete population; bounded, reviewed slices
+  go through `reconcile-inventory.sh` below.
 - Use `scripts/reconcile-inventory.sh --limit <n> --integration <ref>` with either
   `--dry-run` or `--output <file.csv>`. `--beads` may be repeated or hold
   comma-separated IDs; `--offset` resumes the sweep past already-reviewed rows, and

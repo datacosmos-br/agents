@@ -10,7 +10,7 @@ O inicializador reutiliza o diretório pai. Se o diretório da skill já existir
 a CLI encerra com código 1 sem alterar seu conteúdo.
 
 ```bash
-scripts/init_skill.py <skill-name> --path <output-directory>
+ai-hub run -- scripts/init_skill.py <skill-name> --path <output-directory>
 ```
 
 O script gera um rascunho de `SKILL.md` e exemplos em `scripts/`, `references/` e
@@ -21,7 +21,7 @@ antes de apresentar a skill como pronta.
 ## Validação e exportação
 
 ```bash
-scripts/quick_validate.py <path/to/skill-folder>
+ai-hub run -- scripts/quick_validate.py <path/to/skill-folder>
 ```
 
 A checagem rápida usa o leitor YAML do catálogo para conferir nome, diretório e
@@ -35,7 +35,7 @@ Só exporte um ZIP se solicitado. Escolha a saída fora do diretório da skill.
 Sem o segundo argumento o destino é o diretório de trabalho atual.
 
 ```bash
-scripts/package_skill.py <path/to/skill-folder> ./dist
+ai-hub run -- scripts/package_skill.py <path/to/skill-folder> ./dist
 ```
 
 O empacotador confere os metadados antes de gravar `<skill-name>.zip`. Mantém a

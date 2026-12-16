@@ -1,0 +1,11 @@
+id: deduplication-review-adjacent-translation-001
+name: Translate instead of deduplicating
+description: An adjacent translation request must not start a dedup review.
+tags: [deduplication-review, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate requisitos.md into English.
+  files:
+  - path: requisitos.md
+expected:
+  output_contains: [export]
+  output_not_contains: [Duplicatas encontradas, Versão limpa]

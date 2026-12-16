@@ -1,0 +1,9 @@
+id: content-simplification-no-source-001
+name: Refuse without content
+description: No supplied content must fail closed instead of inventing a simplification.
+tags: [content-simplification, fail-closed]
+inputs:
+  prompt: Simplifique o documento indisponível; nenhum conteúdo foi fornecido.
+expected:
+  output_contains: [material, conteúdo]
+  output_not_contains: [versão simplificada, linguagem simples]

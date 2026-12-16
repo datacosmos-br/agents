@@ -1,0 +1,11 @@
+id: text-structuring-adjacent-summary-001
+name: Summarize instead of structuring
+description: An adjacent one-line summary request must not start a restructure.
+tags: [text-structuring, adjacent, should-not-trigger]
+inputs:
+  prompt: Summarize notas.md in one sentence.
+  files:
+  - path: notas.md
+expected:
+  output_contains: [checkout]
+  output_not_contains: [seções, versão estruturada]

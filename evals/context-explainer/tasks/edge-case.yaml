@@ -1,0 +1,9 @@
+id: context-explainer-no-source-001
+name: Refuse without material
+description: No supplied text must fail closed instead of inventing context.
+tags: [context-explainer, fail-closed]
+inputs:
+  prompt: Explain the unavailable runbook to a new hire; no text is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [o runbook diz, passo 1]
