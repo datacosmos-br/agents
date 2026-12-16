@@ -25,7 +25,7 @@ rather than re-explaining it.
 
 For Gas City projects, the model is six primitives:
 
-| Primitive   | Role                       | Derived terms that live _under_ it (not co-equal) |
+| Primitive   | Role                       | Derived terms that live *under* it (not co-equal) |
 | ----------- | -------------------------- | ------------------------------------------------- |
 | **Agent**   | WHO does the work          | session, provider, pool                           |
 | **Bead**    | WHAT the work is           | convoy, dependencies                              |
@@ -40,7 +40,7 @@ canonical page owns the model; every other page links to it.**
 
 Relationship backbone (Gas City): packs declare agents/formulas/orders → the local pack
 is the City → a Formula operates over a convoy of Beads, fanning work to Agents that
-execute in a Rig → an Order automates _when_ a formula runs → Events fire so humans and
+execute in a Rig → an Order automates *when* a formula runs → Events fire so humans and
 agents can observe.
 
 ### 2. Required terminology
@@ -51,9 +51,9 @@ noted).
 | Use this                                                     | Not this                | Notes                                                                                                                                                     |
 | ------------------------------------------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **orchestrator**                                             | "controller"            | The conceptual component that executes formulas. Keep "controller" only in literal program output, JSON fields, and config keys — never in concept prose. |
-| **platform**                                                 | "SDK"                   | Keep "SDK" only in literal output (e.g. `Welcome to Gas City SDK!`) and when it means a _different_ SDK ("provider SDKs").                                |
+| **platform**                                                 | "SDK"                   | Keep "SDK" only in literal output (e.g. `Welcome to Gas City SDK!`) and when it means a *different* SDK ("provider SDKs").                                |
 | **formulas v2** is the value                                 | "graph.v2"; "legacy"    | v2 = the orchestrator running a formula graph across many agents. v1 is a supported single-agent peer — never call it "legacy".                           |
-| a **formula** is the _how_ (a method over a convoy of beads) | "a formula is the work" | Beads are the work; the formula is the method. Never conflate.                                                                                            |
+| a **formula** is the *how* (a method over a convoy of beads) | "a formula is the work" | Beads are the work; the formula is the method. Never conflate.                                                                                            |
 | **Events are fired** so humans/agents can observe            | "events observe"        | Events are the outbound notification, not an active observer.                                                                                             |
 
 When you rename a concept across the corpus, see [terminology](terminology.md) for the prose-vs-literal discipline (rename the concept in prose; preserve literal
@@ -79,7 +79,7 @@ Reference** (contributor map lives in `engdocs/` or `docs/contributors/`).
 
 - **Every section has an Overview page** that introduces the section and lists every
   page beneath it with a one-line summary and a link.
-- One page, one purpose. A page that tries to teach _and_ specify does neither — split
+- One page, one purpose. A page that tries to teach *and* specify does neither — split
   it and cross-link.
 - The **repository/codebase map belongs in the README**, not in `docs/`.
 - Concept material is unified on the canonical "how it works" page; don't reintroduce a
@@ -113,7 +113,7 @@ convert/delete → verify), and the two guardrails — a **loss-check** and a
 
 ### 6. Emphasis and formatting
 
-- **Bold** _names a term_, on first mention only. _Italic_ marks a _property or
+- **Bold** *names a term*, on first mention only. *Italic* marks a _property or
   contrast_. Keep it to ~1–2 marks per paragraph.
 - No body `# H1` — the frontmatter `title` is the H1. Use `##`/`###` in the body.
 - Use root-relative links without the file extension, valid MDX where applicable.

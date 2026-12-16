@@ -1,9 +1,11 @@
 # Depuração por Introspecção de Agente — Procedimento
 
-Use esta skill quando uma execução de agente está falhando repetidamente, consumindo tokens sem
+Use esta skill quando uma execução de agente está falhando repetidamente,
+consumindo tokens sem
 progresso, entrando em loop nas mesmas ferramentas ou se desviando da tarefa pretendida.
 
-Isto é uma skill de workflow, não um runtime oculto. Ela ensina o agente a depurar a si mesmo
+Isto é uma skill de workflow, não um runtime oculto. Ela ensina o agente a
+depurar a si mesmo
 sistematicamente antes de escalar para um humano.
 
 ## Quando Ativar
@@ -12,7 +14,8 @@ sistematicamente antes de escalar para um humano.
 - Tentativas repetidas sem progresso
 - Crescimento de contexto ou deriva de prompt que começa a degradar a qualidade da saída
 - Divergência de estado do sistema de arquivos ou do ambiente entre expectativa e realidade
-- Falhas de ferramenta que exigem uma verificação discriminante somente leitura antes de qualquer correção
+- Falhas de ferramenta que exigem uma verificação discriminante somente leitura
+  antes de qualquer correção
 
 ## Fronteiras de Escopo
 
@@ -40,7 +43,8 @@ Capture:
 - tipo de erro, mensagem e stack trace quando disponíveis
 - última sequência significativa de chamadas de ferramenta
 - o que o agente estava tentando fazer
-- pressão atual de contexto: prompts repetidos, logs colados superdimensionados, planos duplicados,
+- pressão atual de contexto: prompts repetidos, logs colados superdimensionados,
+  planos duplicados,
   ou notas descontroladas
 - suposições atuais de ambiente: cwd, branch, estado de serviço relevante, arquivos esperados
 
@@ -62,16 +66,16 @@ Modelo mínimo de captura:
 
 Associe a falha a um padrão conhecido antes de mudar qualquer coisa.
 
-| Padrão                                     | Causa provável                                  | Verificação                                                            |
-| ------------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------- |
-| Máximo de chamadas de ferramenta / mesmo comando repetido | loop ou caminho de observador sem saída | inspecione as últimas N chamadas de ferramenta em busca de repetição |
-| Overflow de contexto / raciocínio degradado | notas ilimitadas, planos repetidos, logs superdimensionados | inspecione o contexto recente em busca de duplicação e volume de baixo sinal |
-| `ECONNREFUSED` / timeout                   | caminho de serviço selecionado falhou            | preserve o erro causal e verifique o endpoint configurado em modo somente leitura |
-| `429` / esgotamento de cota                | caminho externo selecionado está indisponível    | preserve a resposta e pare sem outra solicitação                       |
-| arquivo ausente após escrita / diff obsoleto | corrida, cwd errado ou deriva de branch        | reverifique caminho, cwd, git status e existência real do arquivo      |
-| testes ainda falhando após a "correção"    | hipótese errada                                  | isole o teste exato que falha e refaça a derivação do bug              |
-| loop longo com mensagens repetidas        | a mensagem de progresso não prova mudança de estado | compare o estado real antes e depois de cada fase                   |
-| loop que reinicia o próprio guard de ciclo | a iteração descartada remove o estado já visitado    | prove se a iteração seguinte muda as entradas; senão nunca converge |
+| Padrão                                                    | Causa provável                                              | Verificação                                                                       |
+| --------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Máximo de chamadas de ferramenta / mesmo comando repetido | loop ou caminho de observador sem saída                     | inspecione as últimas N chamadas de ferramenta em busca de repetição              |
+| Overflow de contexto / raciocínio degradado               | notas ilimitadas, planos repetidos, logs superdimensionados | inspecione o contexto recente em busca de duplicação e volume de baixo sinal      |
+| `ECONNREFUSED` / timeout                                  | caminho de serviço selecionado falhou                       | preserve o erro causal e verifique o endpoint configurado em modo somente leitura |
+| `429` / esgotamento de cota                               | caminho externo selecionado está indisponível               | preserve a resposta e pare sem outra solicitação                                  |
+| arquivo ausente após escrita / diff obsoleto              | corrida, cwd errado ou deriva de branch                     | reverifique caminho, cwd, git status e existência real do arquivo                 |
+| testes ainda falhando após a "correção"                   | hipótese errada                                             | isole o teste exato que falha e refaça a derivação do bug                         |
+| loop longo com mensagens repetidas                        | a mensagem de progresso não prova mudança de estado         | compare o estado real antes e depois de cada fase                                 |
+| loop que reinicia o próprio guard de ciclo                | a iteração descartada remove o estado já visitado           | prove se a iteração seguinte muda as entradas; senão nunca converge               |
 
 Sondagem de loop, antes de qualquer corte de custo:
 
@@ -98,14 +102,17 @@ do produtor, da descoberta de persistência e das fronteiras estreitas de proces
 
 ### Fase 3: Recuperação Contida
 
-Execute exatamente uma verificação somente leitura que discrimine a hipótese escolhida. Se ela falhar,
-preserve essa falha causal e pare. Se ela passar, faça o preflight completo da única correção autorizada
+Execute exatamente uma verificação somente leitura que discrimine a hipótese
+escolhida. Se ela falhar,
+preserve essa falha causal e pare. Se ela passar, faça o preflight completo da
+única correção autorizada
 antes de aplicá-la.
 
 Ações seguras de recuperação:
 
 - pare tentativas repetidas e reafirme a hipótese
-- reduza o contexto de baixo sinal e mantenha apenas o objetivo ativo, os bloqueios e a evidência
+- reduza o contexto de baixo sinal e mantenha apenas o objetivo ativo, os
+  bloqueios e a evidência
 - reverifique o estado real do sistema de arquivos / branch / processo
 - estreite a tarefa para um único comando com falha, um arquivo ou um teste
 - troque o raciocínio especulativo por observação direta

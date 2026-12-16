@@ -22,11 +22,11 @@ As APIs abaixo foram verificadas em `flext-sh/flext-core` no commit
 [revisão pública `db85f9a209ec9d0306016e8b1403382d58ef579e`](https://github.com/flext-sh/flext-core/blob/db85f9a209ec9d0306016e8b1403382d58ef579e/src/flext_core/service.py).
 O contrato relevante é igual nessas revisões.
 
-| Capacidade pública | Dono verificado |
-| --- | --- |
-| `FlextService` / `s`, portas e accessors | [service.py](https://github.com/flext-sh/flext-core/blob/f5aea7fe4ac8bf59120998a15511c10c806b7027/src/flext_core/service.py) |
-| `u.service_operations`, `m.ServiceOperation` | [discovery.py](https://github.com/flext-sh/flext-core/blob/f5aea7fe4ac8bf59120998a15511c10c806b7027/src/flext_core/_utilities/discovery.py) |
-| Injeção e rejeição de portas | [test_service_bootstrap.py](https://github.com/flext-sh/flext-core/blob/f5aea7fe4ac8bf59120998a15511c10c806b7027/tests/unit/test_service_bootstrap.py) |
+| Capacidade pública                           | Dono verificado                                                                                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `FlextService` / `s`, portas e accessors     | [service.py](https://github.com/flext-sh/flext-core/blob/f5aea7fe4ac8bf59120998a15511c10c806b7027/src/flext_core/service.py)                           |
+| `u.service_operations`, `m.ServiceOperation` | [discovery.py](https://github.com/flext-sh/flext-core/blob/f5aea7fe4ac8bf59120998a15511c10c806b7027/src/flext_core/_utilities/discovery.py)            |
+| Injeção e rejeição de portas                 | [test_service_bootstrap.py](https://github.com/flext-sh/flext-core/blob/f5aea7fe4ac8bf59120998a15511c10c806b7027/tests/unit/test_service_bootstrap.py) |
 
 Os links identificam evidências do dono. Importe apenas a fachada pública instalada.
 Não transforme paths internos ou nomes de fixtures em contratos de consumidor.
@@ -98,13 +98,13 @@ Preserve a política de runtime da base do projeto. Os campos herdados
 kernel resolve; não implemente precedência ou clonagem paralelas. Use o contrato
 aceito do consumidor para decidir quais delas fornecer.
 
-| Necessidade | Uso do contrato existente |
-| --- | --- |
-| Serviço com portas ou dados obrigatórios | Construa-o com todos os argumentos na raiz de composição. |
-| Settings isolados com portas obrigatórias | Passe a cópia de settings e os adapters na mesma construção explícita. |
-| Serviço construível sem outros argumentos | `with_settings(settings)` cria `cls(runtime_settings=settings.clone())`. |
-| Instância compartilhada de serviço construível sem argumentos | `fetch_global()` retorna o singleton da classe sob lock. |
-| Isolamento de testes desse singleton | `reset_for_testing()` descarta a instância da classe. |
+| Necessidade                                                   | Uso do contrato existente                                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Serviço com portas ou dados obrigatórios                      | Construa-o com todos os argumentos na raiz de composição.                |
+| Settings isolados com portas obrigatórias                     | Passe a cópia de settings e os adapters na mesma construção explícita.   |
+| Serviço construível sem outros argumentos                     | `with_settings(settings)` cria `cls(runtime_settings=settings.clone())`. |
+| Instância compartilhada de serviço construível sem argumentos | `fetch_global()` retorna o singleton da classe sob lock.                 |
+| Isolamento de testes desse singleton                          | `reset_for_testing()` descarta a instância da classe.                    |
 
 `fetch_global()` e `with_settings()` não suprem portas obrigatórias. A construção
 incompleta levanta `ValidationError`. Não adicione defaults ou consultas globais para
