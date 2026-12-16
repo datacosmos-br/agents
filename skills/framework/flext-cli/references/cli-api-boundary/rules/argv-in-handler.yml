@@ -1,0 +1,10 @@
+id: cli-api-boundary.argv-in-handler
+language: Python
+severity: error
+message: A fachada valida argv em um request tipado; o handler não lê argv nem argparse.
+rule:
+  any:
+    - pattern: sys.argv
+    - pattern: import argparse
+    - pattern: from argparse import $$$
+    - pattern: argparse.ArgumentParser($$$)

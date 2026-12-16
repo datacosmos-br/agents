@@ -16,4 +16,7 @@ style (`rules/architecture/checkout-topology.md`). The outcome is `rules/law.md`
 - The implementation is chosen once, at the API, CLI, worker or daemon composition root.
 - No dependency is found through a string key, ambient context, shared mutable
   container, import-time wiring, auto-registration or hidden fallback provider.
+- The CLI/API surface is an outer adapter: its handler receives the service's ports
+  from the composition root, and a surface user never imports the implementation
+  (`rules/architecture/cli-api-boundary.md`).
 - Pure values and stateless functions need no container or port.
