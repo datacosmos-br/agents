@@ -33,10 +33,13 @@ Use esta skill quando:
 
 ## Fronteira com projeções geradas
 
-Em projetos FLEXT/ai-hub, `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` instalados são **projeções
-geradas** pelo `ai-hub deploy` a partir do repositório de governança. Refatore a fonte
-canônica (no dono da governança) e regenere; nunca edite a cópia instalada. Um arquivo
-sem marcador de geração pode ser autorado, e aí esta skill se aplica diretamente.
+Uma projeção instalada (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) pertence ao gerador que a declara.
+Em projetos FLEXT/ai-hub, refatore a fonte canônica no repositório de governança e regenere quando
+o arquivo prova propriedade gerenciada (marcador de geração ou declaração do dono); nunca edite a
+cópia instalada. A ausência de marcador **não** prova que o arquivo seja autorável: confirme com o
+dono e com o estado atual do projeto antes de aplicar esta skill diretamente — um `CLAUDE.md` sem
+marcador pode ser só um ponteiro para `@AGENTS.md`, e `AGENTS.md` e o código pertencem ao projeto
+a que pertencem.
 
 ---
 
