@@ -15,3 +15,13 @@ plain `git` and `make` from the session's checkout (its worktree when isolated).
 Preserve exact verb, worktree, exit code, decisive output, warning, and stderr. A guard
 denial remains RED and is corrected at the command owner; it never authorizes a raw
 tool, alternate checkout, hidden selector, retry, or partial-success claim.
+
+## Command evidence
+
+- Capture the real exit code: `out=$(cmd) || rc=$?`, never `if cmd | tail`.
+- A timeout of the interface does not end the process: list active scopes or jobs
+  before repeating a long command, and stop only your own duplicate.
+- Never invent an OID or SHA from a short form; read it from `git rev-parse` or the
+  PR's `headRefOid`.
+- Remove a temporary probe in the same turn that added it (`git diff` proves it).
+
