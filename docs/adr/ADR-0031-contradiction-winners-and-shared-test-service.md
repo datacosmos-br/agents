@@ -17,22 +17,22 @@ record and its measurements; it does not reinstate superseded instructions.
 Each subject has one current normative author. This record locates those authors
 and documents supersession; it does not copy their contracts.
 
-| Subject | Current owner |
-| --- | --- |
-| Authority, authorization and recency | coordination/operator-precedence |
-| Keyring and credential behavior | runtime/no-keyring, runtime/encrypted-credential-store |
-| Scanner findings | security/scanner-closure |
-| Command bounds, outcomes and test verbs | workflow/canonical-commands |
-| Gate placement and provisioning | workflow/gate-budget |
-| Test applicability, shared service and isolation | testing/observable-runtime |
-| Worktree/runtime ownership | coordination/gascity, coordination/shared-venv-guard |
-| Source publication and recovery | runtime/atomic-effects, storage |
-| Architecture and declaration layout | selected branch-matched project law |
-| Configuration-owned values | their typed source; workflow/runtime-is-reality |
-| Documentation before implementation | architecture/engineering-core; workflow/living-documentation |
-| Implemented runtime before test changes | workflow/runtime-is-reality |
-| Independent behavioral oracle, no mocks or tautologies | testing/observable-runtime |
-| Beads-derived TODO ownership and publication | workflow/beads-traceability |
+| Subject                                                | Current owner                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------ |
+| Authority, authorization and recency                   | coordination/operator-precedence                             |
+| Keyring and credential behavior                        | runtime/no-keyring, runtime/encrypted-credential-store       |
+| Scanner findings                                       | security/scanner-closure                                     |
+| Command bounds, outcomes and test verbs                | workflow/canonical-commands                                  |
+| Gate placement and provisioning                        | workflow/gate-budget                                         |
+| Test applicability, shared service and isolation       | testing/observable-runtime                                   |
+| Worktree/runtime ownership                             | coordination/gascity, coordination/shared-venv-guard         |
+| Source publication and recovery                        | runtime/atomic-effects, storage                              |
+| Architecture and declaration layout                    | selected branch-matched project law                          |
+| Configuration-owned values                             | their typed source; workflow/runtime-is-reality              |
+| Documentation before implementation                    | architecture/engineering-core; workflow/living-documentation |
+| Implemented runtime before test changes                | workflow/runtime-is-reality                                  |
+| Independent behavioral oracle, no mocks or tautologies | testing/observable-runtime                                   |
+| Beads-derived TODO ownership and publication           | workflow/beads-traceability                                  |
 
 The earlier allowance to exclude provisioning from the outer command deadline
 is superseded. Earlier capability-deselection text does not replace a newer

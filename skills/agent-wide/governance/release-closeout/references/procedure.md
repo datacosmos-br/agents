@@ -5,19 +5,24 @@
 Resolva o escopo do incremento, a branch de integração, o SHA mergeado, a superfície
 pública do runtime, os gates nativos aplicáveis, os donos gerados, o estado de review e
 landing, o modo do tracker e cada produtor e consumidor tocado antes de alterar o estado
-de fechamento. Classifique fluxos de trabalho com token externo antes da invocação. Se um
+de fechamento. Classifique fluxos de trabalho com token externo antes da invocação. Se
+um
 token estiver ausente, registre o fluxo como `NOT EXECUTED`; ele não fornece evidência
-verde, mas não bloqueia o contrato de fechamento restante. Essa exclusão nunca se aplica a
-um alerta ou achado observado independentemente: todo item acionável permanece aberto até
+verde, mas não bloqueia o contrato de fechamento restante. Essa exclusão nunca se aplica
+a
+um alerta ou achado observado independentemente: todo item acionável permanece aberto
+até
 que seu dono seja corrigido e a evidência autoritativa disponível esteja limpa.
 
 Evidência ausente, obsoleta, conflitante ou inacessível para no primeiro defeito causal.
-Não execute um comando substituto, não infira um endpoint de tracker, não aceite um aviso
+Não execute um comando substituto, não infira um endpoint de tracker, não aceite um
+aviso
 ou skip, não repita um gate que falhou nem estreite a alegação de fechamento.
 
 Quando o runtime canônico do tracker estiver explicitamente suspenso, não crie banco de
 dados, tracker ou ledger alternativo. Preserve evidência apenas em superfícies Git, PR,
-review, check e CI autorizadas separadamente; o item do tracker permanece não resolvido e o
+review, check e CI autorizadas separadamente; o item do tracker permanece não resolvido
+e o
 incremento não está concluído.
 
 ## Evidência exigida
@@ -37,14 +42,16 @@ Toda evidência deve descrever o mesmo SHA de integração mergeado:
    capacidade aditiva quando nada foi substituído.
 
 Registre cada critério de aceitação em seu bead: comando nativo, diretório de trabalho,
-código de saída, saída decisiva e recibo, vinculados ao SHA exato revisado e mergeado. Após
+código de saída, saída decisiva e recibo, vinculados ao SHA exato revisado e mergeado.
+Após
 o merge, repita a aceitação através do ponto de entrada público do runtime publicado e
 registre os recibos de implantação e runtime no mesmo bead.
 
 Não trate verde local ou apenas de branch, uma review aberta, um commit enviado ou um
 artefato não mergeado como evidência de integração.
 
-Não rotule a implementação como completa, entregue, resolvida ou pronta enquanto qualquer
+Não rotule a implementação como completa, entregue, resolvida ou pronta enquanto
+qualquer
 CI, aprovação, merge, pós-merge, resíduo ou linha de tracker exigido estiver aberto. Tal
 alegação dividida é fechamento parcial mesmo quando o relatório diz separadamente que a
 fase permanece aberta.
@@ -56,14 +63,17 @@ Exija que cada linha esteja vazia:
 - código morto e artefatos gerados obsoletos;
 - shims de compatibilidade, aliases, wrappers, fallbacks ou leitores duplos;
 - consumidores e testes ainda usando o contrato substituído;
-- notas de limpeza adiadas, tarefas de exclusão de acompanhamento ou publicações parciais;
+- notas de limpeza adiadas, tarefas de exclusão de acompanhamento ou publicações
+  parciais;
 - alertas ou achados de segurança observados independentemente, mesmo quando um scanner
   separado protegido por token estiver `NOT EXECUTED`;
 - workspace, review ou item de tracker do incremento abertos.
 
 Inspecione estruturalmente onde disponível e revise cada correspondência. Um consumidor
-remanescente válido, gate diferente de zero, publicação incompleta ou linha aberta mantém
-todo o incremento ativo. Corrija cada linha acionável e repita sua prova invalidada; nunca
+remanescente válido, gate diferente de zero, publicação incompleta ou linha aberta
+mantém
+todo o incremento ativo. Corrija cada linha acionável e repita sua prova invalidada;
+nunca
 a carregue adiante como aviso, relatório de bloqueio ou tarefa da próxima fase.
 
 ## Fechamento atômico
@@ -74,6 +84,8 @@ qualquer escrita final ou operação de dono falhar, preserve sua cadeia causal 
 deixe o incremento aberto.
 
 O registro de saída contém o SHA mergeado, a evidência exata, os resultados de resíduo
-zero, a variação líquida de linhas, o estado de review e tracker, a remoção do workspace e
-qualquer bloqueio. Nunca afirme conclusão de fase apenas a partir de commit, push, review
+zero, a variação líquida de linhas, o estado de review e tracker, a remoção do workspace
+e
+qualquer bloqueio. Nunca afirme conclusão de fase apenas a partir de commit, push,
+review
 ou CI verde.

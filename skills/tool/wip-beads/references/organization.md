@@ -2,7 +2,8 @@
 
 Activate when continuously reconciling a selected Beads store against current
 integration, workspace, runtime, plan, documentation, code, or external-tracker
-evidence. Read the procedure in [organization procedure](organization-procedure.md) before any
+evidence. Read the procedure in [organization procedure](organization-procedure.md)
+before any
 tracker write.
 
 ## Safety Contract
@@ -12,8 +13,10 @@ tracker write.
   explicitly authorizes mutations to that exact store.
 - Start every reorganization session from the canonical snapshot: `bd list --all --flat
   --status open,in_progress,blocked,deferred --limit 0 --json
-  > <project>.json`; derive the control CSV with columns `id,title,status,priority,type,parent,reval_tag,action,notes_head`.
-- Any `bd list` without `--all --flat --limit 0` truncates silently or renders the tree: a truncated listing
+  > <project>.json`; derive the control CSV with columns
+`id,title,status,priority,type,parent,reval_tag,action,notes_head`.
+- Any `bd list` without `--all --flat --limit 0` truncates silently or renders the tree:
+  a truncated listing
   never authorizes conclusions about population. `--limit 0` is reserved for this
   explicitly requested complete population; bounded, reviewed slices go through
   `reconcile-inventory.sh` below.
@@ -96,7 +99,8 @@ generated CSV, stale snapshot, partial batch, or local-only state.
 - Analysis is delegated to bounded read-only subagent waves; only the coordinator
   applies reviewed mutation batches. Every worker prompt embeds the closure rules above
   and a fixed row contract:
-  `id, action, target, labels_add, labels_remove, status, evidence (<=15 words), exact command/SHA`,
+  `id, action, target, labels_add, labels_remove, status, evidence (<=15 words), exact
+command/SHA`,
   plus an explicit `undecided` list when evidence is insufficient. The main thread
   retains all sequenced decisions: dedup gate, landing, and doubtful closures.
 - Each worker gets a precise row or file scope and disjoint file sets from its peers.

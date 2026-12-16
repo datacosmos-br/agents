@@ -2,7 +2,8 @@
 
 ## Deep Research
 
-Produza relatórios de pesquisa completos e citados a partir de múltiplas fontes web usando as
+Produza relatórios de pesquisa completos e citados a partir de múltiplas fontes web
+usando as
 ferramentas MCP firecrawl e exa.
 
 ### Quando ativar
@@ -11,13 +12,16 @@ ferramentas MCP firecrawl e exa.
 - Análise competitiva, avaliação de tecnologia ou dimensionamento de mercado
 - Due diligence sobre empresas, investidores ou tecnologias
 - Qualquer pergunta que exija síntese de múltiplas fontes
-- O usuário diz "research", "deep dive", "investigate", "what's the current state of" ou "qual é o estado atual de"
+- O usuário diz "research", "deep dive", "investigate", "what's the current state of" ou
+  "qual é o estado atual de"
 
 ### Pré-verificação das ferramentas de pesquisa
 
 Selecione a toolchain de pesquisa declarada completa antes de buscar. Valide toda
-capacidade exigida de busca, crawl, autenticação e publicação antes da primeira chamada de
-rede. Firecrawl e Exa são suportados quando o ambiente ativo os declara; a falha de qualquer
+capacidade exigida de busca, crawl, autenticação e publicação antes da primeira chamada
+de
+rede. Firecrawl e Exa são suportados quando o ambiente ativo os declara; a falha de
+qualquer
 ferramenta selecionada interrompe a pesquisa sem trocar para outro provedor ou conjunto
 reduzido de fontes.
 
@@ -31,7 +35,8 @@ Faça 1-2 perguntas de esclarecimento rápidas:
 - "Algum ângulo ou profundidade específica que você quer?"
 
 Se o usuário disser "só pesquise", prossiga com o escopo declarado na solicitação e
-divulgue suposições de baixo risco. Faça uma pergunta direcionada antes que qualquer entrada
+divulgue suposições de baixo risco. Faça uma pergunta direcionada antes que qualquer
+entrada
 crítica para a decisão ausente possa mudar o resultado da pesquisa.
 
 #### Passo 2: Planeje a pesquisa
@@ -84,7 +89,8 @@ firecrawl_scrape(url: "<url>")
 crawling_exa(url: "<url>", tokensNum: 5000)
 ```
 
-Leia a fundo toda fonte que sustente uma afirmação crítica para a decisão. Não dependa apenas
+Leia a fundo toda fonte que sustente uma afirmação crítica para a decisão. Não dependa
+apenas
 de snippets de busca nem pare em uma cota arbitrária de fontes.
 
 #### Passo 5: Sintetize e escreva o relatório
@@ -143,7 +149,8 @@ investigadas: [lista]
 1. **Toda afirmação precisa de uma fonte.** Nenhuma asserção sem fonte.
 2. **Referência cruzada.** Se só uma fonte diz, sinalize como não verificado.
 3. **Recência importa.** Prefira fontes dos últimos 12 meses.
-4. **Reconheça lacunas.** Se você não conseguiu boa informação sobre uma subpergunta, diga.
+4. **Reconheça lacunas.** Se você não conseguiu boa informação sobre uma subpergunta,
+   diga.
 5. **Sem alucinação.** Se você não sabe, diga "dados insuficientes encontrados".
 6. **Separe fato de inferência.** Rotule estimativas, projeções e opiniões claramente.
 

@@ -1,6 +1,7 @@
 # Authoring native codemod rules
 
-This reference covers rule anatomy, generalization and exactness for native codemod YAML rules
+This reference covers rule anatomy, generalization and exactness for native codemod YAML
+rules
 and line-shaped text rules. The engine that runs them owns its metadata keys and verbs;
 for FLEXT, read the workspace guide `docs/guides/codemod-rules.md`.
 
@@ -64,7 +65,8 @@ constraints:
   MOD: { regex: '^(ldap3|oracledb|structlog|gitpython)(\.|$)' }
 ```
 
-The rule uses only what the native codemod sees in the file; nothing generates its patterns or
+The rule uses only what the native codemod sees in the file; nothing generates its
+patterns or
 injects facts into it (`rules/law.md` 7).
 
 **Shared matchers instead of repeated guards.** A guard that several rules repeat, such

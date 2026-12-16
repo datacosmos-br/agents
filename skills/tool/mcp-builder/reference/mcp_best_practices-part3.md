@@ -4,7 +4,8 @@ Here's an example of implementing a basic tool in an MCP server:
 
 <Tabs>
   <Tab title="TypeScript">
-    ```typescript
+
+  ```typescript
     const server = new Server({
       name: "example-server",
       version: "1.0.0"
@@ -47,12 +48,14 @@ Here's an example of implementing a basic tool in an MCP server:
       }
       throw new Error("Tool not found");
     });
-    ```
+
+  ```
 
   </Tab>
 
   <Tab title="Python">
-    ```python
+
+  ```python
     app = Server("example-server")
 
 
@@ -81,7 +84,8 @@ Here's an example of implementing a basic tool in an MCP server:
             result = a + b
             return [types.TextContent(type="text", text=str(result))]
         raise ValueError(f"Tool not found: {name}")
-    ```
+
+  ```
 
   </Tab>
 </Tabs>
@@ -106,6 +110,7 @@ Tools that interact with the local system:
     }
   }
 }
+
 ```
 
 ### API integrations
@@ -125,6 +130,7 @@ Tools that wrap external APIs:
     }
   }
 }
+
 ```
 
 ### Data processing
@@ -148,6 +154,7 @@ Tools that transform or analyze data:
     }
   }
 }
+
 ```
 
 ## Best practices
@@ -237,7 +244,8 @@ Here's an example of proper error handling for tools:
 
 <Tabs>
   <Tab title="TypeScript">
-    ```typescript
+
+  ```typescript
     try {
       // Tool operation
       const result = performOperation();
@@ -260,28 +268,30 @@ Here's an example of proper error handling for tools:
         ]
       };
     }
-    ```
+
+  ```
+
   </Tab>
 
   <Tab title="Python">
-    ```python
+
+  ```python
     try:
 
-```text
  # Tool operation
 
  result = perform_operation()
  return types.CallToolResult(
      content=[types.TextContent(type="text", text=f"Operation successful: {result}")]
  )
-```
 
     except Exception as error:
         return types.CallToolResult(
             isError=True,
             content=[types.TextContent(type="text", text=f"Error: {str(error)}")],
         )
-    ```
+
+  ```
 
   </Tab>
 </Tabs>

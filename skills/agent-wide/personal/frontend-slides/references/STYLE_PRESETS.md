@@ -24,14 +24,14 @@ Nunca faça rolagem dentro de um slide.
 
 ### Limites de Densidade
 
-| Tipo de Slide  | Conteúdo Máximo                                    |
-| -------------- | -------------------------------------------------- |
-| Slide de título | 1 heading + 1 subtítulo + tagline opcional        |
-| Slide de conteúdo | 1 heading + 4-6 bullets ou 2 parágrafos         |
-| Grade de recursos | no máximo 6 cards                                |
-| Slide de código | no máximo 8-10 linhas                             |
-| Slide de citação | 1 citação + atribuição                           |
-| Slide de imagem | 1 imagem, idealmente com menos de 60vh            |
+| Tipo de Slide     | Conteúdo Máximo                            |
+| ----------------- | ------------------------------------------ |
+| Slide de título   | 1 heading + 1 subtítulo + tagline opcional |
+| Slide de conteúdo | 1 heading + 4-6 bullets ou 2 parágrafos    |
+| Grade de recursos | no máximo 6 cards                          |
+| Slide de código   | no máximo 8-10 linhas                      |
+| Slide de citação  | 1 citação + atribuição                     |
+| Slide de imagem   | 1 imagem, idealmente com menos de 60vh     |
 
 ## CSS Base Obrigatório
 
@@ -49,12 +49,12 @@ Use as regras canônicas de ajuste ao viewport em [CSS base](BASE_CSS.md).
 
 ## Mapeamento de Clima para Preset
 
-| Clima                 | Bons Presets                                       |
-| --------------------- | -------------------------------------------------- |
-| Impressionado / Confiante | Bold Signal, Electric Studio, Dark Botanical   |
-| Empolgado / Energizado | Creative Voltage, Neon Cyber, Split Pastel       |
-| Calmo / Focado        | Notebook Tabs, Paper & Ink, Swiss Modern           |
-| Inspirado / Comovido  | Dark Botanical, Vintage Editorial, Pastel Geometry |
+| Clima                     | Bons Presets                                       |
+| ------------------------- | -------------------------------------------------- |
+| Impressionado / Confiante | Bold Signal, Electric Studio, Dark Botanical       |
+| Empolgado / Energizado    | Creative Voltage, Neon Cyber, Split Pastel         |
+| Calmo / Focado            | Notebook Tabs, Paper & Ink, Swiss Modern           |
+| Inspirado / Comovido      | Dark Botanical, Vintage Editorial, Pastel Geometry |
 
 ## Catálogo de Presets
 
@@ -64,7 +64,8 @@ Use as regras canônicas de ajuste ao viewport em [CSS base](BASE_CSS.md).
 - Ideal para: pitch decks, lançamentos, declarações
 - Fontes: Archivo Black + Space Grotesk
 - Paleta: base carvão, card focal laranja quente, texto branco nítido
-- Assinatura: números de seção superdimensionados, card de alto contraste sobre campo escuro
+- Assinatura: números de seção superdimensionados, card de alto contraste sobre campo
+  escuro
 
 ### 2. Electric Studio
 
@@ -136,7 +137,8 @@ Use as regras canônicas de ajuste ao viewport em [CSS base](BASE_CSS.md).
 - Ideal para: APIs, ferramentas de CLI, demos de engenharia
 - Fontes: apenas JetBrains Mono
 - Paleta: GitHub dark + verde de terminal
-- Assinatura: linhas de varredura, enquadramento de linha de comando, ritmo monoespaçado preciso
+- Assinatura: linhas de varredura, enquadramento de linha de comando, ritmo monoespaçado
+  preciso
 
 ### 11. Swiss Modern
 
@@ -161,14 +163,14 @@ preset acima em vez de forçar a geração de previews.
 
 ## Mapeamento de Sensação de Animação
 
-| Sensação                 | Direção de Movimento                                 |
-| ------------------------ | ---------------------------------------------------- |
+| Sensação                    | Direção de Movimento                                          |
+| --------------------------- | ------------------------------------------------------------- |
 | Dramático / Cinematográfico | fades lentos, parallax, entradas em escala (scale-in) grandes |
-| Tecnológico / Futurista  | brilho, partículas, movimento de grade, texto embaralhado |
-| Lúdico / Amigável        | easing elástico, formas arredondadas, movimento flutuante |
-| Profissional / Corporativo | transições sutis de 200-300ms, slides limpos      |
-| Calmo / Minimalista      | movimento muito contido, espaço em branco em primeiro lugar |
-| Editorial / Revista      | hierarquia forte, alternância escalonada de texto e imagem |
+| Tecnológico / Futurista     | brilho, partículas, movimento de grade, texto embaralhado     |
+| Lúdico / Amigável           | easing elástico, formas arredondadas, movimento flutuante     |
+| Profissional / Corporativo  | transições sutis de 200-300ms, slides limpos                  |
+| Calmo / Minimalista         | movimento muito contido, espaço em branco em primeiro lugar   |
+| Editorial / Revista         | hierarquia forte, alternância escalonada de texto e imagem    |
 
 ## Pegadinha de CSS: Negação de Funções
 

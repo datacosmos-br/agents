@@ -1,149 +1,91 @@
 # agents-governance
 
-`agents-governance` is the provider-neutral semantic authority consumed by AI Hub. The
-repository owns canonical rules, skills, commands, agent profiles, their typed metadata,
-approval lineage, and one semantic evaluation suite per skill. AI Hub owns project
-discovery, provider adaptation, hooks, generated instructions, transactional deployment,
-runtime reconciliation, and global distribution.
+<!-- TOC START -->
 
-## Public API
+- [Purpose](#purpose)
+- [Module Map](#module-map)
+- [Collection Rules](#collection-rules)
+- [Operation Flow](#operation-flow)
+- [Integration Points](#integration-points)
+- [Quality Gates](#quality-gates)
+- [Governance Pointer](#governance-pointer)
 
-```python
-from agents_governance import GovernanceBundle, catalog_resources
+<!-- TOC END -->
 
-bundle = GovernanceBundle.load()
-resources = catalog_resources(bundle)
-```
+<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-The returned frozen snapshot exposes `root`, `schema_version`, `distribution_version`,
-`config`, `eval_policy`, `skills`, `skill_metadata`, `commands`, `agents`, `rules`, and
-`law`. Loading is read-only and fails on the first catalog, evaluation-resource,
-approval, ownership, metadata, profile, command, rule, or strict-prelude defect.
+**Version**: `0.7.1` | **Python**: see `pyproject.toml` `requires-python` | **Project
+class**: `domain`
 
-The central-catalog data boundary is `catalog_resources(bundle)`, returning a
-path-sorted tuple of frozen `CatalogResource(relative_path, content, mode, sha256)`
-records. Paths are portable relative physical-file identities, content is bytes,
-mode is the publication permission bits, and SHA-256 addresses those exact bytes.
-Construction rejects mutable content, noncanonical paths, negative/non-integer modes
-or bits outside native permissions, and digests that do not match the immutable bytes.
-Loading captures the enrolled inputs before semantic validation; the capsule and
-catalog use those same inputs. Later source edits or additions affect only a new
-load. Publication permissions are validated when the catalog API is requested;
-loading does not construct and discard a publication. Physical-file checks remain
-mandatory.
-The existing wheel `force-include` enrollment in `pyproject.toml` selects the
-catalog; configuration and the packaged enrollment document are SDK inputs, not
-central publications. The sdist retains these same enrolled sources. No arbitrary
-checkout traversal or repository-root copy is part of this protocol.
+> **Alpha (0.12.0).** This package is alpha quality. Every package in the workspace must
+> be re-checked and re-validated at 0.12.0 before any promotion beyond alpha; treat
+> interfaces as unstable.
 
-As specified by [ADR-0022](docs/adr/ADR-0022-home-global-materialized-projection.md),
-AI Hub must consume these records to publish the neutral central catalog. In particular,
-the central `AGENTS.md` consists of `bundle.law.prelude` and
-`render_capsule(bundle).text`, never the checkout's repository-local scope block or
-AI Hub's own instructions. Legacy `UNIVERSAL_CORE.md` is not enrolled by this
-contract. AI Hub retains transaction, destination, activation and withdrawal ownership.
-`make audit` loads the public bundle and captures this catalog through the same public
-API; `make runtime` compares that inventory, its content digests and modes in each
-installed wheel and sdist against the public source API, separately from skill resources.
-This source contract is not an installed-artifact or live-publication receipt;
-source/installed byte, mode and digest equality must be measured separately. Native
-AI Hub adoption of this API is not established by this SDK source change.
+## Purpose
 
-There is deliberately no executable runtime, projector, provider adapter, hook
-generator, home-directory writer, cleanup command, live model runner, security runner,
-compatibility alias, or second loading path in this package.
+Provider-neutral semantic governance bundle
 
-## Development
+## Module Map
 
-`make upg` resolves dependency and tool locks; `make setup` installs the declared
-locked environment. Generation and gates run the existing environment without
-implicit dependency synchronization. Run setup explicitly when installation is
-required and authorized.
+::: agents_governance
 
-The isolated repository toolchain declares every required gate executable in
-`.mise.toml`, including Waza. `make setup` provisions the selected locked requests;
-an executable inherited from the host PATH is not provisioning evidence. The
-committed `mise.lock` retains the selected resolution; adding a missing request
-does not authorize an unrelated tool upgrade.
+    options:
+      members: false
+      show_root_heading: false
+      show_root_toc_entry: false
+      show_source: false
 
-Outside CI, `make check` first runs the private generation step. It writes no
-provider hook, plugin or instruction pointer: the development-local provider
-outputs were revoked on 2026-12-01 (see
-[ADR-0008](docs/adr/ADR-0008-governance-bundle-as-public-facade.md)); AI Hub
-alone adapts and delivers provider surfaces.
+## Collection Rules
 
-That step projects the portable `.beads/metadata.json` from
-`config/beads.yaml`, `config/beads-activation.yaml`, and `.beads/identity.toml`.
-The tracked `.envrc`, like `Makefile`, `.mise.toml` and the workflows, is a
-flext-infra projection ([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)). AI Hub's host connection owner binds each checkout to its existing
-Beads database. The host direnv integration loads its live endpoint; this repository
-never recomputes or overrides that endpoint. Local Dolt data remains ignored.
+Read [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+and this project's `AGENTS.md` for the current authority chain, execution boundaries and
+required validation.
 
-`make help` lists the generated verbs (`setup`, `upg`, `check`, `lints`, `mod`,
-`tests`, `tests-full`, `build`, `clean`, ...) and this repository's own verbs, which
-`config/codegen.yaml` declares and `custom.mk` implements: `audit`, `docs`, `waza`,
-`shell`, `runtime`, `publish` and `crg-check`. `make check` runs the generated gates
-and then this repository's bundle, documentation, Waza, shell and artifact gates.
+## Operation Flow
 
-`make setup` acquires Mise itself, installs the toolchain locked in `mise.lock` (the
-flext-infra base toolchain, `waza` and `jscpd` included as prebuilt releases, plus
-the additions in `config/codegen.yaml`) and synchronizes the existing `.venv` with
-`uv.lock`. Only `make upg` writes locks. The published Python sdist and wheel remain
-platform-neutral and are validated as installed artifacts by `make runtime`.
+- Public surface: see [`docs/index.md`](docs/index.md) and
+  [`docs/api-reference/README.md`](docs/api-reference/README.md).
+- Generated module overview:
+  [`docs/api-reference/generated/overview.md`](docs/api-reference/generated/overview.md).
+- Settings env prefix: see project `pyproject.toml` `[tool.flext]` and `FlextSettings`
+  ConfigDict.
 
-The test verbs' Testmon contract is declared in
-[`rules/workflow/canonical-commands.md`](rules/workflow/canonical-commands.md). CI runs
-the rows declared in
-[`rules/workflow/make-check-uma-vez.md`](rules/workflow/make-check-uma-vez.md). The Waza
-gate proves the projected suite schema,
-every skill/evaluation reference, the exact spec threshold, and token ceilings; model
-execution belongs to a selected AI Hub runtime and is not claimed by this package.
+## Integration Points
 
-`make check` and `make tests` validate the immutable package without requiring the host's
-AI Hub runtime. Under [ADR-0010](docs/adr/ADR-0010-optional-host-runtime-boundary.md),
-host CRG convergence is a separate, mandatory installed-integration acceptance step:
-run `make crg-check` alongside the package gates on the selected host. That explicit
-verb requires the public `ai-hub` command and propagates any missing command or policy
-failure. Remote package CI proves the package; it never claims host CRG convergence.
+- Parent FLEXT chain: read this project's `pyproject.toml` `dependencies` array filtered
+  by `flext-*`. The FLEXT cascade is encoded in the inheritance lists of the facade
+  classes listed under Module Map above.
+- Public extensions exposed by this project: `AgentsGovernanceConstants`,
+  `AgentsGovernanceModels`, `AgentsGovernanceProtocols`, `AgentsGovernanceTypes`,
+  `AgentsGovernanceUtilities`.
+- Library abstraction boundaries: see the project `AGENTS.md` and the referenced parent
+  architecture rules.
 
-Release sdists and wheels contain every resource required by `GovernanceBundle.load()`:
-configuration, skills, semantic skill evals, rules, commands, agents, the strict prelude
-owner, and documents referenced by the governance map. Each artifact is validated
-without a source checkout and performs no writes when loaded.
+## Quality Gates
 
-Skill resources expose their format, SHA-256 and configured publication mode through
-`GovernanceBundle`. `make runtime` attests the exact resource inventory, bytes and
-physical modes after installing both artifacts. It also exercises the public catalog
-API and compares its paths, bytes, modes and digests with the source snapshot.
-`make check` type-checks every Python resource selected from that inventory, with SDK
-dependencies owned by the development dependency group.
+Consult `make help` for the current command surface. Each verb performs its declared
+operation. `make setup` installs the committed frozen locks; only `make upg` resolves
+updates and writes locks. Ordinary validation uses `make check` (primary by default) and
+incremental `make tests`. Request `make check-full` and `make tests-full` on demand or
+when the active acceptance requires complete evidence. Both check forms converge
+generation, repairs and formatting locally before verifying their selected phase. In CI
+and commit hooks, checking runs without repairs or publication. Outside commit hooks,
+complete checking adds projection and documentation validation. Environment setup
+delegates tool provisioning to Mise and project/workspace installation to native uv
+declarations and locks. Python runs the installed project; no custom Python bootstrap or
+lock parser precedes installation.
 
-`ARTIFACT_PROFILE=1 make check` (or `make runtime`) adds cProfile captures under
-`ARTIFACT_STATE_ROOT` without changing any gate, artifact, dependency, deadline or
-validation scope; a missing capture is missing evidence.
+See [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+for the build, test, and Python quality gates.
 
-For continuation, use `plan-handoff` and `focus-recovery`: retain links to the
-current owner/source revision, refs, measured gates, freshness and next action in the
-existing authorized plan or PR, not a second status ledger. Claude and Poolside
-resources are pure private parsers; ZCode's parser likewise reads only stdin. The caller
-must authenticate and select the source before piping it to the parser. Discovery and
-transactional publication remain consumer responsibilities.
+## Governance Pointer
 
-## Plan reconciliation
-
-Project and provider publication runs only through AI Hub. This package has no
-project-tree generation verb; its native gates validate the read-only bundle and
-packaged resources without replacing a local `.agents` tree.
-
-The `/reconcile-plans` command selects the
-[plan-reconciliation procedure](skills/tool/plan-reconciliation/references/procedure.md).
-It composes the existing documentation, architecture, tracker-revalidation, and
-interruption owners. Collection adapters and projection destinations remain consumer
-configuration; AI Hub alone distributes the complete skill resources.
-
-Reconciliation transfers valid pending work to Beads and maintained documentation before
-retiring one fully accounted plan at a time; it does not implement historical proposals.
-The [tracker rule](rules/workflow/beads-traceability.md) makes `TODO.md` AI Hub's
-generated view of open issues, never an input. This governance contract does not claim
-that the automation is implemented or activated; real runtime and delivery receipts
-remain with AI Hub.
+- Engineering law:
+  [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+- Governance + ADRs:
+  [`/flext/docs/GOVERNANCE.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/GOVERNANCE.md)
+- Skills index:
+  [`/flext/.agents/skills/`](https://github.com/flext-sh/flext/tree/0.12.0-dev/.agents/skills/)
+- Onboarding:
+  [`/flext/docs/guides/onboarding.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/onboarding.md)
+- Full project portal: [`docs/index.md`](docs/index.md).

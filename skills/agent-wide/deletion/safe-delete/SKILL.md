@@ -13,7 +13,10 @@ Apague só alvos exatos e com dono, com contrato explícito de recuperação. Es
 também vale quando um cutover aprovado substitui código rastreado: a substituição, a
 religação de consumidores e a exclusão são uma mudança atômica, nunca sequência de
 compatibilidade ou rollback. Aposentadoria de fonte rastreada mantém o histórico Git em
-vez de cópias de backup e preserva WIP atual e efeitos publicados (`rules/law.md` itens 6
+vez de cópias de backup e preserva WIP atual e efeitos publicados (`rules/law.md` itens
+6
 e 11); estado não rastreado, estrangeiro, vivo ou de propriedade ambígua mantém suas
-próprias checagens exatas de propriedade e recuperação. Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de evidência, propagação de falha e
+próprias checagens exatas de propriedade e recuperação. Siga o [procedimento
+completo](references/router-procedure.md) e preserve seus donos, contratos de evidência,
+propagação de falha e
 padrão de saída exigido.

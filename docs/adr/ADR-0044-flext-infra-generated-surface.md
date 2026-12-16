@@ -8,7 +8,8 @@
 
 ADR-0042 adopted FLEXT ADR-037 but kept a hand-written `Makefile` and `.mise.toml`. On
 2026-12-12 the operator ordered: "Agents tem que usar make check e upg usados e
-projetados por flext-infra"; "Essas coisas desalinhadas como waza tem que ser alinhadas e
+projetados por flext-infra"; "Essas coisas desalinhadas como waza tem que ser alinhadas
+e
 tudo vir de uma mesma fonte e config ssot"; "todos os comandos tem que funcionar pela
 forma canônica direta sem ajustes manuais"; and "Snyk e outras [ferramentas] tem que ser
 instaladas como opcionais [e] usadas se seus segredos estiverem disponíveis via env

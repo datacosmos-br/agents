@@ -1,7 +1,9 @@
 # ADR-0042 — `make check` is the single gate
 
-**Status:** Accepted (operator, 2026-11-27); amended by ADR-0044 (2026-12-12). Supersedes ADR-0041.
-**Scope:** `Makefile`, `.github/workflows/release.yml`, `rules/workflow/agent-delivery-doctrine.md`,
+**Status:** Accepted (operator, 2026-11-27); amended by ADR-0044 (2026-12-12).
+Supersedes ADR-0041.
+**Scope:** `Makefile`, `.github/workflows/release.yml`,
+`rules/workflow/agent-delivery-doctrine.md`,
 `skills/project-wide/shell/make-check/SKILL.md`, `README.md`.
 
 ## Context
@@ -16,7 +18,8 @@ no `ci` target, and `release.yml` still ran `make ci`.
 This repository adopts FLEXT ADR-037 (flext-infra #2791):
 
 - Public verbs drop `gen`, `fix`, `fmt` and `ci`; their recipes become private steps.
-- Outside CI, `make check` repeats gen → fix → fmt until a pass leaves the tree unchanged
+- Outside CI, `make check` repeats gen → fix → fmt until a pass leaves the tree
+  unchanged
   (at most five passes, failing loudly otherwise), then runs the read-only gates. In CI
   (`GITHUB_ACTIONS=true`, so `CI := Y`) it converges nothing and is verify-only.
 - `make upg` stays the only lock writer.
@@ -27,10 +30,12 @@ This repository adopts FLEXT ADR-037 (flext-infra #2791):
 ## Consequences
 
 Instructions that name `make gen`, `make fix`, `make fmt` or `make ci` in our
-repositories are stale and are corrected at their owner. Forks keep their upstream verbs.
+repositories are stale and are corrected at their owner. Forks keep their upstream
+verbs.
 
 ## Amendment 2026-12-04
 
 The commit hook's `make check` is the single run of the slice in our projects
-(`operator-order-2026-12-04-hook-is-the-check`); no manual `make check` precedes it. Only
+(`operator-order-2026-12-04-hook-is-the-check`); no manual `make check` precedes it.
+Only
 an external fork follows its upstream's gate contract.

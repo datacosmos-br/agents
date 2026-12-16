@@ -85,9 +85,11 @@ channel (`FLEXT_ENV_FILE`, `AI_HUB_STATE_DIR`, namespace `<NAME>_DIR` overrides)
 
 Before (defect: unvalidated second answer, invisible to repointing):
 
-    def carrier_root(self) -> Path:
-        root = os.environ.get("AI_HUB_CARRIERS_ROOT")
-        return Path(root) if root else Path.home() / ".carriers"
+```text
+def carrier_root(self) -> Path:
+    root = os.environ.get("AI_HUB_CARRIERS_ROOT")
+    return Path(root) if root else Path.home() / ".carriers"
+```
 
 Apply the [service consumption law](#service-consumption-law): the composition
 root selects the validated carrier path and passes it through the service's
@@ -99,26 +101,32 @@ does not declare another service API.
 
 Before (defect: exercises a seam production never uses; importers go stale):
 
-    monkeypatch.setattr(AiHubConfig, "CONFIG_DIR", str(cfg_dir))
+```text
+monkeypatch.setattr(AiHubConfig, "CONFIG_DIR", str(cfg_dir))
+```
 
 After (the real seam, from test_aihub_config_env_seam.py):
 
-    os.environ["AI_HUB_CONFIG_DIR"] = str(cfg_dir)
+```text
+os.environ["AI_HUB_CONFIG_DIR"] = str(cfg_dir)
+AiHubConfig.reset_for_testing()
+try:
+    assert config.AiHub.models.cycle.interval_seconds == 601
+finally:
+    os.environ.pop("AI_HUB_CONFIG_DIR", None)
     AiHubConfig.reset_for_testing()
-    try:
-        assert config.AiHub.models.cycle.interval_seconds == 601
-    finally:
-        os.environ.pop("AI_HUB_CONFIG_DIR", None)
-        AiHubConfig.reset_for_testing()
+```
 
 ### Anti-example - process globals in a service
 
-    class ShipmentService:
-        def dispatch(self, order: Order) -> p.Result[Receipt]:
-            token = os.environ["CARRIER_TOKEN"]          # unvalidated env read
-            home = Path.home()                            # second home answer
-            state = home / ".local" / "state" / "orders"  # shadows settings state_dir
-            ...
+```text
+class ShipmentService:
+    def dispatch(self, order: Order) -> p.Result[Receipt]:
+        token = os.environ["CARRIER_TOKEN"]          # unvalidated env read
+        home = Path.home()                            # second home answer
+        state = home / ".local" / "state" / "orders"  # shadows settings state_dir
+        ...
+```
 
 Why it fails: the service owns a private, untyped configuration channel - no coercion,
 no repoint, no singleton consistency; `state` silently disagrees with
