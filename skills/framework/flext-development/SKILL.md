@@ -2,7 +2,7 @@
 name: flext-development
 description: "Aplica a lei FLEXT: facades, ownership gerado e desenvolvimento de frota. USE FOR: trabalhar em qualquer projeto FLEXT first-party. DO NOT USE FOR: forks de terceiros (seguem o upstream)."
 metadata:
-  aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-11-03","extends:py-dev","extends:ssot","extends:dry","route:project","subject:flext","subject:python","usage:router"]'
+  aihub.tags: '["activation:detected", "decision:ADR-0038", "detect:dependency:python:flext-core", "detect:selected-tag:flext", "effective:2026-11-03", "extends:dry", "extends:py-dev", "extends:ssot", "route:project", "subject:flext", "subject:python", "usage:router"]'
 ---
 
 # FLEXT development routing
