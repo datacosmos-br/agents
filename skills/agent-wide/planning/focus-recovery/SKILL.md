@@ -52,5 +52,5 @@ Três procedimentos de continuidade pertencem a este dono. Leia
 por compactação ou podridão de contexto, [compaction](references/compaction.md) quando
 uma sessão longa precisa de fronteira de contexto durável ou pacote de recuperação, e
 [plan execution](references/plan-execution.md) para conduzir um plano longo (épico,
-hotfix, bugfix) com gitflow, beads, Gas City e subagentes até o fim, mantendo um handoff
-de goal ≤ 4k tokens.
+hotfix, bugfix) com gitflow, beads, Gas City, subagentes e uso máximo do harness até o
+fim, mantendo um handoff de goal ≤ 4k tokens.

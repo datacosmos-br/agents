@@ -93,3 +93,22 @@ corrigido na causa, não explicado.
 Compile/teste pesado em área travada de cgroup:
 `systemd-run --user --scope -q -p CPUQuota=200% -p MemoryMax=8G -- <cmd>`.
 Um verbo pesado por vez; o load alto do host é consequência, nunca desculpa.
+
+## 8. Harness máximo
+
+Prefira a capacidade nativa ao rodeio manual e agrupe o que é independente:
+
+- MCPs conectados (Atlassian, Notion, OpenViking) leem e escrevem nos donos sem shell
+  intermediário.
+- Code mode (`execute`) processa o lote inteiro dentro do script e devolve só o
+  agregado; nunca despeje o acervo no chat.
+- Subagentes read-only em ondas para leitura, censo e revisão de diff; escrita fica no
+  pai ou em worker com paths disjuntos (`$dispatch-agent`).
+- Background para comando longo, com log em arquivo e análise depois.
+- Skills do catálogo em vez de reconstruir o procedimento à mão.
+- `ai-hub run` para admissão de recursos no host.
+
+Carregue o contexto inteiro de uma vez (store, Jira, páginas) e decida em lote; não
+trunque justamente o campo que decide a adjudicação. Deixe artefato durável (bead, CSV,
+goal em disco) a cada passo para sobreviver à compactação e retomar sem reler. Agrupe
+operações independentes na mesma chamada; evite uma ida por item.

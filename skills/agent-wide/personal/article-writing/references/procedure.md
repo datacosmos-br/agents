@@ -40,6 +40,18 @@ Exclua e reescreva qualquer um destes:
 - enchimento biográfico que não move o argumento
 - limpeza de garganta genérica de IA que adia o ponto
 
+## Formas de trabalho v3.3
+
+- Harness máximo: junte todas as fontes e notas antes de escrever, em um lote; leia
+  onde o material vive pelos MCPs conectados e use subagente read-only para varredura
+  longa. Não trunque o trecho que decide o argumento.
+- Um dono por fato: cada afirmação aparece uma vez e cita sua fonte; não repita o mesmo
+  número em seções diferentes.
+- Refactor encolhe: expanda só onde a próxima frase conquista espaço; todo corte reduz
+  o texto.
+- Adote o rascunho atual e corrija para frente: nunca reescreva o artigo inteiro por
+  cima de uma edição concorrente; preserve a voz já acordada.
+
 ## Processo de escrita
 
 1. Esclareça o público e o propósito.

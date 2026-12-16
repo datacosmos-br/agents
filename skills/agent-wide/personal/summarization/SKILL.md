@@ -22,6 +22,12 @@ Selecione a estrutura específica de audiência em [modelos de resumo](reference
    conteúdo faltante.
 6. Para múltiplas fontes, reconcilie concordância e conflito com atribuição em vez de
    achatá-los num consenso falso.
+7. Um dono por fato: cada fato aparece uma vez no resumo; a repetição sai, e o detalhe
+   removido continua recuperável na fonte.
+8. Harness máximo: carregue o conjunto completo de fontes antes de resumir e decida em
+   lote; não trunque justamente o campo que decide a conclusão.
+9. Adote a fonte atual e corrija para frente: uma fonte editada concorrentemente é
+   relida; nunca se resume a versão velha nem se reescreve a fonte.
 
 Material-fonte obrigatório ausente, inacessível, vazio ou conflitante bloqueia um resumo
 factual antes da escrita começar. Nomeie o primeiro defeito causal e não produza resumo

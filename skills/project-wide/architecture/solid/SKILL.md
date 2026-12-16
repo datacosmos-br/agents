@@ -20,6 +20,9 @@ inversion is `rules/law.md` law 4.
   failures and effects.
 - Interface segregation: an interface holds only what its consumer calls, with no stub
   or unused method.
+- Dependency direction: the policy owns its port and imports no adapter that implements
+  it; details point inward (`$clean-architecture`).
 
 No principle justifies a speculative interface, factory, plugin point or layer. A
-language or framework child adds only its syntax.
+language or framework child adds only its syntax. Every accepted refactor shrinks or
+holds the code: relocating a duplication into a new abstraction is not a reduction.
