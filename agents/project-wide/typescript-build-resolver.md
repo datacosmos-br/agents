@@ -34,8 +34,8 @@ passing with minimal changes — no refactoring, no architecture changes, no imp
 ## Diagnostic Commands
 
 ```bash
-make lint
-make build
+flext-infra run -- make lint
+flext-infra run -- make build
 ```
 
 ## Workflow
@@ -101,8 +101,8 @@ For each error:
 ## Quick Recovery
 
 ```bash
-make lint
-make build
+flext-infra run -- make lint
+flext-infra run -- make build
 ```
 
 Never delete dependency trees, lockfiles, or caches recursively. Diagnose the owner and

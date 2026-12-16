@@ -1,5 +1,13 @@
 # ADR-0020 — Advance: one command for evidence-based phase transitions
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Accepted **Date:** 2026-09-10 **Scope:**
 `commands/implementation/advance.md`, `docs/research/agent-instruction-design.md`,
 `config/governance.json`

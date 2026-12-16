@@ -35,9 +35,9 @@ surgical changes**.
 Run these in order:
 
 ```bash
-make audit
-make lint
-make build
+flext-infra run -- make audit
+flext-infra run -- make lint
+flext-infra run -- make build
 ```
 
 ## Resolution Workflow
@@ -97,19 +97,19 @@ let item = vec.swap_remove(index); // Takes ownership
 ## Cargo.toml Troubleshooting
 
 ```bash
-make audit
-make build
+flext-infra run -- make audit
+flext-infra run -- make build
 ```
 
 ## Edition and MSRV Issues
 
 ```bash
 # Check edition in Cargo.toml (2024 is the current default for new projects)
-grep "edition" Cargo.toml
+flext-infra run -- grep "edition" Cargo.toml
 
 # Check minimum supported Rust version
-rustc --version
-grep "rust-version" Cargo.toml
+flext-infra run -- rustc --version
+flext-infra run -- grep "rust-version" Cargo.toml
 
 # Common fix: update edition for new syntax (check rust-version first!)
 # In Cargo.toml: edition = "2024"  # Requires rustc 1.85+

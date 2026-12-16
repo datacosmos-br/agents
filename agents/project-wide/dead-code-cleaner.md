@@ -31,8 +31,8 @@ mission is to identify and remove dead code, duplicates, and unused exports.
 ## Detection Commands
 
 ```bash
-make audit
-make lint
+flext-infra run -- make audit
+flext-infra run -- make lint
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests

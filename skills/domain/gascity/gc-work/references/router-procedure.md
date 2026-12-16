@@ -13,7 +13,7 @@ it.** When you sling a bead to a rig-scoped agent, sling operates on the agent's
 database — so the bead must already exist there. The bead ID prefix tells you which rig
 it belongs to.
 
-Use `gc rig list` to see rig names, paths, and prefixes.
+Use `ai-hub run -- gc rig list` to see rig names, paths, and prefixes.
 
 ### Shared execution graph
 
@@ -42,60 +42,61 @@ is pending.
 a rig-scoped agent, create the bead in that agent's rig:
 
 ```text
-gc bd create "title" --rig frontend         # Create in frontend's db (fe- prefix)
-gc bd create "title" --rig beads            # Create in beads db (be- prefix)
-gc bd create "title"                        # Create in current directory's .beads/
-gc bd create "title" -t bug                 # Create with type
-gc bd create "title" --label priority=high  # Create with labels
+ai-hub run -- gc bd create "title" --rig frontend         # Create in frontend's db (fe- prefix)
+ai-hub run -- gc bd create "title" --rig beads            # Create in beads db (be- prefix)
+ai-hub run -- gc bd create "title"                        # Create in current directory's .beads/
+ai-hub run -- gc bd create "title" -t bug                 # Create with type
+ai-hub run -- gc bd create "title" --label priority=high  # Create with labels
 ```
 
 ### Finding work
 
 ```text
-gc bd count                                         # Size the store before any listing
-gc bd list --status open --flat --limit 20          # Bounded slice of current .beads/
-gc bd list --rig <rigname> --flat --limit 20        # Bounded slice of a specific rig
-gc bd ready --limit 10                              # Beads available for claiming
-gc bd ready --label role:worker --limit 10          # Filter by label
-gc bd show <id>                                     # Show bead details
+ai-hub run -- gc bd count                                         # Size the store before any listing
+ai-hub run -- gc bd list --status open --flat --limit 20          # Bounded slice of current .beads/
+ai-hub run -- gc bd list --rig <rigname> --flat --limit 20        # Bounded slice of a specific rig
+ai-hub run -- gc bd ready --limit 10                              # Beads available for claiming
+ai-hub run -- gc bd ready --label role:worker --limit 10          # Filter by label
+ai-hub run -- gc bd show <id>                                     # Show bead details
 ```
 
 Routine reads stay bounded (`rules/workflow/beads-traceability.md`): `--all` without
-`--flat` renders the whole tree and is denied by the bash guards. A conclusive inventory,
-including the city store's pre-creation search, uses
-`gc bd list --all --flat --limit 0 --status <status>` and records the command.
+`--flat` renders the whole tree and is denied by the bash guards. A conclusive
+inventory, including the city store's pre-creation search, uses
+`ai-hub run -- gc bd list --all --flat --limit 0 --status <status>` and records the
+command.
 
 `gc ready` is the federated ready frontier across every store the city uses;
-`gc ready --help` on the installed binary owns whether it exists and which flags it
-takes, which are not the selectors `gc bd ready` forwards. A city that serves a
-coordination class from its own `[storage]` binding refuses `gc bd ready` and
-`gc bd list --ready` (exit 1) and uses `gc ready`; elsewhere `gc bd ready` stays
-canonical.
+`ai-hub run -- gc ready --help` on the installed binary owns whether it exists and which
+flags it takes, which are not the selectors `ai-hub run -- gc bd ready` forwards. A city
+that serves a coordination class from its own `[storage]` binding refuses
+`ai-hub run -- gc bd ready` and `ai-hub run -- gc bd list --ready` (exit 1) and uses
+`gc ready`; elsewhere `ai-hub run -- gc bd ready` stays canonical.
 
 ### Claiming and updating
 
 ```text
-gc bd update <id> --claim                 # Claim a bead (sets assignee + in_progress) — races in a multi-agent city; prefer `gc hook --claim` there
-gc bd update <id> --status in_progress    # Update status
-gc bd update <id> --add-label <key>=<value>  # Add/update labels
-gc bd update <id> --append-notes "progress..."  # Append a note (does not replace existing notes)
+ai-hub run -- gc bd update <id> --claim                 # Claim a bead (sets assignee + in_progress) — races in a multi-agent city; prefer `ai-hub run -- gc hook --claim` there
+ai-hub run -- gc bd update <id> --status in_progress    # Update status
+ai-hub run -- gc bd update <id> --add-label <key>=<value>  # Add/update labels
+ai-hub run -- gc bd update <id> --append-notes "progress..."  # Append a note (does not replace existing notes)
 ```
 
 ### Closing work
 
 ```text
-gc bd close <id>                          # Close a completed bead
-gc bd close <id> --reason "done"          # Close with reason
+ai-hub run -- gc bd close <id>                          # Close a completed bead
+ai-hub run -- gc bd close <id> --reason "done"          # Close with reason
 ```
 
 ### Hooks
 
 ```text
-gc hook [agent]                        # Show routed work for an agent (defaults to $GC_AGENT)
-gc hook --claim                        # Atomically claim one routed work item onto this agent's hook
-gc hook --claim --drain-ack            # Claim; if no work, acknowledge a pending runtime drain
-gc hook --claim --json                 # Emit a JSON protocol result
-gc hook current                        # Print the work bead this session most recently claimed
+ai-hub run -- gc hook [agent]                        # Show routed work for an agent (defaults to $GC_AGENT)
+ai-hub run -- gc hook --claim                        # Atomically claim one routed work item onto this agent's hook
+ai-hub run -- gc hook --claim --drain-ack            # Claim; if no work, acknowledge a pending runtime drain
+ai-hub run -- gc hook --claim --json                 # Emit a JSON protocol result
+ai-hub run -- gc hook current                        # Print the work bead this session most recently claimed
 ```
 
 ### How routing reaches an agent

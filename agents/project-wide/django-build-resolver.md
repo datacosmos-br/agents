@@ -40,27 +40,27 @@ Run these in order to locate the error:
 
 ```bash
 # Check Python and Django versions
-python --version
-python -m django --version
+flext-infra run -- python --version
+flext-infra run -- python -m django --version
 
 # Verify virtual environment is active
-which python
-pip list | grep -E "Django|djangorestframework|celery|psycopg"
+flext-infra run -- which python
+flext-infra run -- pip list | grep -E "Django|djangorestframework|celery|psycopg"
 
 # Check for missing dependencies
-pip check
+flext-infra run -- pip check
 
 # Validate Django configuration
-python manage.py check --deploy 2>&1 || python manage.py check 2>&1
+flext-infra run -- python manage.py check --deploy 2>&1 || flext-infra run -- python manage.py check 2>&1
 
 # List pending migrations
-python manage.py showmigrations 2>&1
+flext-infra run -- python manage.py showmigrations 2>&1
 
 # Detect migration conflicts
-python manage.py migrate --check 2>&1
+flext-infra run -- python manage.py migrate --check 2>&1
 
 # Static files
-python manage.py collectstatic --dry-run --noinput 2>&1
+flext-infra run -- python manage.py collectstatic --dry-run --noinput 2>&1
 ```
 
 ## Resolution Workflow
@@ -88,16 +88,16 @@ python manage.py collectstatic --dry-run --noinput 2>&1
 
 ```bash
 # Force reinstall all dependencies
-pip install --force-reinstall -r requirements.txt
+flext-infra run -- pip install --force-reinstall -r requirements.txt
 
 # Poetry: clear cache and resolve
-poetry cache clear --all pypi
-poetry install
+flext-infra run -- poetry cache clear --all pypi
+flext-infra run -- poetry install
 
 # Create fresh virtualenv if corrupt
 deactivate
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+flext-infra run -- python -m venv .venv && source .venv/bin/activate
+flext-infra run -- pip install -r requirements.txt
 ```
 
 ### Migration Errors
@@ -113,18 +113,18 @@ pip install -r requirements.txt
 
 ```bash
 # Fix conflicting migrations
-python manage.py makemigrations --merge --no-input
+flext-infra run -- python manage.py makemigrations --merge --no-input
 
 # Fake migrations already applied at DB level
-python manage.py migrate --fake <app> <migration_number>
+flext-infra run -- python manage.py migrate --fake <app> <migration_number>
 
 # Reset migrations for an app (dev only!)
-python manage.py migrate <app> zero
-python manage.py makemigrations <app>
-python manage.py migrate <app>
+flext-infra run -- python manage.py migrate <app> zero
+flext-infra run -- python manage.py makemigrations <app>
+flext-infra run -- python manage.py migrate <app>
 
 # Show migration plan
-python manage.py migrate --plan
+flext-infra run -- python manage.py migrate --plan
 ```
 
 ### Django Configuration Errors
@@ -140,26 +140,26 @@ python manage.py migrate --plan
 
 ```bash
 # Verify settings module resolves
-python -c "import django; django.setup(); print('OK')"
+flext-infra run -- python -c "import django; django.setup(); print('OK')"
 
 # Check environment variable
 echo $DJANGO_SETTINGS_MODULE
 
 # Find missing settings
-python manage.py diffsettings 2>&1
+flext-infra run -- python manage.py diffsettings 2>&1
 ```
 
 ### Import Errors
 
 ```bash
 # Diagnose circular imports
-python -c "import <module>" 2>&1
+flext-infra run -- python -c "import <module>" 2>&1
 
 # Find where an import is used
-grep -r "from <module> import" . --include="*.py"
+flext-infra run -- grep -r "from <module> import" . --include="*.py"
 
 # Check installed app paths
-python -c "import <app>; print(<app>.__file__)"
+flext-infra run -- python -c "import <app>; print(<app>.__file__)"
 ```
 
 **Circular import fix:** Move imports inside functions or use `apps.get_model()`:
@@ -193,10 +193,10 @@ User = apps.get_model("users", "User")
 
 ```bash
 # Test database connection
-python manage.py dbshell
+flext-infra run -- python manage.py dbshell
 
 # Check DATABASES setting
-python -c "from django.conf import settings; print(settings.DATABASES)"
+flext-infra run -- python -c "from django.conf import settings; print(settings.DATABASES)"
 ```
 
 ### collectstatic / Static Files Errors
@@ -209,24 +209,24 @@ python -c "from django.conf import settings; print(settings.DATABASES)"
 
 ```bash
 # Dry run to find issues
-python manage.py collectstatic --dry-run --noinput 2>&1
+flext-infra run -- python manage.py collectstatic --dry-run --noinput 2>&1
 
 # Clear and recollect
-python manage.py collectstatic --clear --noinput
+flext-infra run -- python manage.py collectstatic --clear --noinput
 ```
 
 ### runserver Failures
 
 ```bash
 # Port already in use
-lsof -ti:8000 | xargs kill -9
-python manage.py runserver
+flext-infra run -- lsof -ti:8000 | xargs kill -9
+flext-infra run -- python manage.py runserver
 
 # Use alternate port
-python manage.py runserver 8080
+flext-infra run -- python manage.py runserver 8080
 
 # Verbose startup for hidden errors
-python manage.py runserver --verbosity=2 2>&1
+flext-infra run -- python manage.py runserver --verbosity=2 2>&1
 ```
 
 ## Key Principles

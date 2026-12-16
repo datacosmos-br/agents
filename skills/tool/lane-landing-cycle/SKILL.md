@@ -9,6 +9,9 @@ metadata:
 
 The verified mechanical cycle for one work unit on a governed repository lane,
 from authorized placement to any authorized retirement, under `rules/law.md` item 10.
+The plan-level loop that orders work units (epic, hotfix and bugfix variants, one PR
+per phase, post-merge proof, bead closure) is owned by `$anti-phase-skip`; this skill
+executes one unit's lane mechanics.
 
 ## 1. Lane and bead first
 

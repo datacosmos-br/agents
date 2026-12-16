@@ -25,7 +25,7 @@ the state and handshake contract before interpreting anything.
    `creating` and `quarantined` occupy capacity; `archived`, `drained`, `asleep`, and
    `suspended` do not. A pool that will not grow while looking idle is usually held by
    `creating` or `quarantined` occupancy.
-3. Separate _not desired_ from _cannot start_. Check effective suspension through
+3. Separate *not desired* from *cannot start*. Check effective suspension through
    `workspace.suspended`, the rig, and the agent — never by looking for a
    `session.suspended` event, which has no production emitter. Check quarantine through
    crash-tracker state for the same reason.

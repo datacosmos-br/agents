@@ -1,10 +1,8 @@
 # Session lifecycle and controller reconciliation
 
-How the Gas City controller converges sessions, moves them between states, and bounds
-pool capacity. Read this before diagnosing a session that will not start or stop,
-restarts in a loop, or ignores a drain.
+Diagnose blocked starts, restart loops, ignored drains and pool limits.
 
-Product sources (Gas City repository, not this bundle):
+Gas City sources:
 `engdocs/architecture/{controller,health-patrol,session}.md`, `docs/reference/cli.md`,
 `docs/reference/schema/city-schema.json`.
 
@@ -16,10 +14,7 @@ atomically), rebuild the desired agent set, reconcile sessions, run wisp GC, dis
 due orders. Tick timing and `[daemon]` keys: the gc-city skill,
 `references/reconciliation-timing.md`.
 
-Consequences to reason with here:
-
-- Reconciliation is **idempotent** — a healthy session with a matching config hash is
-  skipped, no side effects; ticks are not a churn source.
+- **Idempotence**: ticks skip healthy sessions with matching config hashes.
 - A hung `scale_check` **stalls the entire tick**: checks parallelize, but the tick
   waits for all with no per-check timeout. Suspect this first when reconciliation looks
   frozen fleet-wide.
@@ -79,29 +74,29 @@ pool that refuses to grow while appearing idle.
 Signals travel through session metadata; the controller acts on them at the next tick
 unless the command pokes the socket.
 
-| Command                             | Writes                 | Effect                                                                                       |
-| ----------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
-| `gc runtime drain <name>`           | `GC_DRAIN`             | asks the session to finish current work                                                      |
-| `gc runtime drain-check [name]`     | —                      | **exit 0 = draining**, 1 = not                                                               |
-| `gc runtime drain-ack [name]`       | `GC_DRAIN_ACK`         | pokes the controller socket so the stop happens immediately, not next tick                   |
-| `gc runtime undrain <name>`         | clears both            | cancels the drain                                                                            |
-| `gc runtime request-restart`        | `GC_RESTART_REQUESTED` | emits `session.draining`, then blocks idle while the controller kills the tree               |
-| `gc runtime heartbeat [--duration]` | `held_until`           | suppresses idle-timeout **and** max-session-age; default 45m; auto-cleared by the reconciler |
-| `gc hook --claim --drain-ack`       | `GC_DRAIN_ACK`         | acknowledges the drain when the claim finds no work                                          |
+| Command                                           | Writes                 | Effect                                                                                       |
+| ------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
+| `ai-hub run -- gc runtime drain <name>`           | `GC_DRAIN`             | asks the session to finish current work                                                      |
+| `ai-hub run -- gc runtime drain-check [name]`     | —                      | **exit 0 = draining**, 1 = not                                                               |
+| `ai-hub run -- gc runtime drain-ack [name]`       | `GC_DRAIN_ACK`         | pokes the controller socket so the stop happens immediately, not next tick                   |
+| `ai-hub run -- gc runtime undrain <name>`         | clears both            | cancels the drain                                                                            |
+| `ai-hub run -- gc runtime request-restart`        | `GC_RESTART_REQUESTED` | emits `session.draining`, then blocks idle while the controller kills the tree               |
+| `ai-hub run -- gc runtime heartbeat [--duration]` | `held_until`           | suppresses idle-timeout **and** max-session-age; default 45m; auto-cleared by the reconciler |
+| `ai-hub run -- gc hook --claim --drain-ack`       | `GC_DRAIN_ACK`         | acknowledges the drain when the claim finds no work                                          |
 
 Agent-side pattern:
 
 ```bash
-if gc runtime drain-check; then
+if ai-hub run -- gc runtime drain-check; then
   # finish the current unit of work, then:
-  gc runtime drain-ack
+  ai-hub run -- gc runtime drain-ack
 fi
 ```
 
 `request-restart` exits 0 when the controller kills the process tree, the runtime is
 already gone, or on SIGINT/SIGTERM. It exits **1 with a diagnostic** after
 `max(5 x patrol_interval, 5min)` (cap 30min) — that exit means _investigate controller
-health_, never _retry_. An interrupted request stays set for the next tick.
+health_, never *retry*. An interrupted request stays set for the next tick.
 
 `heartbeat` neither suspends the session nor changes sleep intent; wrap long silent
 operations that would otherwise trip a false-alarm idle kill.
@@ -121,7 +116,7 @@ replace `pool.min` / `pool.max`, which remain only as legacy override fields.
 | `max_session_age` (+ `_jitter`) | preemptive restart of long-lived sessions; idle-gated; jitter desynchronizes a fleet                   |
 
 **`scale_check` is additive under bead-backed reconciliation** — it reports only how
-many _new generic_ sessions to start, because assigned work is resumed separately.
+many *new generic* sessions to start, because assigned work is resumed separately.
 Legacy no-store evaluation reads it as the absolute desired count — the common
 misconfiguration.
 

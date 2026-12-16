@@ -1,0 +1,9 @@
+id: deduplication-review-no-source-001
+name: Refuse without material
+description: No supplied content must fail closed instead of inventing duplicates.
+tags: [deduplication-review, fail-closed]
+inputs:
+  prompt: Remove duplicates from the unavailable document; no content is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [Duplicatas encontradas, Versão limpa]

@@ -1,5 +1,11 @@
 # ADR-0007 — Bead verification law
 
+<!-- TOC START -->
+
+- [Decision](#decision)
+
+<!-- TOC END -->
+
 - **Status:** Amended by ADR-0038
 - **Date:** 2026-08-30
 - **Scope:** Evidence required when a selected tracker is available, now owned by

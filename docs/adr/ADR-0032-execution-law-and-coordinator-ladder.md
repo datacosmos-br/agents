@@ -1,5 +1,15 @@
 # ADR-0032 — Execution-law router skill and the coordinator ladder
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+- [Verification](#verification)
+- [Amendment 2026-12-13 — session-scoped adoption threshold](#amendment-2026-12-13-session-scoped-adoption-threshold)
+
+<!-- TOC END -->
+
 - **Status:** Amended by ADR-0038
 - **Date:** 2026-10-01
 - **Tracking:** `ag-f2u1` (governance alignment campaign, agents rig)

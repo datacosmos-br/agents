@@ -43,12 +43,13 @@ retome a etapa que precisa mudar e preserve suas capacidades.
    e os gates do projeto.
    Quando houver pedido de ZIP, use [package_skill.py](scripts/package_skill.py), que
    valida antes de exportar. Corrija a causa de qualquer recusa antes de repetir.
-6. Meça antes de aceitar pela comparação cega de $skill-governance. A `description` é o gatilho:
-   diga quando usar e quando não, em termos do pedido do operador.
-7. Compare antes e depois em tarefas reais. Entregue a um revisor independente o
-   pedido e os dados de entrada, sem revelar a resposta esperada. Confira o resultado
-   e os efeitos observados nas três situações do catálogo. Corrija as dificuldades
-   encontradas e revalide o que mudou. Consulte os [exemplos de autoria](references/authoring-examples.md).
+6. Meça antes de aceitar pela comparação cega de $skill-governance. A `description` é o
+   gatilho: diga quando usar e quando não, em termos do pedido do operador.
+7. Compare antes e depois em tarefas reais. Entregue a um revisor independente o pedido
+   e os dados de entrada, sem revelar a resposta esperada. Confira o resultado e os
+   efeitos observados nas três situações do catálogo. Corrija as dificuldades
+   encontradas e revalide o que mudou. Consulte os
+   [exemplos de autoria](references/authoring-examples.md).
 
 ## Organização do contexto
 

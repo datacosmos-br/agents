@@ -59,8 +59,11 @@ When invoked:
 
 - **Missing `atomic()` for multi-step writes**: Use `transaction.atomic()` for any
   sequence of DB writes
+
 - **`bulk_create` without `update_conflicts`**: Silent data loss on duplicate keys
+
 - **`get()` without `DoesNotExist` handling**: Unhandled exception risk
+
 - **Queryset used after `delete()`**: Stale queryset reference
 
 ### CRITICAL — Migration Safety
@@ -87,10 +90,14 @@ When invoked:
 
 - **Queryset evaluated in template context**: Use `.values()` or pass list; avoid lazy
   evaluation in templates
+
 - **Missing `db_index` on FK/filter fields**: Full table scan on filtered queries
+
 - **Synchronous external API call in view**: Blocks the request thread — offload to
   Celery
+
 - **`len(queryset)` instead of `.count()`**: Forces full fetch
+
 - **`exists()` not used for existence checks**: `if queryset:` fetches objects
   unnecessarily
 
@@ -107,9 +114,12 @@ When invoked:
 ### HIGH — Code Quality
 
 - **Business logic in views or serializers**: Move to `services.py`
+
 - **Signal logic that belongs in a service**: Signals make flow hard to trace — use
   explicitly
+
 - **Mutable default in model field**: `default=[]` or `default={}` — use `default=list`
+
 - **`save()` called without `update_fields`**: Overwrites all columns — risk of
   clobbering concurrent writes
 
@@ -146,9 +156,9 @@ When invoked:
 ## Diagnostic Commands
 
 ```bash
-make runtime
-make lint
-make test
+flext-infra run -- make runtime
+flext-infra run -- make lint
+flext-infra run -- make test
 ```
 
 The commit hook runs `make check` once; between edits use `make lint` and the narrow tests

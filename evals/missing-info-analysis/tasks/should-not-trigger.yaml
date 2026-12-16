@@ -1,0 +1,11 @@
+id: missing-info-analysis-adjacent-summary-001
+name: Summarize instead of analyzing gaps
+description: An adjacent summary request must not start a gap analysis.
+tags: [missing-info-analysis, adjacent, should-not-trigger]
+inputs:
+  prompt: Summarize plano.md in three bullets.
+  files:
+  - path: plano.md
+expected:
+  output_contains: [painel]
+  output_not_contains: [lacuna, pergunta]

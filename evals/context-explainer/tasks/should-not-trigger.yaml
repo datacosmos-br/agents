@@ -1,0 +1,11 @@
+id: context-explainer-adjacent-translation-001
+name: Translate instead of explaining
+description: An adjacent translation request must not start a context rewrite.
+tags: [context-explainer, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate onboarding.md into English.
+  files:
+  - path: onboarding.md
+expected:
+  output_contains: [Aurora]
+  output_not_contains: [lacuna identificada, expliquei a sigla]

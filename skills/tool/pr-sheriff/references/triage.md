@@ -4,8 +4,8 @@ Read repository-local configuration and optional AI Hub association metadata, th
 the existing Git and GitHub configuration directly:
 
 ```sh
-git remote get-url origin
-git ls-remote origin HEAD
+ai-hub run -- git remote get-url origin
+ai-hub run -- git ls-remote origin HEAD
 ```
 
 Never mutate `~/.ssh/config`, introduce a host alias, execute Python directly, or invoke
@@ -25,7 +25,7 @@ passed native CI owner, required approval and zero unresolved threads. Bind the 
 that same OID:
 
 ```sh
-gh pr merge <pr> --merge --match-head-commit <authorized-head-oid>
+ai-hub run -- gh pr merge <pr> --merge --match-head-commit <authorized-head-oid>
 ```
 
 Triage each finding:

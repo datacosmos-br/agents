@@ -1,5 +1,13 @@
 # ADR-0036 — Project law and selected orchestration
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 **Status:** Amended by ADR-0038 **Date:** 2026-10-04 **Scope:** global execution
 subjects, now `rules/law.md`, `rules/git/gitflow-branch-pr.md`,
 `rules/workflow/beads-traceability.md` and the `gc-city` skill

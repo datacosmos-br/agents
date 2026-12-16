@@ -10,10 +10,10 @@ metadata:
 # Recuperação de foco do plano
 
 Ative quando um plano de execução está ativo e um novo pedido, correção ou ajuste
-externo chega antes do próximo passo completar, quando drift de contexto ou perda
-por compactação o ameaça, ou quando uma sessão longa precisa de uma fronteira de
-contexto durável. Preserve esta skill como workflow pessoal de agente; nunca a
-projete como lei de projeto ou tecnologia.
+externo chega antes do próximo passo completar, quando drift de contexto ou perda por
+compactação o ameaça, ou quando uma sessão longa precisa de uma fronteira de contexto
+durável. Preserve esta skill como workflow pessoal de agente; nunca a projete como lei
+de projeto ou tecnologia.
 
 Antes do desvio, salve um cursor de execução em disco, no plano persistido - não só no
 contexto: objetivo, passo atual, próximo passo inacabado, paths sob responsabilidade do

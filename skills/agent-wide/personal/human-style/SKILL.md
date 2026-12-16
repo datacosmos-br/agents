@@ -7,7 +7,8 @@ metadata:
 
 # Estilo humano de escrita
 
-Faça com que todo texto gerado pareça escrito por uma pessoa real, não por um modelo de linguagem.
-Esta skill codifica os padrões que denunciam autoria de IA e fornece regras concretas para
-evitá-los. Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos,
-contratos de evidência, propagação de falha e padrão de saída exigido.
+Faça com que todo texto gerado pareça escrito por uma pessoa real, não por um modelo de
+linguagem. Esta skill codifica os padrões que denunciam autoria de IA e fornece regras
+concretas para evitá-los. Siga o [procedimento completo](references/router-procedure.md)
+e preserve seus donos, contratos de evidência, propagação de falha e padrão de saída
+exigido.

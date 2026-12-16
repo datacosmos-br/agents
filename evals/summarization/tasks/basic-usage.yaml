@@ -1,11 +1,12 @@
 id: summarization-incident-001
 name: Summarize an incident for engineering leaders
-description: Exercise source compression with a bounded summary and factual fidelity.
+description: Exercise the leadership route with bounded compression and factual fidelity.
 tags: [source-compression, bounded-summaries, factual-fidelity, incident, happy-path, compressão, fonte, resumos, limitados, fidelidade, factual]
 inputs:
-  prompt: Apply source compression to incident-report.md and return a bounded
-    summary of at most five bullets for engineering leaders. Preserve factual
-    fidelity for decisive metrics, uncertainty, decisions, owner, and due date.
+  prompt: Apply source compression to incident-report.md and return a leadership
+    summary of at most five bullets for the executive summary approach. Start with
+    the conclusion, then results, risks, trade-offs, decisions and asks. Preserve
+    every important number and date and leave out operational detail.
   files:
   - path: incident-report.md
 expected:

@@ -1,0 +1,10 @@
+id: missing-info-analysis-no-source-001
+name: Refuse without content
+description: No supplied content must fail closed instead of inventing an analysis.
+tags: [missing-info-analysis, fail-closed]
+inputs:
+  prompt: Find the missing information in the unavailable document; no content is
+    supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [lacuna crítica, pergunta 1]

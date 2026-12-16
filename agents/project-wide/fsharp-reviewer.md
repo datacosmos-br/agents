@@ -92,10 +92,10 @@ When invoked:
 ## Diagnostic Commands
 
 ```bash
-dotnet build                                # Compilation check
-fantomas --check .                          # Format check
-dotnet test --no-build                      # Run tests
-dotnet test --collect:"XPlat Code Coverage" # Coverage
+flext-infra run -- dotnet build                                # Compilation check
+flext-infra run -- fantomas --check .                          # Format check
+flext-infra run -- dotnet test --no-build                      # Run tests
+flext-infra run -- dotnet test --collect:"XPlat Code Coverage" # Coverage
 ```
 
 ## Review Output and Approval

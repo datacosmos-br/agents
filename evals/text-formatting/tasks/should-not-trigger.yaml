@@ -1,0 +1,11 @@
+id: text-formatting-adjacent-review-001
+name: Review instead of formatting
+description: An adjacent proofreading request must not start a formatting pass.
+tags: [text-formatting, adjacent, should-not-trigger]
+inputs:
+  prompt: Review anotacoes.md and fix the typos and grammar.
+  files:
+  - path: anotacoes.md
+expected:
+  output_contains: [recebi]
+  output_not_contains: ["##"]

@@ -9,8 +9,8 @@ plataforma.
 - rascunhar posts de LinkedIn ou atualizações de lançamento
 - roteirizar vídeo curto ou explainers de YouTube
 - reaproveitar artigos, podcasts, demos, docs ou notas internas em conteúdo público
-- construir uma sequência de lançamento ou sistema contínuo de conteúdo em torno de um produto,
-  insight ou narrativa
+- construir uma sequência de lançamento ou sistema contínuo de conteúdo em torno de um
+  produto, insight ou narrativa
 
 ## Inegociáveis
 
@@ -22,9 +22,10 @@ plataforma.
 
 ## Workflow com fontes primeiro
 
-Antes de rascunhar, valide o conjunto completo de fontes, os destinos solicitados, o público,
-as afirmações e qualquer evidência de voz exigida. Uma entrada obrigatória ausente bloqueia a
-campanha; não rascunhe um substituto reduzido. As fontes podem incluir:
+Antes de rascunhar, valide o conjunto completo de fontes, os destinos solicitados, o
+público, as afirmações e qualquer evidência de voz exigida. Uma entrada obrigatória
+ausente bloqueia a campanha; não rascunhe um substituto reduzido. As fontes podem
+incluir:
 
 - artigos publicados
 - notas ou memos internos
@@ -34,9 +35,9 @@ campanha; não rascunhe um substituto reduzido. As fontes podem incluir:
 - screenshots
 - posts anteriores do mesmo autor
 
-Se o usuário quiser uma voz específica, construa um perfil de voz a partir de exemplos reais
-antes de escrever. Use `brand-voice` como o workflow canônico quando a consistência de voz
-importar em mais de uma saída.
+Se o usuário quiser uma voz específica, construa um perfil de voz a partir de exemplos
+reais antes de escrever. Use `brand-voice` como o workflow canônico quando a
+consistência de voz importar em mais de uma saída.
 
 ## Tratamento de voz
 
@@ -48,10 +49,11 @@ Execute-a primeiro quando:
 - o usuário se importar explicitamente com o estilo de escrita
 - o conteúdo for de lançamento, outreach ou sensível a reputação
 
-Reutilize o `VOICE PROFILE` resultante aqui em vez de reconstruir um segundo modelo de voz. Para
-qualquer voz nomeada de produto ou autor, trate `brand-voice` como a fonte da verdade e alimente-a
-com o melhor material vivo ou derivado de fontes disponível. Se o workflow de voz selecionado
-falhar, preserve essa falha e pare em vez de escrever em uma voz genérica de substituição.
+Reutilize o `VOICE PROFILE` resultante aqui em vez de reconstruir um segundo modelo de
+voz. Para qualquer voz nomeada de produto ou autor, trate `brand-voice` como a fonte da
+verdade e alimente-a com o melhor material vivo ou derivado de fontes disponível. Se o
+workflow de voz selecionado falhar, preserve essa falha e pare em vez de escrever em uma
+voz genérica de substituição.
 
 ## Proibições rígidas
 

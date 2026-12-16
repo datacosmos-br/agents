@@ -1,0 +1,11 @@
+id: text-review-adjacent-translation-001
+name: Translate instead of reviewing
+description: An adjacent translation request must not start a review.
+tags: [text-review, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate rascunho.md into English.
+  files:
+  - path: rascunho.md
+expected:
+  output_contains: [Ana]
+  output_not_contains: [corrigido, revisado]

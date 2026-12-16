@@ -21,11 +21,13 @@ semantic evaluations. The supported boundary is
 `from agents_governance import GovernanceBundle`; `GovernanceBundle.load()` validates
 one immutable catalog. AI Hub owns provider adaptation, publication and delivery.
 
-Read [README.md](README.md), [rules index](docs/rules-index.md),
-[ADR index](docs/adr/README.md) and [change validation](VALIDATE_ON_CHANGE.md).
-`make lints` checks Python, `make docs` links, `make audit` the bundle, `make waza` the
-semantic suites; `Makefile`, `.mise.toml` and the workflows are flext-infra projections
-reparametrized only through `config/codegen.yaml` and `custom.mk`
+Read the [bundle guide](docs/guides/governance-bundle.md),
+[rules index](docs/rules-index.md), [ADR index](docs/adr/README.md) and
+[change validation](VALIDATE_ON_CHANGE.md). Use `ai-hub run -- make lints` for Python,
+`ai-hub run -- make docs` for links, `ai-hub run -- make audit` for the bundle and
+`ai-hub run -- make waza` for the semantic suites. `Makefile`, `.mise.toml` and the
+workflows are flext-infra projections reparametrized only through `config/codegen.yaml`
+and `custom.mk`
 ([ADR-0044](docs/adr/ADR-0044-flext-infra-generated-surface.md)).
 
 Obligations live in `rules/`, procedures in `skills/`, grammar in `commands/`; a child
@@ -33,12 +35,13 @@ references its ancestor, never copies it. Run `commands/governance/session-prefl
 before any effect.
 
 Use the [branch and PR rule](rules/git/gitflow-branch-pr.md) for delivery and
-[canonical commands](rules/workflow/canonical-commands.md) for native validation
-and background execution. The [agent delivery doctrine](rules/workflow/agent-delivery-doctrine.md)
-binds every session: every red is the agent's own, the integration tip is the only
-base, native verbs run the work, and a phase ends only with its PR merged and its
-runtime proof. DONE is mandatory: no blocker — another actor's red gate or unsynced
-lock, a long operation, a reproduced environment fault — excuses stopping short;
-remove the cause and finish (law 10). Gate execution follows
+[canonical commands](rules/workflow/canonical-commands.md) for native validation and
+background execution. The
+[agent delivery doctrine](rules/workflow/agent-delivery-doctrine.md) binds every
+session: every red is the agent's own, the integration tip is the only base, native
+verbs run the work, and a phase ends only with its PR merged and its runtime proof. DONE
+is mandatory: no blocker — another actor's red gate or unsynced lock, a long operation,
+a reproduced environment fault — excuses stopping short; remove the cause and finish
+(law 10). Gate execution follows
 [make-check-uma-vez](rules/workflow/make-check-uma-vez.md).
 <!-- AIHUB-AGENTS-SCOPE-LOCAL-END -->
