@@ -1,6 +1,6 @@
 ---
 name: flext-boundary-sweep
-description: Audita e extermina violações da fronteira FLEXT CLI/API numa população autorizada com evidência por achado.
+description: Audit and exterminate CLI/API boundary violations across one authorized FLEXT population.
 argument-hint: "<repo-filter or workspace path>"
 metadata:
   aihub.tags: '["decision:ADR-0048","effective:2026-12-16","route:project"]'
