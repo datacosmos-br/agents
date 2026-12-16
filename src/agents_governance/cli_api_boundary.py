@@ -3,7 +3,9 @@
 """Run the packaged CLI/API boundary ast-grep catalog over one population.
 
 The catalog lives with the owning skill (``$flext-cli``); this module composes
-the generic config, the injected ast-grep port and the typed findings.
+the generic config, the injected ast-grep port and the typed findings. One
+catalog invocation scans the whole population; rules are never spawned one by
+one.
 """
 
 from __future__ import annotations
@@ -17,38 +19,36 @@ import yaml
 
 from agents_governance._process import run_process
 
-_DEFAULT_RULES = Path("skills/framework/flext-cli/references/cli-api-boundary/rules")
-_DEFAULT_CONFIG = Path(
-    "skills/framework/flext-cli/references/cli-api-boundary/config.yaml"
-)
+_CATALOG = Path("skills/framework/flext-cli/references/cli-api-boundary")
 
 
 @dataclass(frozen=True, slots=True)
 class RawMatch:
-    """One match reported by the ast-grep engine."""
+    """One match reported by the ast-grep engine, with its rule id."""
 
+    code: str
     path: Path
     line: int
     message: str
 
 
 class AstGrepPort(Protocol):
-    """Port: run one ast-grep rule over one population."""
+    """Port: run the declared ast-grep catalog over one population."""
 
-    def scan(self, rule: Path, population: Path) -> tuple[RawMatch, ...]:
-        """Return every raw match for one rule."""
+    def scan(self, catalog: Path, population: Path) -> tuple[RawMatch, ...]:
+        """Return every raw match for the catalog."""
         ...
 
 
 class SubprocessAstGrep:
-    """Adapter: invoke the native ast-grep executable."""
+    """Adapter: invoke the native ast-grep executable once per population."""
 
     def __init__(self, binary: str = "ast-grep") -> None:
         """Bind the declared executable name."""
         self._binary = binary
 
-    def scan(self, rule: Path, population: Path) -> tuple[RawMatch, ...]:
-        """Run one rule file and parse its JSON matches.
+    def scan(self, catalog: Path, population: Path) -> tuple[RawMatch, ...]:
+        """Run the catalog config and parse its JSON matches.
 
         Returns:
             The matches in engine order.
@@ -60,8 +60,8 @@ class SubprocessAstGrep:
         status, stdout, stderr = run_process(
             self._binary,
             "scan",
-            "--rule",
-            str(rule),
+            "--config",
+            str(catalog / "sgconfig.yml"),
             "--json",
             str(population),
         )
@@ -72,6 +72,7 @@ class SubprocessAstGrep:
         matches = payload if isinstance(payload, list) else []
         return tuple(
             RawMatch(
+                code=str(match.get("ruleId") or ""),
                 path=Path(match["file"]),
                 line=int(match["range"]["start"]["line"]) + 1,
                 message=str(match.get("message") or ""),
@@ -144,17 +145,13 @@ def scan(
     *,
     catalog_root: Path,
     runner: AstGrepPort,
-    rules_dir: Path | None = None,
-    config_path: Path | None = None,
 ) -> tuple[BoundaryFinding, ...]:
-    """Scan one population with every declared rule.
+    """Scan one population with the declared catalog in one engine call.
 
     Args:
         population: The directory containing the code under audit.
         catalog_root: The installed governance root that carries the catalog.
         runner: The ast-grep port, composed by the caller.
-        rules_dir: Override for the packaged rules.
-        config_path: Override for the packaged config.
 
     Returns:
         The findings sorted by code, path and line.
@@ -167,17 +164,15 @@ def scan(
     if not root.is_dir():
         msg = f"boundary population is not a directory: {population}"
         raise ValueError(msg)
-    rules = (rules_dir or catalog_root / _DEFAULT_RULES).resolve(strict=True)
-    config = BoundaryConfig.load(
-        (config_path or catalog_root / _DEFAULT_CONFIG).resolve(strict=True)
-    )
+    catalog = (catalog_root / _CATALOG).resolve(strict=True)
+    config = BoundaryConfig.load(catalog / "config.yaml")
     findings: list[BoundaryFinding] = []
-    for rule_file in sorted(rules.glob("*.yml")):
-        document: Any = yaml.safe_load(rule_file.read_text(encoding="utf-8"))
-        code = str(document["id"])
-        scope = config.rules.get(code)
+    for match in runner.scan(catalog, root):
+        scope = config.rules.get(match.code)
         if scope is None:
             continue
+        located = match.path if match.path.is_absolute() else Path.cwd() / match.path
+        relative = located.resolve().relative_to(root)
         unrestricted = "all" in scope.applies_to
         includes = (
             ()
@@ -185,23 +180,18 @@ def scan(
             else tuple(glob for name in scope.applies_to for glob in config.paths[name])
         )
         exempts = tuple(glob for name in scope.exempt for glob in config.paths[name])
-        for match in runner.scan(rule_file, root):
-            located = (
-                match.path if match.path.is_absolute() else Path.cwd() / match.path
+        if not unrestricted and not _matches(relative, includes):
+            continue
+        if exempts and _matches(relative, exempts):
+            continue
+        findings.append(
+            BoundaryFinding(
+                code=match.code,
+                path=relative,
+                line=match.line,
+                message=match.message,
             )
-            relative = located.resolve().relative_to(root)
-            if not unrestricted and not _matches(relative, includes):
-                continue
-            if exempts and _matches(relative, exempts):
-                continue
-            findings.append(
-                BoundaryFinding(
-                    code=code,
-                    path=relative,
-                    line=match.line,
-                    message=match.message,
-                )
-            )
+        )
     return tuple(
         sorted(findings, key=lambda item: (item.code, str(item.path), item.line))
     )
