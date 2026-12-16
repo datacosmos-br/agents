@@ -16,7 +16,9 @@ esta skill como workflow pessoal de agente; nunca a projete como lei de projeto 
 tecnologia.
 
 Antes do desvio, salve um cursor de execução: objetivo, passo atual, próximo passo
-inacabado, paths sob responsabilidade do plano, evidência mais recente e gates invalidados pelo novo trabalho.
+inacabado, paths sob responsabilidade do plano, evidência mais recente, gates invalidados
+pelo novo trabalho, a superfície de estado compartilhado (bead, lane, PR, tip) e o que foi
+assumido sem pedido do operador.
 Classifique o pedido recebido uma vez:
 
 - Uma substituição supera o plano anterior; atualize o plano explicitamente.
