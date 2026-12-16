@@ -12,20 +12,13 @@ custom code for epic linking when a repository needs it.
 - The Jira key is canonical on the Jira side; the bead id is canonical on the beads
   side. Neither system infers an identity it did not read.
 
-## Read before write
+## Transport and credentials
 
 HTTP calls use `u.Cli.run_raw` (never `urllib.request`, `requests`, or `httpx`).
 Credentials belong to the MCP connection (OAuth) and, for FLEXT code, to the AI Hub
 credential projection (ADR-0040) — never to `bd config` (`jira.api_token`), settings,
 config YAML or env files. The first exception escapes; no retry, no fallback, no
 catch-to-None.
-
-## Identity rule
-
-- `external_ref` on the bead holds the Jira key, written only via
-  `bd update <bead> --external-ref <KEY>` after reading that issue through MCP.
-- The Jira key is canonical on the Jira side; the bead id is canonical on the beads
-  side. Neither system infers an identity it did not read.
 
 ## Read before write
 
@@ -65,8 +58,6 @@ Only OPEN beads mirror to Jira. Closed beads and bugs stay in beads.
 3. Re-read the bead (`bd show <id>`) and the issue (`getJiraIssue`) after each change.
 4. Prove: every open mirror key resolves in Jira and every referenced key exists on a
    bead; report unresolved items with an owner and the next step.
-
-## Verification
 
 ## Verification
 
