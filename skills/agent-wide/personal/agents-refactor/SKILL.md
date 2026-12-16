@@ -31,6 +31,16 @@ Use esta skill quando:
 - "divulgação progressiva para minhas instruções"
 - "limpe minha configuração de agente"
 
+## Fronteira com projeções geradas
+
+Uma projeção instalada (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) pertence ao gerador que a declara.
+Em projetos FLEXT/ai-hub, refatore a fonte canônica no repositório de governança e regenere quando
+o arquivo prova propriedade gerenciada (marcador de geração ou declaração do dono); nunca edite a
+cópia instalada. A ausência de marcador **não** prova que o arquivo seja autorável: confirme com o
+dono e com o estado atual do projeto antes de aplicar esta skill diretamente — um `CLAUDE.md` sem
+marcador pode ser só um ponteiro para `@AGENTS.md`, e `AGENTS.md` e o código pertencem ao projeto
+a que pertencem.
+
 ---
 
 ## Referência Rápida

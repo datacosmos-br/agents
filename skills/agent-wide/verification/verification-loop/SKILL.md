@@ -10,7 +10,9 @@ metadata:
 # Loop de verificação
 
 1. Na retomada e antes de editar, registrar ou integrar, confira a ponta incorporada,
-   o código do dono e o estado atual. Memória e relatos só orientam.
+   o código do dono e o estado atual. Memória e relatos só orientam. Uma alegação de
+   ausência ("não existe") exige prova negativa na ponta atual com busca completa:
+   saída truncada ou checkout atrasado não prova ausência.
 2. Antes dos gates, faça a menor prova na entrada real. Registre por afirmação
    revisão, diretório, comando, saída decisiva e código de saída deste turno.
    Separe fonte, artefato instalado e serviço ativo.
