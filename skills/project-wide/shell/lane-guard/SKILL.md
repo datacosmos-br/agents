@@ -18,8 +18,11 @@ tool, alternate checkout, hidden selector, retry, or partial-success claim.
 
 ## Command evidence
 
-- Capture the real exit code: `out=$(cmd) || rc=$?`, never `if cmd | tail`.
+- Capture the process's own exit status (the runner's returned code, or `$?` read
+  immediately after the command), never a pipeline's last stage: `if cmd | tail`
+  reads `tail`'s status.
 - A timeout of the interface does not end the process: list active scopes or jobs
   before repeating a long command, and stop only your own duplicate.
-- Remove a temporary probe in the same turn that added it (`git diff` proves it).
+- Remove a temporary probe in the same turn that added it: verify the path is gone
+  and the worktree status unchanged, not only the tracked diff.
 
