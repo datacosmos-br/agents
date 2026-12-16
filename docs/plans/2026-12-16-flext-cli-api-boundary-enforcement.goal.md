@@ -29,7 +29,7 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 | F0 registro             | ag-qvk2 | FEITO         | bead criado e in_progress; lane wip/ag-qvk2 @ a2d721d9; memória registrada; este goal                                                               |
 | F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice) | regra aprovada e gravada; ADR-0048 Proposed; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                              |
 | F2 comando de varredura | a criar | PENDENTE      | —                                                                                                                                                   |
-| F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; uma invocação ast-grep por população (09294cf8); prova estreita bloqueada por carga do host (61.3 em 20 CPUs) na admissão do gate |
+| F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; uma invocação ast-grep por população (09294cf8); suíte estreita verde: 3 passed em 1.60s (tests/test_cli_api_boundary.py) |
 | F4 gc-* via ~/gc        | ag-qvk2 | FEITO (slice) | skills/domain/gascity e evals gc removidos; ~/gc fornece tudo; governance.json e skills.json religados                                              |
 | F5 propagação+merge     | ag-qvk2 | EM EXECUÇÃO   | lane sincronizada com a tip (ade7ec97 via merge b8f7c438); PR #635 draft; suíte estreita em background; propagação ~/.agents pendente |
 | F6 ai-hub consumidor    | a criar | PENDENTE      | máximo CA/DI, config genérica, adapters reutilizáveis, extermínio de customizações; `wip close` atômico (bead+PR+workspace), sem `close-bead`       |
@@ -40,12 +40,13 @@ F2/F3: catálogo ast-grep + runner + fixtures positivas/negativas do gate; depoi
 
 ## Defeitos conhecidos e donos
 
-- Gate de admissão compartilhado: a suíte estreita expirou 900 s esperando o gate de testes retido por outra worktree (`check-converge pid 2781433`, `~/.codex/worktrees/data-alj/dataop`); `make check` passou de 11 min sem sinal. Dono do custo: admissão de gate do flext-infra (ai-hub). Não burlar o lock; reparar no dono.
+- ai-hub CLI indisponível: o checkout primário `~/ai-hub` está na lane `wip/aihub-83a48` com merge não resolvido (`UU`) em `src/ai_hub/services/wip_lifecycle.py` (marcadores nas linhas 4256-4276). Dono: sessão da lane `wip/aihub-83a48`; não editei.
+- Gate de admissão compartilhado: a suíte estreita expirou 900 s esperando o gate de testes retido por outra worktree (`check-converge`); `make check` passou de 11 min sem sinal. Dono do custo: admissão de gate do flext-infra (ai-hub). Não burlar o lock; reparar no dono.
 - Revisão independente por subagente bloqueada: modelo `qwen3.8-max` sem acesso neste workspace. Dono: acesso de modelo do operador/admin.
 
 ## Decisões pendentes do operador
 
-- Aceitação do ADR-0048 (o texto da regra já foi aprovado em 2026-12-16).
+- Nenhuma (ADR-0048 aceito em 2026-12-16).
 
 ## Lições operacionais
 

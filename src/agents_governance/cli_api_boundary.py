@@ -82,6 +82,15 @@ class SubprocessAstGrep:
         )
 
 
+def _names(value: object) -> tuple[str, ...]:
+    if isinstance(value, str):
+        return (value,)
+    if isinstance(value, (list, tuple)):
+        return tuple(str(item) for item in value)
+    msg = f"boundary config path class must be a string or list: {value!r}"
+    raise TypeError(msg)
+
+
 @dataclass(frozen=True, slots=True)
 class RuleScope:
     """Path classes one rule applies to, and the ones it exempts."""
@@ -118,8 +127,8 @@ class BoundaryConfig:
         }
         rules = {
             str(code): RuleScope(
-                applies_to=tuple(str(item) for item in scope["applies_to"]),
-                exempt=tuple(str(item) for item in scope.get("exempt", ())),
+                applies_to=_names(scope["applies_to"]),
+                exempt=_names(scope.get("exempt", ())),
             )
             for code, scope in document["rules"].items()
         }
