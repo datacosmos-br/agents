@@ -281,9 +281,11 @@ def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, object]]:
     return decoded
 
 
-def _message_order(message: dict[str, object]) -> tuple[int, str]:
+def _message_order(message: dict[str, object]) -> int:
+    # Stable sort key: equal timestamps keep the V2 seq order of the rows that
+    # were already collected, with legacy-only rows after them.
     created = message["time_created"]
-    return (created if isinstance(created, int) else 0, str(message["id"]))
+    return created if isinstance(created, int) else 0
 
 
 def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
