@@ -1,0 +1,6 @@
+id: cli-api-boundary.print-in-handler
+language: Python
+severity: error
+message: Apresentação pertence ao formatador; o handler não imprime sucesso.
+rule:
+  pattern: print($$$)

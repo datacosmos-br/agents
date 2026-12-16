@@ -1,0 +1,11 @@
+id: cli-api-boundary.inner-imports-cli-api
+language: Python
+severity: error
+message: Camada interna não importa CLI/API; a dependência aponta para dentro.
+rule:
+  any:
+    - pattern: from $MODULE import $$$
+    - pattern: import $MODULE
+constraints:
+  MODULE:
+    regex: "(^|\\.)(cli|api)(\\.|$)"

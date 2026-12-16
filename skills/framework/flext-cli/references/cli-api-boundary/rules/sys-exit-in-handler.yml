@@ -1,0 +1,8 @@
+id: cli-api-boundary.sys-exit-in-handler
+language: Python
+severity: error
+message: O handler retorna Result; não chama sys.exit nem levanta SystemExit.
+rule:
+  any:
+    - pattern: sys.exit($$$)
+    - pattern: raise SystemExit($$$)

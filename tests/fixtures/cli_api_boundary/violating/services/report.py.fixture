@@ -1,0 +1,7 @@
+from app.cli.handlers import handle
+
+
+class ReportService:
+    def execute(self) -> int:
+        handle()
+        return 1

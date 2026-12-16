@@ -1,0 +1,13 @@
+import sys
+
+import typer
+
+from app.adapters.framework import app
+from app.services.report import ReportService
+
+
+def handle() -> None:
+    service = ReportService()
+    print(sys.argv)
+    typer.echo("ok")
+    sys.exit(1)

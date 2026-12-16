@@ -1,0 +1,36 @@
+version: 1
+# Generic boundary classes. A consumer overrides these globs in its own copy;
+# no component is customized: rules are generic and reused as declared.
+paths:
+  handlers:
+    - "**/cli/**"
+    - "**/api/**"
+    - "**/commands/**"
+    - "**/handlers/**"
+    - "**/routes/**"
+  adapters:
+    - "**/adapters/**"
+    - "**/adapter/**"
+    - "**/_adapters/**"
+    - "**/adapters.py"
+  inner:
+    - "**/services/**"
+    - "**/domain/**"
+    - "**/application/**"
+    - "**/core/**"
+rules:
+  cli-api-boundary.typer-outside-adapter:
+    applies_to: all
+    exempt: [adapters]
+  cli-api-boundary.sys-exit-in-handler:
+    applies_to: [handlers]
+  cli-api-boundary.argv-in-handler:
+    applies_to: [handlers]
+  cli-api-boundary.print-in-handler:
+    applies_to: [handlers]
+  cli-api-boundary.concrete-collaborator-in-handler:
+    applies_to: [handlers]
+  cli-api-boundary.inner-imports-cli-api:
+    applies_to: [inner]
+  cli-api-boundary.handler-imports-adapter:
+    applies_to: [handlers]

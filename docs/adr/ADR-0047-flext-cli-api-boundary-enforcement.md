@@ -43,13 +43,7 @@ Estado medido nesta lane (`wip/ag-qvk2`, base `origin/dev` `a2d721d9`):
 
 ## Testes que devem existir antes do pouso (por nome)
 
-- `tests/test_cli_api_boundary.py::test_rule_is_bootstrap_and_always_on`
-- `tests/test_cli_api_boundary.py::test_rule_has_capsule_summary`
-- `tests/test_cli_api_boundary.py::test_gate_rejects_global_lookup_in_handler`
-- `tests/test_cli_api_boundary.py::test_gate_rejects_argv_parsing_in_handler`
-- `tests/test_cli_api_boundary.py::test_gate_rejects_sys_exit_and_success_print`
-- `tests/test_cli_api_boundary.py::test_gate_rejects_typer_import_outside_adapter`
-- `tests/test_cli_api_boundary.py::test_gate_rejects_concrete_adapter_instantiation`
-- `tests/test_cli_api_boundary.py::test_gate_rejects_inner_layer_importing_cli`
-- `tests/test_cli_api_boundary.py::test_gate_accepts_conforming_handler`
-- `evals/flext-boundary-sweep/...` (fixture da varredura: detecta e não detecta)
+- `tests/test_cli_api_boundary.py::test_config_declares_every_packaged_rule`
+- `tests/test_cli_api_boundary.py::test_gate_accepts_conforming_fixture`
+- `tests/test_cli_api_boundary.py::test_gate_rejects_every_violation_class`
+- Fixtures empacotadas: `tests/fixtures/cli_api_boundary/{conforming,violating}/**/*.py.fixture`.
