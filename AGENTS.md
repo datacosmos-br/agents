@@ -11,10 +11,10 @@ restates a law. When two paths are correct, take the shorter: less code, the nat
 tool called directly, the cause deleted rather than covered.
 <!-- /AIHUB-INVIOLABLE-LAW-PRELUDE -->
 
-# AGENTS.md — agents
+## AGENTS.md — agents
 
 <!-- AIHUB-AGENTS-SCOPE-LOCAL-BEGIN -->
-## Repository scope
+### Repository scope
 
 `agents-governance` owns provider-neutral rules, skills, commands, agent profiles and
 semantic evaluations. The supported boundary is

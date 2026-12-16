@@ -221,7 +221,9 @@ to expose executable functionality to clients. Through tools, LLMs can interact 
 external systems, perform computations, and take actions in the real world.
 
 <Note>
-  Tools are designed to be **model-controlled**, meaning that tools are exposed from servers to clients with the intention of the AI model being able to automatically invoke them (with a human in the loop to grant approval).
+  Tools are designed to be **model-controlled**, meaning that tools are exposed from
+servers to clients with the intention of the AI model being able to automatically invoke
+them (with a human in the loop to grant approval).
 </Note>
 
 ## Overview

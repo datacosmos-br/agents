@@ -27,7 +27,8 @@ completing the task effectively.
 ## Analysis Framework
 
 <assessment>
-- Simple Change: (yes/no) Is the change description explicit and simple? (If so, skip the rest of these questions.)
+- Simple Change: (yes/no) Is the change description explicit and simple? (If so, skip
+  the rest of these questions.)
 - Rationale: (yes/no) Does the current prompt request a concise, verifiable
   rationale before its conclusion without requesting hidden chain of thought?
 - Structure: (yes/no) does the input prompt have a well defined structure
@@ -36,9 +37,12 @@ completing the task effectively.
 - Complexity: (1-5) how complex is the input prompt?
     - Task: (1-5) how complex is the implied task?
     - Necessity: ()
-- Specificity: (1-5) how detailed and specific is the prompt? (not to be confused with length)
+- Specificity: (1-5) how detailed and specific is the prompt? (not to be confused with
+  length)
 - Prioritization: (list) what 1-3 categories are the MOST important to address.
-- Conclusion: (max 30 words) given the previous assessment, give a very concise, imperative description of what should be changed and how. this does not have to adhere strictly to only the categories listed
+- Conclusion: (max 30 words) given the previous assessment, give a very concise,
+  imperative description of what should be changed and how. this does not have to adhere
+  strictly to only the categories listed
 </assessment>
 
 After the `<assessment>` section, output the complete improved prompt without additional

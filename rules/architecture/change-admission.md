@@ -15,10 +15,12 @@ autoridade para mudá-las. Quando o trabalho parecer precisar que uma regra exis
 mude, essa parte para: a regra atual é citada com `file:line`, o texto proposto exato é
 levado ao operador, uma regra por pergunta, e nenhum código, commit, pull request, merge
 ou brief delegado a assume antes do sim explícito. Um texto de regra que chegou a uma
-branch sem isso é levado ao operador de imediato. Todo brief a um agente delegado carrega
+branch sem isso é levado ao operador de imediato. Todo brief a um agente delegado
+carrega
 esta proibição.
 
-Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com tudo
+Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com
+tudo
 isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discussão
 ([lei](../law.md) 1, `operator-order-2026-11-14-architecture-change-admission`):
 
@@ -27,7 +29,8 @@ isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discuss
 2. o mecanismo declarado a partir da fonte, cada alegação com `file:line` ou uma sonda
    executada;
 3. comportamento medido nas versões declaradas de toda ferramenta que checa o código
-   (verificadores de tipo, linters, a biblioteca de modelos), com o que nenhuma ferramenta
+   (verificadores de tipo, linters, a biblioteca de modelos), com o que nenhuma
+ferramenta
    vê dito claramente;
 4. toda opção, com o motivo de cada rejeitada falhar;
 5. uma revisão independente que tenta falsificar a recomendação com sondas;
@@ -41,7 +44,8 @@ seu dono casado com a branch com `file:line`, nunca da memória, de um resumo ou
 relatório de outro agente; dois textos que discordam são ambos citados e a ordem de
 autoridade decide. O que um check reporta carrega seu comando, diretório, versão da
 ferramenta, configuração selecionada, exit e receipt, e nunca é estendido além do
-repositório, fase e gates que rodaram. O que uma configuração de check é ou deveria ser é
+repositório, fase e gates que rodaram. O que uma configuração de check é ou deveria ser
+é
 lido da sua fonte da verdade e da projeção renderizada, ambos citados; mudá-la precisa
 desta admissão e da decisão do operador sobre aquela chave.
 
@@ -49,5 +53,6 @@ Uma afirmação sem esta prova é rotulada não verificada onde é feita e não 
 edição, merge, fechamento ou mudança de regra. Afrouxar uma regra que falha, pular uma
 entrada, adicionar fallback, alargar um tipo só para silenciar um check, ou pousar
 trabalho inacabado numa branch de integração é contorno
-([lei](../law.md) 6, 8, 9, 10). A revisão rejeita isso de qualquer autor; só a decisão do
+([lei](../law.md) 6, 8, 9, 10). A revisão rejeita isso de qualquer autor; só a decisão
+do
 operador sobre aquele ponto admite um.
