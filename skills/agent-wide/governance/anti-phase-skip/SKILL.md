@@ -16,6 +16,13 @@ e falhas de runtime que testes unitários verdes não expõem.
 Ative antes de mudar tarefas, avançar uma fase do plano, fazer handoff ou alegar
 conclusão. Leia o [procedimento completo](references/procedure.md).
 
+## Cursor do plano
+
+Mantenha o objetivo e o cursor do plano em até 4k tokens: fase atual, próximo passo e
+ponteiros de evidência (bead, SHA, `path:linha`). O detalhe vive na bead (`$wip-beads`)
+e cada fatia vai a um subagente (`$dispatch-agent`); o pai mantém objetivo, review,
+merge e fechamento.
+
 Uma fase só é DONE quando o item 10 de `rules/law.md` vale com evidência fresca: runtime
 real, gates nativos, PR revisado mesclado na branch de integração, runtime pós-merge, zero
 resíduo e fechamento do tracker. Toda fronteira de fase e o fim do plano aplicam isto; uma

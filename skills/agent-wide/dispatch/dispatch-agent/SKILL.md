@@ -40,6 +40,13 @@ handoff termina com um gate por resultado exigido, na forma
 teste ganha o gate negativo de $verification-loop. O último gate do worker é o teste
 estreito da mudança; a suíte longa é do pai. Um gate que não pode falhar não prova nada.
 
+## Fatia de plano
+
+Uma fase de plano é um handoff: uma fatia observável por subagente, com caminhos
+graváveis explícitos e um gate por resultado exigido. O pai mantém o objetivo (cursor
+de até 4k tokens), review, merge e fechamento; o worker devolve decisão, SHA, prova e
+pendência ao bead (`$wip-beads`). A ordem das fases é de `$anti-phase-skip`.
+
 Entre os tiers do catálogo do runtime, escolha o mais barato que consegue o resultado:
 localizar e extrair ficam no mais baixo, edição mecânica totalmente especificada num
 intermediário, e desenho, segurança, ciclo de vida de processo e o que aparta ou restaura
