@@ -107,5 +107,5 @@ evidence-producing and stays within the project Make dispatcher.
   integration branch only.
 - Graph-backed claims about code state pass the `$crg` freshness gate first; a graph
   built at an older commit than the claimed base is evidence of nothing.
-- Antes de criar bead ou lane, busque (`bd search`, `ai-hub wip status`); uma duplicata
+- Antes de criar bead ou lane, busque no tracker e no estado WIP; uma duplicata
   é fechada relacionada ao item canônico, nunca mantida em paralelo.
