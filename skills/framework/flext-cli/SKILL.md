@@ -14,7 +14,7 @@ Não ative para composição de Result (`$flext-result`), portas de serviço
 
 Carregue `$solid`, `$py-dev` e `$flext-development` antes desta skill. Confirme o lock
 e a fachada pública do consumidor. Leia [o procedimento](references/procedure.md)
-para escolher o binding nativo. Leia [a referência de serviços como comandos](references/model-as-command.md)
+para escolher o binding nativo. O outcome é `rules/architecture/cli-api-boundary.md`. Leia [a referência de serviços como comandos](references/model-as-command.md)
 quando o projeto expõe operações de serviço ou usa o serviço como input model.
 Leia [execução e processos](references/execution.md) ao criar apps, escolher a
 fronteira de execução ou invocar binários externos.
@@ -24,7 +24,9 @@ fronteira de execução ou invocar binários externos.
 1. Identifique o request e a operação já existentes. Use `service_routes` quando a
    superfície deriva das operações públicas do serviço; use `ResultCommandRoute`
    quando o projeto declara comandos próprios; use `run_result_command` para um
-   comando único. Aplique somente APIs presentes na revisão instalada.
+   comando único. Aplique somente APIs presentes na revisão instalada. Um subcomando é
+   um caso de uso completo do usuário, nunca um passo interno: o verbo atômico
+   (`close`) faz tudo que o caso de uso exige; verbos de passo (`close-bead`) não existem.
 2. Deixe a fachada validar argv em um modelo. O handler recebe essa instância e
    retorna `p.Result`. Injete seus serviços na raiz de composição; não resolva
    colaboradores por nomes, registro ou global dentro do handler.

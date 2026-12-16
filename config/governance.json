@@ -3,6 +3,7 @@
   "bootstrap": {
     "rules": [
       "architecture/change-admission",
+      "architecture/cli-api-boundary",
       "architecture/data-integrity",
       "coordination/lane-collision",
       "law",
