@@ -92,11 +92,9 @@ def test_malformed_yaml_retains_its_cause(
     assert not (tmp_path / "audit-orders.zip").exists()
 
 
-@pytest.mark.parametrize("destination", ["relative", "double-slash"])
-def test_export_preserves_files_without_self_inclusion(
-    scripts: Path, tmp_path: Path, destination: str
-) -> None:
-    """Package physical resources and keep derived caches outside the distribution."""
+@pytest.fixture
+def export_source(tmp_path: Path) -> Path:
+    """Return a valid skill with a reference and a derived cache."""
     folder = tmp_path / "audit-orders"
     folder.mkdir()
     source = folder / "SKILL.md"
@@ -112,9 +110,25 @@ def test_export_preserves_files_without_self_inclusion(
     cache = folder / "__pycache__"
     cache.mkdir()
     (cache / "unused.pyc").write_bytes(b"cache")
-    target = folder.name if destination == "relative" else f"/{folder}"
-    _run(scripts / "package_skill.py", tmp_path, folder.name, target)
-    assert not (folder / "audit-orders.zip").exists()
+    return folder
+
+
+@pytest.mark.parametrize("destination", ["relative", "double-slash"])
+def test_export_rejects_self_inclusion(
+    scripts: Path, export_source: Path, destination: str
+) -> None:
+    """Reject both aliases of the source directory before writing the archive."""
+    target = export_source.name if destination == "relative" else f"/{export_source}"
+    _run(scripts / "package_skill.py", export_source.parent, export_source.name, target)
+    assert not (export_source / "audit-orders.zip").exists()
+
+
+def test_export_preserves_files_without_self_inclusion(
+    scripts: Path, export_source: Path
+) -> None:
+    """Package physical resources and keep derived caches outside the distribution."""
+    tmp_path = export_source.parent
+    source = export_source / "SKILL.md"
     _run(
         scripts / "package_skill.py",
         tmp_path,
