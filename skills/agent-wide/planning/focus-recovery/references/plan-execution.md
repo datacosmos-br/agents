@@ -42,12 +42,13 @@ logs medidos.
 
 Toda lane usa a identidade `wip/<bead-id>` (regra da lane). Épico, hotfix, bugfix e docs
 são escopos da mudança - vão no título do commit/PR (`feat:`, `fix:`, `hotfix:`, `docs:`)
+
 - não ramos diferentes.
 
-| Tipo | Ramo | Pouso |
-| --- | --- | --- |
-| épico | `wip/<bead>` cortada da ponta da integração do projeto (ex.: `0.12.0-dev`, `dc-use`, `dev`) | uma slice = um PR para a integração, merge commit |
-| hotfix/bugfix/docs | `wip/<bead>` cortada da ponta | PR curto para a integração; nunca pule a validação |
+| Tipo               | Ramo                                                                                        | Pouso                                              |
+| ------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| épico              | `wip/<bead>` cortada da ponta da integração do projeto (ex.: `0.12.0-dev`, `dc-use`, `dev`) | uma slice = um PR para a integração, merge commit  |
+| hotfix/bugfix/docs | `wip/<bead>` cortada da ponta                                                               | PR curto para a integração; nunca pule a validação |
 
 Nunca empurre direto na branch de integração. `git fetch` e absorva a ponta por
 `git merge --no-ff` antes de cada checkpoint, nunca rebase/reset/force/stash. Uma lane

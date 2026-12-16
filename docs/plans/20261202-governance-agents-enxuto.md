@@ -9,11 +9,13 @@
 ## 0. Estado medido (2026-12-02)
 
 ### Repositórios
+
 - `agents` (`/home/marlonsc/agents`, branch `dev`, limpo): catálogo — 23 rules, 127 skills (+105 references), 23 commands, 71 perfis, 40 ADRs; quase tudo em inglês.
 - `ai-hub` (`/home/marlonsc/ai-hub`, branch `dev`, tip `74cc6ae62`): publica em 10 homes via renderers em `services/_governance/`; uncommitted changes preservados em stash+worktree.
 - Homes gerenciadas: `~/.agents/`, `~/.claude/`, `~/.codex/`, `~/.gemini/`, `~/.kimi/`, `~/.cursor/`, `~/.opencode/`, `~/.kilocode/`, `~/.copilot/` (vscode), `~/.antigravity/`, `~/.hermes/`.
 
 ### Progresso F0 (runtime sadio)
+
 - [x] **aihub-8e4uc** (PR #2103, deployed `74cc6ae62`): resident roda ciclo `all` no 1º ciclo e `deferred` depois; teste verde; deploy bem-sucedido; `ai-hub-maintain` reiniciado; prova: nenhum `.envrc` vivo contém `1.3.0-fd.6`.
 - [x] **aihub-mb73q** (PR #2106 mesclado, bead fechada): prior-state race em `_deploy/journal.py::prepare_removal` (parent trocado → already-absent) + teste; CI verde. **Deploy `fb0207986` ativo** em 2026-12-02 (14 daemons, maintain pid 3342163).
 - [x] **aihub-2mnoh** (PR #2107 mesclado + deploy `fb0207986`): agents-governance relockado; `~/.agents/rules/law.md` contém "Text is Portuguese" — prova no entry point real.
@@ -26,48 +28,58 @@
 - [ ] **aihub-vjtt0 (P0 stable-console)**: runtime ativo roda do checkout (`~/.local/bin/ai-hub` → `~/ai-hub/.venv/bin`; 9 units → `~/ai-hub`; `runtime/current` ausente). Release bloqueado por `AiHubServicesPipelineEvidenceChangedError: CLIProxy credential identities changed during probes` (`_pipeline/cycle.py:171`). Corrigir no dono do pipeline e instalar do release; não é aceitável como "pré-existente".
 
 ### Beads absorvidas (já abertas)
+
 `ag-c9tk.2/.3`, `ag-5imh.5/.6`, `ag-1jrs`, `ag-pwmy`, `ag-sa5q`, `aihub-gvw99.7`, `aihub-6sls5.6`, `ag-5imh`, `ag-5imh.3/.4/.7`, `ag-c9tk.4/.5`, `ag-1jrs`, `aihub-8e4uc` (fechada), `aihub-mb73q` (em andamento).
 
 ### Evidências de duplicação suspeita (a validar)
+
 `tool/beads`↔`tool/beads-jira`; `skill-governance`↔`tool/skill-creator`; `session-extract`↔`session-resume`; `doc-criteria`↔`doc-drift`; `plan-review`↔`plan-reconciliation`; `architecture/dry`↔`tool/dry-refactoring`; `runtime-skew-triage`↔`domain/runtime-heal`.
 
 ### Limpeza pendente (F4)
+
 `legacy_litter` desligado (`config/governance.yaml:163-178`); `~/.copilot/skills` (53 dirs sem `aihub.managed-by`); `.trash` do Codex (51); `~/.local/state/ai-hub/projects/` (2116 `envrc` velhos); `wip clean` falha em `.bin/shims` (aihub-h7p26).
 
 ### Harvest pendente
+
 `~/.claude/skills/{coordination-protocol,runtime-validation,session-preflight}` sem dono; ~60 skills sem catálogo (ag-5imh.6); `pge-*`/`evaluator*` são de plugin de terceiro (fora de escopo).
 
 ---
 
 ## 1. Por que
+
 Sistema de instruções de agente único, econômico e sem lixo: tudo em português (exceto FLEXT, público), nada propagado para dentro dos projetos, zero duplicação/conflito, melhorias dos agentes trazidas de volta ao catálogo, limpeza automática, documentação completa de cada agente, AI Hub com menos código aderente a CA/DI, SOLID, DRY, SSOT. Antes disso, runtime sadio.
 
 ## 2. Arquitetura alvo (todas as fases constroem)
-| Camada | Dono único | Conteúdo | Para onde vai |
-|---|---|---|---|
-| Fonte | repo `agents` (`rules/`, `skills/`, `commands/`, `agents/`) | uma regra/skill por assunto, em português; FLEXT em inglês; escopo pela tag `route:` (`catalog.py:388-435`) | só para homes de agente |
-| Raiz compartilhada | AI Hub publica **uma vez** em `~/.agents/` (e `~/.claude/` onde for caminho nativo) | skills, commands, regras, MCP, hooks em definição única | cada agente lê nativamente ou por link declarado |
-| Home por agente | AI Hub, **só o que o agente não lê da raiz** | config própria do fornecedor | `config/agents.yaml` reduzido |
-| Projetos | o próprio projeto | só a sua `AGENTS.md`/código; **nunca** skills/cmd/rules propagados | nada escrito pelo AI Hub (decisão 2026-10-09, `workspace_agent_config_retirement.py:23`) |
-| Limpeza | ciclo `all` do `ai-hub-maintain` + `storage-prune` | remove só resíduo com gestão do AI Hub e autorização de remoção comprovadas; preserva conteúdo manual ou de dono desconhecido | automático, com prova atual e receipt por execução |
+
+| Camada             | Dono único                                                                          | Conteúdo                                                                                                                      | Para onde vai                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Fonte              | repo `agents` (`rules/`, `skills/`, `commands/`, `agents/`)                         | uma regra/skill por assunto, em português; FLEXT em inglês; escopo pela tag `route:` (`catalog.py:388-435`)                   | só para homes de agente                                                                  |
+| Raiz compartilhada | AI Hub publica **uma vez** em `~/.agents/` (e `~/.claude/` onde for caminho nativo) | skills, commands, regras, MCP, hooks em definição única                                                                       | cada agente lê nativamente ou por link declarado                                         |
+| Home por agente    | AI Hub, **só o que o agente não lê da raiz**                                        | config própria do fornecedor                                                                                                  | `config/agents.yaml` reduzido                                                            |
+| Projetos           | o próprio projeto                                                                   | só a sua `AGENTS.md`/código; **nunca** skills/cmd/rules propagados                                                            | nada escrito pelo AI Hub (decisão 2026-10-09, `workspace_agent_config_retirement.py:23`) |
+| Limpeza            | ciclo `all` do `ai-hub-maintain` + `storage-prune`                                  | remove só resíduo com gestão do AI Hub e autorização de remoção comprovadas; preserva conteúdo manual ou de dono desconhecido | automático, com prova atual e receipt por execução                                       |
 
 Medida de sucesso: arquivos projetados por home caem drasticamente; cada agente aberto enxerga o mesmo conjunto; `make check` do agents barra duplicata, idioma errado, escopo ausente.
 
 ## 3. Fases (cada uma alimenta a seguinte)
 
 ### F0 — Runtime sadio (destrava todo o resto) — EM ANDAMENTO
+
 - [x] **F0.1** aihub-8e4uc: PR #2103 mesclado + deploy `74cc6ae62` + restart maintain + prova. **FEITO.**
 - [x] **F0.2** aihub-mb73q: PR #2106 mesclado; deploy `fb0207986` registrado em §0. Estado atual exige nova prova.
 - [~] **F0.3** aihub-uqkmw: sentinela removida (§0); registro da causa de 2026-12-01 perdido com o journal. Verificar se a causa identificada em §0 foi corrigida; runtime atual não verificado.
 - [ ] **F0.4** aihub-vjtt0 (P0): destravar release stable-console (acceptance com credential identities estáveis), instalar do release e provar console/units/health.
 
 ### F1 — Conhecer cada agente (insumo das decisões F2–F4)
+
 - [ ] Pesquisa com fonte oficial + versão instalada medida, por agente: instalação, atualização, configuração, consumo de skills/commands/regras/hooks/MCP/LSP/modelos/providers; caminhos lidos nativamente (`~/.agents/`, `~/.claude/`, `AGENTS.md` global, MCP compartilhado). Sem fonte = "não verificado".
 - [ ] Dossiê `docs/agents/<agente>.md` no ai-hub, em português, formato único, citando linha de `config/agents.yaml` e renderer atual.
 - [ ] Matriz (artifact) agente × superfície: hoje (cópia/nativo/ausente) → alvo (raiz compartilhada/cópia necessária/impossível) → ganho medido (arquivos, bytes, tokens). Define escopo exato de F3/F4.
 
 ### F2 — Catálogo único, em português e sem duplicação (repo agents)
+
 Uma passada por pasta faz tudo de uma vez: idioma, deduplicação, harvest e economia.
+
 - [x] Regra dona: `rules/law.md:113` agora diz "Text is Portuguese unless a project declares otherwise (FLEXT stays English)"; PR #481 mesclado, bead `ag-5imh.3.1` fechada. Publicação na home pendente do deploy `aihub-2mnoh`.
 - [x] **F2 rules**: PR #482 mesclado (23 arquivos em português, atribuição obrigatória no `bd create`, 31 threads de review resolvidas; waza 127 suítes verde). Publicação pendente de novo relock/deploy do ai-hub.
 - [x] **F2 skills/agent-wide (SKILL.md)**: PR #483 mesclado (37 SKILL.md, tokenizer com acentos, evals alinhados, 19 threads resolvidas). Publicação pendente do mesmo relock.
@@ -77,33 +89,39 @@ Uma passada por pasta faz tudo de uma vez: idioma, deduplicação, harvest e eco
 - [ ] Fecha `ag-c9tk.2/.3`, `ag-5imh.5/.6`, `ag-1jrs`.
 
 ### F3 — AI Hub publica por raízes compartilhadas (menos código)
+
 - [ ] Por superfície da matriz: um escritor único para `~/.agents/` (skills, commands, regras, MCP, hooks em definição única); por home, só a adaptação que o agente exige (link declarado ou caminho nativo; sem shim).
 - [ ] Apagar renderers, placements e cópias que a matriz tornou desnecessários; config em `config/`, portas injetadas, sem lógica repetida entre renderers (CA/DI, SOLID, DRY, SSOT). O código diminui.
 - [ ] Fecha `aihub-gvw99.7`, `aihub-6sls5.6`, `ag-pwmy`, `ag-sa5q`.
 
 ### F4 — Limpeza automática (o lixo não volta)
+
 - [ ] Ciclo `all` do maintain: ligar `legacy_litter` com retenção declarada; podar resíduos de checkouts inexistentes em `~/.local/state/ai-hub/projects/*` e homes gerenciadas somente com gestão do AI Hub e autorização de remoção comprovadas para cada alvo. Ausência de `aihub.managed-by` não prova gestão nem abandono: preservar conteúdo manual ou de dono desconhecido. A primeira execução lista o escopo para aprovação; a automação mantém prova atual de gestão, autorização, retenção e receipt em cada execução.
 - [ ] `storage-prune`: `.trash` do Codex com a mesma retenção do Trash (30 d).
 - [ ] `wip clean` aceita arquivos ignorados gerados por `make setup` (falhou em aihub-h7p26 por `.bin/shims`).
 
 ### F5 — Fechamento
+
 - [ ] Deploy de todas as homes; segunda rodada sem mudança; validador de skills 0 falhas; cada agente aberto mostra o mesmo conjunto.
 - [ ] Docs/ADRs atualizados; todas as beads deste plano fechadas com evidência; `wip clean` de todas as lanes.
 
 ## 4. Regras de execução
+
 `ai-hub wip` para o ciclo; gates, testes incrementais e tratamento de teste lento seguem os [comandos canônicos](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) e o [ciclo de entrega](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/agent-delivery-doctrine.md#o-ciclo-de-entrega) vigentes. Trate os comentários de PR; nunca destrua trabalho alheio (`~/ai-hub` tinha trabalho de outro ator no registro); apagar fora do próprio trabalho exige aprovação.
 
 ## 5. Verificação
-| Fase | Prova |
-|---|---|
-| F0 | envrc corretos; supervisor sem paradas; PRs mesclados; deploy verde |
-| F1 | 10 dossiês com fonte; matriz publicada |
-| F2 | gate novo verde; 0 duplicata; 0 arquivo propagado não-FLEXT em inglês |
-| F3 | contagem de arquivos projetados antes/depois; diff do ai-hub com menos linhas; agentes enxergam o mesmo conjunto |
-| F4 | cada remoção tem prova atual de gestão do AI Hub, autorização e retenção, com receipt; conteúdo manual ou de dono desconhecido permanece intacto |
-| F5 | deploy idempotente; beads fechadas |
+
+| Fase | Prova                                                                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| F0   | envrc corretos; supervisor sem paradas; PRs mesclados; deploy verde                                                                              |
+| F1   | 10 dossiês com fonte; matriz publicada                                                                                                           |
+| F2   | gate novo verde; 0 duplicata; 0 arquivo propagado não-FLEXT em inglês                                                                            |
+| F3   | contagem de arquivos projetados antes/depois; diff do ai-hub com menos linhas; agentes enxergam o mesmo conjunto                                 |
+| F4   | cada remoção tem prova atual de gestão do AI Hub, autorização e retenção, com receipt; conteúdo manual ou de dono desconhecido permanece intacto |
+| F5   | deploy idempotente; beads fechadas                                                                                                               |
 
 ## 6. Próximo passo imediato (executar agora)
+
 1. Reconciliar `ag-5imh.3.4` com o PR #484 já mesclado (§F2), verificando o recibo e o estado da bead; não repetir a implementação entregue.
 2. Relock do ai-hub para a ponta que contém rules+skills em português; deploy e prova: `~/.agents/rules/law.md`/`rules/*` e skills em português nos homes.
 3. F2 restante: `skills/project-wide` (28), `skills/tool` (27), `skills/domain` (12), `skills/framework` (11), `skills/technology` (12), `commands/` (23), `agents/` (71 perfis); depois o gate de idioma/duplicata.
@@ -111,6 +129,7 @@ Uma passada por pasta faz tudo de uma vez: idioma, deduplicação, harvest e eco
 5. F0.3: verificar no dono se a causa apontada em §0 foi corrigida e provar o runtime atual; não reinstalar a sentinela já removida.
 
 ## 7. Riscos conhecidos
+
 - **GitHub Actions major outage (2026-12-02)**: runs de `pull_request` não iniciam/concluem e o check exigido não entra no rollup; `workflow_dispatch` roda mas não substitui o check do PR. Merge fica bloqueado até o serviço voltar; retomar com close/reopen ou novo push e aguardar run de `pull_request` verde. Evidência: githubstatus.com `Actions: major_outage` às 16:50Z.
 - Host budget gate (ai-hub) pode bloquear make check; corrija a causa pelo dono conforme os [comandos canônicos](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md). Tempo ou CPU isolados não provam abandono nem autorizam encerrar processo alheio.
 - Deploy pode falhar por "publication target appeared after planning" se um arquivo aparecer durante o ciclo; preserve seu conteúdo, verifique gestão e autorização atuais e reconcilie pelo dono da publicação antes de tentar de novo.

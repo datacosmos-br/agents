@@ -173,14 +173,14 @@ Inclua:
 Use estes máximos, a menos que o usuário peça explicitamente slides mais densos e a legibilidade ainda
 se mantenha:
 
-| Tipo de slide | Limite                                        |
-| ------------- | --------------------------------------------- |
-| Título        | 1 heading + 1 subtítulo + tagline opcional    |
-| Conteúdo      | 1 heading + 4-6 bullets ou 2 parágrafos curtos |
-| Grade de recursos | no máximo 6 cards                         |
-| Código        | no máximo 8-10 linhas                         |
-| Citação       | 1 citação + atribuição                        |
-| Imagem        | 1 imagem limitada pelo viewport               |
+| Tipo de slide     | Limite                                         |
+| ----------------- | ---------------------------------------------- |
+| Título            | 1 heading + 1 subtítulo + tagline opcional     |
+| Conteúdo          | 1 heading + 4-6 bullets ou 2 parágrafos curtos |
+| Grade de recursos | no máximo 6 cards                              |
+| Código            | no máximo 8-10 linhas                          |
+| Citação           | 1 citação + atribuição                         |
+| Imagem            | 1 imagem limitada pelo viewport                |
 
 ### Antipadrões
 

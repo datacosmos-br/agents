@@ -18,15 +18,15 @@ conexões fora do checkout. A identidade por ambiente segue o desenho de
 
 ## Decisão
 
-| Superfície | Dono | Onde |
-|---|---|---|
-| Código e config do projeto | projeto | repositório (sem artefatos de ferramentas) |
-| Store da rig (`config.yaml`, `identity.toml`, `metadata.json`) | city | `~/gc/rigs/<rig>/.beads` (declarado em `city.toml`) |
-| Dados | city | servidor Dolt da city (inalterado) |
-| Porta do Dolt | city | só `.gc/runtime/packs/dolt/dolt-state.json` |
-| Identidade da rig no shell | ai-hub | lib `~/.config/direnv/lib/ai-hub.sh` exporta `GC_CITY_PATH`, `GC_RIG`, `BEADS_DIR` |
-| Rig a partir de worktree/subprojeto | ai-hub + gc | `git rev-parse --git-common-dir` + prefixo mais longo do caminho da rig |
-| Skills/hooks de provider | ai-hub/gc | diretórios do provider, nunca a rig |
+| Superfície                                                     | Dono        | Onde                                                                               |
+| -------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------- |
+| Código e config do projeto                                     | projeto     | repositório (sem artefatos de ferramentas)                                         |
+| Store da rig (`config.yaml`, `identity.toml`, `metadata.json`) | city        | `~/gc/rigs/<rig>/.beads` (declarado em `city.toml`)                                |
+| Dados                                                          | city        | servidor Dolt da city (inalterado)                                                 |
+| Porta do Dolt                                                  | city        | só `.gc/runtime/packs/dolt/dolt-state.json`                                        |
+| Identidade da rig no shell                                     | ai-hub      | lib `~/.config/direnv/lib/ai-hub.sh` exporta `GC_CITY_PATH`, `GC_RIG`, `BEADS_DIR` |
+| Rig a partir de worktree/subprojeto                            | ai-hub + gc | `git rev-parse --git-common-dir` + prefixo mais longo do caminho da rig            |
+| Skills/hooks de provider                                       | ai-hub/gc   | diretórios do provider, nunca a rig                                                |
 
 Regras que decorrem da tabela:
 
