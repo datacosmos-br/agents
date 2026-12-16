@@ -47,6 +47,10 @@ Use esta skill quando:
 
 ## Processo
 
+Quando o alvo é um catálogo governado, não um arquivo de projeto comum, leia antes a lane
+do repositório: um checkout em `wip/<outro-bead>` pertence a outra sessão. Refatore o dono
+canônico - o fonte; uma projeção instalada só muda pelo seu gerador.
+
 ### Fase 1: Encontrar Contradições
 
 Identifique quaisquer instruções que entrem em conflito entre si.
