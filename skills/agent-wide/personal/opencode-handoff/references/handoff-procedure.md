@@ -31,8 +31,9 @@ mantém um resultado inválido com um nome `.invalid` explícito. Ele abre o
 allowlist estrita de tabelas/colunas e exporta o JSON completo de mensagens e partes da sessão exata,
 incluindo texto, raciocínio, entrada de ferramenta, saída de ferramenta e erro de ferramenta. Ele lê o
 schema V2 (`session_v2`, `session_message`, `session_part`, ordenado por `seq` e `ordinal`) quando
-ele é dono da sessão; se o V2 não tiver partes para aquela sessão e o legado tiver, cai para o
-schema legado (`session`, `message`, `part`) em vez de perder as partes. Sem nenhum dos dois, o
+ele é dono da sessão; as mensagens presentes só no V2 e só no legado são unidas por id com a ordem
+cronológica restaurada, e se o V2 não tiver partes para aquela sessão e o legado tiver, as partes vêm
+do schema legado (`session`, `message`, `part`) em vez de se perderem. Sem nenhum dos dois, o
 diretório de evidência é publicado com a exportação nativa preservada e o erro do banco registrado no
 manifesto, saindo diferente de zero. O diretório é
 publicado atomicamente abaixo do caminho `exports/<session-id>/` do dono de dados do OpenCode com

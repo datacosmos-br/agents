@@ -21,7 +21,8 @@ _SESSION = "ses_Synthetic"
 _PRIVATE_FILE = 0o600
 _PRIVATE_DIRECTORY = 0o700
 _V2_MESSAGES = 2
-_V2_PARTS = 2
+_V2_PARTS = 3
+_DUAL_MESSAGES = 2
 _V2_SCHEMA_VERSION = 2
 _DATABASE_FAILURE = 3
 
@@ -77,6 +78,8 @@ def _create_v2_database(path: Path) -> None:
             INSERT INTO session_part VALUES(
                 'm-z', 'ses_Synthetic', 9, 'text', 1, 2, '{"text":"head"}');
             INSERT INTO session_part VALUES(
+                'ghost', 'ses_Synthetic', 5, 'text', 9, 9, '{"text":"orphan"}');
+            INSERT INTO session_part VALUES(
                 'other', 'ses_Other', 1, 'text', 1, 2, '{"text":"unrelated"}');
         """)
 
@@ -95,7 +98,7 @@ def _create_dual_database(path: Path) -> None:
                 'ses_Synthetic', 'demo', NULL, 'work', 'title', '1', 'agent',
                 'model', 1, 2);
             INSERT INTO session_message VALUES(
-                'm', 'ses_Synthetic', 'assistant', 1, 1, 2, '{"text":"v2"}');
+                'm-v2', 'ses_Synthetic', 'assistant', 1, 1, 2, '{"text":"v2"}');
         """)
 
 
@@ -202,7 +205,7 @@ def test_export_reads_the_v2_session_message_and_part_tables(
     assert snapshot["schema_version"] == _V2_SCHEMA_VERSION
     assert snapshot["source_schema"] == "v2"
     assert [message["id"] for message in snapshot["messages"]] == ["m-z", "m-a"]
-    assert [part["ordinal"] for part in snapshot["parts"]] == [9, 1]
+    assert [part["ordinal"] for part in snapshot["parts"]] == [9, 1, 5]
     assert manifest["database_snapshot"]["todos"] == 1
     assert b"unrelated" not in private
     clean = (output / manifest["sanitised_handoff"]["file"]).read_bytes()
@@ -221,9 +224,12 @@ def test_dual_schema_session_without_v2_parts_falls_back_to_legacy(
     result = _run(governance_bundle, tmp_path, "valid")
     assert result.exit_code == 0, result.stderr
     manifest = json.loads((output / "manifest.json").read_bytes())
+    assert manifest["database_snapshot"]["messages"] == _DUAL_MESSAGES
     assert manifest["database_snapshot"]["parts"] == 1
     snapshot = json.loads((output / manifest["database_snapshot"]["file"]).read_bytes())
-    assert snapshot["source_schema"] == "legacy"
+    assert snapshot["source_schema"] == "v2"
+    assert snapshot["part_source_schema"] == "legacy"
+    assert {message["id"] for message in snapshot["messages"]} == {"m", "m-v2"}
 
 
 def test_unsupported_schema_keeps_native_evidence_and_fails_explicitly(
@@ -244,6 +250,21 @@ def test_unsupported_schema_keeps_native_evidence_and_fails_explicitly(
     native = manifest["native_export"]
     assert (output / native["stdout_file"]).read_bytes() == b'{"export":true}\n'
     assert not (output / "database-snapshot.private.json").exists()
+
+
+def test_missing_database_keeps_native_evidence_and_fails_explicitly(
+    governance_bundle: GovernanceBundle, tmp_path: Path
+) -> None:
+    """Catch filesystem failures without deleting the native export."""
+    output = tmp_path / "exports" / _SESSION
+    output.parent.mkdir()
+    result = _run(governance_bundle, tmp_path, "valid")
+    assert result.exit_code == _DATABASE_FAILURE, result.stderr
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert manifest["database_error"]
+    assert manifest["native_export"]["status"] == "valid"
+    native = manifest["native_export"]
+    assert (output / native["stdout_file"]).read_bytes() == b'{"export":true}\n'
 
 
 def test_nonzero_native_export_preserves_diagnostics_without_database_access(

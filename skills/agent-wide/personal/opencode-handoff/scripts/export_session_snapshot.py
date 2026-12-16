@@ -129,6 +129,7 @@ _TODO_QUERY = (
 class _Snapshot(TypedDict):
     schema_version: int
     source_schema: str
+    part_source_schema: str
     session: list[dict[str, object]]
     todos: list[dict[str, object]]
     messages: list[dict[str, object]]
@@ -194,6 +195,7 @@ _SESSION_PROBES = {
     "session_v2": "SELECT count(*) FROM session_v2 WHERE id=?",
     "session": "SELECT count(*) FROM session WHERE id=?",
     "session_part": "SELECT count(*) FROM session_part WHERE session_id=?",
+    "part": "SELECT count(*) FROM part WHERE session_id=?",
 }
 
 
@@ -206,11 +208,15 @@ def _table_count(database: sqlite3.Connection, probe: str, value: str) -> int:
     return int(row[0])
 
 
-def _schema_mode(database: sqlite3.Connection, session_id: str) -> str:
-    present = {
+def _present_tables(database: sqlite3.Connection) -> set[str]:
+    return {
         str(row[0])
         for row in database.execute("SELECT name FROM sqlite_master WHERE type='table'")
     }
+
+
+def _schema_mode(database: sqlite3.Connection, session_id: str) -> str:
+    present = _present_tables(database)
     v2 = set(V2_TABLE_COLUMNS) <= present
     legacy = set(LEGACY_TABLE_COLUMNS) <= present
     if not v2 and not legacy:
@@ -222,21 +228,21 @@ def _schema_mode(database: sqlite3.Connection, session_id: str) -> str:
             f"missing legacy: {', '.join(missing_legacy)})"
         )
         raise ValueError(msg)
-    v2_session = _table_count(database, "session_v2", session_id) if v2 else 0
-    legacy_session = _table_count(database, "session", session_id) if legacy else 0
-    # The V2 schema is authoritative only when it owns this session and either
-    # no legacy copy exists or V2 already carries its parts: older sessions
-    # have V2 messages but their parts only in the legacy table.
-    if v2_session and (
-        not legacy_session or _table_count(database, "session_part", session_id)
-    ):
+    if v2 and _table_count(database, "session_v2", session_id):
         return "v2"
-    if legacy_session:
+    if legacy and _table_count(database, "session", session_id):
         return "legacy"
-    if v2_session:
-        return "v2"
     msg = f"expected exactly one OpenCode session for {session_id}"
     raise LookupError(msg)
+
+
+def _part_mode(database: sqlite3.Connection, session_id: str, mode: str) -> str:
+    # Older sessions have V2 messages but their parts only in the legacy table.
+    if mode != "v2" or "part" not in _present_tables(database):
+        return mode
+    if _table_count(database, "session_part", session_id):
+        return mode
+    return "legacy" if _table_count(database, "part", session_id) else mode
 
 
 def _validate_schema(
@@ -275,31 +281,53 @@ def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, object]]:
     return decoded
 
 
+def _message_order(message: dict[str, object]) -> tuple[int, str]:
+    created = message["time_created"]
+    return (created if isinstance(created, int) else 0, str(message["id"]))
+
+
 def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
     with closing(_database(data_root)) as database:
         mode = _schema_mode(database, session_id)
+        part_mode = _part_mode(database, session_id, mode)
         _validate_schema(
             database,
             V2_TABLE_COLUMNS if mode == "v2" else LEGACY_TABLE_COLUMNS,
         )
+        if part_mode != mode:
+            _validate_schema(database, {"part": LEGACY_TABLE_COLUMNS["part"]})
         session = [
             dict(row) for row in database.execute(_SESSION_QUERY[mode], (session_id,))
         ]
         if len(session) != 1:
             msg = f"expected exactly one OpenCode session for {session_id}"
             raise LookupError(msg)
+        messages = _decode_data(
+            list(database.execute(_MESSAGE_QUERY[mode], (session_id,)))
+        )
+        if mode == "v2" and set(LEGACY_TABLE_COLUMNS) <= _present_tables(database):
+            # The two message tables diverge: keep the V2 rows and append the
+            # legacy-only ones, then restore chronological order.
+            seen = {str(message["id"]) for message in messages}
+            messages.extend(
+                message
+                for message in _decode_data(
+                    list(database.execute(_MESSAGE_QUERY["legacy"], (session_id,)))
+                )
+                if str(message["id"]) not in seen
+            )
+            messages.sort(key=_message_order)
         return {
             "schema_version": 2 if mode == "v2" else 1,
             "source_schema": mode,
+            "part_source_schema": part_mode,
             "session": session,
             "todos": [
                 dict(row) for row in database.execute(_TODO_QUERY, (session_id,))
             ],
-            "messages": _decode_data(
-                list(database.execute(_MESSAGE_QUERY[mode], (session_id,)))
-            ),
+            "messages": messages,
             "parts": _decode_data(
-                list(database.execute(_PART_QUERY[mode], (session_id,)))
+                list(database.execute(_PART_QUERY[part_mode], (session_id,)))
             ),
         }
 
@@ -478,7 +506,7 @@ def _export(session_id: str, destination: Path) -> int:
             LookupError,
             TypeError,
             ValueError,
-            ChildProcessError,
+            OSError,
             sqlite3.Error,
         ) as error:
             # Native evidence is already on disk: publish it with the database
