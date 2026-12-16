@@ -38,15 +38,15 @@ as a research index, then follow the detailed owner:
 Settings and config own distinct input authorities (ADR-005); a configurable fact has
 one owner rather than a mirrored field in both. Each facade letter has one concern:
 
-| Owner | Responsibility |
-| --- | --- |
-| `c` | Stable invariants/vocabularies; configurable defaults stay in config |
-| `t` | Domain aliases and reusable annotation metadata |
-| `p` | Structural capabilities, consumption contracts and outcomes |
-| `m` | Presets, validated data, entities and messages |
-| `u` | Reusable algorithms/adapters and approved runtime factories |
-| `settings` | Typed environment/CLI runtime inputs |
-| `config` | Reviewed validated policy and declarations |
+| Owner      | Responsibility                                                       |
+| ---------- | -------------------------------------------------------------------- |
+| `c`        | Stable invariants/vocabularies; configurable defaults stay in config |
+| `t`        | Domain aliases and reusable annotation metadata                      |
+| `p`        | Structural capabilities, consumption contracts and outcomes          |
+| `m`        | Presets, validated data, entities and messages                       |
+| `u`        | Reusable algorithms/adapters and approved runtime factories          |
+| `settings` | Typed environment/CLI runtime inputs                                 |
+| `config`   | Reviewed validated policy and declarations                           |
 
 Select values once at API/CLI/daemon composition and inject validated data and ports.
 Leaves do not read process globals, copy singleton state or import config into model
