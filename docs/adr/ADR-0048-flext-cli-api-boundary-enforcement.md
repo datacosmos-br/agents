@@ -40,6 +40,7 @@ Estado medido nesta lane (`wip/ag-qvk2`, base `origin/dev` `a2d721d9`):
 - A projeção `~/.agents` e a cápsula de sessão crescem com a nova regra; o orçamento `delivery.capsule_budget_chars` (10000) é o gate.
 - As skills `gc-*` saem da governança quando a autoridade de `~/gc` for provada; nenhuma cópia fica para trás.
 - O ciclo FLEXT SOP DONE muda orientação de uso, documentação e skills juntos; nada pousa parcial.
+- A autoridade de `~/gc` foi verificada: 8/8 skills removidas resolvem nos packs/skills da city. O claim nativo de ast-grep vem de `flext_infra/_utilities/enforcement_catalog.py:155` (`config.Infra.codegen.ast_grep.renderers`); provar um consumidor real é da lane do consumidor (F6).
 
 ## Testes que devem existir antes do pouso (por nome)
 
