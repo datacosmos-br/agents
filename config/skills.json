@@ -16,10 +16,6 @@
         "format": "utf-8",
         "executable": true
       },
-      "domain/gascity/mayor/assets/scripts/create_beads_from_tasks.py": {
-        "format": "utf-8",
-        "executable": true
-      },
       "tool/session-extract/scripts/extract_session.py": {
         "format": "utf-8",
         "executable": true

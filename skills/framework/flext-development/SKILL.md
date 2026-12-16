@@ -20,6 +20,9 @@ protected default branch never stands in for them.
 Test assertions route to that root's local `flext-test-assertions` skill (tm matchers and
 the `rewire-test-assert-*` catalog), which owns the procedure.
 
+CLI/API boundaries route to `$flext-cli` and `$flext-service` under
+`rules/architecture/cli-api-boundary.md`.
+
 Any architectural change or claim, and any statement of what a rule, a check result or a
 check configuration is, first passes `rules/architecture/change-admission.md`. That root's
 `AGENTS.md` section "Architectural Change Admission" is its FLEXT form.

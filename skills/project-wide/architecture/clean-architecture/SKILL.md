@@ -19,3 +19,6 @@ Applies to every change in an internal project; a third-party fork follows its u
 - No empty layer, generic repository or interface without a current consumer.
 - A boundary change rewires every consumer, deletes the old construction path and is
   proven by the real entry point and the import direction.
+- CLI and API are outer adapters; inner layers never import them, and one surface
+  command is one complete use case, not an internal step
+  (`rules/architecture/cli-api-boundary.md`).

@@ -1,0 +1,9 @@
+id: cli-api-boundary.concrete-collaborator-in-handler
+language: Python
+severity: error
+message: O handler recebe a porta composta na raiz; não instancia o colaborador concreto.
+rule:
+  pattern: $COLLABORATOR($$$)
+constraints:
+  COLLABORATOR:
+    regex: "(?:Service|Adapter|Client|Repository|Gateway|Factory)$"

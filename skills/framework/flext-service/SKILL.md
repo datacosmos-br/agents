@@ -9,7 +9,7 @@ metadata:
 
 Ative em um consumidor interno com `flext-core` ao declarar um serviço, compor suas
 portas, configurar seu runtime ou substituir composição manual por capacidades do
-kernel. Não ative para escolher operações de Result (`$flext-result`), registrar
+kernel. O outcome é `rules/architecture/cli-api-boundary.md`. Não ative para escolher operações de Result (`$flext-result`), registrar
 comandos (`$flext-cli`), alterar classes Python sem FLEXT ou reorganizar o projeto.
 
 Carregue os ancestrais na ordem `$solid`, `$py-dev`, `$flext-development` e depois
@@ -28,7 +28,8 @@ composição de serviços; mantenha arquitetura, Result e regras gerais nos seus
    com protocolo verificável em runtime e `m.Field(exclude=True, description=...)`.
    Construa adapters e injete-os em `api.py`, a raiz de composição prevista nesse
    contrato. O serviço chama sua porta; não descobre o colaborador em container,
-   registro ou global.
+   registro ou global. A operação pública é um caso de uso completo; passos internos
+   não viram operações.
 4. Faça o serviço orquestrar capacidades dos donos existentes. Passe entradas já
    validadas e preserve o `p.Result`, sua causa e seus efeitos. Não replique parsing,
    subprocess, filesystem ou seleção de handlers já oferecidos pelas camadas abaixo.

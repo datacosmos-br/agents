@@ -1,0 +1,3 @@
+class ReportService:
+    def execute(self) -> int:
+        return 1
