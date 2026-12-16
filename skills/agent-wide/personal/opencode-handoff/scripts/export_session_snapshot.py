@@ -32,7 +32,16 @@ SECRET_TEXT = (
         r"""["']?\s*[:=]\s*["']?)[^"',}\r\n]+"""
     ),
 )
-TABLE_COLUMNS = {
+_TODO_COLUMNS = frozenset({
+    "session_id",
+    "position",
+    "status",
+    "priority",
+    "content",
+    "time_created",
+    "time_updated",
+})
+LEGACY_TABLE_COLUMNS = {
     "session": frozenset({
         "id",
         "project_id",
@@ -45,15 +54,7 @@ TABLE_COLUMNS = {
         "time_created",
         "time_updated",
     }),
-    "todo": frozenset({
-        "session_id",
-        "position",
-        "status",
-        "priority",
-        "content",
-        "time_created",
-        "time_updated",
-    }),
+    "todo": _TODO_COLUMNS,
     "message": frozenset({"id", "session_id", "time_created", "time_updated", "data"}),
     "part": frozenset({
         "id",
@@ -64,10 +65,71 @@ TABLE_COLUMNS = {
         "data",
     }),
 }
+V2_TABLE_COLUMNS = {
+    "session_v2": frozenset({
+        "id",
+        "project_id",
+        "parent_id",
+        "directory",
+        "title",
+        "version",
+        "agent",
+        "model",
+        "time_created",
+        "time_updated",
+    }),
+    "session_message": frozenset({
+        "id",
+        "session_id",
+        "type",
+        "seq",
+        "time_created",
+        "time_updated",
+        "data",
+    }),
+    "session_part": frozenset({
+        "message_id",
+        "session_id",
+        "ordinal",
+        "type",
+        "time_created",
+        "time_updated",
+        "data",
+    }),
+    "todo": _TODO_COLUMNS,
+}
+_SESSION_QUERY = {
+    "legacy": "SELECT id, project_id, parent_id, directory, title, version, "
+    "agent, model, time_created, time_updated FROM session WHERE id=?",
+    "v2": "SELECT id, project_id, parent_id, directory, title, version, "
+    "agent, model, time_created, time_updated FROM session_v2 WHERE id=?",
+}
+_MESSAGE_QUERY = {
+    "legacy": "SELECT id, time_created, time_updated, data FROM message "
+    "WHERE session_id=? ORDER BY time_created, id",
+    "v2": "SELECT id, type, seq, time_created, time_updated, data "
+    "FROM session_message WHERE session_id=? ORDER BY seq, id",
+}
+_PART_QUERY = {
+    "legacy": "SELECT id, message_id, time_created, time_updated, data "
+    "FROM part WHERE session_id=? ORDER BY time_created, id",
+    "v2": "SELECT p.message_id, p.session_id, p.ordinal, p.type, "
+    "p.time_created, p.time_updated, p.data FROM session_part AS p "
+    "LEFT JOIN session_message AS m "
+    "ON m.id = p.message_id AND m.session_id = p.session_id "
+    "WHERE p.session_id=? "
+    "ORDER BY m.seq IS NULL, m.seq, p.ordinal, p.message_id",
+}
+_TODO_QUERY = (
+    "SELECT position, status, priority, content, time_created, "
+    "time_updated FROM todo WHERE session_id=? ORDER BY position"
+)
 
 
 class _Snapshot(TypedDict):
     schema_version: int
+    source_schema: str
+    part_source_schema: str
     session: list[dict[str, object]]
     todos: list[dict[str, object]]
     messages: list[dict[str, object]]
@@ -129,11 +191,68 @@ def _database(data_root: Path) -> sqlite3.Connection:
     return database
 
 
-def _validate_schema(database: sqlite3.Connection) -> None:
-    for table, required in TABLE_COLUMNS.items():
+_SESSION_PROBES = {
+    "session_v2": "SELECT count(*) FROM session_v2 WHERE id=?",
+    "session": "SELECT count(*) FROM session WHERE id=?",
+    "session_part": "SELECT count(*) FROM session_part WHERE session_id=?",
+    "part": "SELECT count(*) FROM part WHERE session_id=?",
+}
+
+
+def _table_count(database: sqlite3.Connection, probe: str, value: str) -> int:
+    statement = _SESSION_PROBES[probe]
+    row = database.execute(statement, (value,)).fetchone()
+    if row is None:
+        msg = f"OpenCode schema probe returned no row for {probe}"
+        raise LookupError(msg)
+    return int(row[0])
+
+
+def _present_tables(database: sqlite3.Connection) -> set[str]:
+    return {
+        str(row[0])
+        for row in database.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    }
+
+
+def _schema_mode(database: sqlite3.Connection, session_id: str) -> str:
+    present = _present_tables(database)
+    v2 = set(V2_TABLE_COLUMNS) <= present
+    legacy = set(LEGACY_TABLE_COLUMNS) <= present
+    if not v2 and not legacy:
+        missing_v2 = sorted(set(V2_TABLE_COLUMNS) - present)
+        missing_legacy = sorted(set(LEGACY_TABLE_COLUMNS) - present)
+        msg = (
+            "OpenCode database has no supported schema "
+            f"(missing V2: {', '.join(missing_v2)}; "
+            f"missing legacy: {', '.join(missing_legacy)})"
+        )
+        raise ValueError(msg)
+    if v2 and _table_count(database, "session_v2", session_id):
+        return "v2"
+    if legacy and _table_count(database, "session", session_id):
+        return "legacy"
+    msg = f"expected exactly one OpenCode session for {session_id}"
+    raise LookupError(msg)
+
+
+def _part_mode(database: sqlite3.Connection, session_id: str, mode: str) -> str:
+    # Older sessions have V2 messages but their parts only in the legacy table.
+    if mode != "v2" or "part" not in _present_tables(database):
+        return mode
+    if _table_count(database, "session_part", session_id):
+        return mode
+    return "legacy" if _table_count(database, "part", session_id) else mode
+
+
+def _validate_schema(
+    database: sqlite3.Connection, tables: dict[str, frozenset[str]]
+) -> None:
+    for table, required in tables.items():
         # PRAGMA takes no bound parameters; the identifier comes only from the
-        # module-level TABLE_COLUMNS literals, and this guard keeps any future
-        # edit from interpolating anything that is not a plain table name.
+        # module-level schema literals (V2_TABLE_COLUMNS/LEGACY_TABLE_COLUMNS),
+        # and this guard keeps any future edit from interpolating anything that
+        # is not a plain table name.
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table):
             msg = f"Unsafe schema probe identifier: {table!r}"
             raise ValueError(msg)
@@ -162,48 +281,57 @@ def _decode_data(rows: list[sqlite3.Row]) -> list[dict[str, object]]:
     return decoded
 
 
+def _message_order(message: dict[str, object]) -> int:
+    # Stable sort key: equal timestamps keep the V2 seq order of the rows that
+    # were already collected, with legacy-only rows after them.
+    created = message["time_created"]
+    return created if isinstance(created, int) else 0
+
+
 def _snapshot(session_id: str, data_root: Path) -> _Snapshot:
     with closing(_database(data_root)) as database:
-        _validate_schema(database)
+        mode = _schema_mode(database, session_id)
+        part_mode = _part_mode(database, session_id, mode)
+        _validate_schema(
+            database,
+            V2_TABLE_COLUMNS if mode == "v2" else LEGACY_TABLE_COLUMNS,
+        )
+        if part_mode != mode:
+            _validate_schema(database, {"part": LEGACY_TABLE_COLUMNS["part"]})
         session = [
-            dict(row)
-            for row in database.execute(
-                "SELECT id, project_id, parent_id, directory, title, version, "
-                "agent, model, time_created, time_updated FROM session WHERE id=?",
-                (session_id,),
-            )
+            dict(row) for row in database.execute(_SESSION_QUERY[mode], (session_id,))
         ]
         if len(session) != 1:
             msg = f"expected exactly one OpenCode session for {session_id}"
             raise LookupError(msg)
+        messages = _decode_data(
+            list(database.execute(_MESSAGE_QUERY[mode], (session_id,)))
+        )
+        if mode == "v2" and set(LEGACY_TABLE_COLUMNS) <= _present_tables(database):
+            # The two message tables diverge: keep the V2 rows and append the
+            # legacy-only ones, then restore chronological order.
+            seen = {str(message["id"]) for message in messages}
+            extra = [
+                message
+                for message in _decode_data(
+                    list(database.execute(_MESSAGE_QUERY["legacy"], (session_id,)))
+                )
+                if str(message["id"]) not in seen
+            ]
+            if extra:
+                messages.extend(extra)
+                messages.sort(key=_message_order)
         return {
-            "schema_version": 1,
+            "schema_version": 2 if mode == "v2" else 1,
+            "source_schema": mode,
+            "part_source_schema": part_mode,
             "session": session,
             "todos": [
-                dict(row)
-                for row in database.execute(
-                    "SELECT position, status, priority, content, time_created, "
-                    "time_updated FROM todo WHERE session_id=? ORDER BY position",
-                    (session_id,),
-                )
+                dict(row) for row in database.execute(_TODO_QUERY, (session_id,))
             ],
-            "messages": _decode_data(
-                list(
-                    database.execute(
-                        "SELECT id, time_created, time_updated, data FROM message "
-                        "WHERE session_id=? ORDER BY time_created, id",
-                        (session_id,),
-                    )
-                )
-            ),
+            "messages": messages,
             "parts": _decode_data(
-                list(
-                    database.execute(
-                        "SELECT id, message_id, time_created, time_updated, data "
-                        "FROM part WHERE session_id=? ORDER BY time_created, id",
-                        (session_id,),
-                    )
-                )
+                list(database.execute(_PART_QUERY[part_mode], (session_id,)))
             ),
         }
 
@@ -376,7 +504,43 @@ def _export(session_id: str, destination: Path) -> int:
             )
             return native_manifest["exit_code"]
 
-        snapshot = _snapshot(session_id, _data_root())
+        try:
+            snapshot = _snapshot(session_id, _data_root())
+        except (
+            LookupError,
+            TypeError,
+            ValueError,
+            OSError,
+            sqlite3.Error,
+        ) as error:
+            # Native evidence is already on disk: publish it with the database
+            # failure recorded instead of deleting the stage.
+            _private_write(
+                stage / "manifest.json",
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "session_id": session_id,
+                        "native_export": native_manifest,
+                        "database_snapshot": None,
+                        "sanitised_handoff": None,
+                        "database_error": str(error),
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                ).encode()
+                + b"\n",
+            )
+            stage.replace(destination)
+            sys.stdout.write(
+                json.dumps({
+                    "destination": str(destination),
+                    "native_status": native_status,
+                    "database_error": str(error),
+                })
+                + "\n"
+            )
+            return 3 if native_status == "valid" else 2
         snapshot_bytes = (
             json.dumps(snapshot, indent=2, ensure_ascii=False).encode() + b"\n"
         )
