@@ -12,7 +12,7 @@ Alinhamento direto por MCP, com revisão. Nenhuma configuração `jira.*` no bd 
   `getJiraIssue` para o detalhe e os comentários.
 - **Notion (MCP)**: `notion-search` com o nome do tema/projeto; `notion-fetch` na página
   canônica; nunca crie página nova antes de procurar a existente.
-- **Código/PRs**: `rg -n "<bead|tema>"`, `gh pr list --search "<bead>"`,
+- **Código/PRs**: `rg -n "<termo>"`, `gh pr list --search "<termo>"`,
   `git log --grep "<bead>"`, `git log -S "<símbolo>"`.
 - **OpenViking**: `openviking_find`/`search` quando a memória do assunto estiver no caminho.
 
