@@ -21,7 +21,5 @@ tool, alternate checkout, hidden selector, retry, or partial-success claim.
 - Capture the real exit code: `out=$(cmd) || rc=$?`, never `if cmd | tail`.
 - A timeout of the interface does not end the process: list active scopes or jobs
   before repeating a long command, and stop only your own duplicate.
-- Never invent an OID or SHA from a short form; read it from `git rev-parse` or the
-  PR's `headRefOid`.
 - Remove a temporary probe in the same turn that added it (`git diff` proves it).
 
