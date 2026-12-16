@@ -17,9 +17,10 @@ tecnologia.
 
 Antes do desvio, salve um cursor de execução em disco, no plano persistido - não só no
 contexto: objetivo, passo atual, próximo passo inacabado, paths sob responsabilidade do
-plano, evidência mais recente e gates invalidados pelo novo trabalho. Atualize o cursor a
-cada passo. Um pedido novo não substitui o passo salvo até o desvio integrar; nunca abra
-uma segunda lane antes de a primeira pousar.
+plano, evidência mais recente, gates invalidados pelo novo trabalho, a superfície de estado
+compartilhado (bead, lane, PR, tip) e o que foi assumido sem pedido do operador. Atualize o
+cursor a cada passo. Um pedido novo não substitui o passo salvo até o desvio integrar;
+nunca abra uma segunda lane antes de a primeira pousar.
 Classifique o pedido recebido uma vez:
 
 - Uma substituição supera o plano anterior; atualize o plano explicitamente.
