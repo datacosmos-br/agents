@@ -27,11 +27,11 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 | Fase                    | Bead    | Estado        | Evidência                                                                                                                                           |
 | ----------------------- | ------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | F0 registro             | ag-qvk2 | FEITO         | bead criado e in_progress; lane wip/ag-qvk2 @ a2d721d9; memória registrada; este goal                                                               |
-| F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice) | regra aprovada e gravada; ADR-0048 Proposed; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                              |
-| F2 comando de varredura | a criar | PENDENTE      | —                                                                                                                                                   |
+| F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice) | regra aprovada e gravada; ADR-0048 Accepted; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                              |
+| F2 comando de varredura | ag-qvk2 | FEITO (slice) | commands/governance/flext-boundary-sweep.md entregue e no PR #635; uso ponta a ponta em população real ainda não exercido |
 | F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; uma invocação ast-grep por população (09294cf8); suíte estreita verde: 3 passed em 1.60s (tests/test_cli_api_boundary.py) |
 | F4 gc-* via ~/gc        | ag-qvk2 | FEITO (slice) | skills/domain/gascity e evals gc removidos; ~/gc fornece tudo; governance.json e skills.json religados                                              |
-| F5 propagação+merge     | ag-qvk2 | EM EXECUÇÃO   | lane sincronizada com a tip (ade7ec97 via merge b8f7c438); PR #635 draft; suíte estreita em background; propagação ~/.agents pendente |
+| F5 propagação+merge     | ag-qvk2 | FEITO (merge) | PR #635 pousado em origin/dev (2952e4c8); lane alinhada à tip (merge 654df0fe); propagação ~/.agents fica na lane do ai-hub (bump agents-governance + make setup) |
 | F6 ai-hub consumidor    | a criar | PENDENTE      | máximo CA/DI, config genérica, adapters reutilizáveis, extermínio de customizações; `wip close` atômico (bead+PR+workspace), sem `close-bead`       |
 
 ## Próximo passo
