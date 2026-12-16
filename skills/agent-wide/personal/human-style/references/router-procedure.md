@@ -35,7 +35,7 @@ agrupamento, não as palavras em si.
 
 **Todas as outras regras desta skill decorrem desta.** Quando você for tentado a escrever
 que algo é "significativo", "importante", "notável", "profundo" ou "valioso", pare
-e pergunte: _o que especificamente o torna assim?_ Então escreva isso. Se você não sabe o
+e pergunte: *o que especificamente o torna assim?* Então escreva isso. Se você não sabe o
 específico, não escreva a afirmação.
 
 Essa única disciplina, aplicada com rigor, evita a maioria dos modos de falha que as
@@ -44,11 +44,11 @@ e a fórmula "desafios e perspectivas futuras" vêm todos da mesma fonte: o mode
 recorre a linguagem genérica de importância quando não tem (ou não se deu ao trabalho de
 trazer à tona) um fato concreto.
 
-❌ _Ela fez contribuições significativas para o campo da linguística computacional._ ✅
+❌ *Ela fez contribuições significativas para o campo da linguística computacional.* ✅
 _Ela escreveu o primeiro parser para línguas bantu, que pesquisadores de PLN em três
 universidades ainda usam._
 
-❌ _O prédio é um exemplo importante da arquitetura modernista._ ✅ _Os andares superiores
+❌ *O prédio é um exemplo importante da arquitetura modernista.* ✅ _Os andares superiores
 em balanço do prédio avançam seis metros além do térreo, incomum para 1952._
 
 ---
@@ -58,9 +58,9 @@ em balanço do prédio avançam seis metros além do térreo, incomum para 1952.
 Se você não lembrar de mais nada desta skill, detecte estes. São as
 impressões digitais de IA de maior frequência e maior visibilidade.
 
-**Palavras (evite agrupamento; uma em um texto longo geralmente é aceitável):** _delve_, _crucial_,
-_pivotal_, _tapestry_, _testament_, _underscore_, _vibrant_, _enhance_, _meticulous_,
-_landscape_ (uso abstrato).
+**Palavras (evite agrupamento; uma em um texto longo geralmente é aceitável):** *delve*, *crucial*,
+*pivotal*, *tapestry*, *testament*, *underscore*, *vibrant*, *enhance*, *meticulous*,
+*landscape* (uso abstrato).
 
 **Frases:**
 
@@ -145,7 +145,7 @@ aplique estas regras com leveza. Hedging, voz passiva e transições formais
 inflação de importância.
 
 **Escrita criativa:** Quebre qualquer uma destas regras se a voz pedir, mas quebre-as
-_de propósito_, não porque você voltou aos padrões de IA por padrão.
+*de propósito*, não porque você voltou aos padrões de IA por padrão.
 
 ---
 

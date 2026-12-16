@@ -25,25 +25,25 @@ Os donos de registro e descoberta, `flextcliservicecli_part_05.py` e
 `flextcliservicecli_part_06.py`, são idênticos nessas revisões. O nome da branch não
 substitui o commit resolvido do consumidor.
 
-| Capacidade pública | Evidência do dono na revisão fixada |
-| --- | --- |
-| `cli.result_route`, registro, comando único e finalização | [operações de rotas](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_05.py) |
-| `cli.service_routes` | [rotas derivadas de serviços](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py) |
-| `u.Cli.run_raw`, `run`, `run_checked`, `run_live`, `capture` | [processos externos](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/_utilities/_runtime/commands.py) |
-| Erro de uso e falha de domínio | [test_usage_error_exit_contract.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_usage_error_exit_contract.py) |
+| Capacidade pública                                           | Evidência do dono na revisão fixada                                                                                                                                          |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cli.result_route`, registro, comando único e finalização    | [operações de rotas](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_05.py)          |
+| `cli.service_routes`                                         | [rotas derivadas de serviços](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py) |
+| `u.Cli.run_raw`, `run`, `run_checked`, `run_live`, `capture` | [processos externos](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/_utilities/_runtime/commands.py)                      |
+| Erro de uso e falha de domínio                               | [test_usage_error_exit_contract.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_usage_error_exit_contract.py)        |
 
 Os links identificam implementação e provas do dono, não paths para imports locais.
 Use `cli`, `m`, `p`, `t`, `c`, `r` e `u` pela fachada pública do projeto.
 
 ## Escolha do binding
 
-| Superfície existente | Capacidade a consumir |
-| --- | --- |
-| Operações tipadas de um serviço | `cli.service_routes(service_type, provide=...)`; composição detalhada na referência de serviços. |
-| Comandos declarados pelo consumidor | `m.Cli.ResultCommandRoute` e `register_result_routes`. |
-| Binding de request, operação e receipt tipados | `cli.result_route(metadata=..., model_cls=..., handler=..., success_formatter=...)`. |
-| Programa com um único comando | `cli.run_result_command(model_cls, handler, metadata, args=..., success_formatter=...)`. |
-| Serviço que também é seu input model | Binding já existente da operação `execute`; confirme campos e dependências na referência de serviços. |
+| Superfície existente                           | Capacidade a consumir                                                                                 |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Operações tipadas de um serviço                | `cli.service_routes(service_type, provide=...)`; composição detalhada na referência de serviços.      |
+| Comandos declarados pelo consumidor            | `m.Cli.ResultCommandRoute` e `register_result_routes`.                                                |
+| Binding de request, operação e receipt tipados | `cli.result_route(metadata=..., model_cls=..., handler=..., success_formatter=...)`.                  |
+| Programa com um único comando                  | `cli.run_result_command(model_cls, handler, metadata, args=..., success_formatter=...)`.              |
+| Serviço que também é seu input model           | Binding já existente da operação `execute`; confirme campos e dependências na referência de serviços. |
 
 Use a capacidade que preserva o contrato já declarado. Não mantenha uma tabela manual
 com nomes, modelos e handlers que `service_routes` já deriva para a mesma superfície.

@@ -6,17 +6,17 @@ slice below names its canonical home **on `dev`** as merged today; a slice was
 accepted only where the fleet convention already owned an equivalent surface —
 duplicating it was rejected under the SSOT law.
 
-| Plan slice | Canonical home on dev | Vehicle |
-| --- | --- | --- |
-| Skills: session-preflight | `commands/governance/session-preflight.md` (the declared startup contract) | pre-existing command; `session-recover`/`session-startup` complete the family |
-| Skills: lane-adoption | `skills/tool/lane-landing-cycle/` | pre-existing skill covering the full lane cycle (claim → gates → PR → merge → retirement) |
-| Skills: coordination-protocol | `skills/tool/gc-change/` + `rules/coordination/tracker-curation-routing.md` | pre-existing Gas City change lifecycle + the curation-routing rule |
-| Skills: runtime-validation | `skills/domain/runtime-heal/` + `docs/runbook-runtime.md` | the skill owns recovery; the runbook records the measured proof chains (NEW, PR #188) |
-| Rules: session execution laws | `docs/rules/session-execution-rules-20260927.md` + `docs/session-execution-laws-20260927.md` (laws 1–10) | laws 8–10 landed additively (PR #187) |
-| Beads: dedup, close, retitle, heartbeat | tracker itself — 2026-09-27 sweep closed 4 shells with proof, refreshed 6 with measured evidence; the 1h abandonment rule is enforced by the coordinator (`claude-coord-docs`) | recorded on `aihub-l42it`, `aihub-k0uqi` |
-| Agents: coordinator | `agents/agent-wide/tracker-curator.md` (curation owner, abandon sweep, disposition census) + `agents/agent-wide/session-scribe.md` | pre-existing profiles; `agents/project-wide/session-documenter.md` carries the recording contract |
-| Docs: retro/critique | `docs/retro-20260927-zcode-execution.md` | landed with PR #182; factual corrections folded into the dev merge |
-| Docs: runtime runbook | `docs/runbook-runtime.md` | NEW (PR #188) |
+| Plan slice                              | Canonical home on dev                                                                                                                                                          | Vehicle                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Skills: session-preflight               | `commands/governance/session-preflight.md` (the declared startup contract)                                                                                                     | pre-existing command; `session-recover`/`session-startup` complete the family                     |
+| Skills: lane-adoption                   | `skills/tool/lane-landing-cycle/`                                                                                                                                              | pre-existing skill covering the full lane cycle (claim → gates → PR → merge → retirement)         |
+| Skills: coordination-protocol           | `skills/tool/gc-change/` + `rules/coordination/tracker-curation-routing.md`                                                                                                    | pre-existing Gas City change lifecycle + the curation-routing rule                                |
+| Skills: runtime-validation              | `skills/domain/runtime-heal/` + `docs/runbook-runtime.md`                                                                                                                      | the skill owns recovery; the runbook records the measured proof chains (NEW, PR #188)             |
+| Rules: session execution laws           | `docs/rules/session-execution-rules-20260927.md` + `docs/session-execution-laws-20260927.md` (laws 1–10)                                                                       | laws 8–10 landed additively (PR #187)                                                             |
+| Beads: dedup, close, retitle, heartbeat | tracker itself — 2026-09-27 sweep closed 4 shells with proof, refreshed 6 with measured evidence; the 1h abandonment rule is enforced by the coordinator (`claude-coord-docs`) | recorded on `aihub-l42it`, `aihub-k0uqi`                                                          |
+| Agents: coordinator                     | `agents/agent-wide/tracker-curator.md` (curation owner, abandon sweep, disposition census) + `agents/agent-wide/session-scribe.md`                                             | pre-existing profiles; `agents/project-wide/session-documenter.md` carries the recording contract |
+| Docs: retro/critique                    | `docs/retro-20260927-zcode-execution.md`                                                                                                                                       | landed with PR #182; factual corrections folded into the dev merge                                |
+| Docs: runtime runbook                   | `docs/runbook-runtime.md`                                                                                                                                                      | NEW (PR #188)                                                                                     |
 
 ## Gate cures carried by the same documentation work
 
