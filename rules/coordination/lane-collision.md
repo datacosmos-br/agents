@@ -56,8 +56,10 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
      no namespace de preservação declarado pelo repositório.
    - Integre o PR na ponta por merge sem fast-forward. Só a autoridade de merge
      administrativo pode preservar conteúdo já superado por **merge-null** em
-     lane própria, com commit de merge e prova de árvore idêntica à integração
-     antes de publicar.
+     lane própria. O orquestrador compara a árvore do commit de merge (`HEAD`)
+     com a da ponta remota atualizada (`origin/<integração>`). Só publica com
+     igualdade comprovada (código de saída 0). Diferença (1), erro ou ausência
+     de resultado bloqueiam a publicação.
    - Remova a branch remota só após integração e a local só após provar que é
      ancestral da integração. Retire a worktree apenas com `PRESERVED` ou `CLEAN`.
    - Antes de contar branches locais, atualize as referências remotas, descarte
