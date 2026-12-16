@@ -19,7 +19,9 @@ Placement follows `rules/git/gitflow-branch-pr.md`, the environment `rules/stora
 and WIP is kept (`rules/law.md` item 11). The tracker, the coordination channel and the
 Bead/branch/PR declaration follow `rules/workflow/beads-traceability.md` and
 `rules/coordination/inter-session-mail.md`; loading this skill selects no mail command
-or append-notes loop.
+or append-notes loop. During a plan this skill executes one unit: the bead is the
+durable state (`$wip-beads`), the plan cursor stays within 4k tokens and each slice is
+one subagent handoff (`$dispatch-agent`); phase ordering is `$anti-phase-skip`.
 
 ## 2. The gate, in order
 

@@ -5,8 +5,8 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-- [Amendment 2026-10-28 — minimum authenticated publication effects](#amendment-2026-10-28--minimum-authenticated-publication-effects)
-- [Amendment 2026-11-27 — generation runs inside make check](#amendment-2026-11-27--generation-runs-inside-make-check)
+- [Amendment 2026-10-28 — minimum authenticated publication effects](#amendment-2026-10-28-minimum-authenticated-publication-effects)
+- [Amendment 2026-11-27 — generation runs inside make check](#amendment-2026-11-27-generation-runs-inside-make-check)
 
 <!-- TOC END -->
 

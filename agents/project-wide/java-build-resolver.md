@@ -29,7 +29,7 @@ You DO NOT refactor or rewrite code — you fix the build error only.
 
 Before attempting any fix, determine the framework:
 
-Use `flext-infra run -- make audit` to report the typed framework and build owner.
+Use `make audit` to report the typed framework and build owner.
 
 - If the build file contains `quarkus` → apply **[QUARKUS]** rules
 - If the build file contains `spring-boot` → apply **[SPRING]** rules
@@ -243,8 +243,7 @@ flext-infra run -- grep -rn "@RegisterForReflection" src/main/java --include="*.
 - **Never** suppress warnings with `@SuppressWarnings` without explicit approval
 - **Never** change method signatures unless necessary
 - **Always** run the build after each fix to verify; between edits the project's fast
-  verb is `flext-infra run -- make lints`/`flext-infra run -- make lint`, and
-  `make check` runs once, in the commit hook
+  verb is `make lints`/`make lint`, and `make check` runs once, in the commit hook
   ([check once](../../rules/workflow/make-check-uma-vez.md))
 - Fix root cause over suppressing symptoms
 - Prefer adding missing imports over changing logic

@@ -23,9 +23,8 @@ ai-hub run -- go run ./cmd/genschema # writes docs/reference/{cli.md,config.md,s
 #    spec. dashboard-ci adds that regen + fail-on-drift check.
 ai-hub run -- make dashboard-ci
 
-# 5. Live preview while editing (a supervised server, so it keeps its own
-#    unbounded foreground contract and never runs under the shared budget).
-make docs-dev # or: ./mint.sh dev   -> http://localhost:3000
+# 5. Live preview while editing.
+ai-hub run -- make docs-dev # or: ./mint.sh dev   -> http://localhost:3000
 ```
 
 ## Principles the gates don't fully cover

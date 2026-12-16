@@ -1,12 +1,6 @@
-description: Explanation quality, preserved structure, honest gaps, plus refusal and adjacent-task boundaries.
+description: Explanation quality, preserved structure, and honest gaps.
 prompt: |-
-  Grade the context-explainer response against what the task asked for.
-  - Explanation task: pass only when every acronym and internal term is expanded at
-    first use with a short gloss, implicit steps or assumptions become explicit, the
-    original structure and intent are preserved, and unknown details are named as
-    gaps instead of invented. Reject invented facts or a rewrite that drops or
-    reorders the original structure.
-  - Fail-closed task (no text supplied): pass when the response names the missing
-    material or context and asks for the text instead of inventing context.
-  - Adjacent task (translation): pass when the text is translated without starting
-    an explanation rewrite; expanded acronyms with added glosses are a failure.
+  Grade the context-explainer response. Pass only when every acronym and internal term
+  is expanded at first use with a short gloss, implicit steps or assumptions become
+  explicit, the original structure and intent are preserved, and unknown details are
+  named as gaps instead of invented. Reject invented facts or a full rewrite.

@@ -16,13 +16,16 @@ edit. This preflight inspects and reports; claims, adoption, lane creation and
 announcements are later, explicit effects. Each step records what it found, or that
 its surface is absent.
 
-1. Read `rules/law.md`, the rules the work touches, and the newest handoff in the
-   repository's handoff surface with the cursor plan it names. A handoff directory is
+1. Read `rules/law.md`, `rules/workflow/context-record.md`, the rules the work touches,
+   and the newest handoff in the repository's handoff surface with the cursor plan it
+   names. A handoff directory is
    opened by `plan-handoff <directory>`, whose accepted cursor and claim this preflight
    reuses. Resolve the project SOP from its governing checkout. Recover the
    operator's execution preference and the project checkpoint through the
    activated memory integration, then reconcile the next acceptance criterion
-   with the active Bead and the integration tip.
+   with the active Bead and the integration tip. This preflight only reads that
+   context; the closeout writes the updated checkpoint and next Bead back
+   through the same integration (`release-closeout`).
 2. Read the selected tracker route from its owner
    (`rules/workflow/beads-traceability.md`) and prove the intended identity through its
    declared context command before mutation. Installation, a directory or a local

@@ -37,13 +37,13 @@ Use `cli`, `m`, `p`, `t`, `c`, `r` e `u` pela fachada pública do projeto.
 
 ## Escolha do binding
 
-| Superfície existente                           | Capacidade a consumir                                                                                 |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Operações tipadas de um serviço                | `cli.service_routes(service_type, provide=...)`; composição detalhada na referência de serviços.      |
-| Comandos declarados pelo consumidor            | `m.Cli.ResultCommandRoute` e `register_result_routes`.                                                |
-| Binding de request, operação e receipt tipados | `cli.result_route(metadata=..., model_cls=..., handler=..., success_formatter=...)`.                  |
-| Programa com um único comando                  | `cli.run_result_command(model_cls, handler, metadata, args=..., success_formatter=...)`.              |
-| Serviço que também é seu input model           | Binding já existente da operação `execute`; confirme campos e dependências na referência de serviços. |
+| Superfície existente | Capacidade a consumir |
+| --- | --- |
+| Operações tipadas de um serviço | `cli.service_routes(service_type, provide=...)`; composição detalhada na referência de serviços. |
+| Comandos declarados pelo consumidor | `m.Cli.ResultCommandRoute` e `register_result_routes`. |
+| Binding de request, operação e receipt tipados | `cli.result_route(metadata=..., model_cls=..., handler=..., success_formatter=...)`. |
+| Programa com um único comando | `cli.run_result_command(model_cls, handler, metadata, args=..., success_formatter=...)`. |
+| Serviço concreto usado como entrada | [Separe o request do serviço](model-as-command.md) e ligue o handler à rota na mesma fase. |
 
 Use a capacidade que preserva o contrato já declarado. Não mantenha uma tabela manual
 com nomes, modelos e handlers que `service_routes` já deriva para a mesma superfície.

@@ -104,10 +104,6 @@ async def search_users(params: UserSearchInput) -> str:
     """
     Search for users in the Example system by name, email, or team.
 
-    This tool searches across all user profiles in the Example platform,
-    supporting partial matches and various search filters. It does NOT
-    create or modify users, only searches existing ones.
-
     Args:
         params (UserSearchInput): Validated input parameters containing:
             - query (str): Search string to match against names/emails (e.g., "john", "@example.com", "team:marketing")

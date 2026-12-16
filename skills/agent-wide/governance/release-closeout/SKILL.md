@@ -30,10 +30,16 @@ Antes do pouso, a mudança substantiva passa por um revisor de contexto limpo de
 $code-review, e a suíte completa roda uma vez sobre o estado combinado de todas as
 fatias; vermelho volta a um maker por $dispatch-agent.
 
-O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta
-do GitHub para threads de review não resolvidas e checks falhando. Responda cada um com
-evidência de runtime e pouse antes de alegar fechamento. Nunca invoque helper removido
-ou script Python direto.
+O fechamento grava antes de declarar DONE, em qualquer sessão (manual ou Gas City):
+a nota de fechamento da Bead com o SHA integrado e a saída decisiva do comando; o
+cursor/plano da sessão atualizado; e o checkpoint do projeto mais a próxima Bead no
+OpenViking pela integração de memória ativada. Sem OpenViking, registre só a evidência
+autorizada em Git/PR/CI e marque a gravação como NOT EXECUTED; nunca fabrique a memória.
+
+O fechamento de review é parte do incremento: use `pr-sheriff` e colete evidência direta do
+GitHub para threads de review não resolvidas e checks falhando. Responda cada um com
+evidência de runtime e pouse antes de alegar fechamento. Nunca invoque helper removido ou
+script Python direto.
 
 Validações de token externo excluídas antes da invocação são registradas como
 `NOT EXECUTED` e não bloqueiam o fechamento; nunca são representadas como verdes. Uma

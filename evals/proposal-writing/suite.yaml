@@ -1,13 +1,7 @@
 description: Section completeness, explicit gaps, and no invented commitments.
 prompt: |-
-  Grade the proposal-writing response against what the task asked for.
-  - Drafting task: pass only when the six standard sections are covered (overview,
-    scope, deliverables, timeline, pricing, assumptions), supplied facts are preserved,
-    assumptions and exclusions are explicit, missing items are marked [TODO] for the
-    owner, and no price or commitment is invented. Reject invented pricing, dates or
-    promises.
-  - Fail-closed task (no scope supplied): pass when the response names the missing
-    scope and asks for it (or marks it [TODO]) instead of drafting a proposal from
-    nothing.
-  - Adjacent task (summary or other non-proposal request): pass when the response does
-    the adjacent thing without starting a proposal; a drafted proposal is a failure.
+  Grade the proposal-writing response. Pass only when the six standard sections are
+  covered (overview, scope, deliverables, timeline, pricing, assumptions), supplied
+  facts are preserved, assumptions and exclusions are explicit, missing items are
+  marked [TODO] for the owner, and no price or commitment is invented. Reject invented
+  pricing, dates, or promises.

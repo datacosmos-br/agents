@@ -6,7 +6,7 @@
 - [Decision](#decision)
 - [Consequences](#consequences)
 - [Verification](#verification)
-- [Amendment 2026-12-13 — session-scoped adoption threshold](#amendment-2026-12-13--session-scoped-adoption-threshold)
+- [Amendment 2026-12-13 — session-scoped adoption threshold](#amendment-2026-12-13-session-scoped-adoption-threshold)
 
 <!-- TOC END -->
 

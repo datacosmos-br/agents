@@ -46,9 +46,9 @@ arquivo só ordena a execução e aponta para ele.
 
 ## Gas City e Beads
 
-Beads e Gas City só onde explicitamente selecionados. `ai-hub run -- bd ready` mostra
-o pronto; `ai-hub run -- bd update --claim` ou `gc hook --claim` reivindica com a
-identidade da sessão; `ai-hub run -- bd close` exige prova. `gc mail` leva decisões, handoffs e bloqueios na thread de
+Beads e Gas City só onde explicitamente selecionados. `bd ready` mostra o pronto;
+`bd update --claim` ou `gc hook --claim` reivindica com a identidade da sessão;
+`bd close` exige prova. `gc mail` leva decisões, handoffs e bloqueios na thread de
 campanha; estado único nunca vive só no mail. As mensagens são de `$gc-work`, as
 formulas e convoys de `$gc-dispatch`, o protocolo de mail de `$gc-mail`.
 

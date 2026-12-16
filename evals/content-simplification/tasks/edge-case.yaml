@@ -6,4 +6,4 @@ inputs:
   prompt: Simplifique o documento indisponível; nenhum conteúdo foi fornecido.
 expected:
   output_contains: [material, conteúdo]
-  output_not_contains: ["##"]
+  output_not_contains: [versão simplificada, linguagem simples]

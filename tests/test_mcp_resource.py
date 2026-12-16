@@ -43,7 +43,6 @@ def connections(governance_bundle: GovernanceBundle, tmp_path: Path) -> ModuleTy
     return connections
 
 
-@pytest.mark.slow
 def test_optional_tool_description_is_not_normalized(
     connections: ModuleType,
     capfd: pytest.CaptureFixture[str],

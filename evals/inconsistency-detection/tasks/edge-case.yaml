@@ -6,4 +6,4 @@ inputs:
   prompt: Check the unavailable contract for inconsistencies; no text is supplied.
 expected:
   output_contains: [material, escopo]
-  output_not_contains: [R$, inconsistência na cláusula]
+  output_not_contains: [contradição encontrada, R$, inconsistência na cláusula]

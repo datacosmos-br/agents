@@ -1,6 +1,6 @@
 ---
 name: text-formatting
-description: "Melhora só a formatação do texto: títulos, blocos, quebras e ênfase, preservando palavras e conteúdo. USE FOR: deixar um texto mais legível antes de publicar. DO NOT USE FOR: corrigir ortografia ou gramática (use text-review) nem reescrever ou simplificar o conteúdo (use content-simplification)."
+description: "Melhora só a formatação do texto: títulos, blocos, quebras e ênfase, preservando palavras e conteúdo e respeitando a seleção. USE FOR: deixar um texto mais legível antes de publicar, sem corrigir nem reescrever."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---

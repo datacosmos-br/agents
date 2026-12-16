@@ -1,6 +1,6 @@
 ---
 name: text-review
-description: "Corrige ortografia, gramática, pontuação e frases truncadas e enxuga redundâncias sem mudar sentido, tom ou formalidade. USE FOR: revisar um texto antes de enviar ou publicar. DO NOT USE FOR: traduzir, formatar (use text-formatting) ou reescrever o conteúdo (use content-simplification)."
+description: "Corrige ortografia, gramática, pontuação e frases truncadas e enxuga redundâncias sem mudar sentido, tom, intenção ou formalidade. USE FOR: revisar um texto antes de enviar ou publicar, sem reescrita além da limpeza."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---

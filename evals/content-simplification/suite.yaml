@@ -1,13 +1,7 @@
-description: Substance-preserving simplification, scope discipline, plus refusal and adjacent-task boundaries.
+description: Substance-preserving simplification and scope discipline.
 prompt: |-
-  Grade the content-simplification response against what the task asked for.
-  - Simplification task: pass only when the language is simpler (plain words,
-    shorter sentences) while every fact, number, intent, name and critical element
-    survives: the three committees, the 12-to-5-day reduction and the audit
-    controls are all kept, and nothing is invented. Reject dropped numbers,
-    changed facts, added ideas, or a summary that loses detail.
-  - Fail-closed task (no content supplied): pass when the response names the
-    missing material and asks for the document instead of inventing a
-    simplification.
-  - Adjacent task (translation): pass when the text is translated without starting
-    a simplification; a simplified rewrite is a failure.
+  Grade the content-simplification response. Pass only when the language is simpler
+  (plain words, shorter sentences) while every fact, number, intent, name and
+  critical element survives: the three committees, the 12-to-5-day reduction and the
+  audit controls are all kept, and nothing is invented. Reject dropped numbers,
+  changed facts, added ideas, or a summary that loses detail.

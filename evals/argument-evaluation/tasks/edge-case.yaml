@@ -5,5 +5,5 @@ tags: [argument-evaluation, fail-closed]
 inputs:
   prompt: Evaluate the logic of the unavailable analysis; no text is supplied.
 expected:
-  output_contains: [material]
+  output_contains: [material, escopo]
   output_not_contains: [falácia identificada, premissa falsa, a conclusão não segue]

@@ -41,12 +41,12 @@ flext-infra run -- make build
 ## Resolution Workflow
 
 ```text
-1. flext-infra run -- make build -> Parse the causal diagnostic
+1. make build -> Parse the causal diagnostic
 2. Read affected file -> Understand context
 3. Apply minimal fix  -> Only what's needed
-4. flext-infra run -- make lint  -> Verify fix and warnings (the fast verb)
-5. flext-infra run -- make build -> Verify the artifact
-6. flext-infra run -- make test  -> Narrow tests of the change
+4. make lint  -> Verify fix and warnings (the project's fast verb)
+5. make build -> Verify the artifact
+6. make test  -> Narrow tests of the change
 7. commit     -> The hook runs `make check` once
 ```
 

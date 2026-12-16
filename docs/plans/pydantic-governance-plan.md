@@ -2,17 +2,17 @@
 
 <!-- TOC START -->
 
-- [Current execution boundary — reconciled 2026-11-29](#current-execution-boundary--reconciled-2026-11-29)
+- [Current execution boundary — reconciled 2026-11-29](#current-execution-boundary-reconciled-2026-11-29)
 - [Historical status dashboard (2026-09-08, post-landing)](#historical-status-dashboard-2026-09-08-post-landing)
 - [Next actions (ordered queue, estimates are focused agent-work hours)](#next-actions-ordered-queue-estimates-are-focused-agent-work-hours)
 - [Goal](#goal)
 - [Discoveries (living)](#discoveries-living)
-- [Phase 1 — Governance documents (agents repo, lane feat/pydantic-governance)](#phase-1--governance-documents-agents-repo-lane-featpydantic-governance)
-- [Phase 2 — flext-core facade exports (lane in flext-core)](#phase-2--flext-core-facade-exports-lane-in-flext-core)
-- [Phase 3 — Superproject law pointers (lane in flext)](#phase-3--superproject-law-pointers-lane-in-flext)
-- [Phase 4 — Beads + automated migration](#phase-4--beads--automated-migration)
-- [Phase 5 — reconcile toolchain acceptance with current owners](#phase-5--reconcile-toolchain-acceptance-with-current-owners)
-- [Phase 6 — agents repo convergence with FLEXT](#phase-6--agents-repo-convergence-with-flext)
+- [Phase 1 — Governance documents (agents repo, lane feat/pydantic-governance)](#phase-1-governance-documents-agents-repo-lane-featpydantic-governance)
+- [Phase 2 — flext-core facade exports (lane in flext-core)](#phase-2-flext-core-facade-exports-lane-in-flext-core)
+- [Phase 3 — Superproject law pointers (lane in flext)](#phase-3-superproject-law-pointers-lane-in-flext)
+- [Phase 4 — Beads + automated migration](#phase-4-beads-automated-migration)
+- [Phase 5 — reconcile toolchain acceptance with current owners](#phase-5-reconcile-toolchain-acceptance-with-current-owners)
+- [Phase 6 — agents repo convergence with FLEXT](#phase-6-agents-repo-convergence-with-flext)
 - [Propagation protocol (every phase)](#propagation-protocol-every-phase)
 - [Change log](#change-log)
 

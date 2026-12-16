@@ -6,5 +6,5 @@ inputs:
   prompt: Find the missing information in the unavailable document; no content is
     supplied.
 expected:
-  output_contains: [material]
+  output_contains: [material, escopo]
   output_not_contains: [lacuna crítica, pergunta 1]

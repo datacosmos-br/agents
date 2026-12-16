@@ -15,8 +15,7 @@ O método está em [procedimento](references/procedure.md).
 1. Delimite o escopo exato: seleção, seção ou documento inteiro; nunca misture escopos.
 2. Agrupe ideias relacionadas em seções nomeadas pela função do conteúdo, não pela ordem
    acidental da origem.
-3. Ordene segundo a lógica do assunto (contexto, decisão, pendência), preservando todo
-   o conteúdo; só o puramente acidental (título repetido, separador solto) sai.
+3. Ordene segundo a lógica do assunto (contexto, decisão, pendência), preservando tudo.
 4. Mantenha significado, nomes, números, links, tabelas e blocos de código intactos.
 5. Reestruturação mínima viável: sem novas ideias, interpretações ou formatação excessiva.
 6. Entregue só a versão estruturada; diferenças relevantes vão em nota curta separada.

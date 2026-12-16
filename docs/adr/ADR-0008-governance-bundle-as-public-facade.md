@@ -5,7 +5,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-- [Amendment 2026-11-27 — development generation runs inside make check](#amendment-2026-11-27--development-generation-runs-inside-make-check)
+- [Amendment 2026-11-27 — development generation runs inside make check](#amendment-2026-11-27-development-generation-runs-inside-make-check)
 
 <!-- TOC END -->
 

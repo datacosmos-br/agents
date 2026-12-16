@@ -161,8 +161,8 @@ flext-infra run -- make lint
 flext-infra run -- make test
 ```
 
-The commit hook runs `make check` once; between edits use `flext-infra run -- make lint`
-and the narrow tests ([check once](../../rules/workflow/make-check-uma-vez.md)).
+The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Review Output and Approval
 

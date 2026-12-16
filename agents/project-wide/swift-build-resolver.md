@@ -47,8 +47,8 @@ For Xcode projects:
 ```bash
 set -o pipefail
 flext-infra run -- xcodebuild -list 2>&1
-flext-infra run -- xcrun simctl list devices available 2>&1 # find an available simulator
-flext-infra run -- xcodebuild -scheme '<Scheme>' -destination 'generic/platform=iOS Simulator' build 2>&1 | tail -50
+flext-infra run -- xcrun simctl list devices available 2>&1 | head -20 # find an available simulator
+flext-infra run -- xcodebuild -scheme 'generic/platform=iOS Simulator' build < Scheme > -destination 2>&1 | tail -50
 flext-infra run -- xcodebuild -showBuildSettings 2>&1 | grep -E 'SWIFT_VERSION|CODE_SIGN|PRODUCT_BUNDLE_IDENTIFIER'
 ```
 
@@ -96,7 +96,7 @@ flext-infra run -- swift package resolve
 flext-infra run -- swift package show-dependencies --format json
 
 # Update a specific dependency
-flext-infra run -- swift package update '<PackageName>'
+flext-infra run -- swift package update <PackageName>
 
 # Check for version conflicts
 flext-infra run -- swift package resolve 2>&1 | grep -i "conflict\\|error"
@@ -109,7 +109,7 @@ flext-infra run -- swift package dump-package
 
 ```bash
 # Clean build folder
-flext-infra run -- xcodebuild clean -scheme '<Scheme>'
+flext-infra run -- xcodebuild clean -scheme <Scheme>
 
 # List available schemes and destinations
 flext-infra run -- xcodebuild -list
@@ -125,7 +125,7 @@ flext-infra run -- security find-identity -v -p codesigning
 flext-infra run -- xcodebuild -showBuildSettings | grep CODE_SIGN
 
 # Module map / framework issues
-flext-infra run -- xcodebuild -scheme '<Scheme>' build 2>&1 | grep -E 'module|framework|import'
+flext-infra run -- xcodebuild -scheme <Scheme> build 2>&1 | grep -E 'module|framework|import'
 ```
 
 ## Swift Version and Toolchain Issues
