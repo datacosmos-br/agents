@@ -8,7 +8,8 @@ metadata:
 
 ## Verification (mandatory)
 
-Before acting on any bead, verify it under `rules/workflow/beads-traceability.md`.
+Before acting on any bead, verify it under `rules/workflow/beads-traceability.md` and
+run the session context cycle of `rules/workflow/context-record.md`.
 
 # Work Items (Beads)
 

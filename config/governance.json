@@ -7,6 +7,7 @@
       "coordination/lane-collision",
       "law",
       "runtime/required-environment",
+      "workflow/context-record",
       "workflow/execution-hygiene",
       "workflow/make-check-uma-vez",
       "workflow/skill-routing"

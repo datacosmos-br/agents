@@ -35,5 +35,10 @@ o procedimento do catálogo antes de agir; não troque de procedimento após uma
 `focus-recovery` preserva um plano ativo; `fail-fast` trata falhas mascaradas. Essas
 skills não substituem a criação de plano nem a investigação causal.
 
+O ciclo de contexto que abre e fecha toda sessão é da regra
+[context-record](context-record.md): ler no início, gravar ao descobrir e atualizar
+antes de compactar, trocar de lane ou fechar; `session-preflight` o executa na
+abertura e `release-closeout` no fecho.
+
 O ciclo de entrega (branch, PR, revisão, merge no head verde) é da
 [regra de branch e PR](../git/gitflow-branch-pr.md); esta tabela só escolhe a skill.
