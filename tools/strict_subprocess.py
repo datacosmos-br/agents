@@ -21,9 +21,10 @@ from typing import IO, NoReturn
 
 _WARNING = re.compile(r"\bwarn(?:ing)?\b", re.IGNORECASE)
 
-# Below the 1800s ai-hub `wip_check_timeout_seconds` deadline, which also covers
-# the gate run itself, so the clear error below fires before the host kills it.
-LOCK_WAIT_SECONDS = 900.0
+# One third of the 1800s ai-hub `wip_check_timeout_seconds` deadline, which also
+# covers the gate run itself, so the clear error below fires well before the host
+# kills the check, leaving the remainder for the gate once the lock is won.
+LOCK_WAIT_SECONDS = 600.0
 _LOCK_POLL_SECONDS = 1.0
 
 
@@ -229,8 +230,17 @@ __all__ = (
 )
 
 
+def _holder(lock: IO[bytes]) -> str:
+    """Return the holder identity recorded in the lock file, or ``unknown``."""
+    lock.seek(0)
+    return lock.read().decode(errors="replace").strip() or "unknown"
+
+
 def acquire_lock(lock: IO[bytes], lock_path: Path) -> None:
     """Wait for the exclusive gate lock held by a concurrent run.
+
+    The winner records its pid and working directory in the lock file so a
+    waiting run can name who holds it.
 
     Raises:
         TimeoutError: The other run held the lock past ``LOCK_WAIT_SECONDS``.
@@ -244,15 +254,19 @@ def acquire_lock(lock: IO[bytes], lock_path: Path) -> None:
         except BlockingIOError:
             if monotonic() >= deadline:
                 msg = (
-                    f"{lock_path} still held by another run after "
+                    f"{lock_path} still held by {_holder(lock)} after "
                     f"{LOCK_WAIT_SECONDS:.0f}s; retry when it finishes"
                 )
                 raise TimeoutError(msg) from None
             if not announced:
                 sys.stderr.write(
-                    f"waiting for gate lock held by another run: {lock_path}\n"
+                    f"waiting for gate lock {lock_path} held by {_holder(lock)}\n"
                 )
+                sys.stderr.flush()
                 announced = True
             sleep(_LOCK_POLL_SECONDS)
         else:
+            lock.truncate(0)
+            lock.write(f"pid {os.getpid()} ({Path.cwd()})".encode())
+            lock.flush()
             return
