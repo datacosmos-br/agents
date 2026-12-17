@@ -6,8 +6,11 @@ capsule_summary: |
   do projeto; ao descobrir ou decidir algo durável grave a evidência na bead, a
   memória no OpenViking e o doc/ADR no mesmo PR; antes de compactar, trocar de lane,
   fazer handoff ou fechar atualize o cursor do plano com o próximo comando exato e
-  publique o checkpoint no OpenViking. Fechar sem esse ciclo deixa o trabalho como
-  não registrado.
+  publique o checkpoint no OpenViking. Com o Notion disponível, cada tema tem uma
+  única referência na Datacosmos HQ, com links às origens: é lida antes de agir e
+  atualizada ao descobrir; fato fechado não volta como pergunta e todo [TODO] é
+  revalidado contra todas as fontes (`operator-order-2026-12-17-notion-hq-ssot`).
+  Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---
@@ -26,8 +29,11 @@ No início, na retomada, na troca de lane e na revisão de plano, recupere o
 contexto do projeto antes de qualquer efeito: busca e memória do OpenViking
 (`openviking_search`/`openviking_find`) do tema e do checkpoint, a bead canônica
 do trabalho, o plano/handoff mais novo em disco com o cursor que ele nomeia, e
-`AGENTS.md`, docs e ADRs do repositório. Fato já registrado é relido, não
-rederivado. Tracker suspenso ou ausente segue
+`AGENTS.md`, docs e ADRs do repositório. Com o Notion disponível, leia também a
+referência única do tema na Datacosmos HQ e as posições mais novas que ela cita;
+conteúdo ainda no Home é origem a migrar, não segunda verdade. Fato já registrado é
+relido, não rederivado, e fato fechado não volta como pergunta nem pedido de
+confirmação. Tracker suspenso ou ausente segue
 [rastreabilidade de Beads](beads-traceability.md): nada de store substituto.
 
 ## Gravar ao descobrir
@@ -41,6 +47,13 @@ correspondente enquanto acontece:
   bloqueios, recusas e estado de handoff; `write` para o registro da sessão;
 - **docs/ADR** (dono da verdade escrita do projeto): no mesmo PR da mudança que
   descreve;
+- **referência do tema no Notion HQ** (dona do estado narrativo do tema, com o
+  Notion disponível): posição atual com links às origens — ADR, PR, commit, bead,
+  e-mail, Jira — e a ADR linkando de volta; atualize a referência existente em vez
+  de criar outra, e um [TODO] só fica depois de procurado em todas as fontes,
+  dizendo onde se procurou. As regras da HQ estão em
+  [Configuração das automações e skills da HQ](https://app.notion.com/p/4386cfaaaa1e817186bac6c75f7d619d)
+  e valem para toda sessão, automação e skill;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o
