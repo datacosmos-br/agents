@@ -1,7 +1,7 @@
 ---
 description: Publicação de trabalho — commit, push, pull request, merge e aposentadoria de lane.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:personal"]'
 ---
 
 # Branch e pull request
@@ -44,3 +44,14 @@ o passo antes que o mesmo ator abra o próximo
 do plano, cada PR verde é mesclado na branch de integração com um merge commit, e um
 vermelho é corrigido à frente antes que a próxima fase comece
 (`operator-order-2026-11-21-integration-pr-every-phase`).
+
+Toda lane percorre sem interrupção o ciclo completo FLEXT SOP DONE: `save`, revisão
+independente (o revisor registra `ai-hub wip approve`), `ship`, `check`, `land`, `close
+--bead`, `clean --bead`, ponta de integração no checkout primário e a bead com
+Implementado / Verificado / Não verificado; o DONE é o da emenda de 2026-12-13 do
+`~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`. A sessão dona de uma lane aquém do DONE não
+abre outra; acumular lanes ou PRs abertos é violação: drene-os antes de qualquer
+trabalho novo (`operator-order-2026-12-17-sop-done-enforced`). A aplicação é devida pelo
+`~/ai-hub`: o AI Hub deve recusar lane nova enquanto houver uma aquém do DONE, e a ordem
+`sop-done-sweep` (gcp-c8e, pendente) fecha o que já está DONE; até lá, cada sessão roda
+`ai-hub wip close` e `clean` por conta própria. Este arquivo é o único dono da ordem.

@@ -14,14 +14,15 @@ capsule_summary: |
   código, nunca para a bead (`operator-order-2026-12-17-notion-hq-ssot`).
   Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---
 
 # Ciclo de contexto da sessão
 
 Delta da [lei](../law.md): uma sessão mantém três superfícies concordando sobre o
 mesmo trabalho — o tracker (bead), a memória (OpenViking) e o cursor em disco
-(plano/handoff) — em fluxo manual ou coordenado pelo Gas City. As skills de
+(plano/handoff) —, e o Notion espelha cada tema para leitura humana, em fluxo
+manual ou coordenado pelo Gas City. As skills de
 processo são escolhidas por [roteamento de skills](skill-routing.md); este é o
 ciclo que abre e fecha toda sessão.
 
@@ -66,7 +67,8 @@ comando e o motivo, nunca forçada.
 
 Antes de compactação, handoff, troca de lane ou DONE, persista o estado completo
 no cursor: objetivo, estado medido, itens concluídos com SHA, bloqueios com dono
-e o próximo comando exato; publique o checkpoint no OpenViking e a próxima bead.
+e o próximo comando exato; publique o checkpoint no OpenViking e a próxima bead
+e, com o Notion conectado, atualize a página canônica do tema.
 Um trabalho integrado atualiza o documento de fechamento do projeto na ponta.
 Adote trabalho concorrente para a frente (lei 11): nunca reverta o registro de
 outro ator.
