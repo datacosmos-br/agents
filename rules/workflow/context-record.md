@@ -6,17 +6,19 @@ capsule_summary: |
   do projeto; ao descobrir ou decidir algo durável grave a evidência na bead, a
   memória no OpenViking e o doc/ADR no mesmo PR; antes de compactar, trocar de lane,
   fazer handoff ou fechar atualize o cursor do plano com o próximo comando exato e
-  publique o checkpoint no OpenViking. Fechar sem esse ciclo deixa o trabalho como
-  não registrado.
+  publique o checkpoint no OpenViking. Com o Notion conectado, cada tema tocado tem
+  uma única página canônica nele, revalidada contra as fontes e atualizada (skill
+  notion-ssot). Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---
 
 # Ciclo de contexto da sessão
 
 Delta da [lei](../law.md): uma sessão mantém três superfícies concordando sobre o
 mesmo trabalho — o tracker (bead), a memória (OpenViking) e o cursor em disco
-(plano/handoff) — em fluxo manual ou coordenado pelo Gas City. As skills de
+(plano/handoff) —, e o Notion espelha cada tema para leitura humana, em fluxo
+manual ou coordenado pelo Gas City. As skills de
 processo são escolhidas por [roteamento de skills](skill-routing.md); este é o
 ciclo que abre e fecha toda sessão.
 
@@ -26,7 +28,8 @@ No início, na retomada, na troca de lane e na revisão de plano, recupere o
 contexto do projeto antes de qualquer efeito: busca e memória do OpenViking
 (`openviking_search`/`openviking_find`) do tema e do checkpoint, a bead canônica
 do trabalho, o plano/handoff mais novo em disco com o cursor que ele nomeia, e
-`AGENTS.md`, docs e ADRs do repositório. Fato já registrado é relido, não
+`AGENTS.md`, docs e ADRs do repositório. Com o Notion conectado, leia também a
+página canônica do tema. Fato já registrado é relido, não
 rederivado. Tracker suspenso ou ausente segue
 [rastreabilidade de Beads](beads-traceability.md): nada de store substituto.
 
@@ -41,7 +44,10 @@ correspondente enquanto acontece:
   bloqueios, recusas e estado de handoff; `write` para o registro da sessão;
 - **docs/ADR** (dono da verdade escrita do projeto): no mesmo PR da mudança que
   descreve;
-- **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
+- **cursor em disco**: o plano/handoff vivo, atualizado a cada passo;
+- **Notion** (leitura humana, quando conectado, em sessão, automação ou skill):
+  uma página canônica por tema, revalidada contra as fontes e com duplicatas
+  fundidas nela; procedimento na skill `notion-ssot`.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o
 comando e o motivo, nunca forçada.
