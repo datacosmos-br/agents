@@ -50,8 +50,9 @@ NO more divergences. One theme at a time.
 - Never hand-edit generated projections; fix the SSOT input and regenerate.
 - Fleet doctrine (current): `dependency_revisions` pins are FORBIDDEN by the
   new workspace schema — canonical branch-ref family, one provider one ref;
-  manifest identity org == live Git origin org; ledger_id/prefix == observed
-  beads identity; `codegen-org.yaml` needs `release.build_constraints`
+  manifest identity org == live Git origin org; the Beads identity is AI Hub
+  runtime state and never a manifest key (operator order 2026-12-17);
+  `codegen-org.yaml` needs `release.build_constraints`
   (hash-pinned) + `refactor_csv_campaigns`.
 - Subagents do COMPLETE cycles in their beads (research → decision → action →
   evidence), never fragments to assemble later.
