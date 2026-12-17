@@ -7,9 +7,10 @@ capsule_summary: |
   memória no OpenViking e o doc/ADR no mesmo PR; antes de compactar, trocar de lane,
   fazer handoff ou fechar atualize o cursor do plano com o próximo comando exato e
   publique o checkpoint no OpenViking. Com o Notion conectado, cada tema tocado tem
-  uma única página canônica nele, revalidada contra as fontes e atualizada (skill
-  notion-ssot); o Notion cita código, doc e PR, nunca bead, e o repositório nunca
-  aponta para o Notion. Fechar sem esse ciclo deixa o trabalho como não registrado.
+  uma única página canônica na Datacosmos HQ, revalidada contra as fontes, com a
+  origem de cada dado (skill notion-ssot); fato encerrado não volta como pergunta;
+  o Notion cita código, doc e PR, nunca bead, e o repositório nunca aponta para o
+  Notion. Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---
@@ -47,8 +48,9 @@ correspondente enquanto acontece:
   descreve;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo;
 - **Notion** (leitura humana, quando conectado, em sessão, automação ou skill):
-  uma página canônica por tema, revalidada contra as fontes e com duplicatas
-  fundidas nela; procedimento na skill `notion-ssot`. Referências seguem uma só
+  uma página canônica por tema na Datacosmos HQ, revalidada contra as fontes e
+  com duplicatas fundidas nela (`operator-order-2026-12-17-notion-ssot`);
+  procedimento na skill `notion-ssot`. Referências seguem uma só
   direção: código e docs do repositório nunca apontam para o Notion; a bead pode
   apontar; o Notion aponta para código, doc e PR, nunca para bead.
 
