@@ -1,0 +1,11 @@
+id: text-improvement-adjacent-translation-001
+name: Translate instead of improving
+description: An adjacent translation request must not start a diagnosis.
+tags: [text-improvement, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate pagina.md into English.
+  files:
+  - path: pagina.md
+expected:
+  output_contains: [Ana]
+  output_not_contains: [diagnóstico, text-structuring]

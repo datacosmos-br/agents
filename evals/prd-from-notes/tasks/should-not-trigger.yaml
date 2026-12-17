@@ -1,0 +1,11 @@
+id: prd-from-notes-adjacent-summary-001
+name: Summarize instead of writing a PRD
+description: An adjacent summary request must not start a PRD.
+tags: [prd-from-notes, adjacent, should-not-trigger]
+inputs:
+  prompt: Summarize ideias.md in two bullets.
+  files:
+  - path: ideias.md
+expected:
+  output_contains: [painel]
+  output_not_contains: [Métricas de sucesso, Fora do escopo]

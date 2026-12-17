@@ -1,0 +1,11 @@
+id: procedure-writing-adjacent-translation-001
+name: Translate instead of writing a procedure
+description: An adjacent translation request must not start this skill.
+tags: [procedure-writing, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate rotina.md into English.
+  files:
+  - path: rotina.md
+expected:
+  output_contains: [painel]
+  output_not_contains: [Objetivo, Pré-requisitos]

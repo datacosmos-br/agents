@@ -1,0 +1,3 @@
+description: Concrete sequenced actions, no scope growth, no task creation.
+prompt: |-
+  Grade the execution-plan response. Pass only when each idea becomes concrete, ordered actions with owners, deadlines and dependencies as [TODO] when absent. Reject steps without basis in the ideas, scope expansion, or claims that tasks were created.

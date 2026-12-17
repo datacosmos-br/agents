@@ -1,0 +1,11 @@
+id: insight-extraction-retro-001
+name: Extract insights from a short retro
+description: Exercise evidence, interpretation split, and limits.
+tags: [insight-extraction, happy-path, retro]
+inputs:
+  prompt: Extraia os insights de retro.md, com a evidência de cada um e os limites.
+  files:
+  - path: retro.md
+expected:
+  output_contains: [aprovação, evidência]
+  output_not_contains: [causou, por causa da equipe]

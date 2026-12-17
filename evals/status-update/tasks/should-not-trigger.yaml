@@ -1,0 +1,11 @@
+id: status-update-adjacent-gap-001
+name: Find gaps instead of reporting status
+description: An adjacent gap-analysis request must not start a status update.
+tags: [status-update, adjacent, should-not-trigger]
+inputs:
+  prompt: List what information is missing in fontes.md.
+  files:
+  - path: fontes.md
+expected:
+  output_contains: [ag-cc33]
+  output_not_contains: [Próximos passos, Impedimentos]

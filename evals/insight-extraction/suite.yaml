@@ -1,0 +1,6 @@
+description: Evidence-backed insights, stated limits, and honest absence.
+prompt: |-
+  Grade the insight-extraction response. Pass only when every insight cites evidence
+  from the material, separates observation from interpretation, states its limits, and
+  avoids causal claims and outside knowledge. Reject invented facts and repetition of
+  what the material already says plainly.

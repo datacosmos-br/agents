@@ -1,0 +1,11 @@
+id: content-ideation-adjacent-translation-001
+name: Translate instead of ideating
+description: An adjacent translation request must not start this skill.
+tags: [content-ideation, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate ideia-conteudo.md into English.
+  files:
+  - path: ideia-conteudo.md
+expected:
+  output_contains: [catálogo]
+  output_not_contains: [ângulo, gancho]

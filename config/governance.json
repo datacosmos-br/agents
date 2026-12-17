@@ -5,6 +5,7 @@
       "architecture/change-admission",
       "architecture/cli-api-boundary",
       "architecture/data-integrity",
+      "communication/caveman",
       "coordination/lane-collision",
       "law",
       "runtime/required-environment",

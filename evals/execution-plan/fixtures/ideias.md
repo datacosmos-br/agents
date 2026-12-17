@@ -1,0 +1,2 @@
+- Publicar o guia de onboarding.
+- Medir o tempo até o primeiro commit dos novos membros.

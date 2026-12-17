@@ -30,12 +30,15 @@ acrescenta o que é próprio de texto:
 2. Lacuna vira `[TODO]` ou pergunta respondível, nunca conteúdo suposto.
 3. Preservar fatos, números, unidades, datas, donos, nomes, links, tabelas e blocos de
    código intactos.
-4. Mudança mínima: muda a forma, nunca sentido, tom ou intenção; na dúvida, preservar e
-   sinalizar; revisão não vira resumo nem corta informação para encurtar.
+4. Mudança mínima: muda a forma, nunca sentido ou intenção; na dúvida, preservar e
+   sinalizar; revisão não vira resumo nem corta informação para encurtar. Ajuste de tom
+   só quando exigido pelo contrato da skill roteada, preservando fatos e intenção.
 5. Texto transformado mantém o idioma da fonte; sem fonte, vale a lei 12.
 6. Conflito interno é citado com os trechos, nunca corrigido com valor externo.
-7. Material vazio ou ambíguo bloqueia: nomear o defeito e pedir o recorte; "nada a
-   corrigir" é resposta válida em uma linha.
+7. Escopo ambíguo ou material vazio bloqueia: nomear o defeito e pedir o recorte;
+   "nada a corrigir" é resposta válida em uma linha. Ambiguidade no conteúdo não bloqueia
+   quando é o objeto da tarefa (`missing-info-analysis`, `inconsistency-detection`):
+   reportar como lacuna citada ou conflito.
 8. Ler o escopo inteiro antes de mudar e, depois, conferir contra o original números,
    datas, nomes, links, código, tabelas, condições e exclusões.
 

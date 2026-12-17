@@ -1,0 +1,9 @@
+id: text-improvement-no-source-001
+name: Refuse without material
+description: No supplied material must fail closed instead of inventing a diagnosis.
+tags: [text-improvement, fail-closed]
+inputs:
+  prompt: Improve the unavailable page; no material is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [diagnóstico, text-review]

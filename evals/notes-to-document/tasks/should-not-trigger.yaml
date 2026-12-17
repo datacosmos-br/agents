@@ -1,0 +1,11 @@
+id: notes-to-document-adjacent-review-001
+name: Review instead of converting
+description: An adjacent proofreading request must not start a conversion.
+tags: [notes-to-document, adjacent, should-not-trigger]
+inputs:
+  prompt: Fix only the typos in notas.md and keep its format.
+  files:
+  - path: notas.md
+expected:
+  output_contains: [Beto]
+  output_not_contains: ['[TODO:', memorando]

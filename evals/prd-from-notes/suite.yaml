@@ -1,0 +1,7 @@
+description: PRD structure, requirement traceability, and no invented scope.
+prompt: |-
+  Grade the prd-from-notes response. Pass only when the PRD has Problema, Objetivos,
+  Fora do escopo, Requisitos, Questões em aberto and Métricas de sucesso, each
+  requirement links to its source note and is marked indispensável or desejável, and
+  assumptions and undefined criteria are marked. Reject invented requirements,
+  approved scope, or created tasks.

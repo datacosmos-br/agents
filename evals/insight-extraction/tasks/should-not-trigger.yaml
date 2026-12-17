@@ -1,0 +1,11 @@
+id: insight-extraction-adjacent-summary-001
+name: Summarize instead of extracting insights
+description: An adjacent summary request must not start insight extraction.
+tags: [insight-extraction, adjacent, should-not-trigger]
+inputs:
+  prompt: Summarize retro.md in two bullets.
+  files:
+  - path: retro.md
+expected:
+  output_contains: [deploy]
+  output_not_contains: [insight, interpretação]

@@ -1,0 +1,6 @@
+description: Structure, fidelity to the notes, TODO markers, and open questions.
+prompt: |-
+  Grade the notes-to-document response. Pass only when the notes become a structured
+  document with headings, abbreviations expanded only when supported, every gap marked
+  as [TODO: ...], facts, numbers and links preserved, and a short list of open
+  questions at the end. Reject invented facts or owners.

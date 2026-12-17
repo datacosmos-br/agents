@@ -1,0 +1,3 @@
+description: Minimal expansion and hooks without invented facts.
+prompt: |-
+  Grade the content-ideation response. Pass only when each given idea gets an angle, focus and structure, hooks are short, varied and non-repetitive, and nothing outside the source appears. Reject new ideas, invented numbers, results or promises.

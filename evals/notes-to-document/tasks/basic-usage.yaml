@@ -1,0 +1,11 @@
+id: notes-to-document-meeting-001
+name: Turn meeting notes into a memo
+description: Exercise structure, TODO markers, fidelity, and open questions.
+tags: [notes-to-document, happy-path, memo]
+inputs:
+  prompt: Transforme notas.md em um memorando estruturado.
+  files:
+  - path: notas.md
+expected:
+  output_contains: ['[TODO:', 5 mil, 'https://exemplo.com/painel', perguntas em aberto]
+  output_not_contains: [prazo de 30 dias, aprovado]

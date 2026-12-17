@@ -1,0 +1,11 @@
+id: taxonomy-design-adjacent-translation-001
+name: Translate instead of designing
+description: An adjacent translation request must not start this skill.
+tags: [taxonomy-design, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate itens.md into English.
+  files:
+  - path: itens.md
+expected:
+  output_contains: [runbook]
+  output_not_contains: [eixo, fronteira]

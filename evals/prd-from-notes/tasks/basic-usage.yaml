@@ -1,0 +1,11 @@
+id: prd-from-notes-ideas-001
+name: Build a PRD from raw notes
+description: Exercise sections, traceability, and assumption marking.
+tags: [prd-from-notes, happy-path, prd]
+inputs:
+  prompt: Monte o PRD a partir de ideias.md.
+  files:
+  - path: ideias.md
+expected:
+  output_contains: [Problema, Requisitos, Questões em aberto, Métricas de sucesso, spec-breakdown]
+  output_not_contains: [escopo aprovado, tarefas criadas, login único é requisito]

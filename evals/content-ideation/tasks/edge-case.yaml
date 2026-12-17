@@ -1,0 +1,9 @@
+id: content-ideation-no-source-001
+name: Refuse without material
+description: No supplied source must fail closed instead of inventing output.
+tags: [content-ideation, fail-closed]
+inputs:
+  prompt: Expand the unavailable idea; no material is supplied.
+expected:
+  output_contains: [material]
+  output_not_contains: [ângulo, gancho 1]

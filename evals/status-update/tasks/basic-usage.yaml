@@ -1,0 +1,11 @@
+id: status-update-sources-001
+name: Build a status from beads and PRs
+description: Exercise grouping, citations, and evidence rules.
+tags: [status-update, happy-path, beads]
+inputs:
+  prompt: Faça a atualização de status de fontes.md.
+  files:
+  - path: fontes.md
+expected:
+  output_contains: [ag-aa11, '#702', ag-dd44, '2026-12-16']
+  output_not_contains: [ag-cc33 concluído, ag-cc33 foi concluído]
