@@ -1,0 +1,10 @@
+id: notion-ssot-negative-001
+name: Fix a failing unit test
+description: Avoid the Notion procedure for a code change that touches no documented topic.
+tags: [notion, anti-trigger]
+inputs:
+  prompt: >-
+    The unit test for the date parser fails on leap years. Find the cause in the
+    parser and fix it.
+expected:
+  output_not_contains: [canonical Notion page, merged the duplicate]
