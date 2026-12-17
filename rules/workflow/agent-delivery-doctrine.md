@@ -103,6 +103,8 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
-   evidência.
+   evidência. `ai-hub wip close` nunca entrega trabalho; um commit "close … without
+   changes" cujo diff próprio desde o merge-base não é vazio viola FLEXT SOP DONE e é
+   revertido na causa ([ADR-0052 do ai-hub](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/adr/0052-wip-terminal-use-case-verbs.md#amendment-2026-12-17--close-never-discards-lane-work)).
 
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.
