@@ -1,7 +1,7 @@
 ---
 description: Beads registra estado de execução só onde explicitamente selecionado
 metadata:
-  aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:personal"]'
+  aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
 ---
 
 # Rastreabilidade de Beads
@@ -35,17 +35,6 @@ Funcionalidade nova tem um worktree e uma bead de épico com o plano completo; c
 antes de outra bead começar (`operator-order-2026-12-05-feature-epic-phase-cycle`).
 Bugfix usa worktree dedicado e ciclo curto; hotfix usa o ciclo acelerado na ponta
 ([doutrina](agent-delivery-doctrine.md)).
-
-Todo lane percorre o ciclo completo FLEXT SOP DONE, sem interrupção: merge na ponta de
-integração, revisão independente APROVADA no head mesclado, runtime provado, `ai-hub wip
-close` e lane aposentada
-(`~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`; `~/flext/docs/standards/engineering-sop.md`).
-A sessão que é dona de uma lane aquém do DONE não abre outra; a única exceção é um hotfix
-cujo único fim é destravar o ciclo dessa lane, e ele fecha primeiro. Acumular lanes ou
-PRs abertos é violação: drene-os antes de qualquer trabalho novo
-(`operator-order-2026-12-17-sop-done-enforced`). O cumprimento é fato de ferramenta, não
-de texto: o AI Hub recusa a violação e a ordem `sop-done-sweep` (gcp-c8e, dono
-`~/ai-hub`) fecha o que já está DONE.
 
 Para os projetos do Marlon, OpenViking é a memória primária. No início de sessão,
 retomada e revisão de plano, recupere a preferência global e o checkpoint do projeto.
