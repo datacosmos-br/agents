@@ -19,6 +19,10 @@ CLI e API acionam o mesmo serviço por portas injetadas. Regras e recursos vêm
 da configuração. Adaptadores reutilizáveis isolam as ferramentas. Corrija
 capacidade ausente ou recusada no dono em fonte e testes. Não execute comandos
 manuais, scripts avulsos ou inline nem ajuste diretamente o estado gerenciado.
+Sem `bd`, `gc` ou `gh`, o comando emite WARNING com a ferramenta e o efeito
+pendente, ou erro tipado; silêncio, falha anônima ou resultado fabricado é
+falha gravíssima (`operator-order-2026-12-17-absent-tool-warns`, ADR-0006 do
+ai-hub).
 
 ## Execução
 
