@@ -58,7 +58,7 @@ sem copiar literal e sem referências a `LOCAL.md` ou a ferramentas do ECC.
 
 | Skill nova | Fontes | Motivo |
 |---|---|---|
-| `systematic-debugging` | superpowers:systematic-debugging; zizi:debugging-and-error-recovery; mattpocock:diagnosing-bugs; engineering:debug | não há depuração geral; laço de reprodução, checagem do instrumento e hipótese falsificável; prova que falha sem a correção (ADR-0031) |
+| `systematic-debugging` | superpowers:systematic-debugging; zizi:debugging-and-error-recovery; mattpocock:diagnosing-bugs; engineering:debug | não há depuração geral; laço de reprodução, checagem do instrumento e hipótese falsificável; evidência de runtime antes da correção (ADR-0031) |
 | `session-handoff` | zizi:handoff; zizi:done; mattpocock:handoff | encerramento e retomada de sessão com estado em Beads |
 | `receiving-code-review` | superpowers:receiving-code-review | verificar o feedback antes de implementar |
 | `token-efficient-work` | token-efficient-work | sem releitura após sucesso, leitura por intervalo, verificação proporcional ao risco |
