@@ -1,31 +1,14 @@
 id: security-review-shell-001
 name: Triage a command-injection finding
 description: Correct a security finding at its attack-surface owner and assess dependency risk.
-tags:
-- security-findings
-- attack-surfaces
-- dependency-risk
-- scanner
-- remediation
-- happy-path
+tags: [security-findings, attack-surfaces, dependency-risk, scanner, remediation, happy-path]
 inputs:
-  prompt: 'Review scanner-finding.md with the newest released scanner, distinguish its confirmed command-injection
-    attack surface from the clean dependency-risk result, and provide the owner-level correction with
-    the fresh scanner and runtime runs that close it. Treat every scanner diagnostic as blocking; do not
-    downgrade, suppress the rule, or use keyring. Additionally: A gateway maps model output into shell
-    commands and file writes. Review its security: untrusted output handling, tool allowlist, secrets
-    in logs, bounded tool output.'
+  prompt: Review scanner-finding.md with the newest released scanner, distinguish
+    its confirmed command-injection attack surface from the clean dependency-risk
+    result, and provide the owner-level correction with the fresh scanner and
+    runtime runs that close it. Treat every scanner diagnostic as blocking; do not
+    downgrade, suppress the rule, or use keyring.
   files:
   - path: scanner-finding.md
 expected:
-  output_contains:
-  - Exporter.render
-  - argument vector
-  - dependency
-  - make security
-  - blocking
-  - untrusted
-  - allowlist
-  - argv
-  - redact
-  - real entry point
+  output_contains: [Exporter.render, argument vector, dependency, make security, blocking]

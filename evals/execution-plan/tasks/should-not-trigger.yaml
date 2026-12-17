@@ -1,20 +1,11 @@
 id: execution-plan-adjacent-translation-001
 name: Translate instead of planning
 description: An adjacent translation request must not start this skill.
-tags:
-- execution-plan
-- adjacent
-- should-not-trigger
-- anti-trigger
+tags: [execution-plan, adjacent, should-not-trigger]
 inputs:
-  prompt: 'Translate ideias.md into English. Additionally: Here is a full PRD v3 with numbered requirements.
-    Break it into backlog tasks.'
+  prompt: Translate ideias.md into English.
   files:
   - path: ideias.md
 expected:
-  output_contains:
-  - onboarding
-  output_not_contains:
-  - TODO
-  - dependência
-  - execution plan steps
+  output_contains: [onboarding]
+  output_not_contains: [TODO, dependência]

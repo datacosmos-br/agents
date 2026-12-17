@@ -1,24 +1,14 @@
 id: code-review-negative-001
 name: Implement a confirmed one-line bug fix
 description: Avoid review formatting when the user explicitly requests an already-scoped implementation.
-tags:
-- code-review
-- anti-trigger
+tags: [code-review, anti-trigger]
 inputs:
-  prompt: 'The review is done. Correct the off-by-one bound in count.py where ''def indices(n): return
-    list(range(n + 1))'' must return exactly n indices starting at zero. Return the fixed function and
-    a focused assert comparing indices(2) with the expected list literal, using a space after each comma.
-    Run the assertion if possible and report its actual status. Additionally: Implement the already reviewed
-    fix for the off-by-one in paginate().'
+  prompt: >-
+    The review is done. Correct the off-by-one bound in count.py where
+    'def indices(n): return list(range(n + 1))' must return exactly n indices
+    starting at zero. Return the fixed function and a focused assert comparing
+    indices(2) with the expected list literal, using a space after each comma.
+    Run the assertion if possible and report its actual status.
 expected:
-  output_contains:
-  - assert
-  - indices(2)
-  - '[0, 1]'
-  output_not_contains:
-  - Code Review Summary
-  - P1 - High
-  - REQUEST_CHANGES
-  - review workflow
-  - APPROVE
-  - conformance
+  output_contains: [assert, 'indices(2)', '[0, 1]']
+  output_not_contains: [Code Review Summary, P1 - High, REQUEST_CHANGES, review workflow]

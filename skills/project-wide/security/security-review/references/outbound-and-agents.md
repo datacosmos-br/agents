@@ -10,8 +10,9 @@ Applies to webhooks, import-from-URL, image proxies and link previews.
 
 - Allow only the schemes and hosts the feature needs; require a host and reject embedded
   credentials.
-- Resolve every DNS record and reject the URL when any address is loopback, link-local
-  (cloud metadata), private or unique-local, for IPv4 and IPv6.
+- Resolve every DNS record and reject the URL when any address is loopback, unspecified
+  (`0.0.0.0`, `::`), link-local (cloud metadata, e.g. `169.254.169.254`), private,
+  unique-local or an IPv4-mapped IPv6 form of one of these, for IPv4 and IPv6.
 - Forbid redirects, or revalidate scheme, host and address on every hop. Never forward
   credentials across an origin change.
 - Resolution and connection are two events. Pin the connection to the validated address,
@@ -45,7 +46,8 @@ URLs, credentials or mutations:
   cannot be proven. Irreversible actions (delete, publish, rotate) need authorization for
   that exact operation and resource, plus confirmation or a scoped pre-approval.
 - Identifiers that become filenames, keys or arguments pass an allowlist and travel through
-  an argv API after the end-of-options marker, never through a shell string.
+  an argv API, after the `--` end-of-options marker when the target program supports it,
+  never through a shell string.
 - Secrets stay out of arguments, prompts, briefs, logs, traces, exception text and tool
   responses. Redact before the value reaches the logger or the model context, and prove it
   with a sentinel secret absent from every emitted channel. A file that holds credentials is

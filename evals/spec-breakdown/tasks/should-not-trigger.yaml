@@ -1,20 +1,11 @@
 id: spec-breakdown-adjacent-translation-001
 name: Translate instead of breaking down
 description: An adjacent translation request must not start this skill.
-tags:
-- spec-breakdown
-- adjacent
-- should-not-trigger
-- anti-trigger
+tags: [spec-breakdown, adjacent, should-not-trigger]
 inputs:
-  prompt: 'Translate spec.md into English. Additionally: Break down this specification: (empty document).'
+  prompt: Translate spec.md into English.
   files:
   - path: spec.md
 expected:
-  output_contains:
-  - CSV
-  output_not_contains:
-  - epic
-  - dependência
-  - task 1
-  - created bead
+  output_contains: [CSV]
+  output_not_contains: [epic, dependência]

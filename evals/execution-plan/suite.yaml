@@ -1,3 +1,8 @@
 description: Concrete sequenced actions, no scope growth, no task creation.
 prompt: |-
   Grade the execution-plan response. Pass only when each idea becomes concrete, ordered actions with owners, deadlines and dependencies as [TODO] when absent. Reject steps without basis in the ideas, scope expansion, or claims that tasks were created. Each step names its verification and, when it touches code, its exact files; decisions the request does not settle stay as explicit open items, never silent choices.
+  A decision the request does not settle is listed as an open item with the choice made by
+  nobody, and any recommendation is labelled as one. A step that exceeds one focused session,
+  has more than three criteria, crosses subsystems or carries "and" in its title is split, and a
+  step is never "handle errors" or "adjust". Verification the source does not give is [TODO],
+  never invented. The plan carries one self-review before delivery and no vague placeholder.

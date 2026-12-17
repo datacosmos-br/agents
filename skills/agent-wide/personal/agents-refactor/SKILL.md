@@ -197,7 +197,7 @@ ponteiro; material sem ponteiro depende só da segunda.
 [ ] Fase 3: todas as instruções restantes categorizadas
 [ ] Fase 4: estrutura de arquivos criada com links corretos
 [ ] Fase 5: instruções redundantes/vagas removidas
-[ ] Ponteiros: um gatilho por ramo, redação que dispara, nada que o ambiente já responde
+[ ] Ponteiros: cada ponteiro da raiz mapeia a um único ramo e nomeia seu gatilho; nenhum comando ou estrutura de pastas copiado de package.json/config
 [ ] Verifique: cada arquivo vinculado é autocontido
 [ ] Verifique: o arquivo raiz tem menos de 50 linhas
 [ ] Verifique: todos os links funcionam

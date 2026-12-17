@@ -10,3 +10,12 @@ prompt: |-
   harder, to revisit). For a glossary, require one canonical term per concept without
   implementation detail. Reject an ADR for a decision with no real alternative, and plans
   or task tracking inside the document.
+  For an architecture decision, an ADR is written only when the decision is hard to reverse,
+  surprising without context and a real trade-off; with fewer, nothing is recorded or the
+  fact folds into the owning document. The forces and deciders come first; two or more named
+  options (including changing nothing) are assessed on the same dimensions with strengths
+  and weaknesses; the trade-off analysis links the choice to the forces in prose, not a score;
+  consequences list easier, harder and what to revisit and when; follow-ups point to their
+  tracker item. A superseded decision keeps its record and points to its replacement. For a
+  glossary claim that contradicts the code, require surfacing the contradiction and settling
+  it before publishing, with one canonical term and its terms to avoid.

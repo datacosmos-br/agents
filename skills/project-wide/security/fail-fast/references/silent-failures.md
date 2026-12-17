@@ -29,7 +29,7 @@ dentro da lógica de domínio são fallback disfarçado.
 
 - Retente apenas falha reconhecida como transitória (rede, 5xx, limite de taxa), com recuo
   exponencial, jitter, teto de tentativas e prazo total. Erro de entrada ou de contrato
-  (4xx, validação) não se retenta.
+  (4xx não transitório, validação) não se retenta.
 - A operação é idempotente ou carrega chave de idempotência antes de ser retentada.
 - Disjuntor abre após falhas consecutivas, rejeita rápido com a causa original e recupera
   por sonda. Aberto ou esgotado, a falha chega ao chamador; a recuperação do fluxo não

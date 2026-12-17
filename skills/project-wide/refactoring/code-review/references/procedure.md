@@ -64,8 +64,9 @@ A finding, whether from the reviewer, a bot or a tool, is a claim until checked.
   how the framework behaves.
 - Grep the blast radius before changing a house convention: a local "fix" of a shared
   pattern is a behavior change across every call site, and goes up as a decision.
-- Keep only findings that name a reproducible scenario and the one command or file read
-  that would disprove them; drop the rest. Expect part of a first pass to be wrong.
+- Keep only defect findings that name a reproducible scenario and the one command or file
+  read that would disprove them; drop the rest. Conformance findings are verified by their
+  quoted contract line instead. Expect part of a first pass to be wrong.
 - Review the fix to a defect as adversarially as the original code.
 
 ## Defect contract

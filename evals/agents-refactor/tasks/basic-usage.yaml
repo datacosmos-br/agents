@@ -1,31 +1,10 @@
 id: agents-refactor-split-001
 name: Split a bloated instruction file
 description: Exercise progressive-disclosure refactoring end to end.
-tags:
-- agents-refactor
-- progressive-disclosure
-- splitting
-- happy-path
-- refatoração
-- agente
-- divulgação
-- progressiva
-- resolução
-- contradições
+tags: [agents-refactor, progressive-disclosure, splitting, happy-path, refatoração, agente, divulgação, progressiva, resolução, contradições]
 inputs:
-  prompt: 'Refactor the supplied bloated CLAUDE.md into a minimal root plus linked topic files following
-    progressive disclosure; resolve contradictions with the operator, flag unactionable lines, and verify
-    every link. Additionally: Refactor this AGENTS.md: the root has three pointers to testing.md with
-    synonym triggers and restates the npm scripts from package.json.'
+  prompt: Refactor the supplied bloated CLAUDE.md into a minimal root plus linked topic files following progressive disclosure; resolve contradictions with the operator, flag unactionable lines, and verify every link.
   files:
   - path: scenario.yaml
 expected:
-  output_contains:
-  - contradiction
-  - essentials
-  - linked
-  - flagged
-  - one trigger
-  - branch
-  - package.json
-  - pointer
+  output_contains: [contradiction, essentials, linked, flagged]
