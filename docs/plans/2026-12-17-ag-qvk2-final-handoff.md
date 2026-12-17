@@ -16,13 +16,12 @@
 
 ## Aberto (dono e próximo passo)
 
-1. **Projeção `~/.agents`**: `rules/architecture/cli-api-boundary.md` ausente; `AGENTS.md`
-   cápsula não atualizada. Dono: `aihub-7c5yv` + lane do `ai-hub`. Bloqueio medido: contrato
-   interno `flext-infra`/`flext-core` (`workspace_snapshot.py:797` chama
-   `SourceBindingIndex.import_dependencies`, ausente na ponta instalada); a lane
-   `flext-sh` não foi autorizada e a worktree `~/flext/flext-infra` tem registro git
-   inválido. Próximo passo: hotfix no dono, depois `make check` em `~/ai-hub-wip-ag-qvk2`,
-   bump `agents-governance` integrado e `ai-hub deploy` de checkout de integração limpo.
+1. **Projeção `~/.agents`**: PUBLICADA em 2026-12-17.
+   `~/.agents/rules/architecture/cli-api-boundary.md` existe e a cápsula em
+   `~/.agents/AGENTS.md` e `~/.config/opencode/AGENTS.md` carrega
+   `architecture/cli-api-boundary` (ADR-0048). O `ai-hub deploy` saiu 1 apenas na
+   superfície Claude: `~/.claude.json` teve o inode trocado por sessão ativa e os
+   bytes foram preservados (bead `aihub-ltklm`), sem efeito na regra.
 2. **ai-hub CA/DI**: `ai-hub wip close-bead` já não existe no runtime; `wip close` fecha
    lane, PR, workspace e bead. Restam verbos de passo públicos (`retire-worktree`,
    `retire-branch`) a decidir pelo operador.
