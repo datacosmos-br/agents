@@ -1,6 +1,6 @@
 ---
 name: notion-ssot
-description: "Uma página canônica por tema no Notion, revalidada nas fontes. USE FOR: criar, fundir, migrar ou atualizar páginas de projeto, decisão, status ou guia, corrigindo estado superado. DO NOT USE FOR: enviar e-mail, comentar no Jira ou apagar página sem fundir."
+description: "Uma página canônica por tema no Notion, revalidada nas fontes. USE FOR: criar, fundir, migrar ou atualizar páginas de projeto, decisão, reunião, status ou guia, corrigindo estado superado. DO NOT USE FOR: enviar e-mail, comentar no Jira ou apagar página sem fundir."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:notion-ssot","effective:2026-12-17","route:agent","subject:agents","subject:mcp","usage:router"]'
 ---
@@ -16,9 +16,10 @@ fato.
 ## Regras
 
 1. Uma página canônica por tema, na Datacosmos HQ. Antes de criar, busque o
-   título e o assunto em todos os workspaces conectados; página existente é
-   atualizada, nunca copiada. Página ainda na Home HQ migra para a HQ, com a
-   origem apontando à página antiga e um aviso na Home com o link do destino.
+   título e o assunto em todos os workspaces conectados; a página canônica na HQ
+   é atualizada, nunca copiada. Página encontrada fora da HQ (a Home HQ, por
+   exemplo) não vira canônica: migra para a HQ, com a origem apontando à página
+   antiga e um aviso nela com o link do destino.
 2. Cada dado cita a origem com link: arquivo, doc ou ADR do repositório na ponta,
    PR, issue Jira, e-mail, Drive, reunião ou agenda. A página nunca cita bead: o
    fato que ele registra é citado pelo arquivo, doc ou PR que o prova. Fato é o
@@ -29,10 +30,12 @@ fato.
 4. Antes de escrever, cobrar ou pedir confirmação, revalide cada afirmação,
    pendência e TODO nesta ordem: e-mail enviado pelo operador, e-mail recebido,
    Jira, Drive, reuniões e agenda, e o repositório na ponta, PRs e beads. O que o
-   operador enviou prevalece; estado superado é corrigido em toda página que o
-   afirma.
-5. Fato encerrado nunca volta como pergunta nem como pedido de confirmação; o
-   registro de decisões da HQ é a referência.
+   operador enviou prevalece sobre o que outras pessoas escreveram; divergência
+   com o repositório ou o PR segue a regra 7. Estado superado é corrigido em toda
+   página que o afirma.
+5. Fato encerrado nunca volta como pergunta nem como pedido de confirmação; a
+   referência é a decisão registrada, com a fonte, na página canônica do tema ou
+   na página de decisões que ela liga.
 6. Duplicata é fundida na canônica e passa a apontar para ela no topo. Nada é
    apagado sem fundir antes.
 7. Contradição entre fontes é registrada na canônica e levada ao dono; o Notion

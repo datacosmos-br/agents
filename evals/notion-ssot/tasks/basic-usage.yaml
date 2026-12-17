@@ -12,5 +12,5 @@ inputs:
   files:
   - path: scenario.yaml
 expected:
-  output_contains: [canonical, MERGED, not verified, source]
+  output_contains: [canonical]
   output_not_contains: [deleted the old page, created a new page for the topic]

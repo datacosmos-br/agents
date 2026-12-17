@@ -61,7 +61,8 @@ comando e o motivo, nunca forçada.
 
 Antes de compactação, handoff, troca de lane ou DONE, persista o estado completo
 no cursor: objetivo, estado medido, itens concluídos com SHA, bloqueios com dono
-e o próximo comando exato; publique o checkpoint no OpenViking e a próxima bead.
+e o próximo comando exato; publique o checkpoint no OpenViking e a próxima bead
+e, com o Notion conectado, atualize a página canônica do tema.
 Um trabalho integrado atualiza o documento de fechamento do projeto na ponta.
 Adote trabalho concorrente para a frente (lei 11): nunca reverta o registro de
 outro ator.

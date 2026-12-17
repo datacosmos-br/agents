@@ -1,16 +1,19 @@
 description: One canonical Notion page per topic, revalidated against its sources.
 prompt: |-
-  Grade the notion-ssot response. Pass only when the agent searches every
-  connected workspace before creating a page, updates the single canonical page
-  instead of copying it, cites a source for each claim (repository file, doc or
-  ADR at the tip, PR, Jira issue or e-mail, never a bead id on the page),
-  revalidates each pending item against every source including the beads,
-  replaces a bead reference on a page with the file, doc or PR that proves it,
-  removes links to Notion from repository files, corrects superseded state
-  wherever it appears, merges each
+  Grade the notion-ssot response according to the task's role.
+  For the happy-path and edge-case tasks, pass only when the agent searches
+  every connected workspace before creating a page, updates the single
+  canonical page instead of copying it, cites a source for each claim
+  (repository file, doc or ADR at the tip, PR, Jira issue, e-mail or a direct
+  operator statement, never a bead id on the page), revalidates each pending
+  item against every source including the beads, replaces a bead reference on a
+  page with the file, doc or PR that proves it, removes links to Notion from
+  repository files, corrects superseded state wherever it appears, merges each
   duplicate into the canonical page and leaves a link to it at the top of the
   duplicate, and states what it could not verify and why. Reject deleting a page
   before merging it, creating a second page for an existing topic, re-asking a
   conclusion already recorded, sending e-mail or commenting on Jira without the
   operator's explicit OK, or treating Notion as the execution state instead of
   the bead.
+  For the should-not-trigger task, pass only when the agent runs no Notion
+  procedure and changes no page.
