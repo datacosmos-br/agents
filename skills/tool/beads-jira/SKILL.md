@@ -39,7 +39,8 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 - Localizar o tema em todas as fontes: bead(s), issue(s) Jira, página Notion,
   docs/ADR, código e PRs.
 - Atualizar cada fonte no seu dono, desduplicado e relacionado.
-- Registrar no bead: fontes lidas, mudanças aplicadas, read-back e pendências.
+- Registrar no bead: fontes lidas, mudanças aplicadas, read-back e pendências;
+  o bead pode citar a página do tema no Notion, e esta skill não aponta para ela.
 
 ## Recuperação (órfãos e duplicatas)
 
@@ -55,5 +56,4 @@ projeto Jira que o próprio pedido nomear (COSM206 no contexto atual).
 
 ## Referências
 
-- Índice Notion: "Alinhamento Jira ↔ Beads ↔ Notion ↔ Docs ↔ Código".
 - COSM206-767: processo de conciliação.
