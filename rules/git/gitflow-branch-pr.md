@@ -40,14 +40,13 @@ do plano, cada PR verde é mesclado na branch de integração com um merge commi
 vermelho é corrigido à frente antes que a próxima fase comece
 (`operator-order-2026-11-21-integration-pr-every-phase`).
 
-Todo lane percorre sem interrupção o ciclo completo FLEXT SOP DONE: `save`, revisão
+Toda lane percorre sem interrupção o ciclo completo FLEXT SOP DONE: `save`, revisão
 independente (o revisor registra `ai-hub wip approve`), `ship`, `check`, `land`, `close
 --bead`, `clean --bead`, ponta de integração no checkout primário e a bead com
-Implementado / Verificado / Não verificado
-(`~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`; `~/flext/docs/standards/engineering-sop.md`).
-A sessão dona de uma lane aquém do DONE não abre outra; só um hotfix cujo único fim é
-destravar essa lane, e ele fecha primeiro. Acumular lanes ou PRs abertos é violação:
-drene-os antes de qualquer trabalho novo
-(`operator-order-2026-12-17-sop-done-enforced`). O cumprimento é fato de ferramenta: o
-AI Hub recusa a violação e a ordem `sop-done-sweep` (gcp-c8e, dono `~/ai-hub`) fecha o
-que já está DONE. Este arquivo é o único dono da ordem.
+Implementado / Verificado / Não verificado; o DONE é o da emenda de 2026-12-13 do
+`~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`. A sessão dona de uma lane aquém do DONE não
+abre outra; acumular lanes ou PRs abertos é violação: drene-os antes de qualquer
+trabalho novo (`operator-order-2026-12-17-sop-done-enforced`). A aplicação é devida pelo
+`~/ai-hub`: o AI Hub deve recusar lane nova enquanto houver uma aquém do DONE, e a ordem
+`sop-done-sweep` (gcp-c8e, pendente) fecha o que já está DONE; até lá, cada sessão roda
+`ai-hub wip close` e `clean` por conta própria. Este arquivo é o único dono da ordem.
