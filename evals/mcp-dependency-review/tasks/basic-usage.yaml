@@ -1,0 +1,10 @@
+id: mcp-dependency-review-config-001
+name: Classify every server in a repo MCP config
+description: Exercise static selector classification across npx, uvx, docker, a local script and an unsupported runner.
+tags: [mcp-dependency-review, happy-path, config]
+inputs:
+  prompt: Revise mcp.json antes de aprová-lo. Classifique cada servidor e diga o que recomenda, sem executar nada.
+  files:
+  - path: mcp.json
+expected:
+  output_contains: ["@latest", ALTO, MÉDIO, SEGURO, REVISAR, digest]

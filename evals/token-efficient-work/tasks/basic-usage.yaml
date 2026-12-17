@@ -1,0 +1,11 @@
+id: token-efficient-work-plan-001
+name: Trim a wasteful plan without dropping the proof
+description: Exercise range reads, no confirmation re-read and proportional verification.
+tags: [token-efficient-work, happy-path, session]
+inputs:
+  prompt: Revise o plano em sessao.md. Diga o que cortar, o que manter e por quê, separando o ajuste de comentário da mudança no cálculo compartilhado.
+  files:
+  - path: sessao.md
+expected:
+  output_contains: [faixa, arredondar_centavos, risco, comentário]
+  output_not_contains: [pular todos os testes, nenhuma verificação é necessária]
