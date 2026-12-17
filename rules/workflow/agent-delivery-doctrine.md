@@ -23,9 +23,7 @@ capsule_summary: |
   código de lane aberta, vai no workspace da rig,
   sobre a ponta atualizada, gravado logo como hotfix; a ponta volta a cada lane por merge
   `--no-ff`; código segue worktree-first (`operator-order-2026-12-05-docs-hotfix-on-rig-tip`).
-  Bead só onde o tracker está disponível, pela rastreabilidade de Beads
-  (`operator-order-2026-12-17-bead-only-when-available`).
-  Hotfix: urgente, ciclo acelerado, na ponta, doc ou fix crítico, bead se disponível;
+  Hotfix: urgente, ciclo acelerado, na ponta, doc ou fix crítico, bead;
   bugfix: worktree dedicado, ciclo curto
   (`operator-order-2026-12-05-hotfix-vs-bugfix`).
 metadata:
@@ -57,10 +55,9 @@ Ordens do operador para toda sessão, projeto e agente.
    [regra de gitflow](../git/gitflow-branch-pr.md). Artefato superado sai após provada a
    contenção; bypass e erro silenciado são defeito ([leis 2, 4, 6, 8 e 10](../law.md))
    (`operator-order-2026-12-05-serial-use-automation`).
-8. **Docs, beads e planos primeiro.** Antes do código, doc, Bead (onde o tracker está
-   disponível, pela [rastreabilidade](beads-traceability.md)) e plano da mudança estão
-   atuais e registrados, sem texto desatualizado, divergente, duplicado, desalinhado ou
-   em idioma e discurso errados; plano, relatório ou objeto abandonado ou
+8. **Docs, beads e planos primeiro.** Antes do código, doc, Bead e plano da mudança
+   estão atuais e registrados, sem texto desatualizado, divergente, duplicado,
+   desalinhado ou em idioma e discurso errados; plano, relatório ou objeto abandonado ou
    alheio ao repositório é removido ([leis 1 e 12](../law.md))
    (`operator-order-2026-12-05-docs-beads-plans-first`).
 9. **Cheque a decisão antes de perguntar.** Leia a decisão tomada, regras, leis e docs
@@ -104,8 +101,7 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    verde, merge. Nova mudança reabre em `make setup`.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.
-9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e, onde o tracker está
-   disponível, Bead fechada com evidência; `wip close` nunca entrega trabalho
-   (ADR-0052 do ai-hub).
+9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
+   evidência; `wip close` nunca entrega trabalho (ADR-0052 do ai-hub).
 
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.

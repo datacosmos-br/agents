@@ -33,8 +33,7 @@ leaves the prior graph authoritative. Remove partial local artifacts before hand
 
 ## Orchestrator execution pattern (multi-repo lanes)
 
-When coordinating an owned plan across repositories or submodules with a selected and
-available tracker (`rules/workflow/beads-traceability.md`):
+When coordinating an owned plan across repositories or submodules:
 
 1. Bead first. Create/claim the coordinating bead before any file write, shell, or
    multi-step work (`bd create --title ... --label P0`, claim, link parent epics).

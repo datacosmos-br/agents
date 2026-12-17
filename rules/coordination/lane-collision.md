@@ -2,10 +2,10 @@
 description: Uma sessão trabalha em uma única lane; nunca edita a worktree, o branch ou o WIP de outra sessão
 capsule_summary: |
   Uma sessão = uma lane = um bead + uma worktree própria. Identidade
-  `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; com tracker disponível,
-  o bead é reivindicado antes de editar. O checkout primário e `dev` são só
-  integração: mudanças entram por PR/merge, nunca por edição direta. Não editar,
-  resetar, stashar ou forçar push na lane de outra sessão. Adoção por merge sem fast-forward. Worktree/branch só é
+  `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; o bead é reivindicado
+  antes de editar. O checkout primário e `dev` são só integração: mudanças entram
+  por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
+  push na lane de outra sessão. Adoção por merge sem fast-forward. Worktree/branch só é
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados. Toda execução de agente, sessão ou subagente
   roda com nice ≥ 10 e paralelismo nunca acima de 4; mais só pedindo ao operador com o
@@ -26,9 +26,7 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    A lane só começa com a operação **atômica e escopada por sessão** do tracker,
    nomeando o bead (o claim do bead, com a identidade da sessão), e depois de
    consultar o manifesto de lanes preservadas. Um claim genérico, sem bead ou sem
-   sessão, não prova posse. Sem tracker selecionado e disponível, branch e PR dão a
-   identidade e nenhum claim é exigido
-   ([rastreabilidade](../workflow/beads-traceability.md)).
+   sessão, não prova posse.
 3. **Nunca tocar lane alheia.** Não editar, `reset --hard`, `stash`, `checkout` ou
    force-push em branch/worktree de outra sessão. Adoção exige
    **prova medida de que a sessão dona parou** (claim/lease inativo, sem processo vivo),

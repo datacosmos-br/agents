@@ -17,9 +17,8 @@ This command is selected only for the current operator-authorized mcb context;
 its invocation does not grant isolation, Git publication or retirement authority.
 
 1. **Startup**: pull the integration branch with drift restored; search open PRs and
-   remote branches for pre-existing work on the bead; where the selected tracker is
-   available, claim the bead with a lane-note comment; mail the coordinator the bead,
-   branch, and (later) PR.
+   remote branches for pre-existing work on the bead; claim the bead with a
+   lane-note comment; mail the coordinator the bead, branch, and (later) PR.
 2. **Placement**: `rules/git/gitflow-branch-pr.md`; runtime root: `rules/storage.md`.
 3. **Gates**: commit; the commit hook and CI run the battery in the delivery sequence
    of `rules/workflow/canonical-commands.md`. Read a red gate's log, never a bare rc.
