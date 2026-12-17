@@ -46,7 +46,7 @@ vermelho é corrigido à frente antes que a próxima fase comece
 (`operator-order-2026-11-21-integration-pr-every-phase`).
 
 Toda lane percorre sem interrupção o ciclo completo FLEXT SOP DONE: `save`, revisão
-independente (o revisor registra `ai-hub wip approve`), `ship`, `check`, `land`, `close
+independente (o revisor registra `ai-hub wip approve --bead <id>`), `ship`, `check`, `land`, `close
 --bead`, `clean --bead`, ponta de integração no checkout primário e a bead com
 Implementado / Verificado / Não verificado; o DONE é o da emenda de 2026-12-13 do
 `~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`. A sessão dona de uma lane aquém do DONE não
@@ -54,4 +54,14 @@ abre outra; acumular lanes ou PRs abertos é violação: drene-os antes de qualq
 trabalho novo (`operator-order-2026-12-17-sop-done-enforced`). A aplicação é devida pelo
 `~/ai-hub`: o AI Hub deve recusar lane nova enquanto houver uma aquém do DONE, e a ordem
 `sop-done-sweep` (gcp-c8e, pendente) fecha o que já está DONE; até lá, cada sessão roda
-`ai-hub wip close` e `clean` por conta própria. Este arquivo é o único dono da ordem.
+`ai-hub wip close` e `clean` por conta própria. Bloqueio por sobrecarga do host não
+para o ciclo: a sessão mede o gargalo e um agente o corrige à frente no dono
+(`~/ai-hub`, `~/flext` ou `~/rope`), sobre a ponta dele, adotando e colaborando com as
+sessões de lá; um agente abre o PR e o integra, e a sessão retoma o plano. O mesmo
+protocolo vale como hotfix de falha do `ai-hub`. Comando que depende de `bd`, `gc` ou
+`gh` e não consegue executá-lo termina com aviso ou erro explícito; qualquer outro
+desfecho é falha gravíssima
+(`operator-order-2026-12-17-overload-and-aihub-hotfix-protocol`). Beads, Dolt e Gas
+City só são usados quando disponíveis no ambiente; ausentes, o passo é pulado com aviso
+(`operator-order-2026-12-17-optional-beads-dolt-gascity`). Este arquivo é o único dono
+das três ordens.
