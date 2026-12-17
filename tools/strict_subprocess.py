@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import asyncio
+import fcntl
 import os
 import re
 import shlex
@@ -15,10 +16,15 @@ import traceback
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from time import perf_counter
-from typing import NoReturn
+from time import monotonic, perf_counter, sleep
+from typing import IO, NoReturn
 
 _WARNING = re.compile(r"\bwarn(?:ing)?\b", re.IGNORECASE)
+
+# Below the 1800s ai-hub `wip_check_timeout_seconds` deadline, which also covers
+# the gate run itself, so the clear error below fires before the host kills it.
+LOCK_WAIT_SECONDS = 900.0
+_LOCK_POLL_SECONDS = 1.0
 
 
 class CommandError(RuntimeError):
@@ -221,3 +227,32 @@ __all__ = (
     "run_main",
     "run_strict",
 )
+
+
+def acquire_lock(lock: IO[bytes], lock_path: Path) -> None:
+    """Wait for the exclusive gate lock held by a concurrent run.
+
+    Raises:
+        TimeoutError: The other run held the lock past ``LOCK_WAIT_SECONDS``.
+
+    """
+    deadline = monotonic() + LOCK_WAIT_SECONDS
+    announced = False
+    while True:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            if monotonic() >= deadline:
+                msg = (
+                    f"{lock_path} still held by another run after "
+                    f"{LOCK_WAIT_SECONDS:.0f}s; retry when it finishes"
+                )
+                raise TimeoutError(msg) from None
+            if not announced:
+                sys.stderr.write(
+                    f"waiting for gate lock held by another run: {lock_path}\n"
+                )
+                announced = True
+            sleep(_LOCK_POLL_SECONDS)
+        else:
+            return
