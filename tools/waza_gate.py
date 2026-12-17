@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import fcntl
 import os
 import sys
 import tempfile
@@ -18,6 +17,7 @@ from flext_infra import u
 if TYPE_CHECKING or __package__:
     from tools.strict_subprocess import (
         CommandError,
+        acquire_lock,
         capture_strict,
         describe,
         publish,
@@ -27,6 +27,7 @@ if TYPE_CHECKING or __package__:
 else:
     from strict_subprocess import (
         CommandError,
+        acquire_lock,
         capture_strict,
         describe,
         publish,
@@ -210,7 +211,7 @@ def main() -> None:
         msg = f"Waza lock must be a physical file: {lock_path}"
         raise ValueError(msg)
     with lock_path.open("a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        acquire_lock(lock, lock_path)
         with tempfile.TemporaryDirectory(prefix="gate-", dir=state) as temporary:
             _verify(repository, Path(temporary) / "waza-projection")
     sys.stdout.write(
