@@ -12,8 +12,9 @@
    provada.
 4. **Registro vivo.** Cada ação e cada hora vão para o registro do incidente, em um fuso
    só, com comando, exit e saída decisiva: a bead onde Beads está selecionado
-   (`rules/workflow/beads-traceability.md`), senão o PR ou o handoff, sem criar tracker
-   substituto. Essa linha do tempo alimenta o postmortem.
+   (`rules/workflow/beads-traceability.md`), senão o PR ou o registro de landing; o
+   handoff só aponta para ele, sem criar tracker substituto. Essa linha do tempo alimenta
+   o postmortem.
 5. **Fim.** Restaurado só quando a entrada real do serviço responde, com prova no turno
    (lei 9), e há janela de observação declarada.
 
