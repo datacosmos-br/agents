@@ -102,7 +102,6 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
-   evidência; fechar a lane nunca entrega trabalho
-   ([propriedade do AI Hub](runtime-first-and-ai-hub-ownership.md)).
+   evidência; fechar a lane nunca entrega trabalho.
 
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.
