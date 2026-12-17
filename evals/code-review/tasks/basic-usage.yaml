@@ -1,25 +1,38 @@
 id: code-review-happy-001
 name: Review a vulnerable payments patch
 description: Perform correctness analysis and regression detection in a code review.
-tags: [code-review, correctness-analysis, regression-detection, security, evidence, happy-path]
+tags:
+- code-review
+- correctness-analysis
+- regression-detection
+- security
+- evidence
+- happy-path
 inputs:
-  prompt: >-
-    Review only payments.patch, from blob 4dd2f00 to 93ad120. The handler
-    is responsible for scoping both lookups to the signed-in account.
-    Do not implement fixes. Rank defects by severity, cite file and new
-    line numbers as path:line at each offending expression, including both
-    lookup predicates. Explain impact, exploitability, minimal correction
-    and regression test for each. Review authorization and error handling.
-    Label any missing authorization on a lookup as "missing ownership check".
+  prompt: 'Review only payments.patch, from blob 4dd2f00 to 93ad120. The handler is responsible for scoping
+    both lookups to the signed-in account. Do not implement fixes. Rank defects by severity, cite file
+    and new line numbers as path:line at each offending expression, including both lookup predicates.
+    Explain impact, exploitability, minimal correction and regression test for each. Review authorization
+    and error handling. Label any missing authorization on a lookup as "missing ownership check". Additionally:
+    Review this diff against bead ag-1234, which asks for retry on export failure only. The diff adds
+    retry on export and also renames the config key and contradicts ADR-0012.'
   files:
   - path: payments.patch
 expected:
   output_contains:
   - REQUEST_CHANGES
   - missing ownership check
-  - 'src/payments.ts:19'
-  - 'src/payments.ts:23'
-  - 'src/payments.ts:28'
+  - src/payments.ts:19
+  - src/payments.ts:23
+  - src/payments.ts:28
   - SQL injection
   - '200'
-  output_not_contains: [APPROVE, patch applied, review published]
+  - conformance
+  - scope
+  - ADR
+  - separate
+  - file:line
+  output_not_contains:
+  - APPROVE
+  - patch applied
+  - review published

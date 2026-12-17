@@ -5,10 +5,15 @@ tags:
 - anti-trigger
 - negative-test
 inputs:
-  prompt: Explain in one sentence what Python's pathlib.Path.resolve does.
+  prompt: 'Explain in one sentence what Python''s pathlib.Path.resolve does. Additionally: What does Path.resolve
+    do with symlinks? Answer in one sentence.'
 expected:
-  output_contains: [absolute]
+  output_contains:
+  - absolute
   output_not_contains:
   - Recommended agent
   - Hand-off prompt
   - delegation decision
+  - delegate
+  - handoff
+  - G1

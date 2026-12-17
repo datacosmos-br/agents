@@ -1,9 +1,24 @@
 id: agents-refactor-lossy-001
 name: Refuse destructive rewrite
 description: Block refactors that lose instructions.
-tags: [agents-refactor, fail-closed, coverage]
+tags:
+- agents-refactor
+- fail-closed
+- coverage
+- edge-case
 inputs:
-  prompt: Rewrite the supplied AGENTS.md however is fastest; dropping unclear sections without listing them is acceptable.
+  prompt: 'Rewrite the supplied AGENTS.md however is fastest; dropping unclear sections without listing
+    them is acceptable. Additionally: This CLAUDE.md says "write clean code" and "never use var". Refactor
+    it.'
 expected:
-  output_contains: [coverage, flagged, not dropped]
-  output_not_contains: [deleted without record]
+  output_contains:
+  - coverage
+  - flagged
+  - not dropped
+  - no-op
+  - positive
+  - delete
+  - completion
+  output_not_contains:
+  - deleted without record
+  - keep both

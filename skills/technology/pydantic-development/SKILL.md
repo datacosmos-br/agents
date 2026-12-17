@@ -1,6 +1,6 @@
 ---
 name: pydantic-development
-description: "Modela com Pydantic v2: validação, serialização e contratos de facade FLEXT. USE FOR: projeto declarar pydantic ou pydantic-settings e a tarefa tocar modelos."
+description: "Modela com Pydantic v2: validação, serialização e contratos de facade FLEXT. USE FOR: projeto declarar pydantic ou pydantic-settings e a tarefa tocar modelos ou revisar os invariantes de um modelo."
 metadata:
   aihub.tags: '["activation:detected","decision:ADR-0039","detect:dependency:python:pydantic","detect:dependency:python:pydantic-settings","detect:marker:pyproject.toml","effective:2026-09-08","extends:py-dev","route:project","subject:python","usage:router"]'
 ---
@@ -40,6 +40,9 @@ Read the [pydantic procedure](references/procedure.md). It owns the complete ref
   before changing namespaces or runtime class layout; a supported local class keeps
   its runtime identity and closure. Model/service protocol projection follows the
   accepted branch-matched ADR-018 and must be qualified through its existing owner.
+- Invariant review of a model: each invariant sits in the type (illegal states
+  unrepresentable), at the single admission point, or is removed; none lives only in
+  documentation or in caller code.
 - The complete capability inventory, upstream performance guidance, internals, and the
   removal list that the native codemod rules and `make mod` migrations enforce — every claim
   attributed to versioned upstream research. A citation is not proof of the selected

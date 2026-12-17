@@ -1,11 +1,23 @@
 id: execution-plan-basic-001
 name: Plan from two ideas
 description: Exercise the happy path with a short supplied source.
-tags: [execution-plan, happy-path]
+tags:
+- execution-plan
+- happy-path
 inputs:
-  prompt: Turn ideias.md into an execution plan.
+  prompt: 'Turn ideias.md into an execution plan. Additionally: Turn these ideas into a plan: add an export
+    retry in exporter.py and document it in docs/export.md.'
   files:
   - path: ideias.md
 expected:
-  output_contains: [onboarding, TODO]
-  output_not_contains: [tarefas criadas, criei]
+  output_contains:
+  - onboarding
+  - TODO
+  - exporter.py
+  - docs/export.md
+  - verification
+  - Bloqueado por
+  output_not_contains:
+  - tarefas criadas
+  - criei
+  - created bead

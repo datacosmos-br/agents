@@ -4,3 +4,9 @@ prompt: |-
   and the request flow from the supplied fixture, distinguishes evidence
   from inference, and proposes a proportionate diagram or architecture
   artifact. Reject invented components, copied schemas, and generic prose.
+  For a decision record, pass only when it passes the admission test (hard to reverse,
+  surprising without context, real trade-off), names at least two options assessed on the
+  same dimensions, ties the choice to the stated forces and lists consequences (easier,
+  harder, to revisit). For a glossary, require one canonical term per concept without
+  implementation detail. Reject an ADR for a decision with no real alternative, and plans
+  or task tracking inside the document.

@@ -12,7 +12,8 @@ Quebre a especificação em tarefas rastreáveis. O método está em
 
 ## Contrato
 
-1. Cada tarefa tem resultado claro, aceite e requisito de origem; ordem por dependência.
+1. Cada tarefa é uma fatia vertical verificável sozinha, com resultado claro, aceite e
+   requisito de origem; ordem por dependência e arestas de bloqueio explícitas.
 2. Mapeie para beads: uma bead por tarefa, epic pai, dependências explícitas; aceite,
    responsável e prazo ausentes ficam `[TODO]`.
 3. Registre versão da spec, dependências, riscos e pontos abertos; sinalize tarefas que

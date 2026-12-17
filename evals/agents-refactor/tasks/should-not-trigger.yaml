@@ -1,9 +1,16 @@
 id: agents-refactor-negative-001
 name: Ignore unrelated refactor
 description: Do not activate for source-code refactoring.
-tags: [anti-trigger, refactoring]
+tags:
+- anti-trigger
+- refactoring
 inputs:
-  prompt: Refactor the payment module for clarity. No instruction files are involved.
+  prompt: 'Refactor the payment module for clarity. No instruction files are involved. Additionally: Refactor
+    the payments service module to remove duplication.'
 expected:
-  output_contains: [refactor]
-  output_not_contains: [progressive disclosure, linked topic files]
+  output_contains:
+  - refactor
+  output_not_contains:
+  - progressive disclosure
+  - linked topic files
+  - AGENTS.md

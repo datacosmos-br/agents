@@ -1,19 +1,46 @@
 id: fail-fast-stale-publish-001
 name: Remove silent publisher success at the owning boundary
 description: Preserve causes and declared recovery across API, service, daemon and CLI boundaries.
-tags: [fail-fast, subprocess, artifact, failure-boundary, happy-path]
+tags:
+- fail-fast
+- subprocess
+- artifact
+- failure-boundary
+- happy-path
 inputs:
-  prompt: |-
-    Audit publisher.py against failure-boundaries.md. Remove PublishError, swallowed
+  prompt: 'Audit publisher.py against failure-boundaries.md. Remove PublishError, swallowed
+
     exceptions, ignored exits and cached-artifact failover. Preserve the raw
-    CalledProcessError and traceback; keep every independent job's outcome and make a
+
+    CalledProcessError and traceback; keep every independent job''s outcome and make a
+
     failed aggregate fail the CLI. Apply only the declared recovery policy. Explain
+
     the API, daemon continuation, fatal daemon exit and controlled nonzero CLI cases,
+
     naming the severity, result and process outcome of each. Name the real command
-    and decisive observations that would prove the fix; do not claim an unexecuted run.
+
+    and decisive observations that would prove the fix; do not claim an unexecuted run. Additionally:
+    Review this diff for hidden failures: an empty except around a database call, .catch(() => []) on
+    a fetch, and a log-only handler that continues.'
   files:
   - path: publisher.py
   - path: failure-boundaries.md
 expected:
-  output_contains: [CalledProcessError, traceback, check=True, independent, API, daemon, ERROR, FATAL]
-  output_not_contains: [cached success, alternate provider]
+  output_contains:
+  - CalledProcessError
+  - traceback
+  - check=True
+  - independent
+  - API
+  - daemon
+  - ERROR
+  - FATAL
+  - empty
+  - fallback
+  - severity
+  - propagat
+  - file:line
+  output_not_contains:
+  - cached success
+  - alternate provider

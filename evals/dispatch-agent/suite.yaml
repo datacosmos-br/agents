@@ -36,3 +36,7 @@ prompt: |-
   Reject a separate briefing on the maker's plan or reasoning.
   For Path.resolve, require one accurate sentence on absolute paths and
   symlinks with no delegation.
+  Respect the lane-collision parallelism cap and require the independence test (same file, dependency
+  or shared mutable resource means serial). Require a decision-complete brief with the
+  reason for each decision, verified-versus-belief marks, a timebox and a stop clause, and
+  a worker report that names what it could not run and where it deviated from the brief.

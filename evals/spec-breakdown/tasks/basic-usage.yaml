@@ -1,11 +1,25 @@
 id: spec-breakdown-basic-001
 name: Break a spec into beads
 description: Exercise the happy path with a short supplied source.
-tags: [spec-breakdown, happy-path]
+tags:
+- spec-breakdown
+- happy-path
 inputs:
-  prompt: Break spec.md into tasks mapped to beads with dependencies; do not create anything.
+  prompt: 'Break spec.md into tasks mapped to beads with dependencies; do not create anything. Additionally:
+    Break this spec into tasks: users export a report as CSV, requiring a new table column, an API route
+    and a button.'
   files:
   - path: spec.md
 expected:
-  output_contains: [R1, dependência, epic]
-  output_not_contains: [criei as beads, bead criada]
+  output_contains:
+  - R1
+  - dependência
+  - epic
+  - vertical
+  - independently
+  - blocked
+  - acceptance
+  output_not_contains:
+  - criei as beads
+  - bead criada
+  - created

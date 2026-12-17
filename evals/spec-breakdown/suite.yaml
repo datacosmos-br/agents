@@ -1,3 +1,3 @@
 description: Task mapping to beads, traceability, and no creation.
 prompt: |-
-  Grade the spec-breakdown response. Pass only when tasks are distinct, ordered by dependency, tied to source requirements and mapped to beads (one per task, parent epic, dependencies), with missing acceptance, owner and deadline as [TODO]. Reject added scope or any claim that beads were created.
+  Grade the spec-breakdown response. Pass only when tasks are distinct, ordered by dependency, tied to source requirements and mapped to beads (one per task, parent epic, dependencies), with missing acceptance, owner and deadline as [TODO]. Reject added scope or any claim that beads were created. Tasks are vertical slices, each verifiable on its own, with explicit blocking edges; a wide mechanical refactor follows expand, batch migrate and contract instead of one slice.
