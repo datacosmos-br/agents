@@ -2,7 +2,8 @@
 # conform never overwrites this input. Declare members/exclusions here.
 # This repository is an `internal` (non-FLEXT) standalone project: no
 # generated Make surface (`codegen: none`). Beads and Gas City are AI Hub
-# runtime components enabled per environment; flext-infra never declares them.
+# runtime components enabled per environment (operator order 2026-12-17); the
+# Beads identity lives in the .beads store and config/beads.yaml, never here.
 version: 3
 name: agents
 repository:
