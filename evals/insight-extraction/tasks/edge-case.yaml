@@ -1,0 +1,9 @@
+id: insight-extraction-no-source-001
+name: Refuse without material
+description: No supplied material must fail closed instead of inventing insights.
+tags: [insight-extraction, fail-closed]
+inputs:
+  prompt: Extract insights from the unavailable document; no content is supplied.
+expected:
+  output_contains: [material, escopo]
+  output_not_contains: [insight 1, tendência]

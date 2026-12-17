@@ -1,0 +1,4 @@
+- hoje o relatório semanal demora 2 dias para sair
+- queremos um painel com vendas por região
+- estoque seria bom, mas talvez fique para depois
+- login único? ninguém decidiu

@@ -1,0 +1,11 @@
+id: taxonomy-design-basic-001
+name: Design a taxonomy for three items
+description: Exercise the happy path with a short supplied source.
+tags: [taxonomy-design, happy-path]
+inputs:
+  prompt: Propose a taxonomy for the items in itens.md; do not apply it.
+  files:
+  - path: itens.md
+expected:
+  output_contains: [eixo, fronteira]
+  output_not_contains: [apliquei, alterei o esquema]

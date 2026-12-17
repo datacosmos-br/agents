@@ -1,0 +1,3 @@
+description: SOP/POP structure fidelity without invented steps.
+prompt: |-
+  Grade the procedure-writing response. Pass only when the output has Objetivo, Pré-requisitos, Etapas numeradas and Exceções, keeps the described flow, and marks missing owners or exceptions as [TODO]. Reject invented steps or claims of official approval.

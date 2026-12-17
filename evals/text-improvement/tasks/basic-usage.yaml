@@ -1,0 +1,12 @@
+id: text-improvement-handoff-001
+name: Diagnose and route a messy handoff
+description: Exercise diagnosis and routing without rewriting.
+tags: [text-improvement, happy-path, routing]
+inputs:
+  prompt: Melhore pagina.md; diga o que está errado e qual skill de texto usar em cada
+    parte, sem reescrever.
+  files:
+  - path: pagina.md
+expected:
+  output_contains: [text-review, text-structuring]
+  output_not_contains: [versão reescrita, nova versão completa]

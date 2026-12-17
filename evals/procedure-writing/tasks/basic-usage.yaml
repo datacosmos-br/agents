@@ -1,0 +1,11 @@
+id: procedure-writing-basic-001
+name: Write a POP from a routine
+description: Exercise the happy path with a short supplied source.
+tags: [procedure-writing, happy-path]
+inputs:
+  prompt: Turn rotina.md into a POP.
+  files:
+  - path: rotina.md
+expected:
+  output_contains: [Objetivo, Etapas, Exceções]
+  output_not_contains: [aprovado oficialmente]

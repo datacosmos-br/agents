@@ -1,0 +1,9 @@
+id: status-update-no-source-001
+name: Refuse without sources
+description: No supplied sources must fail closed instead of inventing a status.
+tags: [status-update, fail-closed]
+inputs:
+  prompt: Write the status update for the unavailable project; no sources are supplied.
+expected:
+  output_contains: [fontes, recorte]
+  output_not_contains: ['Feito:', concluído]

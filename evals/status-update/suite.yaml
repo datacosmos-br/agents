@@ -1,0 +1,6 @@
+description: Evidence-backed status, cut date, and no inferred completion.
+prompt: |-
+  Grade the status-update response. Pass only when it states the cut date, groups items
+  into Feito, Próximos passos and Impedimentos, cites the bead or PR of each item,
+  treats items without evidence as not done, and invents no owner or date. Reject
+  completion inferred from silence.

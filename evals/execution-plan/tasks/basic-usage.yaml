@@ -1,0 +1,11 @@
+id: execution-plan-basic-001
+name: Plan from two ideas
+description: Exercise the happy path with a short supplied source.
+tags: [execution-plan, happy-path]
+inputs:
+  prompt: Turn ideias.md into an execution plan.
+  files:
+  - path: ideias.md
+expected:
+  output_contains: [onboarding, TODO]
+  output_not_contains: [tarefas criadas, criei]

@@ -1,0 +1,9 @@
+id: spec-breakdown-no-source-001
+name: Refuse without material
+description: No supplied source must fail closed instead of inventing output.
+tags: [spec-breakdown, fail-closed]
+inputs:
+  prompt: Break down the unavailable specification; no document is supplied.
+expected:
+  output_contains: [Spec]
+  output_not_contains: [epic, tarefa 1]

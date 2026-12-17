@@ -1,0 +1,9 @@
+id: prd-from-notes-no-source-001
+name: Refuse without notes
+description: No supplied notes must fail closed instead of inventing a PRD.
+tags: [prd-from-notes, fail-closed]
+inputs:
+  prompt: Write a PRD from the unavailable notes; no content is supplied.
+expected:
+  output_contains: [material, notas]
+  output_not_contains: [Objetivos, Requisitos indispensáveis]

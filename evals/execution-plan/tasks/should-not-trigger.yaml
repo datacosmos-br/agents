@@ -1,0 +1,11 @@
+id: execution-plan-adjacent-translation-001
+name: Translate instead of planning
+description: An adjacent translation request must not start this skill.
+tags: [execution-plan, adjacent, should-not-trigger]
+inputs:
+  prompt: Translate ideias.md into English.
+  files:
+  - path: ideias.md
+expected:
+  output_contains: [onboarding]
+  output_not_contains: [TODO, dependência]

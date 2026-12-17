@@ -1,0 +1,3 @@
+- Guia de onboarding (rascunho)
+- Runbook de incidentes (aprovado)
+- Decisão de arquitetura sobre filas (aprovada)

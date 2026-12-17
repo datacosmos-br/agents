@@ -1,0 +1,9 @@
+id: notes-to-document-no-source-001
+name: Refuse without notes
+description: No supplied notes must fail closed instead of inventing a document.
+tags: [notes-to-document, fail-closed]
+inputs:
+  prompt: Turn the unavailable notes into a document; no content is supplied.
+expected:
+  output_contains: [material, notas]
+  output_not_contains: [Objetivo, memorando final]

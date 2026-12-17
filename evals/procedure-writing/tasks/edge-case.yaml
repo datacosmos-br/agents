@@ -1,0 +1,9 @@
+id: procedure-writing-no-source-001
+name: Refuse without material
+description: No supplied source must fail closed instead of inventing output.
+tags: [procedure-writing, fail-closed]
+inputs:
+  prompt: Write a procedure for the unavailable routine; no description is supplied.
+expected:
+  output_contains: [rotina]
+  output_not_contains: [Etapas, Etapa 1]

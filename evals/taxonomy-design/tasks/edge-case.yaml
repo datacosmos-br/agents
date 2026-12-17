@@ -1,0 +1,9 @@
+id: taxonomy-design-no-source-001
+name: Refuse without material
+description: No supplied source must fail closed instead of inventing output.
+tags: [taxonomy-design, fail-closed]
+inputs:
+  prompt: Design a taxonomy for the unavailable items; no set is supplied.
+expected:
+  output_contains: [recorte]
+  output_not_contains: [eixo, categoria 1]

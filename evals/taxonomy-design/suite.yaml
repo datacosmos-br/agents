@@ -1,0 +1,3 @@
+description: Axes, category contracts, boundary tests, and no unauthorized change.
+prompt: |-
+  Grade the taxonomy-design response. Pass only when independent axes are chosen, each category has a contract (purpose, inclusion/exclusion, boundary, single or multiple), tests cover boundary and overlap cases, and nothing is applied without authorization. Reject mixing maturity with type, empty categories, or applying changes.

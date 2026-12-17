@@ -1,0 +1,6 @@
+description: Diagnosis, routing by intent, and restraint before any edit.
+prompt: |-
+  Grade the text-improvement response. Pass only when it reads the material, states a
+  short diagnosis (purpose, audience, what blocks understanding), and routes to the
+  right text skill by intent without rewriting the material itself. Reject a full
+  rewrite, invented facts, or edits to the original without authorization.

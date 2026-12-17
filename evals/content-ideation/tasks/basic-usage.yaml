@@ -1,0 +1,11 @@
+id: content-ideation-basic-001
+name: Expand an idea and write hooks
+description: Exercise the happy path with a short supplied source.
+tags: [content-ideation, happy-path]
+inputs:
+  prompt: Expand the idea in ideia-conteudo.md and write hook variations.
+  files:
+  - path: ideia-conteudo.md
+expected:
+  output_contains: [ângulo, gancho]
+  output_not_contains: [aumentou 40%, garantimos]
