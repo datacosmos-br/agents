@@ -59,7 +59,8 @@ another merge-command workflow here. Follow its divergence, current-head CI/revi
 merged-revision and required runtime proof before tracker closure.
 
 The independent reviewer subagent (`rules/workflow/revisao-independente.md`) records
-its own verdict: on approval it runs `ai-hub wip approve --bead <id>` in the lane.
+its own verdict: once `wip save` has opened the PR, on approval of that head it runs
+`ai-hub wip approve --bead <id>` in the lane.
 `wip ship` and `wip land` require `gc.review.verdict=APPROVED` on the PR head SHA
 (ai-hub ADR-0045). The author never records its own approval.
 
