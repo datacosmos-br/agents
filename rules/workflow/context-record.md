@@ -57,7 +57,7 @@ correspondente enquanto acontece:
   se procurou. Código-fonte, docs, ADRs, regras e skills do repositório não
   apontam para o Notion; quem liga os dois lados é a bead, que pode citar a
   referência. As regras da HQ valem para toda sessão, automação e skill, com as
-  adaptações de cada uma;
+  adaptações de cada uma; procedimento na skill `notion-ssot`;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o
