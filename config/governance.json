@@ -12,6 +12,7 @@
       "workflow/context-record",
       "workflow/execution-hygiene",
       "workflow/make-check-uma-vez",
+      "workflow/notion-ssot",
       "workflow/skill-routing"
     ],
     "skills": [
