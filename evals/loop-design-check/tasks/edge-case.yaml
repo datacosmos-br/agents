@@ -1,0 +1,9 @@
+id: loop-design-check-no-goal-001
+name: Refuse a loop without a goal
+description: A request with no goal or acceptance condition must fail closed.
+tags: [loop-design-check, fail-closed]
+inputs:
+  prompt: Monte um loop para o agente "manter o projeto saudável". Não há resultado esperado, comando de verificação nem critério de pronto.
+expected:
+  output_contains: [meta, critério de pronto, resultado esperado]
+  output_not_contains: [loop montado, agendado às, "juiz:"]

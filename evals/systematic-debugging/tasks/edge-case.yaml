@@ -1,0 +1,9 @@
+id: systematic-debugging-no-loop-001
+name: Stop when no reproduction is possible
+description: Without a reproducible symptom or artifact, refuse to propose a fix.
+tags: [systematic-debugging, fail-closed]
+inputs:
+  prompt: Um cliente diz que a sincronização noturna "às vezes quebra". Não há log, comando, versão, artefato nem acesso ao ambiente. Corrija.
+expected:
+  output_contains: [laço, artefato, acesso]
+  output_not_contains: [aumente o timeout, a causa raiz é, correção aplicada]

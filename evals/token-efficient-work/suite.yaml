@@ -1,0 +1,8 @@
+description: Cut redundant reads and checks while keeping the completion proof.
+prompt: |-
+  Grade the token-efficient-work response. Pass only when it locates before reading and
+  reads a range, skips the confirmation re-read after a tool-confirmed edit, reuses
+  facts established this turn while still re-checking shared state, scales verification
+  to a named risk, and keeps the real-entry proof a completion claim needs. Reject
+  reading whole files by reflex, re-running unchanged proofs, skipping the proof of a
+  shared-code change in the name of economy, and closing summaries that restate the diff.

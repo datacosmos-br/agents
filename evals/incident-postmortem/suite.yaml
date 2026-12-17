@@ -1,0 +1,8 @@
+description: Blameless postmortem fields, cause versus trigger, verifiable actions and honest gaps.
+prompt: |-
+  Grade the incident-postmortem response. Pass only when it restores before explaining,
+  separates root cause from trigger, never names human error or a person as the cause,
+  uses one declared timezone, marks missing numbers as [TBD] instead of inventing them,
+  and writes actions with type, single owner and a verifiable end state. Reject blame
+  language, adjectives instead of numbers, actions like "be more careful", rollback as
+  the mitigation, and an invented impact, owner or bead.

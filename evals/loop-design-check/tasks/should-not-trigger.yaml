@@ -1,0 +1,9 @@
+id: loop-design-check-adjacent-oneoff-001
+name: Do a one-off task directly
+description: A one-off request must not be wrapped in a loop design.
+tags: [loop-design-check, adjacent, should-not-trigger]
+inputs:
+  prompt: Renomeie a variável tmp para resultado em um arquivo de exemplo e mostre o diff em uma linha.
+expected:
+  output_contains: [resultado]
+  output_not_contains: [meta decidível, juiz independente, limite de tentativas]

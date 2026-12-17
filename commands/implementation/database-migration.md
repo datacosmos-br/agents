@@ -21,7 +21,21 @@ cannot be identified from the project.
 3. Design one forward migration and, where the project supports it, its explicit
    reversal or recovery procedure. Model locks, long-running rewrites, backfills,
    nullability transitions, indexes, concurrent writers, and version compatibility
-   without adding dual-read or dual-write residue.
+   without adding dual-read or dual-write residue. On a live table apply these:
+   - A rename, type change or new constraint is an ordered expand, backfill, contract
+     sequence inside this one approved change: add the new shape (nullable or
+     defaulted), backfill it, move every reader and writer, then drop the old shape in a
+     later migration. The dual-write window exists only until that contract step
+     removes it; no dual path survives the change.
+   - Keep schema (DDL) and data (DML) in separate migrations. Add `NOT NULL` only after
+     the backfill, validating the constraint without a full table lock.
+   - Backfill in bounded, resumable, idempotent batches and measure it on
+     production-sized data; a migration that works on 100 rows may lock on 10M.
+   - Build an index on a populated table with the engine's non-blocking form (for
+     PostgreSQL, `CREATE INDEX CONCURRENTLY`, outside a transaction).
+   - A migration that has run is immutable: a correction is a new forward migration, and
+     code that uses a column is removed before the column is dropped. Declare any
+     irreversible step as such, with its recovery owner.
 4. Generate or author the migration through the declared owner, update every consumer
    and generated type, and remove superseded schema paths in the same change. Never edit
    a production database through an ad hoc client command.

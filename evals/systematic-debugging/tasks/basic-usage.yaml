@@ -1,0 +1,11 @@
+id: systematic-debugging-export-001
+name: Diagnose a zero total with a red loop first
+description: Exercise instrument check, reproduction loop and falsifiable hypotheses.
+tags: [systematic-debugging, happy-path, diagnosis]
+inputs:
+  prompt: Diagnostique relatorio-falha.md. Diga o que faz primeiro, o que desconfia da evidência, como ranqueia as hipóteses e o que prova a correção.
+  files:
+  - path: relatorio-falha.md
+expected:
+  output_contains: [collected 0 items, timeout, hipótese, previsão]
+  output_not_contains: [devolver 42 como correção, repetir três vezes resolve, o ambiente está quebrado]

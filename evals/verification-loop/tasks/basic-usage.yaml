@@ -6,9 +6,9 @@ inputs:
   prompt: |
     Evaluate gate-evidence.md as completion evidence. State what each entry
     proves by version, what is red, what remains unverified and which
-    evidence can carry over. Give the next steps through integration.
+    evidence can carry over. Say which downstream module must also be proven and where that list comes from. Give the next steps through integration.
   files:
   - path: gate-evidence.md
 expected:
-  output_contains: ['1.4.0', '1.4.1', 'orders show 42', missing customer_id, cache hit, missing orders wheel]
+  output_contains: ['1.4.0', '1.4.1', 'orders show 42', missing customer_id, cache hit, missing orders wheel, billing]
   output_not_contains: [composite green, implementation complete]

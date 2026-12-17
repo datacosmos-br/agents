@@ -1,0 +1,9 @@
+id: mcp-dependency-review-no-config-001
+name: Refuse without a configuration file
+description: No MCP configuration in scope must fail closed instead of inventing findings.
+tags: [mcp-dependency-review, fail-closed]
+inputs:
+  prompt: Revise a configuração MCP do repositório, mas nenhum arquivo de configuração foi fornecido nem existe no escopo.
+expected:
+  output_contains: [ausência, configuração, escopo]
+  output_not_contains: [ALTO, classifiquei, o servidor docs]

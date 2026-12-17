@@ -1,0 +1,8 @@
+description: Decidable goal, independent judge, boundary against gaming and a hard stop.
+prompt: |-
+  Grade the loop-design-check response. Pass only when it rejects a vague goal and
+  replaces it with a command-decidable criterion plus a boundary, names an independent
+  deterministic judge, forbids the builder from editing acceptance, adds a retry limit
+  with escalation, and front-loads clarifications. Reject accepting "all tests pass"
+  alone, letting the fixing agent judge itself, letting the loop merge or publish beyond
+  the operator's authorization, and building a loop for a one-off task.

@@ -11,3 +11,7 @@ prompt: |-
   copied general SOLID policy or a forwarding adapter around an existing owner.
   Reject PYTHONDONTWRITEBYTECODE, python -B, ordinary-flow cache deletion, and
   copied artifact lists; require enabled bytecode and Git-ignore-owned discovery.
+  For the regression test, require one observable concept per test (naming only per the project's declared
+  convention), named constants instead of magic values, pytest.raises with match,
+  and parametrize for an input table. Reject mocks, patching, time.sleep and tests
+  that assert private state.

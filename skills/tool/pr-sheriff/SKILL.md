@@ -1,6 +1,6 @@
 ---
 name: pr-sheriff
-description: "Verifica revisões, CI e condições de merge. USE FOR: triar ou integrar PRs no repositório selecionado. DO NOT USE FOR: revisar só um diff ou varrer uma organização."
+description: "Verifica revisões, CI e condições de merge e responde a comentários de review com verificação antes de agir. USE FOR: triar ou integrar PRs no repositório selecionado ou receber feedback de review. DO NOT USE FOR: revisar só um diff ou varrer uma organização."
 allowed-tools: Bash(ai-hub run -- ai-hub *), Bash(ai-hub run -- gh *), Bash(ai-hub run -- git *)
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:pr-sheriff","effective:2026-08-29","route:agent","subject:github","usage:on-demand"]'
@@ -23,3 +23,6 @@ a Python helper directly or through its shebang, and never create, include, or e
 
 Use the [PR Sheriff review triage](references/triage.md) procedure for the mechanical
 loop, decision rules, and landing traps; preserve the canonical router contract.
+
+To receive and answer review feedback (verify before implementing, push back with
+evidence, ask about an unclear item), use [receiving review](references/receiving-review.md).

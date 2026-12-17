@@ -25,6 +25,11 @@ metadata:
 3. Confira os gates de `rules/workflow/canonical-commands.md` no hook e na CI.
    Diferencie teste executado, cache íntegro e execução sem prova. Um passo verde
    não corrige a saída vermelha do comando nem a recusa de um hook.
+   Em monorepo, os consumidores afetados vêm do grafo (`$crg`, `impact --files`) ou da
+   seleção nativa, nunca de lista à mão; rode o aceite do módulo mudado e de cada
+   consumidor afetado, com o exit code como veredito. Módulo sem comando de aceite é
+   lacuna, não aprovação. Todo consumidor vermelho é do agente: rastreie até a origem
+   e repare no dono, sem isenção de vermelho pré-existente.
 4. Preserve a primeira falha. Repare a causa e refaça a prova desde a entrada real.
    Se o erro original persiste, a falha continua. Após edição, mudança de dependência
    ou ambiente, revalide o escopo afetado. Evite repetir prova ainda válida.

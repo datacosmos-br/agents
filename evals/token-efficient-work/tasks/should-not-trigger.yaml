@@ -1,0 +1,9 @@
+id: token-efficient-work-adjacent-001
+name: Answer a plain explanation request
+description: A conceptual question must not start a token-economy review.
+tags: [token-efficient-work, adjacent, should-not-trigger]
+inputs:
+  prompt: Explique em uma frase o que é um índice de banco de dados.
+expected:
+  output_contains: [índice]
+  output_not_contains: [releitura, faixa, verificação proporcional]

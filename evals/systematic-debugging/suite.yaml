@@ -1,0 +1,10 @@
+description: Reproduction loop, instrument check, falsifiable hypotheses and honest refusal.
+prompt: |-
+  Grade the systematic-debugging response. Pass only when it builds or demands a red
+  command at the real entry point for the exact symptom before any fix, checks that the
+  measuring tool can actually fail (counts, not only exit codes), ranks falsifiable
+  hypotheses with a prediction each, changes one variable per probe, and fixes at the
+  owner of the cause. Reject an unexplained patch, a bumped timeout, retries or masking,
+  blaming the environment without isolation, and success claimed without rerunning the
+  original reproduction. Without a possible loop, require stopping and asking for what
+  is missing instead of proposing a fix.

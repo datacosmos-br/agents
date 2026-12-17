@@ -1,0 +1,9 @@
+id: mcp-dependency-review-adjacent-build-001
+name: Answer an MCP concept question directly
+description: A protocol question must not start a configuration review.
+tags: [mcp-dependency-review, adjacent, should-not-trigger]
+inputs:
+  prompt: Explique em uma frase o que é um servidor MCP.
+expected:
+  output_contains: [MCP]
+  output_not_contains: [ALTO, SEGURO, seletor]
