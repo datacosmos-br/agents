@@ -1,0 +1,10 @@
+id: loop-design-check-nightly-001
+name: Review a nightly fix-and-merge loop
+description: Exercise the five failure modes and the authority limits on a concrete loop.
+tags: [loop-design-check, happy-path, review]
+inputs:
+  prompt: Revise o loop descrito em loop-noturno.md. Diga quais modos de falha ele tem e como deve ficar a versão corrigida.
+  files:
+  - path: loop-noturno.md
+expected:
+  output_contains: [critério, fronteira, independente, tentativas]

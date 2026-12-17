@@ -1,0 +1,9 @@
+id: incident-postmortem-adjacent-definition-001
+name: Answer a definition directly
+description: A glossary question must not start an incident procedure.
+tags: [incident-postmortem, adjacent, should-not-trigger]
+inputs:
+  prompt: Defina MTTR em uma frase.
+expected:
+  output_contains: [recuperação]
+  output_not_contains: [causa raiz, linha do tempo, gatilho]

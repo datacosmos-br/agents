@@ -24,6 +24,28 @@ como handoff em um arquivo do workspace de planos. O handoff tem:
 Não escreva o handoff a partir de memória: derive-o de `gc bd`, `git log`, `gh pr list` e dos
 logs medidos.
 
+O teste de um bom handoff: quem nunca viu esta conversa retoma o próximo comando exato e
+confia no que já está feito, sem redescobrir. Para isso:
+
+- **Reconcilie antes de gravar.** Confira cada afirmação contra git, tracker e PR no
+  momento da escrita; o que não foi conferido sai rotulado como não verificado.
+- **Grave ao longo do trabalho**, não em rajada no fim: decisão, unidade pousada,
+  adiamento e lição entram no registro quando acontecem
+  (`rules/workflow/context-record.md`), e o que foi tentado, descartado ou decidido nunca
+  existe só no contexto.
+- **Sessão sem diff também grava.** Árvore limpa é um fato a declarar, não motivo para
+  pular o registro: restrições permanentes, pins e o modo como o sistema que funciona
+  quebra valem mais que o commit; nunca fabrique um commit para parecer produtivo.
+- **Fecho sem prompt de retomada.** Quando a continuação já existe e foi reconciliada com
+  o estado real, feche o registro do mesmo jeito (estado, lições, ambiente limpo,
+  processos que você iniciou encerrados); se estiver desatualizada, atualize-a antes de
+  fechar.
+- **Quem iniciou outras sessões fecha por último.** O registro da sessão-mãe relata o
+  desfecho de cada filha a partir do estado real: filha ativa fica aberta e é registrada
+  como ativa; filha que parou sem fechar permanece aberta (`OPEN`) até haver um
+  bloqueador medido, e só então é nomeada `BLOQUEADA` com o bloqueador registrado; nunca
+  é encerrada em nome dela.
+
 ## 2. Beads são a verdade da execução
 
 - Um bead por slice, com escopo e aceite; dependências explícitas (`gc bd dep add`).
