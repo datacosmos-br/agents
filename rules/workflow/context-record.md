@@ -8,7 +8,8 @@ capsule_summary: |
   fazer handoff ou fechar atualize o cursor do plano com o próximo comando exato e
   publique o checkpoint no OpenViking. Com o Notion conectado, cada tema tocado tem
   uma única página canônica nele, revalidada contra as fontes e atualizada (skill
-  notion-ssot). Fechar sem esse ciclo deixa o trabalho como não registrado.
+  notion-ssot); o Notion cita código, doc e PR, nunca bead, e o repositório nunca
+  aponta para o Notion. Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---
@@ -47,7 +48,9 @@ correspondente enquanto acontece:
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo;
 - **Notion** (leitura humana, quando conectado, em sessão, automação ou skill):
   uma página canônica por tema, revalidada contra as fontes e com duplicatas
-  fundidas nela; procedimento na skill `notion-ssot`.
+  fundidas nela; procedimento na skill `notion-ssot`. Referências seguem uma só
+  direção: código e docs do repositório nunca apontam para o Notion; a bead pode
+  apontar; o Notion aponta para código, doc e PR, nunca para bead.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o
 comando e o motivo, nunca forçada.

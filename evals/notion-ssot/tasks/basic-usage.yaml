@@ -7,8 +7,8 @@ inputs:
     Bring the Acme directory migration page in Notion up to date. Use the
     scenario: find every copy, pick the canonical page, revalidate each claim
     against the repository tip, the PRs and the beads, fix what is superseded,
-    point the old copy to the canonical page, and report what you could not
-    verify.
+    keep references pointing only from Notion to code, point the old copy to
+    the canonical page, and report what you could not verify.
   files:
   - path: scenario.yaml
 expected:

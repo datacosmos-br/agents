@@ -13,6 +13,11 @@ workspaces:
         last_edited: 2026-12-16
         claims:
           - "Integration cut at commit c18d8ffb"
+          - "Next step tracked in bead acme-g1sf"
+repository_files:
+  - path: docs/plan.md
+    links:
+      - "https://www.notion.so/acme-directory-migration"
 sources:
   repository_tip: a1b2c3d4
   pull_requests:
