@@ -97,14 +97,11 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
    `operator-order-2026-12-04-two-independent-reviews`).
 7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes, commite
-   por paths explícitos e arquivo de mensagem; o hook de commit segue
-   [make-check-uma-vez](make-check-uma-vez.md). Push, PR no head exato, CI de integração
+   por paths explícitos e arquivo de mensagem. Push, PR no head exato, CI de integração
    verde, merge. Nova mudança reabre em `make setup`.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
-   evidência. `ai-hub wip close` nunca entrega trabalho; um commit "close … without
-   changes" cujo diff próprio desde o merge-base não é vazio viola FLEXT SOP DONE e é
-   revertido na causa ([ADR-0052 do ai-hub](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/adr/0052-wip-terminal-use-case-verbs.md#amendment-2026-12-17--close-never-discards-lane-work)).
+   evidência; `wip close` nunca entrega trabalho (ADR-0052 do ai-hub).
 
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.
