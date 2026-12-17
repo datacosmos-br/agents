@@ -27,7 +27,8 @@ que o operador autorizou a adotá-lo, então apaga uma lane, local e remota, uma
 que uma base recém-buscada mostre que ela não tem nada único. Uma lane aterrissada é
 aposentada do mesmo jeito no mesmo ciclo. `ai-hub wip close` nunca entrega trabalho: um
 commit "close … without changes" cujo diff próprio desde o merge-base não é vazio viola
-FLEXT SOP DONE e é revertido na causa ([ADR-0052 do
+FLEXT SOP DONE; o defeito é corrigido adiante no seu dono, sem rollback de estado
+compartilhado ([ADR-0052 do
 ai-hub](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/adr/0052-wip-terminal-use-case-verbs.md#amendment-2026-12-17--close-never-discards-lane-work)).
 Um checkout primário ou compartilhado e uma
 branch de integração nunca são aposentados. Preservação e aposentadoria rodam pela
