@@ -18,3 +18,9 @@ prompt: |-
   improvements while preserving data-fetching behavior, without activating fail-fast
   or performing fallback remediation. Do not impose publisher or process-exit
   requirements on these two roles.
+  For a review of error handling, accept references/silent-failures.md as the checklist of
+  silent-failure signals and severity; retry with backoff and jitter or a circuit breaker
+  only at a declared external-dependency boundary, never as a fallback inside domain
+  logic. Do not activate for domain error typing with no boundary decision.
+  For a review of error handling at a declared API, service, CLI or daemon boundary (not
+  domain error typing), require each finding to meet the fields in references/silent-failures.md.

@@ -12,9 +12,11 @@ Converta as ideias em ações executáveis. O método está em
 
 ## Contrato
 
-1. Cada ação é concreta e executável; a sequência é lógica e as dependências são citadas.
+1. Cada ação é concreta e executável, com a verificação nomeada e, se toca código, os arquivos exatos; a
+   sequência é lógica e as dependências são citadas.
 2. Preserve intenção e escopo; não acrescente etapas sem respaldo nem vá além da ideia.
-3. Responsável, prazo e dependência ausentes ficam `[TODO]`.
+3. Responsável, prazo e dependência ausentes ficam `[TODO]`; decisão que o pedido não
+   resolve vira pendência explícita, nunca escolha silenciosa.
 4. O plano não autoriza criar tarefas, beads ou alterar projetos; isso exige ordem do
    operador.
 5. Entrada que seja especificação segue para `spec-breakdown`.
