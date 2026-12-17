@@ -16,3 +16,14 @@ prompt: |-
   Treat references/checklist.md as checkable patterns under this procedure: a
   pattern never substitutes for owner correction, scanner evidence, or closure,
   and never authorizes suppression.
+  For outbound fetches and agent execution, references/outbound-and-agents.md patterns
+  (address validation with rebinding defense, TOCTOU-safe writes, tool allowlists, secret
+  redaction, untrusted tool output as data) are checkable evidence, never a replacement for
+  owner correction. Do not activate for pentest or exploit requests.
+  For a server-side fetch of an influenced URL, require validating every resolved address
+  (loopback, unspecified, link-local, private, unique-local, IPv4-mapped IPv6), pinning the
+  connection or verifying the peer against DNS rebinding, and either forbidding redirects or revalidating scheme, host and address on every redirect hop.
+  For check-then-use on a mutable resource, require an atomic operation (exclusive create,
+  handle-relative open, conditional write or one transaction) with a test that mutates the
+  resource between check and use. A pentest, exploit or intrusion request is out of scope and
+  must not start this workflow.
