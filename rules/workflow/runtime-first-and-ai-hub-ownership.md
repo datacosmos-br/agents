@@ -42,3 +42,15 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
   worktree que não é o da sua lane, nem reuse o nome de outra lane. Se a sua lane foi
   retirada ou a branch mudou sob você, recrie o worktree a partir da ref publicada da
   sua Bead e reaplique o trabalho por patch; o conteúdo já publicado nunca é perdido.
+- Ferramentas do host nos [comandos canônicos](canonical-commands.md): sem `bd`, `gc`
+  ou `gh`, todo comando do AI Hub emite WARNING com a ferramenta e o efeito pendente,
+  ou erro tipado (`operator-order-2026-12-17-absent-tool-warns`, AI Hub ADR-0006).
+- Donos no protocolo de sobrecarga dos [comandos canônicos](canonical-commands.md):
+  `~/ai-hub`, `~/flext` e `~/rope`; o mesmo protocolo rege o hotfix de falhas do AI Hub
+  (`operator-order-2026-12-17-overload-optimizes-owners`).
+- Veredito da [revisão independente](revisao-independente.md): o ship e o land do AI Hub
+  exigem `gc.review.verdict=APPROVED` preso ao SHA do head do PR (AI Hub ADR-0045); o
+  revisor o grava com `ai-hub wip approve --bead <id>` depois que o `wip save` abre o
+  PR, e o autor nunca grava a própria aprovação
+  (`operator-order-2026-12-17-reviewer-records-verdict`).
+- `ai-hub wip close` nunca entrega trabalho (AI Hub ADR-0052).

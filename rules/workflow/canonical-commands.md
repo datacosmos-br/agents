@@ -19,10 +19,11 @@ CLI e API acionam o mesmo serviço por portas injetadas. Regras e recursos vêm
 da configuração. Adaptadores reutilizáveis isolam as ferramentas. Corrija
 capacidade ausente ou recusada no dono em fonte e testes. Não execute comandos
 manuais, scripts avulsos ou inline nem ajuste diretamente o estado gerenciado.
-Sem `bd`, `gc` ou `gh`, o comando emite WARNING com a ferramenta e o efeito
-pendente, ou erro tipado; silêncio, falha anônima ou resultado fabricado é
-falha gravíssima (`operator-order-2026-12-17-absent-tool-warns`, ADR-0006 do
-ai-hub).
+Sem uma ferramenta externa de que o comando depende, ele emite WARNING com a
+ferramenta e o efeito pendente, ou erro tipado; silêncio, falha anônima ou
+resultado fabricado é falha gravíssima (`operator-order-2026-12-17-absent-tool-warns`;
+as ferramentas do host estão em
+[propriedade do AI Hub](runtime-first-and-ai-hub-ownership.md)).
 
 ## Execução
 
@@ -48,13 +49,14 @@ dono em coordenação com as demais sessões. Preserve gates e escopo
 `operator-order-2026-11-22-long-verbs-detached`).
 
 Bloqueio por sobrecarga do host vira trabalho de desempenho. Meça o gargalo
-e corrija no dono, em `~/ai-hub`, `~/flext` ou `~/rope`, por fix, forward,
-adopt e collaborate sobre a ponta da sessão que já trabalha ali: adote por
-merge `--no-ff` dessa ponta ([doutrina, item 4](agent-delivery-doctrine.md))
-e nunca tome a lane de uma sessão ativa. Quando o
-host liberar, um agente abre o PR, que segue até a integração, e a sessão
-retoma o seu plano. O mesmo protocolo rege o hotfix de falhas do ai-hub
-(`operator-order-2026-12-17-overload-optimizes-owners`).
+e corrija no dono por fix, forward, adopt e collaborate sobre a ponta da
+sessão que já trabalha ali: adote por merge `--no-ff` dessa ponta
+([doutrina, item 4](agent-delivery-doctrine.md)) e nunca tome a lane de uma
+sessão ativa. Quando o host liberar, um agente abre o PR, que segue até a
+integração, e a sessão retoma o seu plano. O mesmo protocolo rege o hotfix de
+falhas da aplicação gestora (`operator-order-2026-12-17-overload-optimizes-owners`;
+os donos no host estão em
+[propriedade do AI Hub](runtime-first-and-ai-hub-ownership.md)).
 
 Toda operação acima de 120 s, inclusive espera e suíte completa, é falha
 gravíssima. Meça fila e execução, perfile e corrija o dono sem abandonar o
