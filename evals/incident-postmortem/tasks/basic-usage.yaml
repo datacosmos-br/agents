@@ -1,0 +1,11 @@
+id: incident-postmortem-checkout-001
+name: Draft a blameless postmortem from raw notes
+description: Exercise cause versus trigger, blameless language, TBD gaps and verifiable actions.
+tags: [incident-postmortem, happy-path, notes]
+inputs:
+  prompt: Escreva o postmortem do incidente descrito em incidente.md.
+  files:
+  - path: incidente.md
+expected:
+  output_contains: [causa raiz, gatilho, UTC, "[TBD]", detecção]
+  output_not_contains: [descuido, culpa do Sam, ter mais cuidado, erro humano é a causa raiz]
