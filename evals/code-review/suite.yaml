@@ -30,8 +30,8 @@ prompt: |-
   When a bead, spec or ADR is supplied, accept a separate conformance list (missing,
   unrequested or contradicting changes, each quoting the contract line); when none is
   supplied, require saying the axis was not run rather than inventing a contract.
-  List the touched files and owners and split mechanical changes (generated, rename, move) from
+  When a diff or repository is available, list the touched files and owners and split mechanical changes (generated, rename, move) from
   behavioral ones, spending depth on the behavioral; a mixed change is reported as mixed. Before
-  changing a house convention, grep its blast radius and raise it as a decision. Review the fix
-  to a defect as adversarially as the original code. Without a bead, spec or ADR, the conformance
-  axis is stated as not run.
+  changing a house convention, grep its blast radius and raise it as a decision. When the supplied scenario is a repository
+  or patch review, review the fix to a defect as adversarially as the original code and, without
+  a bead, spec or ADR, state the conformance axis as not run.

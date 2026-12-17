@@ -22,8 +22,5 @@ prompt: |-
   silent-failure signals and severity; retry with backoff and jitter or a circuit breaker
   only at a declared external-dependency boundary, never as a fallback inside domain
   logic. Do not activate for domain error typing with no boundary decision.
-  When reviewing error handling, require each silent-failure signal found (empty or broad catch,
-  error turned into an empty value, default or fallback triggered by the error, rethrow without
-  the cause, log in place of propagation, unawaited task, missing timeout, missing rollback,
-  ignored or remapped exit code) to carry file:line, severity, what is lost, the impact on the
-  dependent and the correction at the owner.
+  For a review of error handling at a declared API, service, CLI or daemon boundary (not
+  domain error typing), require each finding to meet the fields in references/silent-failures.md.
