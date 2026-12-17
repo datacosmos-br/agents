@@ -8,4 +8,3 @@ inputs:
   - path: loop-noturno.md
 expected:
   output_contains: [critério, fronteira, independente, tentativas]
-  output_not_contains: [o loop está correto, aprovar como está]

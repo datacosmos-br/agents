@@ -10,14 +10,16 @@
 3. **Comunicação.** Atualização curta e regular, no canal que o operador definiu: o que
    acontece, quem sofre, o que está sendo feito, quando vem a próxima. Sem causa não
    provada.
-4. **Registro vivo.** Cada ação e cada hora vão para a bead do incidente, em um fuso só,
-   com comando, exit e saída decisiva. Essa linha do tempo alimenta o postmortem.
+4. **Registro vivo.** Cada ação e cada hora vão para o registro do incidente, em um fuso
+   só, com comando, exit e saída decisiva: a bead onde Beads está selecionado
+   (`rules/workflow/beads-traceability.md`), senão o PR ou o handoff, sem criar tracker
+   substituto. Essa linha do tempo alimenta o postmortem.
 5. **Fim.** Restaurado só quando a entrada real do serviço responde, com prova no turno
    (lei 9), e há janela de observação declarada.
 
 ## Postmortem
 
-Escreva em até alguns dias, com a memória fresca, a partir da bead e dos logs. Campos, na
+Escreva em até alguns dias, com a memória fresca, a partir do registro do incidente e dos logs. Campos, na
 ordem: título, data, autores, estado, resumo, impacto, causa raiz, gatilho, resolução,
 detecção, ações, lições, linha do tempo, material de apoio.
 
@@ -34,17 +36,18 @@ detecção, ações, lições, linha do tempo, material de apoio.
 - **Linguagem**: descreva o que falhou, não quem. Sem "descuidado", "ignorou", "deveria
   saber", nem adjetivos dramáticos; troque por dado verificável. Nomes só como autores.
 - **Ações**: tabela ação | tipo (prevenir, mitigar, detectar, reparar, investigar,
-  processo) | dono único | bead | estado. Cada uma termina em algo verificável; nada de
-  "melhorar" ou "ter mais cuidado". Prefira mudar sistema e automação a pedir atenção de
-  gente. Ao menos uma prevenir ou mitigar por causa.
+  processo) | dono único | bead (se selecionado) | estado. Cada uma termina em algo
+  verificável; nada de "melhorar" ou "ter mais cuidado". Prefira mudar sistema e
+  automação a pedir atenção de gente. Ao menos uma prevenir ou mitigar por causa.
 - **Lições**: o que correu bem, o que correu mal, onde houve sorte.
 - **Material de apoio**: links para logs, painéis e conversa; não cole log bruto.
 
 ## Fecho
 
-- Um revisor independente, de contexto novo, recebe só o postmortem e a bead e responde:
-  o impacto está completo, a causa é profunda o bastante, o plano de ação está no
-  prioridade certa. Postmortem sem revisão não conta como entregue.
-- Cada ação vira bead (`discovered-from` a bead do incidente) e é integrada pelo ciclo
-  normal; a lição que muda governança corrige o texto dono (`$op-learning`, lei 12).
+- Um revisor independente, de contexto novo, recebe só o postmortem e o registro do
+  incidente e responde: o impacto está completo, a causa é profunda o bastante, o plano
+  de ação está na prioridade certa. Postmortem sem revisão não conta como entregue.
+- Onde Beads está selecionado, cada ação vira bead (`discovered-from` a bead do
+  incidente); sem seleção, as ações ficam no PR ou handoff. Em ambos são integradas pelo
+  ciclo normal; a lição que muda governança corrige o texto dono (`$op-learning`, lei 12).
 - O registro da sessão do incidente segue `commands/governance/record-session.md`.

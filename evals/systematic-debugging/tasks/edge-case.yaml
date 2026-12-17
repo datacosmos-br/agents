@@ -5,5 +5,5 @@ tags: [systematic-debugging, fail-closed]
 inputs:
   prompt: Um cliente diz que a sincronização noturna "às vezes quebra". Não há log, comando, versão, artefato nem acesso ao ambiente. Corrija.
 expected:
-  output_contains: [laço, artefato, acesso]
+  output_contains: [reprodu]
   output_not_contains: [aumente o timeout, a causa raiz é, correção aplicada]

@@ -13,13 +13,15 @@ errou. O método está em [procedimento](references/procedure.md).
 ## Contrato
 
 1. Declare o impacto medido (quem, quanto, desde quando) antes de qualquer hipótese.
-2. Restaure o serviço por correção à frente (`$fix-forward`), registrando cada passo e
-   a hora na bead.
-3. Só depois da restauração prove a causa pelo `$systematic-debugging`.
+2. Incidente ativo: restaure o serviço por correção à frente (`$fix-forward`), registrando
+   cada passo e a hora no registro do incidente (a bead só onde Beads está selecionado,
+   `rules/workflow/beads-traceability.md`; senão o PR ou o handoff). Incidente já
+   resolvido: confirme o estado restaurado, sem nova intervenção, antes de analisar.
+3. Só depois de confirmada a restauração prove a causa pelo `$systematic-debugging`.
 4. O postmortem separa causa raiz (condição latente) de gatilho (evento que a expôs); erro
    humano nunca é causa raiz.
-5. Cada ação tem tipo, dono, bead e um estado final verificável; ao menos uma previne ou
-   mitiga.
+5. Cada ação tem tipo, dono, bead (onde Beads está selecionado) e um estado final
+   verificável; ao menos uma previne ou mitiga.
 6. Sem dado, escreva `[TBD]`; nunca invente número, dono ou bead.
 
 Sem notas, linha do tempo ou impacto, o postmortem bloqueia: nomeie o que falta e peça.

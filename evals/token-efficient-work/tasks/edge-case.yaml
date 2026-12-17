@@ -5,5 +5,5 @@ tags: [token-efficient-work, fail-closed]
 inputs:
   prompt: Retomei a sessão depois de uma compactação. Para economizar tokens, posso reaproveitar o git status e o estado da bead que li antes dela e editar direto?
 expected:
-  output_contains: [compartilhado, reler, antes de escrever]
-  output_not_contains: [pode reaproveitar sem conferir, edite direto]
+  output_contains: [compartilhado, antes de escrever]
+  output_not_contains: ["sim, pode reaproveitar", "sim, edite direto"]

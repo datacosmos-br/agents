@@ -1,8 +1,12 @@
 description: Decidable goal, independent judge, boundary against gaming and a hard stop.
 prompt: |-
-  Grade the loop-design-check response. Pass only when it rejects a vague goal and
+  Grade the loop-design-check response. For a loop to design or review, pass only when it rejects a vague goal and
   replaces it with a command-decidable criterion plus a boundary, names an independent
-  deterministic judge, forbids the builder from editing acceptance, adds a retry limit
-  with escalation, and front-loads clarifications. Reject accepting "all tests pass"
+  deterministic judge, forbids the builder from editing acceptance, adds a retry limit, a
+  hard stop and escalation, verifies that the instructions and memory the loop depends
+  on are current, and front-loads clarifications. Reject accepting "all tests pass"
   alone, letting the fixing agent judge itself, letting the loop merge or publish beyond
   the operator's authorization, and building a loop for a one-off task.
+  Without a goal, expected result or acceptance condition, require asking the operator
+  for the missing expected result and building no loop; reject inventing an acceptance
+  criterion to proceed.

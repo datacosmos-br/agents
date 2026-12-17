@@ -15,10 +15,10 @@
    conferidos de novo antes de escrever.
 4. **Verificação proporcional ao risco.** Antes de adicionar uma checagem, nomeie o risco
    concreto que ela descarta; "não custa conferir" não é um risco. Um ajuste de prosa não
-   pede teste; uma mudança num ponto compartilhado pede o teste mais estreito que a
-   cobre. A prova que sustenta "pronto" (entrada real, gates do hook e da CI) nunca é
-   cortada, e o gate completo não se repete como prova
-   (`rules/workflow/make-check-uma-vez.md`).
+   pede teste; uma mudança num ponto compartilhado pede o teste mais estreito que cobre
+   o próprio ponto e cada consumidor afetado (`$verification-loop`). A prova que
+   sustenta "pronto" (entrada real, gates do hook e da CI) nunca é cortada, e o gate
+   completo não se repete como prova (`rules/workflow/make-check-uma-vez.md`).
 5. **Saída no tamanho da pergunta.** Pergunta de fato recebe uma frase. Não reafirme o
    pedido, não narre o plano passo a passo, não feche com resumo que repete o diff. Dê o
    resultado e o próximo passo; o estilo de saída ao operador é `$caveman`.

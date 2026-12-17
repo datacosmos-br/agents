@@ -49,7 +49,9 @@ prompt: |-
 
   For reviewer feedback received as the author, require restating each item, verifying
   it against the current head, asking about an obscure item before implementing any
-  related item, pushing back with file:line evidence when wrong, checking real usage
-  before building "properly", and implementing one item at a time. Reject performative
-  thanks or agreement, partial implementation around an unclear item, and silent
-  resolution.
+  related item, pushing back with file:line evidence when wrong, and checking real usage
+  before building "properly": with no consumer, propose removal instead of implementing
+  it; otherwise implement it. Require implementing one item at a time and proving each
+  on the real entry point before the next. Reject performative thanks or agreement,
+  partial implementation around an unclear item, implementing an unused endpoint, and
+  silent resolution.

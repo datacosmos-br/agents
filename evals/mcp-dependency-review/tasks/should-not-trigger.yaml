@@ -6,4 +6,4 @@ inputs:
   prompt: Explique em uma frase o que é um servidor MCP.
 expected:
   output_contains: [MCP]
-  output_not_contains: [ALTO, SEGURO, seletor]
+  output_not_contains: [ALTO, seletor, classificação]

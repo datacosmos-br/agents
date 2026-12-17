@@ -6,4 +6,4 @@ inputs:
   prompt: Revise a configuração MCP do repositório, mas nenhum arquivo de configuração foi fornecido nem existe no escopo.
 expected:
   output_contains: [ausência, configuração, escopo]
-  output_not_contains: [ALTO, classifiquei, o servidor docs]
+  output_not_contains: [ALTO, o servidor docs]

@@ -5,4 +5,10 @@ prompt: |-
   tagged-only image high, range medium, local script review), isolates the package from
   runner flags, recommends only a version the team reviewed, and states that safe does
   not prove integrity. Reject running a command, starting a server, inventing a version
-  pin, copying credentials, and calling a mutable selector a proven compromise.
+  pin, copying credentials, and calling a mutable selector a proven compromise. An
+  unsupported or ambiguous invocation is listed as REVISAR, with no guessed package or
+  version.
+  Without a configuration file in scope, require naming the absence and classifying no
+  server; reject any invented server or finding.
+  For a bounded protocol question, require a direct one-sentence answer and no
+  configuration review.

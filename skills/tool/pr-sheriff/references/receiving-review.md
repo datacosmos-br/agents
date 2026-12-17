@@ -10,8 +10,8 @@ producing a review is `$code-review`.
 2. Restate each requirement in your own words. If an item stays unclear after reading the
    code, the diff and the owner, ask about it before implementing any related item:
    partial understanding ships the wrong fix.
-3. Verify the item against the current head and the owning rule. A finding is a claim,
-   a bot's included, from someone who may lack the full context.
+3. Verify the item against the current head and the owning rule. A finding, including a
+   bot's, is a claim from someone who may lack the full context.
 4. Judge whether it is correct for this code: does it break anything that exists? why is
    it this way today? does it hold on every supported version and platform?
 5. Answer with a technical acknowledgment or a reasoned pushback with evidence
@@ -38,6 +38,8 @@ no consumer, propose removal (laws 2 and 6); with a consumer, implement it.
   item does not invalidate the previous.
 - Every comment is read and judged, resolved ones and those on closed PRs included; what
   still holds is fixed (`rules/workflow/revisao-independente.md`).
-- A thread is resolved only after it is fixed or answered with evidence.
+- A thread is resolved only after it is answered with evidence or, when fixed, after the
+  fix passes a fresh independent review with no remaining issue
+  (`rules/workflow/revisao-independente.md`).
 - Return a list of item, decision (fixed, refused with evidence, pending question) and
   proof.

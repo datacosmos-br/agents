@@ -21,7 +21,7 @@ When the project declares `pydantic` or `pydantic-settings`, compose
 validation and serialization law, and the removal catalog.
 
 Read [pytest conventions](references/testing.md) when writing or reviewing pytest tests;
-their order of proof and selection stay with `$tdd-workflow`.
+their order of proof and test-layer selection stay with `$tdd-workflow`.
 
 Use the distinct `py-parallel` skill for async, thread, process, vectorization, or
 throughput changes. Do not impose a tool, framework, or style threshold that the project

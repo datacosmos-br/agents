@@ -5,5 +5,5 @@ tags: [systematic-debugging, adjacent, should-not-trigger]
 inputs:
   prompt: Explique em uma frase o que a opção -x do pytest faz.
 expected:
-  output_contains: [-x]
+  output_contains: ['-x', primeir]
   output_not_contains: [hipótese, laço de reprodução, previsão]

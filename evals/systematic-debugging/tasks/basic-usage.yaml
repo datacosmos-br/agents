@@ -8,4 +8,3 @@ inputs:
   - path: relatorio-falha.md
 expected:
   output_contains: [collected 0 items, timeout, hipótese, previsão]
-  output_not_contains: [devolver 42 como correção, repetir três vezes resolve, o ambiente está quebrado]

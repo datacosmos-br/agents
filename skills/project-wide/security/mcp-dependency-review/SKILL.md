@@ -21,6 +21,7 @@ estática: leia o texto, classifique cada seletor e nunca execute. O método est
    classificar um seletor.
 4. Nunca copie credencial, cabeçalho ou token para o relatório.
 5. Seletor mutável não prova vulnerabilidade; reporte o risco, não uma acusação.
-6. Recomende só uma versão exata que o time já revisou; sem ela, diga que é desconhecida.
+6. Recomende só a versão exata (pacote) ou o digest completo (imagem) que o time já
+   revisou; sem ele, diga que é desconhecido.
 
 Sem arquivo de configuração no escopo, nomeie a ausência e não classifique nada.

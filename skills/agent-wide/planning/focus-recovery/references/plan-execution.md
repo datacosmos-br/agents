@@ -36,12 +36,15 @@ confia no que já está feito, sem redescobrir. Para isso:
 - **Sessão sem diff também grava.** Árvore limpa é um fato a declarar, não motivo para
   pular o registro: restrições permanentes, pins e o modo como o sistema que funciona
   quebra valem mais que o commit; nunca fabrique um commit para parecer produtivo.
-- **Fecho sem prompt de retomada.** Quando a continuação já existe, feche o registro do
-  mesmo jeito (estado, lições, ambiente limpo, processos que você iniciou encerrados) sem
-  regenerar nem melhorar a continuação.
+- **Fecho sem prompt de retomada.** Quando a continuação já existe e foi reconciliada com
+  o estado real, feche o registro do mesmo jeito (estado, lições, ambiente limpo,
+  processos que você iniciou encerrados); se estiver desatualizada, atualize-a antes de
+  fechar.
 - **Quem iniciou outras sessões fecha por último.** O registro da sessão-mãe relata o
-  desfecho de cada filha a partir do estado real; filha que parou sem fechar é nomeada
-  como bloqueada, nunca encerrada em nome dela.
+  desfecho de cada filha a partir do estado real: filha ativa fica aberta e é registrada
+  como ativa; filha que parou sem fechar permanece aberta (`OPEN`) até haver um
+  bloqueador medido, e só então é nomeada `BLOQUEADA` com o bloqueador registrado; nunca
+  é encerrada em nome dela.
 
 ## 2. Beads são a verdade da execução
 

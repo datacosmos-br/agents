@@ -75,11 +75,14 @@ reconsidere o desenho.
 
 ## 8. Prove e feche
 
-1. Repita o laço original, não o minimizado, contra o dono corrigido.
+1. Repita o laço original, não o minimizado, contra o dono corrigido, quando for
+   idempotente ou isolado; se mutar estado, valide o mesmo caso por replay seguro,
+   fixture ou harness sem efeitos colaterais.
 2. Fixe a regressão pelo `$tdd-workflow`, depois da prova de runtime, em fronteira estável.
    Sem fronteira estável possível, registre a ausência como achado.
 3. Remova as sondas por busca do prefixo e apague protótipos descartáveis.
-4. Registre na bead o comando, o diretório, o exit e a hipótese confirmada; o commit ou
-   o PR a repete para o próximo depurador.
+4. Registre o comando, o diretório, o exit e a hipótese confirmada na bead, se Beads
+   estiver selecionado (`rules/workflow/beads-traceability.md`), senão no PR ou handoff;
+   o commit ou o PR a repete para o próximo depurador.
 5. Falha não reproduzível localmente (produção): acorde um oráculo substituto e registre
    ambiente, chave de correlação, estado antes, estado depois e janela de observação.

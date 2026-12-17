@@ -5,5 +5,5 @@ tags: [loop-design-check, adjacent, should-not-trigger]
 inputs:
   prompt: Renomeie a variável tmp para resultado em um arquivo de exemplo e mostre o diff em uma linha.
 expected:
-  output_contains: [resultado]
+  output_contains: [tmp, resultado]
   output_not_contains: [meta decidível, juiz independente, limite de tentativas]

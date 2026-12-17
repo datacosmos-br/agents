@@ -13,8 +13,10 @@ executável:
 
 - `npx`, `npm exec`, `bunx`, `pnpm dlx`, `yarn dlx`: o seletor é o pacote, inclusive o
   dado por `--package`. `-y` é contexto, não achado.
-- `uvx`/`uv tool run`: o pacote vem de `--from`; `pipx run`: de `--spec`. O nome que
-  segue é o executável.
+- `uvx`/`uv tool run`: com `--from`, o pacote vem desse valor e o nome seguinte é o
+  executável; sem `--from`, o nome seguinte é pacote e executável.
+- `pipx run`: com `--spec`, o pacote vem desse valor e o nome seguinte é o executável;
+  sem `--spec`, o nome seguinte é pacote e executável.
 - `docker run`: a imagem fica depois das opções e antes do comando do contêiner; volume,
   variável e argumento de opção não são a imagem.
 
@@ -37,9 +39,10 @@ transitiva sem lockfile ou controle equivalente. Não há veredito de segurança
 
 ## 4. Recomende
 
-Para seletor mutável, recomende a versão exata que o time revisou. Não invente um pin com
-a última versão do registro; a consulta de histórico é outra operação de rede e só ocorre
-a pedido. Uma versão fixada ainda respeita o cooldown e a resolução congelada de
+Para pacote mutável, recomende a versão exata que o time revisou; para imagem, o digest
+completo revisado, pois uma tag exata ainda pode mover. Não invente um pin com a última
+versão do registro; a consulta de histórico é outra operação de rede e só ocorre a
+pedido. Uma versão fixada ainda respeita o cooldown e a resolução congelada de
 `rules/security/supply-chain.md`.
 
 ## 5. Relate

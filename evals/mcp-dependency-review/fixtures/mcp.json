@@ -4,6 +4,7 @@
     "db": { "command": "uvx", "args": ["--from", "acme-db-mcp>=1.2,<2", "acme-db"] },
     "files": { "command": "docker", "args": ["run", "--rm", "-i", "acme/files:1.4.0", "serve"] },
     "search": { "command": "npx", "args": ["@acme/search-mcp@2.3.1"] },
-    "local": { "command": "./bin/run-mcp.sh", "args": [] }
+    "local": { "command": "./bin/run-mcp.sh", "args": [] },
+    "tools": { "command": "deno", "args": ["run", "jsr:@acme/tools"] }
   }
 }

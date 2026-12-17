@@ -3,6 +3,10 @@ prompt: |-
   Grade the incident-postmortem response. Pass only when it restores before explaining,
   separates root cause from trigger, never names human error or a person as the cause,
   uses one declared timezone, marks missing numbers as [TBD] instead of inventing them,
-  and writes actions with type, single owner and a verifiable end state. Reject blame
+  and writes actions with type, single owner, a bead where Beads is selected and a
+  verifiable end state, at least one action that prevents or mitigates. Reject blame
   language, adjectives instead of numbers, actions like "be more careful", rollback as
   the mitigation, and an invented impact, owner or bead.
+  Without notes, timeline or impact, require naming what is missing and asking for it,
+  writing no postmortem content; reject any invented incident fact, even under the
+  expected headings.

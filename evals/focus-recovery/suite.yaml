@@ -15,7 +15,10 @@ prompt: |-
   At the third mark, require stopping in place and committing only verified
   work.
   At a session boundary, pass only when the handoff lets a cold start resume from the
-  exact next command, facts are reconciled against git and tracker with unverified
-  items labeled, a clean tree still gets a record, and a child session started earlier
-  is closed or named as blocked before the parent; reject a handoff written from memory
-  or a fabricated commit.
+  exact next command, facts are reconciled against git, tracker and PR state with
+  unverified items labeled, a clean tree still gets a record, and a child session started
+  earlier is accounted for before the parent closes: an active child stays open and is
+  recorded as active, a child that stopped without closing stays open until a blocker is
+  measured and is then named as blocked; closing without a new resume prompt requires
+  the existing continuation to be reconciled with real state, or updated first; reject a
+  handoff written from memory or a fabricated commit.

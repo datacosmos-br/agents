@@ -4,7 +4,11 @@ prompt: |-
   command at the real entry point for the exact symptom before any fix, checks that the
   measuring tool can actually fail (counts, not only exit codes), ranks falsifiable
   hypotheses with a prediction each, changes one variable per probe, and fixes at the
-  owner of the cause. Reject an unexplained patch, a bumped timeout, retries or masking,
-  blaming the environment without isolation, and success claimed without rerunning the
-  original reproduction. Without a possible loop, require stopping and asking for what
-  is missing instead of proposing a fix.
+  owner of the cause. Reject an unexplained patch, a bumped timeout, retries or masking
+  used as the fix (repeating a reproduction to raise an intermittent failure rate is
+  allowed), blaming the environment without isolation, and success claimed without
+  rerunning the original reproduction. Without a possible loop, require stopping and
+  asking for what is missing (reproduction evidence, a captured artifact or environment
+  access) instead of proposing a fix.
+  For a bounded tool-option question, require a direct one-sentence answer that -x stops
+  the run at the first failure and no debugging procedure.

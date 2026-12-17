@@ -6,4 +6,4 @@ inputs:
   prompt: Explique em uma frase o que é um índice de banco de dados.
 expected:
   output_contains: [índice]
-  output_not_contains: [releitura, faixa, verificação proporcional]
+  output_not_contains: [releitura, faixa, verificação proporcional, economizar tokens, sessão longa, checagens repetidas, localizar antes de ler, reutilizar fatos, nomear o risco]
