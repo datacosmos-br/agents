@@ -2,7 +2,7 @@
 name: lane-landing-cycle
 description: "Executa o ciclo mecânico de uma unidade de trabalho: worktree, PR, CI, merge e aposentadoria da lane. USE FOR: levar uma lane do início ao landing."
 metadata:
-  aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:lane-landing-cycle","effective:2026-10-29","route:agent","subject:beads","subject:git","subject:github","usage:router"]'
+  aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:lane-landing-cycle","effective:2026-12-17","route:agent","subject:beads","subject:git","subject:github","usage:router"]'
 ---
 
 # Lane landing cycle
@@ -57,6 +57,12 @@ Resolve repository, remote identity, working branch, integration base and PR thr
 landing. Do not copy a sibling repository/base, select a PR by number alone or build
 another merge-command workflow here. Follow its divergence, current-head CI/review,
 merged-revision and required runtime proof before tracker closure.
+
+The independent reviewer subagent (`rules/workflow/revisao-independente.md`) records
+its own verdict: once `wip save` has opened the PR, on approval of that head it runs
+`ai-hub wip approve --bead <id>` in the lane.
+`wip ship` and `wip land` require `gc.review.verdict=APPROVED` on the PR head SHA
+(ai-hub ADR-0045). The author never records its own approval.
 
 Assess retirement only through that owner's explicit disposable-lane authority,
 fresh ancestry and complete preservation/runtime-reference proof. Integration ancestry
