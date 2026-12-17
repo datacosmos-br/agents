@@ -6,7 +6,7 @@ capsule_summary: |
   segurança ou lei.
   Todo texto gerado ou transformado (resposta, doc, ADR, PR, commit, bead, handoff) cumpre
   os invariantes de escopo exato, preservação de dados, mudança mínima e idioma da fonte.
-  Lacuna vira `[TODO]`; material vazio ou ambíguo bloqueia e pede o recorte. Ler tudo
+  Lacuna vira `[TODO]`; material vazio ou escopo ambíguo bloqueia e pede o recorte. Ler tudo
   antes, conferir contra o original depois; verdade e evidência seguem a lei 1.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
