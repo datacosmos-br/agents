@@ -47,7 +47,8 @@ Bloqueio por sobrecarga do host vira trabalho de desempenho. Meça o gargalo
 e corrija no dono, em `~/ai-hub`, `~/flext` ou `~/rope`, por fix, forward,
 adopt e collaborate sobre a ponta da sessão que já trabalha ali. Quando o
 host liberar, um agente abre o PR, que segue até a integração, e a sessão
-retoma o seu plano (`operator-order-2026-12-17-overload-optimizes-owners`).
+retoma o seu plano. O mesmo protocolo rege o hotfix de falhas do ai-hub
+(`operator-order-2026-12-17-overload-optimizes-owners`).
 
 Toda operação acima de 120 s, inclusive espera e suíte completa, é falha
 gravíssima. Meça fila e execução, perfile e corrija o dono sem abandonar o
