@@ -58,6 +58,11 @@ landing. Do not copy a sibling repository/base, select a PR by number alone or b
 another merge-command workflow here. Follow its divergence, current-head CI/review,
 merged-revision and required runtime proof before tracker closure.
 
+The independent reviewer subagent (`rules/workflow/revisao-independente.md`) records
+its own verdict: on approval it runs `ai-hub wip approve --bead <id>` in the lane.
+`wip ship` and `wip land` require `gc.review.verdict=APPROVED` on the PR head SHA
+(ai-hub ADR-0045). The author never records its own approval.
+
 Assess retirement only through that owner's explicit disposable-lane authority,
 fresh ancestry and complete preservation/runtime-reference proof. Integration ancestry
 alone authorizes no removal. Preserve adopted primary, integration, shared and foreign
