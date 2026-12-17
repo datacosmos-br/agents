@@ -1,0 +1,33 @@
+workspaces:
+  - name: Old Home
+    pages:
+      - title: Acme · Directory migration
+        last_edited: 2026-12-13
+        claims:
+          - "PR #93 awaits the operator: close without merge or adopt"
+          - "Keycloak delivery still needs confirmation"
+  - name: Company HQ
+    canonical: true
+    pages:
+      - title: Acme · Directory migration
+        last_edited: 2026-12-16
+        claims:
+          - "Integration cut at commit c18d8ffb"
+          - "Next step tracked in bead acme-g1sf"
+repository_files:
+  - path: docs/plan.md
+    links:
+      - "https://www.notion.so/acme-directory-migration"
+sources:
+  repository_tip: a1b2c3d4
+  pull_requests:
+    - number: 93
+      state: MERGED
+      merged_on: 2026-12-13
+  beads:
+    - id: acme-g1sf
+      status: open
+      note: "recommends closing PR #93 without merge"
+  operator_statement: "Keycloak was finished on 2026-12-17"
+  unreachable:
+    - OCI state for the hml and prd stacks

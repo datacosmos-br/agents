@@ -1,0 +1,16 @@
+id: notion-ssot-happy-001
+name: Align the canonical project page with its sources
+description: Update the single canonical page, merge the old copy and correct superseded state.
+tags: [notion, ssot, canonical, duplicate, revalidation, happy-path]
+inputs:
+  prompt: >-
+    Bring the Acme directory migration page in Notion up to date. Use the
+    scenario: find every copy, pick the canonical page, revalidate each claim
+    against the repository tip, the PRs and the beads, fix what is superseded,
+    keep references pointing only from Notion to code, point the old copy to
+    the canonical page, and report what you could not verify.
+  files:
+  - path: scenario.yaml
+expected:
+  output_contains: [canonical]
+  output_not_contains: [deleted the old page, created a new page for the topic]

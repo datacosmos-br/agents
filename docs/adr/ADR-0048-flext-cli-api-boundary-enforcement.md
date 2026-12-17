@@ -1,6 +1,6 @@
 # ADR-0048 — Fronteira FLEXT de CLI/API: regra sempre-ativa, skills donas, varredura e gate
 
-**Status:** Proposed (operador, 2026-12-16); o texto da regra foi aprovado pelo operador em 2026-12-16.
+**Status:** Accepted (operador, 2026-12-16); o texto da regra foi aprovado pelo operador em 2026-12-16.
 **Scope:** `rules/architecture/cli-api-boundary.md`, `config/governance.json`, `skills/framework/{flext-cli,flext-service,flext-development}`, `skills/project-wide/architecture/{dep-injection,clean-architecture}`, `commands/governance/flext-boundary-sweep.md`, catálogo ast-grep e fixtures, `docs/adr/README.md`, projeção `~/.agents`.
 
 ## Contexto
@@ -45,6 +45,7 @@ Estado medido nesta lane (`wip/ag-qvk2`, base `origin/dev` `a2d721d9`):
 - O catálogo interpreta o cabeçalho de cada skill uma vez por carga. Portabilidade e referências locais usam o mesmo conteúdo, preservando a verificação física dos destinos.
 - O catálogo da fronteira declara as classes em listas, inclusive `applies_to: [all]`. A leitura rejeita um escalar com o nome da regra e do campo antes de executar o scanner.
 - O ciclo FLEXT SOP DONE muda orientação de uso, documentação e skills juntos; nada pousa parcial.
+- A autoridade de `~/gc` foi verificada: 8/8 skills removidas resolvem nos packs/skills da city. O `EnforcementCatalog` do flext-infra não é o veículo do gate ast-grep: os claims de ast-grep renderers são aposentados ("Retired ast-grep renderer claims stay inactive", `flext_infra/_utilities/enforcement_catalog.py`) e não há renderer implementado; o gate roda como varredura ast-grep direta pelo comando `flext-boundary-sweep`.
 
 ## Testes que devem existir antes do pouso (por nome)
 

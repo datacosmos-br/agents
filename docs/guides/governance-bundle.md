@@ -85,9 +85,9 @@ Beads metadata. AI Hub binds the checkout to its existing Beads database and own
 provider activation. Keep local Dolt data out of Git.
 
 The test verbs' Testmon contract is declared in
-[`rules/workflow/canonical-commands.md`](../../rules/workflow/canonical-commands.md). CI
+[`rules/workflow/canonical-commands.md`](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md). CI
 runs the rows declared in
-[`rules/workflow/make-check-uma-vez.md`](../../rules/workflow/make-check-uma-vez.md).
+[`rules/workflow/make-check-uma-vez.md`](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/make-check-uma-vez.md).
 The Waza gate proves the projected suite schema, every skill/evaluation reference, the
 exact spec threshold, and token ceilings; model execution belongs to a selected AI Hub
 runtime and is not claimed by this package.
@@ -131,14 +131,14 @@ project-tree generation verb; its native gates validate the read-only bundle and
 packaged resources without replacing a local `.agents` tree.
 
 The `/reconcile-plans` command selects the
-[plan-reconciliation procedure](../../skills/tool/plan-reconciliation/references/procedure.md).
+[plan-reconciliation procedure](https://github.com/datacosmos-br/agents/blob/dev/skills/tool/plan-reconciliation/references/procedure.md).
 It composes the existing documentation, architecture, tracker-revalidation, and
 interruption owners. Collection adapters and projection destinations remain consumer
 configuration; AI Hub alone distributes the complete skill resources.
 
 Reconciliation transfers valid pending work to Beads and maintained documentation before
 retiring one fully accounted plan at a time; it does not implement historical proposals.
-The [tracker rule](../../rules/workflow/beads-traceability.md) makes `TODO.md` AI Hub's
+The [tracker rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md) makes `TODO.md` AI Hub's
 generated view of open issues, never an input. This governance contract does not claim
 that the automation is implemented or activated; real runtime and delivery receipts
 remain with AI Hub.

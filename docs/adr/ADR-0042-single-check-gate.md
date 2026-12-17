@@ -24,7 +24,7 @@ no `ci` target, and `release.yml` still ran `make ci`.
 ## Decision
 
 Local agents invoke the gate through `ai-hub run -- make check`. The
-[command policy](../../rules/workflow/canonical-commands.md) assigns platform
+[command policy](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) assigns platform
 selection and resource limits to FLEXT Infra. Hook and CI invocations stay
 inside their existing execution contexts.
 

@@ -32,5 +32,7 @@ When the change settles who owns a fact or removes a duplicated one, compose the
 owners first and keep only the FLEXT delta here: `$ssot` owns one writable authority per
 fact and `$dry` owns duplicate elimination. FLEXT architecture itself stays with the
 branch-matched flext-law above; these routes add no second authority.
+Lane closure routes to `rules/workflow/agent-delivery-doctrine.md` cycle step 9, its one
+owner: `wip close` never delivers work.
 Missing or conflicting authority stops only the dependent effect. A broken implementation
 is a pending repair, never a reason for another rule.
