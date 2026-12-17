@@ -89,4 +89,5 @@ evidence blocks the destructive retirement only, never authorizes forced removal
 A goal of at most 4k characters states the end and its acceptance; each phase fits in
 ten lines and runs in one subagent. The bead is the durable state for the phase, its
 evidence (command, cwd, exit, decisive output), the cursor and the open items. The chat
-is disposable; the bead is not.
+is disposable; the bead is not. Where no tracker is available, the PR carries that state
+(`rules/workflow/beads-traceability.md`).

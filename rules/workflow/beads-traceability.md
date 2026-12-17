@@ -13,7 +13,10 @@ nada. Sem seleção — sessão em nuvem, CI, clone avulso, máquina sem cidade 
 `bd` não é exigido nem usado: nada de `bd init`, banco embutido ou endpoint adivinhado;
 as demais regras seguem, e o PR carrega intenção, escopo, bead existente, evidência dos
 gates e bloqueios, que a sessão Gas City que retomar registra
-(`operator-order-2026-12-12-beads-only-where-selected`). Cada mudança de bead é checada
+(`operator-order-2026-12-12-beads-only-where-selected`). Toda exigência de bead em
+regra, skill, comando ou SOP vale só onde o tracker está selecionado e disponível; sem
+ele, nenhuma etapa espera, bloqueia ou falha por falta de bead
+(`operator-order-2026-12-17-bead-only-when-available`). Cada mudança de bead é checada
 contra estado registrado, histórico de integração, realidade medida e código integrado;
 a bead, nunca a realidade, é corrigida, e uma premissa aposentada fecha como obsoleta.
 Inventários conclusivos são ilimitados e planos; outras leituras ficam limitadas. Uma

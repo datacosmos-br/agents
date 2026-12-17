@@ -33,8 +33,9 @@ conferir no texto final se cada correção está certa; achado se corrige na cau
 por nova revisão. O ship e o land do ai-hub exigem `gc.review.verdict=APPROVED`
 preso ao SHA do head do PR (ADR-0045 do ai-hub); quem grava esse veredito é o
 próprio revisor, que depois do `wip save` abrir o PR roda
-`ai-hub wip approve --bead <id>` sobre o head revisado, e o autor
-nunca grava a própria aprovação
+`ai-hub wip approve --bead <id>` sobre o head revisado (sem tracker disponível, o
+veredito e o SHA revisado vão registrados no PR, pela
+[rastreabilidade](beads-traceability.md)), e o autor nunca grava a própria aprovação
 (`operator-order-2026-12-17-reviewer-records-verdict`).
 Nada é commitado, salvo, aberto como PR ou mesclado com aviso, erro ou
 implementação incompleta da lane; só a ref de preservação autorizada de
