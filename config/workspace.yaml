@@ -1,12 +1,10 @@
 # Handwritten topology SSOT consumed by `flext-infra codegen conform`.
 # conform never overwrites this input. Declare members/exclusions here.
 # This repository is an `internal` (non-FLEXT) standalone project: no
-# generated Make surface (`codegen: none`); its Beads identity lives in
-# config/beads.yaml, which ai-hub projects from the Gas City rig `agents`.
+# generated Make surface (`codegen: none`). Beads and Gas City are AI Hub
+# runtime components enabled per environment; flext-infra never declares them.
 version: 3
 name: agents
-ledger_id: agents
-ledger_prefix: ag
 repository:
   name: agents-governance
   distribution: agents-governance
@@ -44,6 +42,3 @@ exclusions: []
 integration:
   provider: datacosmos-br
   branch: dev
-repository_policy_overlays:
-  - project: agents-governance
-    beads_enabled: true
