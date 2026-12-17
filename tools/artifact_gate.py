@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 import cProfile
-import fcntl
 import hashlib
 import inspect
 import json
@@ -27,9 +26,9 @@ from typing import TYPE_CHECKING, Literal, NamedTuple, Self, cast
 from agents_governance import GovernanceBundle, catalog_resources
 
 if TYPE_CHECKING or __package__:
-    from tools.strict_subprocess import run_main, run_strict
+    from tools.strict_subprocess import acquire_lock, run_main, run_strict
 else:
-    from strict_subprocess import run_main, run_strict
+    from strict_subprocess import acquire_lock, run_main, run_strict
 
 _IGNORED_DIST_FILES = frozenset({".gitignore"})
 _DISTRIBUTION_COUNT = 2
@@ -557,7 +556,7 @@ def main() -> None:
         ),
         lock_path.open("a+b") as lock,
     ):
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        acquire_lock(lock, lock_path)
         _execute(mode, repository, cache_root, profile_root=profile_root)
 
 
