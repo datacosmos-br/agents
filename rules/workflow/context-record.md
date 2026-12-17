@@ -9,7 +9,9 @@ capsule_summary: |
   publique o checkpoint no OpenViking. Com o Notion disponível, cada tema tem uma
   única referência na Datacosmos HQ, com links às origens: é lida antes de agir e
   atualizada ao descobrir; fato fechado não volta como pergunta e todo [TODO] é
-  revalidado contra todas as fontes (`operator-order-2026-12-17-notion-hq-ssot`).
+  revalidado contra todas as fontes. Ponteiros têm direção: código-fonte nunca
+  aponta para o Notion; a bead pode apontar para o Notion; o Notion aponta para o
+  código, nunca para a bead (`operator-order-2026-12-17-notion-hq-ssot`).
   Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
@@ -48,12 +50,13 @@ correspondente enquanto acontece:
 - **docs/ADR** (dono da verdade escrita do projeto): no mesmo PR da mudança que
   descreve;
 - **referência do tema no Notion HQ** (dona do estado narrativo do tema, com o
-  Notion disponível): posição atual com links às origens — ADR, PR, commit, bead,
-  e-mail, Jira — e a ADR linkando de volta; atualize a referência existente em vez
-  de criar outra, e um [TODO] só fica depois de procurado em todas as fontes,
-  dizendo onde se procurou. As regras da HQ estão em
-  [Configuração das automações e skills da HQ](https://app.notion.com/p/4386cfaaaa1e817186bac6c75f7d619d)
-  e valem para toda sessão, automação e skill;
+  Notion disponível): posição atual com links às origens — ADR, PR, commit,
+  e-mail, Jira —, nunca à bead; atualize a referência existente em vez de criar
+  outra, e um [TODO] só fica depois de procurado em todas as fontes, dizendo onde
+  se procurou. Código-fonte, docs, ADRs, regras e skills do repositório não
+  apontam para o Notion; quem liga os dois lados é a bead, que pode citar a
+  referência. As regras da HQ valem para toda sessão, automação e skill, com as
+  adaptações de cada uma;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o
