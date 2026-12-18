@@ -139,6 +139,11 @@ def _validate_spec(spec: RuleSpec) -> None:
     if not spec.body.strip():
         msg = "rule body must be non-empty"
         raise ValueError(msg)
+    if spec.capsule_summary is not None and _DATED_OPERATOR_SLUG.search(
+        spec.capsule_summary
+    ):
+        msg = "capsule_summary must not contain dated operator slugs"
+        raise ValueError(msg)
     _validate_activation(spec)
     _validate_links_and_tags(spec)
 
