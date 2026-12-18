@@ -1,18 +1,15 @@
 ---
 description: Hook de commit é a execução única de make check; check à mão é duplicação
 capsule_summary: |
-  Execute cada comando local uma vez pelo executor canônico da aplicação gestora
-  (`<aplicação> run -- COMANDO [ARG...]`).
-  O hook de commit roda `make check`. Ciclo global: termine o trabalho, deixe o lint declarado
+  Cada comando local roda uma vez pelo executor canônico da aplicação gestora
+  (`<aplicação> run -- COMANDO [ARG...]`). Termine o trabalho, deixe o lint declarado
   verde, rode `make check` para convergir as projeções e corrija o resto sem desfazer a
-  geração (`operator-order-2026-12-05-lints-then-check-projection`). Repetir check como
-  prova e a suíte completa à mão antes do commit seguem proibidos; a verificação da lane
-  roda o lint e lê o PR, nunca `make check`. Entre edições: o verbo rápido
-  de lint declarado (`make lints` em FLEXT e onde adotado, agents incluído) e só os testes
-  estreitos da mudança (`make tests` em FLEXT e onde adotado, agents incluído). O hook
-  prova o commit só se o estado do checkout não muda depois dele. O que ele convergiu vai ao
+  geração. É proibido repetir check como prova ou rodar a suíte completa à mão antes do
+  commit; a verificação da lane roda o lint e lê o PR. Entre edições: `make lints` e só os
+  testes estreitos (`make tests`), em FLEXT e onde adotado. O hook de commit roda
+  `make check` e só prova o commit se o checkout não muda depois; o que convergiu vai ao
   índice e é commitado de novo; falha do hook se corrige na causa. Gate à mão só
-  diagnostica um vermelho já visto. Fork externo segue o upstream.
+  diagnostica vermelho já visto. Fork externo segue o upstream.
 metadata:
   aihub.tags: '["decision:ADR-0042","effective:2026-12-04","route:both"]'
 ---

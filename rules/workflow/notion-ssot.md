@@ -2,10 +2,11 @@
 description: Com o Notion disponível, todo tema tem uma só fonte na Datacosmos HQ, com origens citadas e fatos revalidados
 capsule_summary: |
   Com o Notion disponível, todo tema tem uma única página fonte na Datacosmos HQ,
-  que cita a origem de cada dado; conteúdo na Home HQ migra para a HQ com link à
-  origem. Antes de escrever, cobrar ou confirmar, revalide contra as fontes (e-mail
-  enviado, recebido, Jira, Drive, reuniões, agenda); fato encerrado não volta como
-  pergunta. Textos seguem as skills textuais.
+  lida antes de agir e atualizada ao descobrir, que cita a origem de cada dado; conteúdo
+  na Home HQ migra para a HQ com link à origem. Antes de escrever, cobrar ou confirmar,
+  revalide contra as fontes, e-mail enviado primeiro;
+  fato encerrado não volta como pergunta
+  (`operator-order-2026-12-17-notion-hq-ssot`).
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---

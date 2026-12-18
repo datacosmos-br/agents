@@ -1,15 +1,13 @@
 ---
 description: Execução segura e sem WIP - checkout do dono como diretório de trabalho, bead única no tracker selecionado, gate vermelho é trabalho, evidência por item em mutação em massa, lane-first e investigação com cadeia causal
 capsule_summary: |
-  Um comando que opera em outro repositório declara a worktree do dono como
-  diretório de trabalho da invocação: o cwd nunca é seletor. Antes de criar item de
-  tracker, busque equivalente no tracker selecionado; item existente é adotado,
-  nunca duplicado. Gate vermelho é trabalho, não relatório: repare ou escale com
-  causa medida, e nenhuma fase fecha com gate vermelho. Mutação de tracker em mais
-  de cinco itens carrega tabela de evidência por item antes da primeira escrita e
-  read-back depois. Lane abre pelo dono de lane disponível no projeto. Investigação
-  longa só continua enquanto produz cadeia causal escrita (sintoma, mecanismo,
-  prova, dono da correção).
+  Comando que opera em outro repositório declara a worktree do dono como diretório
+  de trabalho: o cwd nunca é seletor. Antes de criar item de tracker, busque equivalente;
+  o existente é adotado, nunca duplicado. Gate vermelho é trabalho: repare ou escale com
+  causa medida; nenhuma fase fecha com gate vermelho. Mutação de tracker em mais de cinco
+  itens carrega tabela de evidência por item antes da primeira escrita e read-back depois.
+  Lane abre pelo dono de lane do projeto. Investigação longa só continua enquanto produz
+  cadeia causal escrita (sintoma, mecanismo, prova, dono da correção).
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---

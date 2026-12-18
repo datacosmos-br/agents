@@ -2,9 +2,9 @@
 description: Registros são unidos sem duplicar e nenhuma operação destrói um fato observado; divergência se resolve por campo com evidência, sem forçar e sem descartar
 capsule_summary: |
   Um fato tem um dono; observação duplicada é consolidada com proveniência, nunca
-  descartada. Divergência entre fontes é investigada e resolvida por campo,
-  nomeando a fonte canônica com evidência. Ambiguidade nunca se resolve
-  descartando dado: a recusa estrita permanece até regra autorizada.
+  descartada. Divergência entre fontes é investigada e resolvida por campo, nomeando a
+  fonte canônica com evidência. Ambiguidade nunca se resolve descartando dado: a recusa
+  estrita permanece até regra autorizada.
 metadata:
   aihub.tags: '["decision:ADR-0046","effective:2026-12-15","route:both"]'
 ---

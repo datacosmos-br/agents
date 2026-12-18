@@ -1,18 +1,14 @@
 ---
 description: Toda sessão de agente lê o contexto no início, grava o durável ao descobrir e atualiza o cursor antes de compactar ou fechar
 capsule_summary: |
-  Toda sessão, manual ou coordenada pelo Gas City, executa o ciclo de contexto:
-  no início leia o OpenViking, a bead, o plano/handoff em disco e AGENTS.md/docs/ADR
-  do projeto; ao descobrir ou decidir algo durável grave a evidência na bead, a
-  memória no OpenViking e o doc/ADR no mesmo PR; antes de compactar, trocar de lane,
-  fazer handoff ou fechar atualize o cursor do plano com o próximo comando exato e
-  publique o checkpoint no OpenViking. Com o Notion disponível, cada tema tem uma
-  única referência na Datacosmos HQ, com links às origens: é lida antes de agir e
-  atualizada ao descobrir; fato fechado não volta como pergunta e todo [TODO] é
-  revalidado contra todas as fontes. Ponteiros têm direção: código-fonte nunca
-  aponta para o Notion; a bead pode apontar para o Notion; o Notion aponta para o
-  código, nunca para a bead (`operator-order-2026-12-17-notion-hq-ssot`).
-  Fechar sem esse ciclo deixa o trabalho como não registrado.
+  Toda sessão (manual ou Gas City) executa o ciclo de contexto: no início leia o
+  OpenViking, a bead, o plano/handoff e AGENTS.md/docs/ADR do projeto (com o Notion, a
+  referência do tema); ao descobrir ou decidir algo durável grave a evidência na bead, a
+  memória no OpenViking e o doc/ADR no mesmo PR; antes de compactar, trocar de lane, fazer
+  handoff ou fechar atualize o cursor do plano com o próximo comando exato e publique o
+  checkpoint no OpenViking. Todo [TODO] é revalidado contra todas as fontes. Código-fonte
+  nunca aponta para o Notion; a bead pode; o Notion aponta para o código, nunca para a
+  bead. Fechar sem esse ciclo deixa o trabalho como não registrado.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---

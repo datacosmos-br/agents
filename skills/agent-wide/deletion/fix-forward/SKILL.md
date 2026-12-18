@@ -1,6 +1,6 @@
 ---
 name: fix-forward
-description: "Adota trabalho concorrente e PRs de lanes sobrepostas corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou um gate vermelho herdado. DO NOT USE FOR: lane própria sem sobreposição (segue o ciclo normal da lane), ou conflito de autoridade que exige pergunta exata ao operador."
+description: "Adota trabalho concorrente e PRs sobrepostos corrigindo para frente, sem rollback. USE FOR: WIP, branch ou PR de outro ator no mesmo escopo, ou gate vermelho herdado. DO NOT USE FOR: lane própria sem sobreposição, ou conflito de autoridade que exige pergunta ao operador."
 metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---

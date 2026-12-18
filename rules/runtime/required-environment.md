@@ -1,10 +1,10 @@
 ---
 description: Valores de ambiente obrigatórios, credenciais de serviço e o keyring do operador
 capsule_summary: |
-  Todo daemon e spawner do AI Hub roda o binário integrado mais recente. O AI Hub
+  Todo daemon e spawner do AI Hub roda o binário integrado mais recente; o AI Hub
   entrega gatilhos e MCP de CRG e OpenViking a todo agente, repositório e worktree
-  configurado. Runtime, hook ou MCP falhando bloqueia trabalho dependente até
-  ser verificado no seu consumidor real.
+  configurado. Runtime, hook ou MCP falhando bloqueia o trabalho dependente até ser
+  verificado no consumidor real.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---

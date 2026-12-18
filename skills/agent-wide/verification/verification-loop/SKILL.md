@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: "Verifica uma mudança na entrada real e nos gates declarados. USE FOR: comprovar funcionamento, aprovação ou conclusão. DO NOT USE FOR: explicar um conceito sem avaliar uma entrega."
+description: "Verifica uma mudança na entrada real e nos gates declarados. USE FOR: comprovar funcionamento, aprovação ou conclusão. DO NOT USE FOR: explicar conceito sem avaliar entrega."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'

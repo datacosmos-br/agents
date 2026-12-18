@@ -1,17 +1,14 @@
 ---
 description: Toda tarefa roteia antes da primeira ação para a skill de processo que a governa, refinando o pedido e fechando em estilo caveman
 capsule_summary: |
-  Antes da primeira ação, roteie: pedido vago, amplo ou sem aceite passa por `prompt-enhancer`
-  (objetivo, escopo, aceite, uma pergunta só se necessário); construir algo novo passa
-  por `superpowers:brainstorming` e `superpowers:writing-plans`; código novo segue
-  `tdd-workflow`, preservando runtime antes da regressão; falha segue
-  `superpowers:systematic-debugging`;
-  nenhuma alegação de pronto sem `superpowers:verification-before-completion`; publicar
-  segue branch → PR → revisão → merge pela regra gitflow. Toda
-  saída ao operador fecha em `caveman`. Texto produzido ou transformado entra por
-  `text-improvement`, roteia à skill textual da intenção e cumpre
-  `communication/caveman`. Skill ausente no provedor não bloqueia: aplique o
-  procedimento vigente do catálogo, respeitando seu escopo.
+  Antes da primeira ação, roteie: pedido vago, amplo ou sem aceite passa por
+  `prompt-enhancer`; construir algo novo, por `superpowers:brainstorming` e
+  `superpowers:writing-plans`; código novo segue `tdd-workflow`, preservando runtime antes
+  da regressão; falha segue `superpowers:systematic-debugging`; nenhuma alegação de pronto
+  sem `superpowers:verification-before-completion`; publicar segue branch → PR → revisão →
+  merge pela regra gitflow. Toda saída ao operador fecha em `caveman`; texto produzido ou
+  transformado entra por `text-improvement`. Skill ausente no provedor não bloqueia:
+  aplique o procedimento vigente do catálogo, respeitando seu escopo.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---

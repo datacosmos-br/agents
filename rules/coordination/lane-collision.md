@@ -1,15 +1,13 @@
 ---
 description: Uma sessão trabalha em uma única lane; nunca edita a worktree, o branch ou o WIP de outra sessão
 capsule_summary: |
-  Uma sessão = uma lane = um bead + uma worktree própria. Identidade
-  `wip/<bead-id>` e worktree `~/<project>-wip-<bead-id>`; o bead é reivindicado
-  antes de editar. O checkout primário e `dev` são só integração: mudanças entram
-  por PR/merge, nunca por edição direta. Não editar, resetar, stashar ou forçar
-  push na lane de outra sessão. Adoção por merge sem fast-forward. Worktree/branch só é
-  removida pelo dono e após constar preservada no manifesto. Gate de admissão e
-  locks compartilhados não são burlados. Toda execução de agente, sessão ou subagente
-  roda com nice ≥ 10 e paralelismo nunca acima de 4; mais só pedindo ao operador com o
-  motivo (`operator-order-2026-12-05-load-cap`).
+  Uma sessão = uma lane = um bead + uma worktree própria (`wip/<bead-id>` em
+  `~/<project>-wip-<bead-id>`); o bead é reivindicado antes de editar. O checkout primário
+  e `dev` são só integração: mudanças entram por PR/merge. Não editar, resetar, stashar ou
+  forçar push na lane de outra sessão. Adoção por merge sem fast-forward. Worktree/branch
+  só sai pelo dono, após constar preservada no manifesto. Gate de admissão e locks
+  compartilhados não são burlados. Toda execução de agente, sessão ou subagente roda com
+  nice ≥ 10 e paralelismo ≤ 4; mais só pedindo ao operador com o motivo.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
