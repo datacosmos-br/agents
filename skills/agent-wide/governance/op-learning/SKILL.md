@@ -25,4 +25,9 @@ Cite decisão do operador só pelas palavras registradas do próprio operador; o
 verificado. Duas correções atuais que conflitam, ou uma que mudaria a especificação
 acordada, recebem uma pergunta precisa com os dois textos antes de qualquer edição.
 
+Antes de editar regra, confirme a mudança pretendida de X para Y, as divergências e a
+aplicação global; sem confirmação, não edite. A correção é aplicada em todas as fontes na
+mesma rodada - regra, skill, comando, ADR, config, projeção, memória e página do tema;
+nenhuma fica para depois.
+
 Quando nenhum texto que governa está errado, não mude nada.

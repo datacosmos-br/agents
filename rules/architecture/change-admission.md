@@ -24,6 +24,10 @@ Uma regra ajustada é aplicada em todas as fontes - regra, skill, comando, ADR, 
 projeção, memória e página do tema - na mesma mudança; cópia antiga em qualquer fonte é
 mudança incompleta.
 
+Toda alteração é anunciada como `de X para Y`, com divergências confirmadas e sugestão de
+aplicação global; sem confirmação, nada muda. A pergunta para só o ponto bloqueado; o resto
+continua no mesmo ciclo.
+
 Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com
 tudo isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discussão
 ([lei](../law.md) 1, `operator-order-2026-11-14-architecture-change-admission`):
