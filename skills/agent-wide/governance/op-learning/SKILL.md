@@ -22,7 +22,10 @@ texto do dono já não foi aplicado e se a projeção foi regenerada: uma corre�
 outra sessão indica um dos dois.
 
 Cite decisão do operador só pelas palavras registradas do próprio operador; o resto é não
-verificado. Duas correções atuais que conflitam, ou uma que mudaria a especificação
-acordada, recebem uma pergunta precisa com os dois textos antes de qualquer edição.
+verificado. Antes de editar, devolva em uma linha a mudança pretendida de→para e as
+divergências entre as palavras do operador e os textos vigentes; o que o operador não
+confirmou fica como sugestão global para ele decidir. Duas correções atuais que conflitam,
+ou uma que mudaria a especificação acordada, recebem uma pergunta precisa com os dois
+textos antes de qualquer edição.
 
 Quando nenhum texto que governa está errado, não mude nada.
