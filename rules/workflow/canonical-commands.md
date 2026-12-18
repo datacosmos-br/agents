@@ -19,10 +19,10 @@ CLI e API acionam o mesmo serviço por portas injetadas. Regras e recursos vêm
 da configuração. Adaptadores reutilizáveis isolam as ferramentas. Corrija
 capacidade ausente ou recusada no dono em fonte e testes. Não execute comandos
 manuais, scripts avulsos ou inline nem ajuste diretamente o estado gerenciado.
-Sem `bd`, `gc` ou `gh`, o comando emite WARNING com a ferramenta e o efeito
+Sem o tracker, o orquestrador ou o cliente de forja, o comando emite WARNING com a ferramenta e o efeito
 pendente, ou erro tipado; silêncio, falha anônima ou resultado fabricado é
-falha gravíssima (`operator-order-2026-12-17-absent-tool-warns`, ADR-0006 do
-ai-hub).
+falha gravíssima (`operator-order-2026-12-17-absent-tool-warns`, ADR-0006 da
+aplicação gestora).
 
 ## Execução
 
@@ -33,7 +33,9 @@ pipe, fallback ou contorno de hook. Responda à recusa conforme o classificador
 e a documentação do dono (`operator-order-2026-11-21-worktree-cwd-only`,
 `operator-order-2026-11-21-no-forbidden-command-forms`).
 
-Controle de versão, forge e tracker passam pelo fluxo de lane. Mensagens
+Controle de versão, forge e tracker passam pelo fluxo de lane. Não chame
+diretamente a CLI do tracker, do orquestrador ou do cliente de forja; o acesso
+passa pelo verbo de domínio ou de lane. Mensagens
 de commit e textos para tracker, forge ou mail vêm de arquivo pelo verbo de
 domínio. Para aguardar CI, use a espera nativa do verbo de verificação da lane.
 O adaptador acompanha os checks do SHA do PR até o resultado final, informando
@@ -48,12 +50,12 @@ dono em coordenação com as demais sessões. Preserve gates e escopo
 `operator-order-2026-11-22-long-verbs-detached`).
 
 Bloqueio por sobrecarga do host vira trabalho de desempenho. Meça o gargalo
-e corrija no dono, em `~/ai-hub`, `~/flext` ou `~/rope`, por fix, forward,
+e corrija no dono (a aplicação gestora, `~/flext` ou `~/rope`), por fix, forward,
 adopt e collaborate sobre a ponta da sessão que já trabalha ali: adote por
 merge `--no-ff` dessa ponta ([doutrina, item 4](agent-delivery-doctrine.md))
 e nunca tome a lane de uma sessão ativa. Quando o
 host liberar, um agente abre o PR, que segue até a integração, e a sessão
-retoma o seu plano. O mesmo protocolo rege o hotfix de falhas do ai-hub
+retoma o seu plano. O mesmo protocolo rege o hotfix de falhas da aplicação gestora
 (`operator-order-2026-12-17-overload-optimizes-owners`).
 
 Toda operação acima de 120 s, inclusive espera e suíte completa, é falha

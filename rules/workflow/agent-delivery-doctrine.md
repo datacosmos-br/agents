@@ -45,7 +45,7 @@ Ordens do operador para toda sessão, projeto e agente.
    ([comandos canônicos](canonical-commands.md), [lei 11](../law.md)), sem segunda lane.
 5. **Um dono por valor, arquivo e superfície** ([leis 2 e 6](../law.md)); fix de
    definição propaga atomicamente, sem compatibilidade.
-6. **Sem agradar.** O relato não agrada nem é otimista ou pessimista; o agente é dono
+6. **Sem agradar.** Sem otimismo nem pessimismo; o agente é dono
    inteiro do resultado, com fato e evidência pela [lei 1](../law.md)
    (`operator-order-2026-12-05-report-reality`).
 7. **Uma frente por vez, pelas nossas automações.** A sessão leva uma bead até mesclada
@@ -56,18 +56,18 @@ Ordens do operador para toda sessão, projeto e agente.
    contenção; bypass e erro silenciado são defeito ([leis 2, 4, 6, 8 e 10](../law.md))
    (`operator-order-2026-12-05-serial-use-automation`).
 8. **Docs, beads e planos primeiro.** Antes do código, doc, Bead e plano da mudança
-   estão atuais e registrados, sem texto desatualizado, divergente, duplicado,
-   desalinhado ou em idioma e discurso errados; plano, relatório ou objeto abandonado ou
+   estão atuais e registrados, sem texto desatualizado, divergente, duplicado ou
+   desalinhado, nem idioma ou discurso errados; plano, relatório ou objeto abandonado ou
    alheio ao repositório é removido ([leis 1 e 12](../law.md))
    (`operator-order-2026-12-05-docs-beads-plans-first`).
-9. **Cheque a decisão antes de perguntar.** Leia a decisão tomada, regras, leis e docs
-   antes de pedir autorização; nenhum muda sem o operador
+9. **Cheque a decisão antes de perguntar.** Leia decisão, regras, leis e docs antes de pedir
+   autorização; nenhum muda sem o operador
    ([admissão de mudança](../architecture/change-admission.md)). A definição mais nova
    revoga as anteriores assim que pedida; nada é presumido
    (`operator-order-2026-12-05-check-decisions-before-asking`).
 10. **Transição de depreciação.** Interface ou padrão novo admite `DeprecationWarning`
-    por no máximo uma semana após pousar; todo aviso achado é corrigido na hora, em todo
-    uso de interface e aplicação de padrão; exceção só documentada e autorizada pelo
+    por até uma semana após pousar; todo aviso achado é corrigido na hora em todo
+    uso; exceção só documentada e autorizada pelo
     operador (`operator-order-2026-12-05-deprecation-transition`).
 
 ## O ciclo de entrega
@@ -97,11 +97,11 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    (`operator-order-2026-12-05-author-plus-one-reviewer`, que substitui
    `operator-order-2026-12-04-two-independent-reviews`).
 7. **Commit, push, PR, merge.** Com testes estreitos, runtime e revisão verdes, commite
-   por paths explícitos e arquivo de mensagem. Push, PR no head exato, CI de integração
+   por paths explícitos e arquivo de mensagem; o hook de commit segue [make-check-uma-vez](make-check-uma-vez.md). Push, PR no head exato, CI de integração
    verde, merge. Nova mudança reabre em `make setup`.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
-   evidência; `wip close` nunca entrega trabalho (ADR-0052 do ai-hub).
+   evidência; `wip close` nunca entrega trabalho (ADR-0052 do gerenciador de lanes).
 
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.
