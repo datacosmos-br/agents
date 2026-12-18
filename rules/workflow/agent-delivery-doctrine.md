@@ -78,4 +78,13 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
    evidência; fechar a lane nunca entrega trabalho.
 
+## Escalonamento por risco (Fast-Path vs. Full-Path)
+
+- **Fast-Path** (correção local ≤ 30 linhas, ajuste de doc ou typo sem mudança de
+  contrato público): preflight em 1 comando, doc atualizada no mesmo PR do código e
+  validação pelos gates nativos (`make lints`, `make tests`, hook `make check`), sem
+  subagente revisor obrigatório.
+- **Full-Path** (mudança arquitetural, API pública, regra ou migração multi-repo):
+  ciclo completo acima com `session-preflight`, ADR e revisor independente.
+
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.
