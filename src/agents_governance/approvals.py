@@ -245,7 +245,12 @@ def _history_available(root: Path) -> bool:
     """
     status, stdout, stderr = read_git(root, "rev-parse", "--show-toplevel")
     if status == 0:
-        return Path(stdout.strip()).resolve() == root.resolve()
+        if Path(stdout.strip()).resolve() != root.resolve():
+            return False
+        shallow_status, shallow_out, _ = read_git(
+            root, "rev-parse", "--is-shallow-repository"
+        )
+        return not (shallow_status == 0 and shallow_out.strip() == "true")
     if "not a git repository" in stderr:
         return False
     msg = f"git history probe failed for {root}: {stderr.strip()}"
