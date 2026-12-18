@@ -17,8 +17,9 @@ regras donas [higiene de execução](execution-hygiene.md) e [doutrina de entreg
 agente](agent-delivery-doctrine.md).
 
 - **Item em voo fecha durável.** Antes de trocar de frente, o item aberto chega a um
-  estado que outra sessão retoma sem adivinhação pelo [ciclo de contexto](context-record.md)
-  - bead, memória no OpenViking e cursor em disco -, nunca só um deles.
+  estado que outra sessão retoma sem adivinhação pelo
+  [ciclo de contexto](context-record.md): bead, memória no OpenViking e cursor em
+  disco, nunca só um deles.
 - **Status declarado é o medido.** O relato nomeia o que fechou, o que falhou (exit e
   saída decisiva) e o que ficou pendente - nunca maquia resultado.
 - **Gancho de retomada.** Plano e status ficam escritos com o próximo comando exato;
