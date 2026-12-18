@@ -10,7 +10,8 @@
 
 **Status:** Accepted **Date:** 2026-09-10 **Scope:**
 `src/agents_governance/delivery.py`, `config/governance.json`,
-`tools/check_docs_links.py`, `Makefile`, `.gitignore` **Evidence:** measured capsule
+`src/agents_governance/gates/check_docs_links.py` (migrated from `tools/` by ADR-0008
+Amendment 2026-12-17), `Makefile`, `.gitignore` **Evidence:** measured capsule
 compositions on 2026-09-10 (beads ag-p4a.6/.8)
 
 ## Context
@@ -38,9 +39,9 @@ relative links) unenforced.
    exact always-on composition and raises with the full breakdown when prelude +
    bootstrap rule summaries + bootstrap skill index exceeds `budget - reserve`. Silence
    proves fit; the measured numbers are exposed on the bundle snapshot.
-3. **Docs linking gate** (`tools/check_docs_links.py`, wired into `make docs`): the ADR
-   index table is a bijection with physical ADR files, and every relative Markdown link
-   under `docs/` resolves. Stdlib-only so CI runs it bare.
+3. **Docs linking gate** (`src/agents_governance/gates/check_docs_links.py`, wired into
+   `make docs`): the ADR index table is a bijection with physical ADR files, and every
+   relative Markdown link under `docs/` resolves. Stdlib-only so CI runs it bare.
 4. **Marker reconciliation**: `.gitignore` names the canonical `managed-by` + version
    marker contract (ADR-0015) for materialized provider paths, replacing the ambiguous
    "AI Hub owner marker" wording.

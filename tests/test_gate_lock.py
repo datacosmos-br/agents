@@ -12,8 +12,9 @@ from pathlib import Path
 from typing import IO
 
 import pytest
-from tools import artifact_gate, strict_subprocess, waza_gate
-from tools.strict_subprocess import acquire_lock
+
+from agents_governance.gates import artifact_gate, strict_subprocess, waza_gate
+from agents_governance.gates.strict_subprocess import acquire_lock
 
 _POLLS_BEFORE_RELEASE = 2
 

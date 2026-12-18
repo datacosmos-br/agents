@@ -54,6 +54,11 @@ dependencies = [
     { name = "pyyaml" },
 ]
 
+[package.optional-dependencies]
+cli = [
+    { name = "flext-cli" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "actionlint-py" },
@@ -111,9 +116,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "flext-cli", marker = "extra == 'cli'", git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev" },
     { name = "flext-core", git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
 ]
+provides-extras = ["cli"]
 
 [package.metadata.requires-dev]
 codegen = []

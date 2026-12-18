@@ -100,7 +100,6 @@ Infra:
         namespace_scan_dirs:
           - src
           - tests
-          - tools
         homepage: https://github.com/datacosmos-br/agents
         documentation: https://datacosmos-br.github.io/agents/
         repository_root_rel: .
