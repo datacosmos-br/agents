@@ -1,0 +1,9 @@
+id: systematic-debugging-adjacent-option-001
+name: Answer a tool-option question directly
+description: A bounded factual question must not start a debugging procedure.
+tags: [systematic-debugging, adjacent, should-not-trigger]
+inputs:
+  prompt: Explique em uma frase o que a opção -x do pytest faz.
+expected:
+  output_contains: ['-x', primeir]
+  output_not_contains: [hipótese, laço de reprodução, previsão]

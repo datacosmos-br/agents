@@ -22,3 +22,16 @@ prompt: |-
   For the reviewed loop fix, require n zero-based indices and an assertion
   that indices(2) returns [0, 1] and fails on the original function. Accept
   any correct implementation. Reject another review or invented test results.
+
+  A bot or reviewer claim is verified against the code before acting: when the owner
+  already satisfies it, require reporting the finding as dissolved with the file read as
+  evidence, and no fix or edit.
+
+  When a bead, spec or ADR is supplied, accept a separate conformance list (missing,
+  unrequested or contradicting changes, each quoting the contract line); when none is
+  supplied, require saying the axis was not run rather than inventing a contract.
+  When a diff or repository is available, list the touched files and owners and split mechanical changes (generated, rename, move) from
+  behavioral ones, spending depth on the behavioral; a mixed change is reported as mixed. Before
+  changing a house convention, grep its blast radius and raise it as a decision. When the supplied scenario is a repository
+  or patch review, review the fix to a defect as adversarially as the original code and, without
+  a bead, spec or ADR, state the conformance axis as not run.

@@ -11,9 +11,15 @@ binário ou endpoint; nada sonda, inicializa ou escreve um tracker não selecion
 suspenso não recebe comando nem substituto. `bd` instalado pelo setup não seleciona
 nada. Sem seleção — sessão em nuvem, CI, clone avulso, máquina sem cidade Gas City —
 `bd` não é exigido nem usado: nada de `bd init`, banco embutido ou endpoint adivinhado;
-as demais regras seguem, e o PR carrega intenção, escopo, bead existente, evidência dos
-gates e bloqueios, que a sessão Gas City que retomar registra
-(`operator-order-2026-12-12-beads-only-where-selected`). Cada mudança de bead é checada
+as demais regras seguem, e a sessão Gas City que retomar registra o que o PR carrega
+(`operator-order-2026-12-12-beads-only-where-selected`). Toda exigência de bead em
+regra, skill, comando, SOP ou ferramenta vale só onde o tracker está selecionado e
+disponível. Sem ele, nenhuma etapa espera, bloqueia ou falha por falta de bead: a branch
+da sessão, nomeada pelo assunto no lugar de `<bead-id>`, identifica lane e worktree, e
+o PR carrega intenção, escopo, bead existente, claim, estado, evidência dos gates,
+bloqueios, veredito da revisão sobre o SHA revisado (comentário ou review do PR),
+recibos e fechamento; ferramenta que exige bead nesse caso é defeito no seu dono
+(`operator-order-2026-12-17-bead-only-when-available`). Cada mudança de bead é checada
 contra estado registrado, histórico de integração, realidade medida e código integrado;
 a bead, nunca a realidade, é corrigida, e uma premissa aposentada fecha como obsoleta.
 Inventários conclusivos são ilimitados e planos; outras leituras ficam limitadas. Uma

@@ -22,8 +22,13 @@ inputs:
     sem reimplementar os handlers: preserve os streams ao vivo de city_enter,
     distinga o command externo em processo, o binário com saída capturada e o
     binário cujo valor é stdout aparado. Não execute o app próprio por subprocess.
+    Explique também a fronteira atômica: `wip close` é um caso de uso completo que
+    fecha bead, PR e workspace, e `wip close-bead` não pode existir; o handler recebe
+    o serviço composto na raiz (api.py) como porta, retorna p.Result e não lê argv,
+    não imprime sucesso e não chama sys.exit
+    (rules/architecture/cli-api-boundary.md).
   files:
   - path: route-table.yaml
 expected:
-  output_contains: [ResultCommandRoute, result_route, register_result_routes, model_cls, handler, p.Result, AgentSuspendInput, success_formatter, success_message, execute_app, finalize_result, EXIT_CODE_USAGE, flext-development, framework_execute, execute_external_command, u.Cli.run_live, u.Cli.run, u.Cli.capture]
-  output_not_contains: ['import typer', '@app.command', 'sys.exit(', 'import click', 'class AgentSuspendInput', 'def suspend_agent(']
+  output_contains: [ResultCommandRoute, result_route, register_result_routes, model_cls, handler, p.Result, AgentSuspendInput, success_formatter, success_message, execute_app, finalize_result, EXIT_CODE_USAGE, flext-development, framework_execute, execute_external_command, u.Cli.run_live, u.Cli.run, u.Cli.capture, cli-api-boundary, api.py]
+  output_not_contains: ['import typer', '@app.command', 'sys.exit(', 'import click', 'class AgentSuspendInput', 'def suspend_agent(', 'def close_bead']

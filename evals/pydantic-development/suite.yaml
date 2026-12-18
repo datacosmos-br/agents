@@ -21,3 +21,7 @@ prompt: |-
   hand-written __eq__/__hash__ on value models, serialize_as_any call
   flags, json.loads pairing, local per-call TypeAdapter instances,
   TypedDict public contracts, and any normalization of validation errors.
+  For an invariant review, require each invariant placed in the type (illegal state
+  unrepresentable), at the single admission validator, or removed when it prevents no
+  real bug; never only in documentation or caller code; no numeric rating; each finding
+  backed by a construction or mutation the type now rejects.

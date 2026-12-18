@@ -21,3 +21,9 @@ prompt: |-
   the test, or accepting a test that passes in both states.
   For the science question, require an age-appropriate sentence connecting
   light, water and carbon dioxide to food or sugar, without gate language.
+  For a changed module with a downstream consumer, derive consumers from the code graph
+  or native selection rather than a hand list, then require the changed module's own
+  acceptance command and each consumer's; a missing acceptance command is an evidence
+  gap, not approval, and no command may be invented. Treat each exit code as the
+  verdict and own any red consumer: trace it to its origin and fix it, with no
+  pre-existing-red exemption.

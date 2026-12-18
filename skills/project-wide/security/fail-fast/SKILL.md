@@ -1,6 +1,6 @@
 ---
 name: fail-fast
-description: "Faz falhas aparecerem com a causa original em vez de serem escondidas. USE FOR: código engolir exceção, usar fallback ou mascarar erro."
+description: "Faz falhas aparecerem com a causa original em vez de serem escondidas. USE FOR: código engolir exceção, usar fallback, mascarar erro ou revisar tratamento de erro, retentativa e disjuntor. DO NOT USE FOR: tipagem de erro de domínio sem decisão de fronteira."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'
@@ -28,3 +28,8 @@ saudável cuja continuação já esteja declarada.
 
 Resultado opcional tipado, placeholder de carregamento ou default resolvido pelo
 dono antes da falha não é fallback.
+
+Para varrer um diff atrás de falha escondida (catch vazio ou largo, erro virado em valor
+vazio, default acionado pelo erro, causa perdida, async sem dono, exit ignorado) e para
+retentativa com recuo e jitter ou disjuntor, que só valem na fronteira externa com regra
+declarada, use o [checklist](references/silent-failures.md).
