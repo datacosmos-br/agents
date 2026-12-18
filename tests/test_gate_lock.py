@@ -16,6 +16,10 @@ import pytest
 from tools import artifact_gate, strict_subprocess, waza_gate
 from tools.strict_subprocess import acquire_lock
 
+# Lock waits are deliberate real-time proofs, so they carry the declared slow
+# budget instead of the ordinary timeout.
+pytestmark = [pytest.mark.slow]
+
 _POLLS_BEFORE_RELEASE = 2
 
 

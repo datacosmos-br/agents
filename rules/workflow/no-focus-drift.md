@@ -17,12 +17,12 @@ Aplica-se a toda sessão de agente. Decisão do operador de 2026-12-18. Regra
 (doutrina de entrega do agente).
 
 - **Item em voo fecha durável.** Antes de trocar de frente, o item aberto chega a um
-  estado que outra sessão retoma sem adivinhação: commit/save publicado ou cursor em
-  disco com o estado completo.
+  estado que outra sessão retoma sem adivinhação pelo ciclo de contexto [OP13] - bead,
+  memória no OpenViking e cursor em disco -, nunca só um deles.
 - **Status declarado é o medido.** O relato nomeia o que fechou, o que falhou (exit e
   saída decisiva) e o que ficou pendente - nunca maquia resultado.
 - **Gancho de retomada.** Plano e status ficam escritos com o próximo comando exato;
   adiar sem cursor é proibido.
 - **Sem repasse.** Pendência não é empurrada a outro agente nem ao operador: ou se
-  resolve, ou se registra o bloqueio exato (dono, comando que falha, o que libera) e
-  se continua o que não depende dele.
+  resolve, ou se registra e escala o bloqueio exato (dono, comando que falha, o que
+  libera) e se continua o que não depende dele.

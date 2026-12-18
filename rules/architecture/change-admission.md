@@ -46,8 +46,8 @@ nunca descartada em silêncio:
 1. reformule a correção como a mudança exata "de X para Y", citando o artefato e a
    seção;
 2. revalide contra os registros existentes e declare cada divergência antes de escrever;
-3. aplique no dono e projete nos consumidores (cápsula de governança, skills, docs/ADR,
-   tracker, memória) no mesmo passo;
+3. aplique no dono único e regenere as projeções gerenciadas (cápsula de governança,
+   skills, docs/ADR), registrando no tracker e na memória no mesmo passo;
 4. confirme ao operador o que mudou (de → para) e o que segue divergente;
 5. escale com o bloqueio exato o que não puder aplicar.
 
