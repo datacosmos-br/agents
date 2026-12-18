@@ -11,7 +11,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---
 
-# Notion como fonte única por tema
+# [R0031] Notion como fonte única por tema
 
 Ordem do operador de 17/12/2026. Delta da [lei](../law.md) para todo agente,
 sessão, skill e automação que lê ou escreve conhecimento da Datacosmos quando o

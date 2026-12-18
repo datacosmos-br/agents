@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected-or-opt-in","decision:ADR-0008","detect:marker:MLproject","detect:marker:dvc.lock","detect:marker:dvc.yaml","detect:opt-in:machine-learning","effective:2026-08-28","route:project","subject:mle","usage:on-demand"]'
 ---
 
-# Machine Learning Engineering
+# [S0066] Machine Learning Engineering
 
 Activate only for a repository with a declared ML marker or an explicit machine-learning
 request. Deterministic data processing does not activate it.

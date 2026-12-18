@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Contato com investidores
+# [S0036] Contato com investidores
 
 Escreva comunicação para investidores curta, concreta e fácil de colocar em prática.
 Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos,

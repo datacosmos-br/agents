@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-infra","effective:2026-11-03","route:project","subject:codemod","usage:on-demand"]'
 ---
 
-# codemod
+# [S0125] codemod
 
 Author the native codemod rules a repository applies through its declared verb (`make mod` in
 FLEXT, whose workspace guide `docs/guides/codemod-rules.md` owns the engine's keys and

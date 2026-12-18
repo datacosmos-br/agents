@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Crosspost
+# [S0024] Crosspost
 
 Distribua conteúdo entre plataformas sem transformá-lo no mesmo post falso em quatro
 fantasias. Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos,

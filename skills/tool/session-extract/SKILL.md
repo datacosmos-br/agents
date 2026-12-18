@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:session-extract","effective:2026-09-27","route:agent","subject:agents","supersedes:skill:claude-session-extract","supersedes:skill:poolside-session-extract","supersedes:skill:zcode-extract","usage:router"]'
 ---
 
-# Session Extract
+# [S0142] Session Extract
 
 Activate only for an explicit session extraction, inspection, resumption or
 reconciliation request. Resolve the configured workspace, the provider and the source

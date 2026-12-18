@@ -30,7 +30,7 @@ metadata:
   aihub.tags: '["decision:ADR-0040","effective:2026-12-05","route:both"]'
 ---
 
-# Doutrina de entrega do agente
+# [R0024] Doutrina de entrega do agente
 
 Ordens do operador para toda sessão, projeto e agente.
 

@@ -9,7 +9,7 @@ metadata:
   aihub.tags: '["decision:ADR-0046","effective:2026-12-15","route:both"]'
 ---
 
-# Reality and facts are never destroyed
+# [R0004] Reality and facts are never destroyed
 
 Authority: ADR-0046 (operator order, 2026-12-15; tracker `ag-usdv`, which holds
 the verbatim wording). Governed repositories apply it to every reconciled record.

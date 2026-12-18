@@ -12,7 +12,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:personal"]'
 ---
 
-# Varredura de lanes e worktrees
+# [R0029] Varredura de lanes e worktrees
 
 Uma lane é um worktree com branch e dono. A frota só chega a zero dangling se
 cada lane for preservada, concluída e registrada; apagar sem preservar é perda

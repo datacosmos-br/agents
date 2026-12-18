@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:dependency-injection","usage:router"]'
 ---
 
-# Dependency Injection
+# [S0083] Dependency Injection
 
 Applies to every change in an internal project; a third-party fork keeps its upstream
 style (`rules/architecture/checkout-topology.md`). The outcome is `rules/law.md` law 4.

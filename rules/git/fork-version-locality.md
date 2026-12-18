@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Localidade da versão do fork
+# [R0008] Localidade da versão do fork
 
 A versão de um fork gerenciado é o último release publicado do upstream mais um sufixo
 local: `+dc.N` (PEP 440) para Python, `-fc.N` onde o ecossistema usa essa forma. Esse

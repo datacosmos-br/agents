@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'
 ---
 
-# Make check
+# [S0106] Make check
 
 Activate when selecting or running a repository's validation; an ordinary writing request
 starts no provisioning.

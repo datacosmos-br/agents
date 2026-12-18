@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# SSOT
+# [S0088] SSOT
 
 Enforce exactly one writable authority for each necessary fact, policy, schema,
 contract, configuration value, or generation contract. Every other form is a typed

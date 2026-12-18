@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:playwright","effective:2026-09-07","extends:playwright-e2e","route:project","subject:playwright","subject:web","usage:on-demand"]'
 ---
 
-# Local web application testing
+# [S0145] Local web application testing
 
 Compose $playwright-e2e and resolve the current application's public behavior,
 authentication boundary, native test command and browser ownership first.

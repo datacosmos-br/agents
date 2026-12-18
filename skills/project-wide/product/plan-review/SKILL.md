@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:implementation-plan-review","usage:on-demand"]'
 ---
 
-# Implementation Plan Review
+# [S0095] Implementation Plan Review
 
 Activate to review or promote a concrete implementation plan before coding. Do not
 activate for source-code review, product discovery without approved intent, or

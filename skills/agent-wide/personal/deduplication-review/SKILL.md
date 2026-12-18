@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Revisão de duplicações
+# [S0025] Revisão de duplicações
 
 Limpe informação repetida sem encurtar o que é único. O método está em
 [procedimento](references/procedure.md).

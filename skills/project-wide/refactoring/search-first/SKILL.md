@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# Search First
+# [S0099] Search First
 
 Before changing code or configuration, take the first of these that gives the correct
 behavior (`rules/law.md` laws 2 and 3):

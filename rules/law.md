@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
-# A lei
+# [R0011] A lei
 
 Lei/regras sempre, por agente/sessão/projeto/worktree.
 Operador (ao vivo ou palavras registradas no tracker) > lei > qualquer outro texto; cumpra-o inteiro.

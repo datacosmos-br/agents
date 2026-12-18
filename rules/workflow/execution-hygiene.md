@@ -14,7 +14,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---
 
-# Higiene de execução
+# [R0028] Higiene de execução
 
 Aplica-se a toda sessão de agente, em qualquer projeto. Vem da reflexão de
 2026-12-16 (bead `ag-5943`, proposta registrada em `ag-t2s0`): cada item corrige

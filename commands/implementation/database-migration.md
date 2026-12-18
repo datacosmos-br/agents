@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# Database migration
+# [C0012] Database migration
 
 Treat `$ARGUMENTS` as the approved database change. Stop before mutation when the
 database, current schema, desired invariant, migration owner, or deployment constraints

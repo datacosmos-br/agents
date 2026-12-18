@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# Exclusão segura
+# [S0003] Exclusão segura
 
 Apague só alvos exatos e com dono, com contrato explícito de recuperação. Esta skill
 também vale quando um cutover aprovado substitui código rastreado: a substituição, a

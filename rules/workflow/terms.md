@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-18","route:both"]'
 ---
 
-# Termos
+# [R0035] Termos
 
 Cada termo vale no ambiente que o declara; um sistema ausente segue a regra do seu dono,
 nunca é presumido e nunca recebe substituto.

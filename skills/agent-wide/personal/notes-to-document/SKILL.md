@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Anotações em documento
+# [S0039] Anotações em documento
 
 Converta notas soltas em documento sem acrescentar fatos. O método está em
 [procedimento](references/procedure.md).

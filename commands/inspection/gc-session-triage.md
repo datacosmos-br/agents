@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-30","route:agent"]'
 ---
 
-# Gas City session triage
+# [C0017] Gas City session triage
 
 Treat `$ARGUMENTS` as one session ID or alias plus an optional city path. Require the
 target and reject an ambiguous or missing one before any command. Read the city's

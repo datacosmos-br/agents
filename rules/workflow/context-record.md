@@ -17,7 +17,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---
 
-# Ciclo de contexto da sessão
+# [R0027] Ciclo de contexto da sessão
 
 Delta da [lei](../law.md): uma sessão mantém três superfícies concordando sobre o
 mesmo trabalho — o tracker (bead), a memória (OpenViking) e o cursor em disco

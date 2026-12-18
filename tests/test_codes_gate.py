@@ -1,0 +1,77 @@
+"""Exercise the global artifact code registry.
+
+Copyright (c) 2026 Datacosmos. All rights reserved.
+SPDX-License-Identifier: MIT
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from tools.codes_gate import main
+
+_HEADER = """---
+description: fixture
+metadata:
+  aihub.tags: '["route:both"]'
+---
+
+"""
+
+
+def _artifact(root: Path, relative: str, title: str) -> Path:
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"{_HEADER}# {title}\n", encoding="utf-8")
+    return path
+
+
+def _catalog(root: Path) -> None:
+    _artifact(root, "rules/one.md", "One")
+    _artifact(root, "skills/alpha/SKILL.md", "Alpha")
+    _artifact(root, "skills/beta/SKILL.md", "Beta")
+    _artifact(root, "commands/run.md", "Run")
+    adr = root / "docs/adr/ADR-0007-decision.md"
+    adr.parent.mkdir(parents=True, exist_ok=True)
+    adr.write_text("# ADR-0007 - Decision\n", encoding="utf-8")
+
+
+def _index(root: Path) -> str:
+    return (root / "docs/codes-index.md").read_text(encoding="utf-8")
+
+
+def test_apply_is_stable_and_appends_new_codes(tmp_path: Path) -> None:
+    """Keep existing codes and append the next free one."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    first = _index(tmp_path)
+    assert "| S0001 | `skills/alpha/SKILL.md` |" in first
+    assert "| S0002 | `skills/beta/SKILL.md` |" in first
+    assert "| A0007 | `docs/adr/ADR-0007-decision.md` |" in first
+    _artifact(tmp_path, "skills/aaa/SKILL.md", "Aaa")
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    second = _index(tmp_path)
+    assert "| S0001 | `skills/alpha/SKILL.md` |" in second
+    assert "| S0002 | `skills/beta/SKILL.md` |" in second
+    assert "| S0003 | `skills/aaa/SKILL.md` |" in second
+
+
+def test_check_rejects_a_heading_code_mismatch(tmp_path: Path) -> None:
+    """Reject a heading that disagrees with the index."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    skill = tmp_path / "skills/alpha/SKILL.md"
+    tampered = skill.read_text(encoding="utf-8").replace("[S0001]", "[S0099]")
+    skill.write_text(tampered, encoding="utf-8")
+    with pytest.raises(ValueError, match="heading declares"):
+        main(["--mode", "check", "--root", str(tmp_path)])
+
+
+def test_check_rejects_a_missing_indexed_artifact(tmp_path: Path) -> None:
+    """Reject an index entry whose artifact disappeared."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    (tmp_path / "commands/run.md").unlink()
+    with pytest.raises(ValueError, match="indexed artifact is missing"):
+        main(["--mode", "check", "--root", str(tmp_path)])

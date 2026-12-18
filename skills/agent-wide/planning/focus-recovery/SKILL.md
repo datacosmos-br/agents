@@ -7,7 +7,7 @@ metadata:
   version: 1.1.0
 ---
 
-# Recuperação de foco do plano
+# [S0060] Recuperação de foco do plano
 
 Ative quando um plano de execução está ativo e um novo pedido, correção ou ajuste
 externo chega antes do próximo passo completar, quando drift de contexto ou perda por

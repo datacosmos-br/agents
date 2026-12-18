@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Anti Hardcode
+# [S0086] Anti Hardcode
 
 Activate for operator-, deployment-, environment-, tenant-, or installation-controlled
 values embedded outside their declared typed owner, including endpoints, providers,

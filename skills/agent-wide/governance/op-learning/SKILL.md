@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:operator-correction-learning","usage:router"]'
 ---
 
-# Aprendizado de correção do operador
+# [S0009] Aprendizado de correção do operador
 
 Ative quando o operador corrige comportamento. A correção vincula o escopo declarado e não
 concede preferência mais ampla.

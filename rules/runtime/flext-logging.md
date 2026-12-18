@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-18","route:both"]'
 ---
 
-# Log da FLEXT
+# [R0014] Log da FLEXT
 
 Só `u.trace/debug/info/warning/error/fatal`, uma vez na fronteira do impacto.
 

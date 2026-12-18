@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected", "decision:ADR-0038", "detect:dependency:python:flext-core", "detect:selected-tag:flext", "effective:2026-11-03", "extends:dry", "extends:py-dev", "extends:ssot", "route:project", "subject:flext", "subject:python", "usage:router"]'
 ---
 
-# FLEXT development routing
+# [S0071] FLEXT development routing
 
 Activate from the selected first-party FLEXT profile and current manifest evidence; a
 third-party fork keeps its upstream governance even when it depends on flext-core.

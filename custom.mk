@@ -10,6 +10,7 @@
 
 pre-check:
 	$(if $(filter Y C,$(CI)),,@$(UV_RUN) python tools/sync_beads_activation.py)
+	@$(UV_RUN) python tools/codes_gate.py --mode $(if $(filter Y C,$(CI)),check,apply)
 	@EVAL_YAML_MODE=$(if $(filter Y C,$(CI)),check,apply) $(UV_RUN) python tools/normalize_eval_yaml.py
 
 # post-check composes the repository's gates once, through the same handlers

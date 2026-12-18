@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-18","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---
 
-# Composição de serviços FLEXT
+# [S0075] Composição de serviços FLEXT
 
 Ative em um consumidor interno com `flext-core` ao declarar um serviço, compor suas
 portas, configurar seu runtime ou substituir composição manual por capacidades do

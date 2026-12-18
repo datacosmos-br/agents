@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-14","route:both"]'
 ---
 
-# Admissão de mudança
+# [R0001] Admissão de mudança
 
 Persista cada declaração do operador sob a [lei](../law.md), preservando seu escopo
 completo. O mecanismo que o operador nomeia é o dono da mudança: nunca o substitua por

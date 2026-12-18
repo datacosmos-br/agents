@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:dart:sdk:flutter","effective:2026-08-29","route:project","subject:dart","subject:flutter","supersedes:skill:flutter-development","usage:router"]'
 ---
 
-# Flutter Development
+# [S0076] Flutter Development
 
 Read [the procedure](references/procedure.md) for Dart packages and Flutter applications detected
 through their package manifest.

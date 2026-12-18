@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-27","route:project"]'
 ---
 
-# mcb handoff
+# [C0019] mcb handoff
 
 Treat `$ARGUMENTS` as either `--validate <file>` (check an existing handoff pointer)
 or `--bead <id>` (write the handoff set for that bead's session). The product is a

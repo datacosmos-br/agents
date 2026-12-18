@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# REST API Design
+# [S0097] REST API Design
 
 Activate for REST resource naming, HTTP methods, status codes, pagination, versioning,
 idempotency, and error contracts. Read the [complete procedure](references/procedure.md). GraphQL,

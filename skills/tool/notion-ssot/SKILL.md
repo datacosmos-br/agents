@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:notion-ssot","effective:2026-12-17","route:agent","subject:agents","subject:mcp","usage:router"]'
 ---
 
-# Notion como fonte única por tema
+# [S0136] Notion como fonte única por tema
 
 Delta da regra `workflow/context-record` (ciclo de contexto,
 `operator-order-2026-12-17-notion-ssot`): com o Notion conectado, cada tema

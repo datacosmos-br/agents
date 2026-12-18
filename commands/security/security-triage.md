@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# Security triage
+# [C0024] Security triage
 
 Require `$ARGUMENTS` to name one or more explicit repository roots. Reject an empty,
 nonexistent, symlinked, or ambiguous root before scanning. Use each repository's

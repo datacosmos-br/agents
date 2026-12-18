@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Product Capability
+# [S0096] Product Capability
 
 Activate when approved product intent exists but engineering still needs an explicit
 capability boundary. Do not activate for product discovery without an approved decision,

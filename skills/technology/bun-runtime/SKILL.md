@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:bun.lock","detect:marker:bun.lockb","effective:2026-08-28","route:project","subject:bun","usage:on-demand"]'
 ---
 
-# Bun Runtime
+# [S0109] Bun Runtime
 
 Activate only when project markers or an approved migration select Bun. A JavaScript or
 TypeScript source edit alone does not choose a runtime.

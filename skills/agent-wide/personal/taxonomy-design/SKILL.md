@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Desenho de taxonomia
+# [S0052] Desenho de taxonomia
 
 Proponha ou melhore a classificação de um conjunto de itens. O método está em
 [procedimento](references/procedure.md).

@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:personal"]'
 ---
 
-# Branch e pull request
+# [R0009] Branch e pull request
 
 Cada repositório declara sua branch de integração; promoção além dela precisa do
 operador. O trabalho continua no checkout autorizado, num worktree dedicado quando as

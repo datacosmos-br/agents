@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:agent-browser","effective:2026-08-28","route:agent","subject:agent-browser","usage:on-demand"]'
 ---
 
-# agent-browser
+# [S0121] agent-browser
 
 Activate only for an explicit browser interaction or browser-produced artifact. A
 source-only review, copied page text, or ordinary HTTP request does not activate this

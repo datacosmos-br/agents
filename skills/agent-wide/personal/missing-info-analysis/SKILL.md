@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Análise de lacunas
+# [S0038] Análise de lacunas
 
 Encontre o que falta no material fornecido sem inventar o que não está lá. O método está
 em [procedimento](references/procedure.md).

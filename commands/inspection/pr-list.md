@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# GitHub pull request list
+# [C0021] GitHub pull request list
 
 Treat `$ARGUMENTS` as an explicit repository plus optional `gh pr list` filters. Require
 the repository and reject unknown flags, malformed limits, or an ambiguous target before

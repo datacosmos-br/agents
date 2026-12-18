@@ -9,7 +9,7 @@ metadata:
 
 Before acting on any bead, verify it under `rules/workflow/beads-traceability.md`.
 
-# Gas City Change Lifecycle
+# [S0132] Gas City Change Lifecycle
 
 Activate only when the workflow explicitly selects a Gas City-coordinated change
 (`gc-city` skill); installation or detection is not selection. The city's own surfaces

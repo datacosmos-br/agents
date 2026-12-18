@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-10-28","route:agent"]'
 ---
 
-# Feature development
+# [C0013] Feature development
 
 Treat `$ARGUMENTS` as the approved feature contract. Refuse implementation when the
 requested outcome, consumer, boundary, or acceptance behavior is genuinely ambiguous.

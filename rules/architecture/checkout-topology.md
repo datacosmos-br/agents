@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Tipo de projeto e topologia de checkout
+# [R0002] Tipo de projeto e topologia de checkout
 
 Cada repositório declara um tipo, nunca inferido: `internal_flext`, `internal` ou
 `third_party_fork`. Geradores reescrevem apenas `internal_flext`, e nenhum cujo tipo seja

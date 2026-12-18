@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:config-schema-migration","usage:router"]'
 ---
 
-# Configuration Schema Migration
+# [S0087] Configuration Schema Migration
 
 Read [the complete procedure](references/procedure.md) before changing a configuration schema,
 serialized representation, environment mapping, loader, validator, or generated

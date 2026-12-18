@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Materiais para investidores
+# [S0035] Materiais para investidores
 
 Construa materiais para investidores consistentes, críveis e fáceis de defender. Siga o
 [procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de

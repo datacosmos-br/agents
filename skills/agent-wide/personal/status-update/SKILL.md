@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Atualização de status
+# [S0049] Atualização de status
 
 Resuma o andamento com evidência e data de corte. O método está em
 [procedimento](references/procedure.md).

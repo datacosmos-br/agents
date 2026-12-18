@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:internal","effective:2026-09-04","route:project","subject:language","supersedes:skill:runtime-language-level","usage:router"]'
 ---
 
-# Runtime language level
+# [S0117] Runtime language level
 
 Activate only for an internal project. Resolve the minimum runtime from the canonical
 manifest, then compare every compiler, formatter, linter, type checker, editor, build,

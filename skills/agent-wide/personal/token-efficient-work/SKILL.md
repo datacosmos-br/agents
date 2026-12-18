@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Trabalho econômico em tokens
+# [S0057] Trabalho econômico em tokens
 
 Cada leitura, checagem e frase de saída deve trazer informação que o agente ainda não
 tem. Esta skill reduz o excesso; a prova que a alegação de pronto exige continua

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:pyproject.toml","detect:marker:requirements-dev.txt","detect:marker:requirements.txt","effective:2026-08-29","extends:solid","route:project","subject:python","supersedes:skill:python-development","usage:router"]'
 ---
 
-# Python Development
+# [S0114] Python Development
 
 Apply the active project's Python version, dependency owner, public contracts, and
 canonical commands.

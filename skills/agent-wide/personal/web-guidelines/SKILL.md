@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Diretrizes de interface web
+# [S0059] Diretrizes de interface web
 
 Revise arquivos quanto à conformidade com as Web Interface Guidelines.
 

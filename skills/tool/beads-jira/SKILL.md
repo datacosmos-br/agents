@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:beads-jira","effective:2026-12-15","route:agent","subject:beads","subject:mcp","supersedes:skill:beads-jira-integration","usage:router"]'
 ---
 
-# Beads ↔ Jira pelo MCP Atlassian
+# [S0123] Beads ↔ Jira pelo MCP Atlassian
 
 `bd jira` e `bd config set jira.*` são exterminados: nenhum token Jira no store
 bd, nenhum push/pull pelo CLI do beads. O único canal é o MCP Atlassian no site

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-27","route:agent"]'
 ---
 
-# Record session
+# [C0006] Record session
 
 Run this at session close — before the handoff, because the handoff only
 points here. The role package for doing this as a dispatched job is the

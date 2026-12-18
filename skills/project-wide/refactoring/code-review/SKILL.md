@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:code-review-expert","usage:on-demand"]'
 ---
 
-# Revisão de mudanças
+# [S0098] Revisão de mudanças
 
 Identifique o diff, patch, índice ou intervalo solicitado. Fixe a base e a revisão
 quando disponíveis. Para um patch isolado, delimite o veredito às linhas fornecidas.

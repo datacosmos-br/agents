@@ -9,7 +9,7 @@ metadata:
 
 Before bead effects, verify the bead under `rules/workflow/beads-traceability.md`.
 
-# Gas City Workspace Lifecycle
+# [S0147] Gas City Workspace Lifecycle
 
 Activate only when the workflow explicitly selects a Gas City-managed workspace decision
 (`gc-city` skill); installation or detection is not selection. Derive all placement and

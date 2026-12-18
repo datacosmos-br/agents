@@ -14,7 +14,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-04","route:personal"]'
 ---
 
-# Daemons são baratos, limitados e compartilham o trabalho
+# [R0013] Daemons são baratos, limitados e compartilham o trabalho
 
 Daemons do AI Hub não devem pesar no desktop (`ag-6fih`). Vale para todo daemon,
 supervisor, watcher, hook e spawner.

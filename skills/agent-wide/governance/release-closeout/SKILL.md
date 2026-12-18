@@ -7,7 +7,7 @@ metadata:
   version: 1.2.0
 ---
 
-# Fechamento de release
+# [S0010] Fechamento de release
 
 Procedimento completo: [`references/procedure.md`](references/procedure.md) — preflight,
 evidência exigida, auditoria de zero resíduo e fechamento atômico.

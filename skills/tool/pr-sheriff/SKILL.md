@@ -8,7 +8,7 @@ metadata:
   version: 3.1.0
 ---
 
-# PR Sheriff
+# [S0140] PR Sheriff
 
 Activate only for explicit pull-request triage, landing or receiving review feedback in
 one repository selected by active configuration. Never infer a repository or scan an organization. Follow the

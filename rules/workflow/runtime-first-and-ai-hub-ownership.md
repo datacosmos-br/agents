@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-24","route:personal"]'
 ---
 
-# Propriedade do AI Hub
+# [R0033] Propriedade do AI Hub
 
 A ordem de entrega, adoção e propriedade de vermelhos está na
 [doutrina de entrega do agente](agent-delivery-doctrine.md); falhas de ambiente na

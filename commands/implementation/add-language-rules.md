@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# Add language rules
+# [C0010] Add language rules
 
 Treat `$ARGUMENTS` as the requested language and rule scope. Refuse to act when the
 language, target project, or required behavior is missing or ambiguous.

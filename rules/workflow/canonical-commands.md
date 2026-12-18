@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Comandos canônicos
+# [R0026] Comandos canônicos
 
 Agentes, skills, packs, fórmulas, moléculas e Beads usam o executor da aplicação
 gestora uma vez por comando local (`<aplicação> run -- COMANDO [ARG...]`). Ele

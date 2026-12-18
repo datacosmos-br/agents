@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:@modelcontextprotocol/sdk","detect:dependency:python:mcp","effective:2026-08-28","route:project","subject:mcp","supersedes:skill:mcp-server-patterns","usage:on-demand"]'
 ---
 
-# MCP Server Patterns
+# [S0135] MCP Server Patterns
 
 Activate only when a detected MCP SDK is being built, changed, or debugged. Before
 editing, read the pinned package and lock evidence, installed SDK surface, existing

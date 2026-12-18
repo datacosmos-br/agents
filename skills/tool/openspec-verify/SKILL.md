@@ -10,7 +10,7 @@ metadata:
   generatedBy: 1.1.1
 ---
 
-# OpenSpec Change Verification
+# [S0137] OpenSpec Change Verification
 
 Activate only when the project marker and installed owner interface are present. Require
 one explicit change identity; ambiguity stops without choosing a target.

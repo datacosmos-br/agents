@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-03","route:agent"]'
 ---
 
-# Plan handoff
+# [C0020] Plan handoff
 
 Treat `$ARGUMENTS` as one local plan directory. Require `00-index.md`; reject an
 ambiguous, missing, symlinked, or transcript-only handoff before any effect.

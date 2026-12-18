@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Plano de execução
+# [S0027] Plano de execução
 
 Converta as ideias em ações executáveis. O método está em
 [procedimento](references/procedure.md).

@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Testes observáveis
+# [R0022] Testes observáveis
 
 Resultados esperados vêm do contrato público, nunca do código sob teste, e valores de
 configuração são lidos do seu dono, nunca congelados. Testes nunca duplicam código de

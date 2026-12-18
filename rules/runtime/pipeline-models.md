@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Modelos do pipeline
+# [R0015] Modelos do pipeline
 
 Um agente, superfície ou projeção seleciona um modelo só da geração que o pipeline de
 modelos publicou; nada nomeia um modelo que o pipeline não propagou. O consumidor de

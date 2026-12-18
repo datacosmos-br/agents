@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Voz da marca
+# [S0018] Voz da marca
 
 Construa um perfil de voz durável a partir de material-fonte real, depois reutilize esse
 perfil em todo lugar em vez de re-derivar estilo do zero ou cair em copy genérica de IA.

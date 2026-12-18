@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Avaliação de argumentos
+# [S0014] Avaliação de argumentos
 
 Julgue a lógica do material fornecido e devolva avaliação estruturada sem alterar o
 original. O método está em [procedimento](references/procedure.md).

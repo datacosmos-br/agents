@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-01","supersedes:skill:opencode-session-handoff","usage:on-demand"]'
 ---
 
-# Handoff de sessão OpenCode
+# [S0040] Handoff de sessão OpenCode
 
 Ative quando um operador identifica uma sessão OpenCode e pede ao Codex para inspecioná-la,
 replanejá-la ou continuá-la. Leia o [procedimento de transição](references/handoff-procedure.md).

@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-27","route:project"]'
 ---
 
-# mcb cycle
+# [C0015] mcb cycle
 
 Treat `$ARGUMENTS` as the bead id, an optional branch slug, and an optional nextest
 match filter. Load the repository's `docs/developer/AGENT-OPERATIONS.md` runbook and

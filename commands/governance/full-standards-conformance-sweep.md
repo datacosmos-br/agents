@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-05","route:agent","supersedes:command:conformance-sweep","supersedes:command:full-standards-sweep"]'
 ---
 
-# Full-standards cleanup and conformance sweep
+# [C0003] Full-standards cleanup and conformance sweep
 
 Resolve the authorized scope from `$ARGUMENTS`, the current operator request and the
 canonical tracker; refuse to start when none names one. Read the active repository

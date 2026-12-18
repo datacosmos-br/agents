@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Refatoração de MD de Agente
+# [S0013] Refatoração de MD de Agente
 
 Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md
 etc.) para seguir os **princípios de divulgação progressiva** - mantendo o essencial na

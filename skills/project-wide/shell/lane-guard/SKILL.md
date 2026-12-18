@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Bash Guard Lane Execution
+# [S0105] Bash Guard Lane Execution
 
 Use the selector-free root Make contract of `rules/workflow/canonical-commands.md`:
 plain `git` and `make` from the session's checkout (its worktree when isolated). Run
