@@ -89,3 +89,27 @@ def test_removed_artifact_retires_its_code_without_reuse(tmp_path: Path) -> None
     final = _index(tmp_path)
     assert "| C0002 | `commands/new.md` | ativo |" in final
     assert "| C0001 | `commands/new.md`" not in final
+
+
+def test_renamed_artifact_keeps_its_code(tmp_path: Path) -> None:
+    """Move a code with its artifact instead of retiring it."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    (tmp_path / "rules/one.md").rename(tmp_path / "rules/renamed.md")
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    index = _index(tmp_path)
+    assert "| R0001 | `rules/renamed.md` | ativo |" in index
+    assert "`rules/one.md`" not in index
+
+
+def test_recreated_path_gets_a_new_code(tmp_path: Path) -> None:
+    """Never revive a retired code by its old path."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    (tmp_path / "commands/run.md").unlink()
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    _artifact(tmp_path, "commands/run.md", "Unrelated")
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    index = _index(tmp_path)
+    assert "| C0001 | `commands/run.md` | aposentado |" in index
+    assert "| C0002 | `commands/run.md` | ativo |" in index

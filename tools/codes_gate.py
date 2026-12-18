@@ -103,6 +103,69 @@ def _declared(root: Path) -> dict[str, tuple[str, bool]]:
     return declared
 
 
+def _heading_codes(artifacts: tuple[Artifact, ...]) -> dict[str, list[str]]:
+    codes: dict[str, list[str]] = {}
+    for artifact in artifacts:
+        artifact_code = _code(artifact.heading)
+        if artifact_code is not None:
+            codes.setdefault(artifact_code, []).append(artifact.relative)
+    return codes
+
+
+def _move_or_retire(
+    active: dict[str, str],
+    retired: dict[str, str],
+    known: set[str],
+    heading_codes: dict[str, list[str]],
+    *,
+    converge: bool,
+) -> None:
+    for path in sorted(set(active) - known):
+        code = active.pop(path)
+        if not converge:
+            msg = f"{INDEX}: active artifact is missing: {path} ({code})"
+            raise ValueError(msg)
+        candidates = [
+            candidate
+            for candidate in heading_codes.get(code, [])
+            if candidate not in active
+        ]
+        if len(candidates) == 1:
+            active[candidates[0]] = code
+        else:
+            retired[code] = path
+
+
+def _assign(
+    artifacts: tuple[Artifact, ...], active: dict[str, str], retired: dict[str, str]
+) -> None:
+    maxima = dict.fromkeys(_KINDS, 0)
+    for code in (*active.values(), *retired):
+        maxima[code[0]] = max(maxima[code[0]], int(code[1:]))
+    owned = set(active.values())
+    for artifact in sorted(artifacts, key=lambda item: item.relative):
+        if artifact.relative in active:
+            continue
+        if artifact.kind == "A":
+            number = _ADR.search(artifact.path.name)
+            if number is None:
+                msg = f"{artifact.path}: ADR name carries no number"
+                raise ValueError(msg)
+            code = f"A{number.group('number')}"
+            retired.pop(code, None)
+            if code in owned:
+                msg = f"{artifact.path}: ADR code already used: {code}"
+                raise ValueError(msg)
+        else:
+            if _code(artifact.heading) is not None:
+                msg = f"{artifact.path}: unindexed artifact declares a code"
+                raise ValueError(msg)
+            maxima[artifact.kind] += 1
+            code = f"{artifact.kind}{maxima[artifact.kind]:04d}"
+        owned.add(code)
+        active[artifact.relative] = code
+
+
 def _planned(
     artifacts: tuple[Artifact, ...],
     declared: dict[str, tuple[str, bool]],
@@ -112,41 +175,9 @@ def _planned(
     active = {path: code for code, (path, retired) in declared.items() if not retired}
     retired = {code: path for code, (path, gone) in declared.items() if gone}
     known = {artifact.relative for artifact in artifacts}
-    for path in sorted(set(active) - known):
-        code = active.pop(path)
-        if not converge:
-            msg = f"{INDEX}: active artifact is missing: {path} ({code})"
-            raise ValueError(msg)
-        retired[code] = path
-    maxima = dict.fromkeys(_KINDS, 0)
-    for code in (*active.values(), *retired):
-        maxima[code[0]] = max(maxima[code[0]], int(code[1:]))
-    used = set(active.values()) | set(retired)
-    for artifact in sorted(artifacts, key=lambda item: item.relative):
-        if artifact.relative in active:
-            continue
-        returned = next(
-            (code for code, path in retired.items() if path == artifact.relative),
-            None,
-        )
-        if returned is not None:
-            del retired[returned]
-            active[artifact.relative] = returned
-            continue
-        if artifact.kind == "A":
-            number = _ADR.search(artifact.path.name)
-            if number is None:
-                msg = f"{artifact.path}: ADR name carries no number"
-                raise ValueError(msg)
-            code = f"A{number.group('number')}"
-            if code in used:
-                msg = f"{artifact.path}: ADR code already used: {code}"
-                raise ValueError(msg)
-        else:
-            maxima[artifact.kind] += 1
-            code = f"{artifact.kind}{maxima[artifact.kind]:04d}"
-        used.add(code)
-        active[artifact.relative] = code
+    heading_codes = _heading_codes(artifacts)
+    _move_or_retire(active, retired, known, heading_codes, converge=converge)
+    _assign(artifacts, active, retired)
     return Registry(active, retired)
 
 
@@ -162,7 +193,7 @@ def _verify(artifacts: tuple[Artifact, ...], registry: Registry) -> None:
             msg = f"{INDEX}: active artifact is missing: {path}"
             raise ValueError(msg)
     for code, path in registry.retired.items():
-        if path in present:
+        if path in present and path not in registry.active:
             msg = f"{INDEX}: retired code {code} still owns {path}"
             raise ValueError(msg)
     for artifact in artifacts:

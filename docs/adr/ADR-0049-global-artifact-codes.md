@@ -12,7 +12,7 @@ referenciem por eles e que o mesmo padrão valha em documentos de projeto, ADRs,
 Notion, Confluence e Jira. Antes, um artefato era citado pelo caminho ou pelo nome, e o
 texto de uma regra era copiado em outra superfície; a cópia passava a divergir do dono.
 
-O catálogo medido tem 36 regras, 148 skills, 24 comandos e 32 ADRs. Nenhuma identidade
+O catálogo medido tem 36 regras, 148 skills, 24 comandos e 33 ADRs. Nenhuma identidade
 numérica estável existia para regra, skill ou comando; ADRs já têm número no nome.
 
 ## Decisão
@@ -43,7 +43,7 @@ numérica estável existia para regra, skill ou comando; ADRs já têm número n
 
 ## Consequências
 
-- Os 240 artefatos atuais declaram código; o índice é gerado e verificado.
+- Os 241 artefatos atuais declaram código; o índice é gerado e verificado.
 - Um código aposentado permanece no índice e nunca é entregue a outro artefato.
 - A referência fica curta e resolvível globalmente, e a duplicação de texto entre
   artefatos passa a ser detectável por revisão.

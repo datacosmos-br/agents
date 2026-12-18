@@ -28,6 +28,7 @@ acordada, recebem uma pergunta precisa com os dois textos antes de qualquer edi�
 Antes de editar regra, confirme a mudança pretendida de X para Y, as divergências e a
 aplicação global; sem confirmação, não edite. A correção é aplicada em todas as fontes na
 mesma rodada - regra, skill, comando, ADR, config, projeção, memória e página do tema,
-quando disponíveis; nenhuma fica para depois.
+quando disponíveis (existir no repositório ou a ferramenta estar acessível; a fonte pulada
+é reportada com o motivo); nenhuma fica para depois.
 
 Quando nenhum texto que governa está errado, não mude nada.
