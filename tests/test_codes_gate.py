@@ -115,6 +115,21 @@ def test_recreated_path_gets_a_new_code(tmp_path: Path) -> None:
     assert "| C0002 | `commands/run.md` | ativo |" in index
 
 
+def test_check_rejects_an_unindexed_adr(tmp_path: Path) -> None:
+    """Require every ADR to be present in the index."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    index = tmp_path / "docs/codes-index.md"
+    rows = [
+        line
+        for line in index.read_text(encoding="utf-8").splitlines()
+        if "ADR-0007" not in line
+    ]
+    index.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="artifact is not indexed"):
+        main(["--mode", "check", "--root", str(tmp_path)])
+
+
 def test_cross_category_move_is_not_transferred(tmp_path: Path) -> None:
     """Never carry a code across catalog categories."""
     _catalog(tmp_path)

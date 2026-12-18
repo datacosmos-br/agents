@@ -186,7 +186,17 @@ def _code(heading: str) -> str | None:
     return None if match is None else match.group("code")
 
 
-def _verify(artifacts: tuple[Artifact, ...], registry: Registry) -> None:
+def _require_indexed(artifacts: tuple[Artifact, ...], indexed: set[str]) -> None:
+    for artifact in artifacts:
+        if artifact.relative not in indexed:
+            msg = f"{INDEX}: artifact is not indexed: {artifact.relative}"
+            raise ValueError(msg)
+
+
+def _verify(
+    artifacts: tuple[Artifact, ...], registry: Registry, indexed: set[str]
+) -> None:
+    _require_indexed(artifacts, indexed)
     present = {artifact.relative for artifact in artifacts}
     for path in registry.active:
         if path not in present:
@@ -275,13 +285,15 @@ def main(argv: list[str] | None = None) -> None:
     if "--root" in arguments:
         root = Path(arguments[arguments.index("--root") + 1]).resolve()
     artifacts = _artifacts(root)
-    registry = _planned(artifacts, _declared(root), converge=mode == "apply")
+    declared = _declared(root)
+    registry = _planned(artifacts, declared, converge=mode == "apply")
     if mode == "apply":
         _apply(artifacts, registry.active)
         _write_index(root, registry)
         sys.stdout.write(f"codes applied: {len(artifacts)} artifacts\n")
         return
-    _verify(artifacts, registry)
+    indexed = {path for path, retired in declared.values() if not retired}
+    _verify(artifacts, registry, indexed)
     sys.stdout.write(f"codes verified: {len(artifacts)} artifacts\n")
 
 
