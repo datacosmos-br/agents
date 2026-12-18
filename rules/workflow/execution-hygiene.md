@@ -45,3 +45,5 @@ um desvio observado na execução real.
 - **Investigação com cadeia causal**: investigação longa continua só enquanto
   produz cadeia escrita - sintoma, mecanismo, prova e dono da correção; caso
   contrário é encerrada com o que foi medido.
+- **Hooks vinculam até o reparo no dono**: cumpra o hook no turno, mesmo errado, sem
+  pular ou contornar; a recusa é respondida no dono.

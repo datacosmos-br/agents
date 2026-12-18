@@ -14,6 +14,11 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
   grafo CRG ou o store OpenViking, e nunca rode seus comandos fora do AI Hub. O AI Hub é
   o único projetor e publicador. O dono de hooks é a coorte que o AI Hub declara
   atualmente (`config/agents.yaml`, AI Hub ADR-0045/0030), nunca presumida.
+- `AGENTS.md` compõe blocos de donos distintos: o prelúdio e a cápsula universais
+  vêm do Agents/AI Hub, e o escopo local do projeto - suas regras custom - pertence
+  ao próprio projeto e é preservado abaixo deles. Nenhum escritor altera o bloco do
+  outro; a projeção nunca apaga o escopo local, e o projeto o mantém atual e no seu
+  tamanho, servindo o que ele e o agente realmente precisam.
 - Toda config vive em `config/` do AI Hub sob seu domínio dono (workspaces, agents,
   tools, mcp, models, services) com uma SSOT; um projeto ajusta só pela sua override, e
   um worktree herda as permissões do seu workspace. Nunca duplique ou mantenha

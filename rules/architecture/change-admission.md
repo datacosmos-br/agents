@@ -20,6 +20,10 @@ ou brief delegado a assume antes do sim explícito. Um texto de regra que chegou
 branch sem isso é levado ao operador de imediato. Todo brief a um agente delegado
 carrega esta proibição.
 
+Uma regra ajustada é aplicada em todas as fontes - regra, skill, comando, ADR, config,
+projeção, memória e página do tema - na mesma mudança; cópia antiga em qualquer fonte é
+mudança incompleta.
+
 Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com
 tudo isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discussão
 ([lei](../law.md) 1, `operator-order-2026-11-14-architecture-change-admission`):

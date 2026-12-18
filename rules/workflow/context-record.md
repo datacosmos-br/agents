@@ -69,7 +69,10 @@ no cursor: objetivo, estado medido, itens concluídos com SHA, bloqueios com don
 e o próximo comando exato; publique o checkpoint no OpenViking e a próxima bead.
 Um trabalho integrado atualiza o documento de fechamento do projeto na ponta.
 Adote trabalho concorrente para a frente (lei 11): nunca reverta o registro de
-outro ator.
+outro ator. Registro superado é fechado no tracker, marcado "superado por" e
+arquivado no doc; no acervo local, o útil é consolidado no vigente do tema em
+trabalho, validado contra ele, e só então o superado é removido com marca de
+supressão, um a um - idade não decide sozinha.
 
 ## Fecho
 
