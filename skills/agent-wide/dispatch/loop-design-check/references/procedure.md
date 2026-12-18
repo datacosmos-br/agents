@@ -27,13 +27,13 @@
 
 Passe o loop por cada linha; um acerto manda o loop de volta.
 
-| Falha | Pergunta | Antídoto |
-| --- | --- | --- |
-| Meta é platitude certa: gira e gasta | O critério de saída decide por máquina? | Critério decidível por comando |
-| Verificação por aparência: diz "ok" e para | O juiz é o réu? Regra determinística? | Conferência, exit code e juiz independente |
-| Só "testes passam": o agente apaga os testes | Há fronteira do que não fazer, além do pronto? | Pronto mais fronteira juntos |
-| Conta com perguntar no meio: segue com a resposta errada | Existe esclarecimento só em execução? | Esclarecer tudo antes de lançar |
-| Instruções e memória velhas: erra mais rápido | Os documentos de que depende estão atuais? | Dono nomeado e revisão periódica |
+| Falha                                                    | Pergunta                                       | Antídoto                                   |
+| -------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------ |
+| Meta é platitude certa: gira e gasta                     | O critério de saída decide por máquina?        | Critério decidível por comando             |
+| Verificação por aparência: diz "ok" e para               | O juiz é o réu? Regra determinística?          | Conferência, exit code e juiz independente |
+| Só "testes passam": o agente apaga os testes             | Há fronteira do que não fazer, além do pronto? | Pronto mais fronteira juntos               |
+| Conta com perguntar no meio: segue com a resposta errada | Existe esclarecimento só em execução?          | Esclarecer tudo antes de lançar            |
+| Instruções e memória velhas: erra mais rápido            | Os documentos de que depende estão atuais?     | Dono nomeado e revisão periódica           |
 
 ## Limites de autoridade
 

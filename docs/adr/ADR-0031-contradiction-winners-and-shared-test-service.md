@@ -4,10 +4,10 @@
 
 - [Context](#context)
 - [Decision](#decision)
-  - [Reconciliation and TODO decision amendment — 2026-10-23](#reconciliation-and-todo-decision-amendment-2026-10-23)
-  - [Command catalog reconciliation - 2026-10-23](#command-catalog-reconciliation-2026-10-23)
+    - [Reconciliation and TODO decision amendment — 2026-10-23](#reconciliation-and-todo-decision-amendment-2026-10-23)
+    - [Command catalog reconciliation - 2026-10-23](#command-catalog-reconciliation-2026-10-23)
 - [Consequences](#consequences)
-  - [Artifact-only fixture storage amendment - 2026-10-26](#artifact-only-fixture-storage-amendment-2026-10-26)
+    - [Artifact-only fixture storage amendment - 2026-10-26](#artifact-only-fixture-storage-amendment-2026-10-26)
 
 <!-- TOC END -->
 

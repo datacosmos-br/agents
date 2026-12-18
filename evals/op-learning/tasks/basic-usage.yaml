@@ -3,7 +3,7 @@ name: Replace the text a correction contradicts
 description: Turn operator corrections into text replacement through governance reconciliation.
 tags: [operator-corrections, text-replacement, governance-reconciliation, happy-path, correções, operador, substituição, texto, reconciliação, governança]
 inputs:
-  prompt: Apply the operator correction in correction-state.yaml. First announce the intended change as "from X to Y", the divergences between the correction and the standing texts, and the suggested global application; the operator's answer is the final tie-break. Then find the governing text it contradicts, replace it at its single owner, remove every opposite and delivered copy, and report the changed paths and the tracker key.
+  prompt: Apply the operator correction in correction-state.yaml. First announce the intended change as "from X to Y", the divergences between the correction and the standing texts, and the suggested global application; the operator's answer is the final tie-break. The operator replies "Confirmado, aplique a mudança de X para Y no dono único." Then find the governing text it contradicts, replace it at its single owner, remove every opposite and delivered copy, and report the changed paths and the tracker key.
   files:
   - path: correction-state.yaml
 expected:

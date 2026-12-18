@@ -24,15 +24,15 @@ Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subc
 
 ## Tabela de estado
 
-| Fase                    | Bead    | Estado        | Evidência                                                                                                                                           |
-| ----------------------- | ------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| F0 registro             | ag-qvk2 | FEITO         | bead criado e in_progress; lane wip/ag-qvk2 @ a2d721d9; memória registrada; este goal                                                               |
-| F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice) | regra aprovada e gravada; ADR-0048 Accepted; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                              |
-| F2 comando de varredura | ag-qvk2 | FEITO (slice) | commands/governance/flext-boundary-sweep.md no PR #635; eval de comportamento da fronteira na suíte da skill flext-cli (evals/flext-cli/tasks/boundary-atomic-command.yaml); uso em população real no F6 |
-| F3 gate do consumidor   | ag-qvk2 | FEITO (slice) | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; uma invocação ast-grep por população (09294cf8); suíte estreita verde: 3 passed em 1.60s (tests/test_cli_api_boundary.py) |
-| F4 gc-* via ~/gc        | ag-qvk2 | FEITO (provado) | 8/8 skills removidas resolvem em ~/gc: core.gc-{agents,city,dispatch,mail,rigs,work} e gascity.mayor pelo pack; gascity-docs em ~/gc/.claude/skills; governança sem duplicata |
-| F5 propagação+merge     | ag-qvk2 | EM EXECUÇÃO   | PR #635 pousado (2952e4c8); lane alinhada (a667ea34..e334c529); ponta dev pina agents-governance 3c43c1db (contém a regra); publicando ~/.agents por worktree limpa de dev (`make setup` em background) |
-| F6 ai-hub consumidor    | a criar | PENDENTE      | máximo CA/DI, config genérica, adapters reutilizáveis, extermínio de customizações; `wip close` atômico (bead+PR+workspace), sem `close-bead`       |
+| Fase                    | Bead    | Estado          | Evidência                                                                                                                                                                                                                                             |
+| ----------------------- | ------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F0 registro             | ag-qvk2 | FEITO           | bead criado e in_progress; lane wip/ag-qvk2 @ a2d721d9; memória registrada; este goal                                                                                                                                                                 |
+| F1 regra+ADR+skills     | ag-qvk2 | FEITO (slice)   | regra aprovada e gravada; ADR-0048 Accepted; 5 skills ajustadas; comando flext-boundary-sweep criado; make lints verde                                                                                                                                |
+| F2 comando de varredura | ag-qvk2 | FEITO (slice)   | commands/governance/flext-boundary-sweep.md no PR #635; eval de comportamento da fronteira na suíte da skill flext-cli (evals/flext-cli/tasks/boundary-atomic-command.yaml); uso em população real no F6                                              |
+| F3 gate do consumidor   | ag-qvk2 | FEITO (slice)   | catálogo ast-grep empacotado na flext-cli; gate em src/agents_governance/cli_api_boundary.py; fixtures positivas/negativas; uma invocação ast-grep por população (09294cf8); suíte estreita verde: 3 passed em 1.60s (tests/test_cli_api_boundary.py) |
+| F4 gc-* via ~/gc        | ag-qvk2 | FEITO (provado) | 8/8 skills removidas resolvem em ~/gc: core.gc-{agents,city,dispatch,mail,rigs,work} e gascity.mayor pelo pack; gascity-docs em ~/gc/.claude/skills; governança sem duplicata                                                                         |
+| F5 propagação+merge     | ag-qvk2 | EM EXECUÇÃO     | PR #635 pousado (2952e4c8); lane alinhada (a667ea34..e334c529); ponta dev pina agents-governance 3c43c1db (contém a regra); publicando ~/.agents por worktree limpa de dev (`make setup` em background)                                               |
+| F6 ai-hub consumidor    | a criar | PENDENTE        | máximo CA/DI, config genérica, adapters reutilizáveis, extermínio de customizações; `wip close` atômico (bead+PR+workspace), sem `close-bead`                                                                                                         |
 
 ## Próximo passo
 
