@@ -19,8 +19,6 @@ import hashlib
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from agents_governance.approvals import approval_tags
-
 if TYPE_CHECKING:
     from agents_governance.bundle import GovernanceBundle
 
@@ -28,12 +26,10 @@ CAPSULE_MARKER = "AIHUB-GOVERNANCE-CAPSULE v1"
 OPCODE_MARKER = "AIHUB-GOVERNANCE"
 
 _CAPSULE_INTRO = (
-    "This projection is derived from `GovernanceBundle`; edit canonical "
-    "`AGENTS.md`, `rules/`, `skills/`, or `commands/`, never this output. "
-    "AI Hub owns publication and provider activation. The operator's newest "
-    "request has precedence. Provider hooks are delivery mechanisms, not policy "
-    "owners. Each rule below is the standing summary of its canonical file in "
-    "`rules/`; open that file when a decision turns on its detail."
+    "Derived from `GovernanceBundle`; edit canonical `AGENTS.md`, `rules/`, "
+    "`skills/`, or `commands/`. AI Hub owns publication and provider activation. "
+    "The operator's newest request has precedence. Open `rules/` when detail is "
+    "needed."
 )
 
 
@@ -90,11 +86,7 @@ def render_capsule(bundle: GovernanceBundle) -> Capsule:
             f"## Rule `{rule.identity}`",
             "",
             summary.strip(),
-            "",
         ])
-        approves = approval_tags(rule.tags)
-        if approves:
-            lines.append(f"<!-- aihub.approval: {'; '.join(approves)} -->")
     lines.extend([
         "",
         "## Capability indexes",
