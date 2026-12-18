@@ -12,7 +12,9 @@ metadata:
 
 # Sem desvio de foco
 
-Aplica-se a toda sessão de agente. Decisão do operador de 2026-12-18.
+Aplica-se a toda sessão de agente. Decisão do operador de 2026-12-18. Regra
+[OP17]; projeção das regras donas `R-EXE` (higiene de execução) e `R-DOC`
+(doutrina de entrega do agente).
 
 - **Item em voo fecha durável.** Antes de trocar de frente, o item aberto chega a um
   estado que outra sessão retoma sem adivinhação: commit/save publicado ou cursor em

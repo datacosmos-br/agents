@@ -14,6 +14,10 @@ from unittest import IsolatedAsyncioTestCase
 
 import pytest
 
+# Real webapp servers carry the declared slow budget, so host I/O latency
+# never turns a real-process proof into an ordinary timeout.
+pytestmark = [pytest.mark.slow]
+
 HELPER = (
     Path(__file__).resolve().parents[1]
     / "skills/tool/webapp-test/scripts/with_server.py"
