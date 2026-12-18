@@ -11,10 +11,13 @@ Ative quando o operador corrige comportamento. A correção vincula o escopo dec
 concede preferência mais ampla.
 
 Uma correção substitui texto; nunca adiciona cláusula, papel de avaliação ou regra nova.
-Encontre o texto que governa o que ela contradiz (regra, skill, ADR, AGENTS, memória ou
-plano), reescreva esse texto no seu dono único, e apague todo oposto e toda cópia entregue
-obsoleta na mesma mudança. O resultado não é maior que o substituído. As palavras do
-operador vivem no tracker e o texto cita a chave (`rules/law.md` 12).
+Antes de editar, anuncie de que para o que (atual → proposto), confirme as divergências
+entre as palavras do operador e os textos vigentes e apresente as sugestões de aplicação
+global; a resposta do operador é a última instância de desempate. Encontre o texto que
+governa o que ela contradiz (regra, skill, ADR, AGENTS, memória ou plano), reescreva no
+dono único e apague todo oposto e cópia obsoleta na mesma mudança; o resultado não é
+maior que o substituído. As palavras do operador vivem no tracker e o texto cita a
+chave (`rules/law.md` 12).
 
 Escreva o resultado geral, nunca o incidente. Um valor mutável é nomeado pelo seu dono,
 nunca copiado; um invariante é dito uma vez, no seu dono. Antes de reescrever, confira se o
@@ -24,7 +27,8 @@ outra sessão indica um dos dois.
 Cite decisão do operador só pelas palavras registradas do próprio operador; o resto é não
 verificado. Antes de editar, devolva em uma linha a mudança pretendida de→para e as
 divergências entre as palavras do operador e os textos vigentes; o que o operador não
-confirmou fica como sugestão global para ele decidir. Duas correções atuais que conflitam,
+confirmou fica como sugestão de uso global, pendente da confirmação dele e sem aplicação
+fora do escopo declarado. Duas correções atuais que conflitam,
 ou uma que mudaria a especificação acordada, recebem uma pergunta precisa com os dois
 textos antes de qualquer edição.
 
