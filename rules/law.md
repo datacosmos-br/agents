@@ -19,7 +19,7 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
    decisiva, ou `file:line`); compare contagens só sob a mesma ferramenta, revisão e
    escopo; "funciona" precisa de execução do mesmo turno, e o não checado é dito não
    verificado. O agente decide, mescla e registra no tracker, perguntando só sobre regra,
-   acordo, arquitetura ou risco de runtime, ou lacuna não pesquisável
+   acordo, arquitetura ou risco de runtime, ou lacuna que a pesquisa não fecha
    (`operator-ruling-2026-11-14-agent-autonomy`). Pergunte com contexto e poucas por vez:
    o que se sabe, a regra e o que ela decide. Bloqueio é nomeado no dono e para só o que bloqueia;
    afirmação errada é corrigida onde dita. Nunca invente sucesso,

@@ -113,3 +113,19 @@ def test_recreated_path_gets_a_new_code(tmp_path: Path) -> None:
     index = _index(tmp_path)
     assert "| C0001 | `commands/run.md` | aposentado |" in index
     assert "| C0002 | `commands/run.md` | ativo |" in index
+
+
+def test_cross_category_move_is_not_transferred(tmp_path: Path) -> None:
+    """Never carry a code across catalog categories."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    (tmp_path / "rules/one.md").rename(tmp_path / "commands/one.md")
+    with pytest.raises(ValueError, match="unindexed artifact declares a code"):
+        main(["--mode", "apply", "--root", str(tmp_path)])
+    moved = tmp_path / "commands/one.md"
+    text = moved.read_text(encoding="utf-8").replace("[R0001] ", "")
+    moved.write_text(text, encoding="utf-8")
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    index = _index(tmp_path)
+    assert "| R0001 | `rules/one.md` | aposentado |" in index
+    assert "| C0002 | `commands/one.md` | ativo |" in index

@@ -115,11 +115,13 @@ def _heading_codes(artifacts: tuple[Artifact, ...]) -> dict[str, list[str]]:
 def _move_or_retire(
     active: dict[str, str],
     retired: dict[str, str],
-    known: set[str],
-    heading_codes: dict[str, list[str]],
+    artifacts: tuple[Artifact, ...],
     *,
     converge: bool,
 ) -> None:
+    known = {artifact.relative for artifact in artifacts}
+    heading_codes = _heading_codes(artifacts)
+    kinds = {artifact.relative: artifact.kind for artifact in artifacts}
     for path in sorted(set(active) - known):
         code = active.pop(path)
         if not converge:
@@ -128,7 +130,7 @@ def _move_or_retire(
         candidates = [
             candidate
             for candidate in heading_codes.get(code, [])
-            if candidate not in active
+            if candidate not in active and kinds[candidate] == code[0]
         ]
         if len(candidates) == 1:
             active[candidates[0]] = code
@@ -174,9 +176,7 @@ def _planned(
 ) -> Registry:
     active = {path: code for code, (path, retired) in declared.items() if not retired}
     retired = {code: path for code, (path, gone) in declared.items() if gone}
-    known = {artifact.relative for artifact in artifacts}
-    heading_codes = _heading_codes(artifacts)
-    _move_or_retire(active, retired, known, heading_codes, converge=converge)
+    _move_or_retire(active, retired, artifacts, converge=converge)
     _assign(artifacts, active, retired)
     return Registry(active, retired)
 

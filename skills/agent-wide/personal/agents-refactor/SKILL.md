@@ -1,6 +1,6 @@
 ---
 name: agents-refactor
-description: "Refatora AGENTS.md, regras, docs e ADRs inflados com divulgação progressiva e sem contradições. USE FOR: artefato de instrução ou governança estiver grande, duplicado ou contraditório. DO NOT USE FOR: código comum ou artefato já mínimo."
+description: "Refatora AGENTS.md, regras, docs e ADRs inflados com divulgação progressiva e sem contradições. USE FOR: artefato de instrução ou governança estiver grande, duplicado ou contraditório. DO NOT USE FOR: código-fonte, configuração de build ou runtime, ou artefato já mínimo."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
