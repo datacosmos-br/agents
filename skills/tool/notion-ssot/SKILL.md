@@ -1,6 +1,6 @@
 ---
 name: notion-ssot
-description: "Uma página canônica por tema no Notion, revalidada nas fontes. USE FOR: criar, fundir, migrar ou atualizar páginas de projeto, decisão, reunião, status ou guia, corrigindo estado superado. DO NOT USE FOR: enviar e-mail, comentar no Jira ou apagar página sem fundir."
+description: "Uma página canônica por tema no Notion, revalidada nas fontes. USE FOR: criar, fundir, migrar ou atualizar páginas de projeto, decisão, reunião, status ou guia, corrigindo estado superado. DO NOT USE FOR: enviar e-mail ou apagar página sem fundir."
 metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:notion-ssot","effective:2026-12-17","route:agent","subject:agents","subject:mcp","usage:router"]'
 ---
@@ -35,8 +35,9 @@ fato.
 5. Fato encerrado nunca volta como pergunta nem como pedido de confirmação; a
    referência é a decisão registrada, com a fonte, na página canônica do tema ou
    na página de decisões que ela liga.
-6. Duplicata é fundida na canônica e passa a apontar para ela no topo. Nada é
-   apagado sem fundir antes.
+6. Duplicata dentro da HQ é fundida na canônica e passa a apontar para ela no topo;
+   nada é apagado sem fundir antes. Página na Home é reportada como não verificada,
+   nunca tocada.
 7. Contradição entre fontes é registrada na canônica e levada ao dono; o Notion
    nunca substitui o bead, o plano do repositório nem o Jira do cliente.
 8. Texto pelas skills textuais do catálogo (`text-improvement`, `text-review`,

@@ -41,8 +41,9 @@ confirmação. Tracker suspenso ou ausente segue
 ## Donos por lugar
 
 Código → repositório na branch de integração; trabalho → Beads; memória →
-OpenViking; documentação → Notion HQ (um tema = uma página); demanda → Jira;
-arquitetura publicada → Confluence; decisão → ADR no repositório dono. Um fato
+OpenViking; documentação do tema → Notion HQ (um tema = uma página); documentação do
+projeto → repositório (docs/ADR); demanda → Jira; arquitetura publicada → Confluence;
+decisão → ADR no repositório dono. Um fato
 vive só no seu dono; a correlação entre lugares é padronizada e coesa. Agentes
 podem modificar Notion, Jira e Confluence; a direção dos ponteiros é a única
 restrição.

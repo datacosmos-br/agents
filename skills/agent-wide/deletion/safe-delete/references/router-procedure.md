@@ -51,9 +51,9 @@ caminho relativo, tipo de arquivo, modo, propriedade, tamanho, timestamps, alvo 
 de symlink, classificação de dono canônico, estado do repositório e evidência de
 processo/lock vivo para cada entrada incluída. Registre subárvores `.venv` como
 artefatos regeneráveis excluídos sem percorrer, copiar, arquivar ou colocar seu conteúdo
-em quarentena. Uma entrada ausente, dono desconhecido, processo ativo, lock aberto,
-banco de dados ou arquivo especial para só aquele alvo, reportado com o bloqueio
-exato; os outros alvos exatos seguem.
+em quarentena. Um bloqueio numa entrada interna retém o objeto de nível superior inteiro, sem
+objeto parcial: ele é reportado com o bloqueio exato e registrado como retido no
+manifest; os outros objetos de nível superior seguem.
 
 A quarentena aprovada deve ser um diretório físico no mesmo sistema de arquivos com modo
 `0700`; nenhum componente de caminho, manifest ou destino pode ser um symlink. Crie e

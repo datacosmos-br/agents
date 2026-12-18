@@ -1,11 +1,11 @@
 # Procedimento notion-ssot
 
-0. **Conexão.** No OpenCode, limpe a credencial antiga (`opencode mcp logout
-   notion`) e autentique (`opencode mcp auth notion` ou `/mcps` → notion → sign
-   in), escolhendo Datacosmos HQ. Prove: `notion-get-self` responde Datacosmos HQ
-   e o fetch da página SSOT do tema funciona. Sem a prova, não escreva no Notion,
-   reporte "HQ não conectada nesta conexão MCP" com a evidência e siga nas outras
-   superfícies.
+0. **Conexão.** Prove a Datacosmos HQ: `notion-get-self` responde HQ e uma página
+   conhecida da HQ abre. Sem a prova, não escreva no Notion: reporte a evidência e
+   siga nas outras superfícies. A reautenticação (`opencode mcp logout notion`,
+   `opencode mcp auth notion` ou `/mcps` → notion → sign in, escolhendo HQ) só é
+   feita com o consentimento do operador, nunca em silêncio sobre uma conexão que
+   funciona.
 1. **Inventário.** Busque o tema na Datacosmos HQ e liste as páginas candidatas
    com URL, workspace, última edição e trecho.
 2. **Canônica.** Escolha a página da Datacosmos HQ. Página fora da HQ não é
@@ -33,4 +33,4 @@
    Confluence nunca citam Notion nem bead: mantenha o fato técnico e a origem de
    código.
 9. **Registro.** No bead do trabalho (que pode apontar para o Notion): páginas
-   criadas, fundidas e migradas, links, contradições e o que ficou sem verificar.
+   criadas e fundidas, links, contradições e o que ficou sem verificar.

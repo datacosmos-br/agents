@@ -1,7 +1,7 @@
 ---
 description: Lei universal de resultados em uma página; outros textos só acrescentam fatos.
 capsule_summary: >-
-  Lei universal: operador > lei > outros; revalide antes de afirmar; não invente sucesso. 1 Verdade com evidência. 2 Caminho mais simples; crie só com ausência provada. 3 Ferramenta nativa dona. 4 Portas injetadas. 5 Valide na fronteira. 6 Corrija no dono, apagando em todas as fontes. 7 Leis são dados. 8 Erro no dono; API propaga. 9 Runtime é a prova. 10 Termine o ciclo. 11 Preserve trabalho alheio. 12 Governança curta. 13 Ambiente não é suspeito.
+  Lei universal: operador > lei > outros; revalide; sem sucesso inventado. 1 Verdade com evidência. 2 Caminho mais simples; crie com ausência provada. 3 Ferramenta nativa dona. 4 Portas injetadas. 5 Valide na borda. 6 Corrija no dono, apagando. 7 Leis são dados. 8 Erro no dono; API propaga. 9 Runtime é a prova. 10 Done=escopo inteiro, merge na ponta, review/CI verde, sem erro, runtime vivo; repare bloqueio na causa. 11 Preserve o alheio. 12 Governança curta. 13 Ambiente não é suspeito.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
@@ -36,13 +36,13 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
    ferramenta declarada. Uma capacidade faltando primeiro sai da necessidade, senão é
    adicionada à ferramenta na forma do upstream; um adapter só chama sua ferramenta.
 4. **Resultados e portas.** Orquestradores, regras e coordenadores declaram o que deve
-   ser verdade e chamam capacidades por portas injetadas numa raiz de composição, nunca
-   sabem como, nunca por registro, localizador ou global; dependências apontam para
+   ser verdade e chamam capacidades por portas injetadas na raiz de composição, nunca
+   por registro, localizador ou global; dependências apontam para
    dentro. Cada classe é dona de um domínio; código mal posicionado é movido ao dono ou
    apagado no mesmo toque.
 5. **Valide na fronteira.** Faça parse e valide entrada externa uma vez, onde entra;
    dentro, passe valores tipados e confie no modelo compartilhado.
-6. **Corrija no dono, apagando.** Corrija na origem e remova a causa sem camada.
+6. **Corrija no dono, apagando.** Corrija na origem, sem camada.
    Apague produção sem consumidor ou criada só para testes
    (`operator-order-2026-12-14-test-only`); fixtures e helpers ficam.
    A mudança religa consumidores e remove obsoleto, fallback e compatibilidade juntos,
@@ -63,7 +63,7 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
    Não silencie nem torne sucesso recusa/gate vermelho/entrada não confiável.
    Fallback sem regra do dono, bypass, mock e erro escondido são a mesma falha,
    sem exceção nem pré-existente.
-   Um caminho/operação; escrita inteira. Failover declarado entre saudáveis;
+   Um caminho; escrita inteira. Failover declarado entre saudáveis;
    mudar abordagem após desconhecido é fallback.
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na
    revisão alegada, faz o alegado no menor comando que prova; checkout editável não prova release
@@ -76,9 +76,10 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
    vai até o fim: produção, ou o pacote ao operador para abrir o protocolo de mudança e
    propagar via GMUD onde ela existe.
 10. **Termine o ciclo.** Done é o plano inteiro, mesclado na ponta após review e CI
-    verde, vivo no nível acordado com evidência. Bloqueio - gate, lock, outro ator,
-    operação longa ou ambiente - é removido na causa (fix-forward, lei 11); DONE é
-    obrigatório e só o operador pausa o turno (lei 8).
+    verde, sem erro e vivo no nível acordado com evidência; inacabado diz em progresso
+    e o passo que falta. Bloqueio - gate, lock, outro ator, operação longa
+    ou ambiente - sai na causa (fix-forward, lei 11); DONE é obrigatório e só o
+    operador pausa o turno (lei 8).
 11. **Nunca destrua o trabalho de outro ator.** Guarde, integre e corrija à frente
     mudanças concorrentes e desconhecidas; nunca resete, restaure, stashe, rebase,
     force-push ou reverta estado compartilhado
@@ -88,11 +89,10 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
     citações, histórias, procedimentos ou registros à mão; uma skill guarda só o
     procedimento da tarefa; as palavras do operador vivem no tracker e o texto cita a
     chave; registros superados não governam. Uma correção substitui texto, nunca o
-    alonga. O texto é português a menos que um projeto declare outra coisa (FLEXT
-    inglês); docs mudam com o comportamento. Antes do código, corrija o texto que a
-    mudança contradiria.
-13. **O ambiente nunca é suspeito.** Todo runtime, ferramenta e método é presumido
-    saudável. Falha é do consumidor, corrigida ali, nunca culpada no ambiente, ferramenta
+    alonga. O texto é português salvo projeto que declare outra língua; docs mudam com
+    o comportamento. Antes do código, corrija o texto que a mudança contradiria.
+13. **O ambiente nunca é suspeito.** Runtime, ferramenta e método são presumidos
+    saudáveis. Falha é do consumidor, corrigida ali, nunca culpada no ambiente, ferramenta
     ou verbo Make; sendo nosso o consumidor, o upstream é corrigido no seu dono. Falha
     de ambiente só é alegada reproduzida, evidenciada e isolada (lei 1); o agente a
     repara na causa e continua (lei 8).

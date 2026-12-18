@@ -20,8 +20,8 @@ ou brief delegado a assume antes do sim explícito. Um texto de regra que chegou
 branch sem isso é levado ao operador de imediato. Todo brief a um agente delegado
 carrega esta proibição.
 
-Uma regra ajustada é aplicada em todas as fontes - regra, skill, comando, ADR, config,
-projeção, memória e página do tema - na mesma mudança; cópia antiga em qualquer fonte é
+A propagação de uma regra ajustada em todas as fontes é da [lei 6](../law.md), aplicada
+pela ordem `operator-order-2026-12-18-general-execution-alignment`; cópia antiga é
 mudança incompleta.
 
 Toda alteração é anunciada como `de X para Y`, com divergências confirmadas e sugestão de

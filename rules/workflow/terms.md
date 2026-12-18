@@ -11,15 +11,15 @@ nunca é presumido e nunca recebe substituto.
 
 - **operador**: a pessoa principal; suas palavras valem ao vivo ou registradas no tracker.
 - **dono**: quem decide o fato - classe, regra, ferramenta, projeto ou operador.
-- **tracker**: o registro de trabalho selecionado (Beads quando disponível; Jira para
-  demanda); sem tracker selecionado, nenhuma bead é exigida
+- **tracker**: o registro de trabalho selecionado pelo projeto ou operador (Beads
+  quando selecionado; Jira para demanda); sem seleção, nenhuma bead é exigida
   ([rastreabilidade de Beads](beads-traceability.md)).
 - **bead**: um item de trabalho no tracker. **fatia**: um passo de trabalho completo, com
   sua evidência e seu PR.
 - **ponta**: a branch de integração declarada do repositório; **ponta de integração** é o
   seu commit mais novo.
-- **lane**: uma bead + sua branch + sua worktree + sua sessão; **worktree** é um checkout
-  Git próprio.
+- **lane**: uma bead (ou, sem tracker, o assunto da sessão) + sua branch + sua worktree
+  + sua sessão; **worktree** é um checkout Git próprio.
 - **ator**: uma sessão, agente ou pessoa agindo; **árvore compartilhada** é o checkout
   usado por mais de um.
 - **runtime**: o artefato instalado que serve o ponto de entrada real; **release
