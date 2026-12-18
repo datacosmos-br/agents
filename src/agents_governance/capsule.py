@@ -4,8 +4,8 @@
 
 The capsule is a compact, content-addressed rendering of the always-on
 governance contract: the law prelude boundary, every bootstrap rule's
-standing summary with its approval tags, and the capability index for
-bootstrap skills and all declared commands.
+standing summary, and the capability index for bootstrap skills and all
+declared commands.
 
 Provider hook scripts, instruction pointers, and runtime plugins never
 embed a hand-maintained capsule — they consume this projection. The
