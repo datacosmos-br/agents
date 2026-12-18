@@ -47,6 +47,8 @@ um desvio observado na execução real.
   contrário é encerrada com o que foi medido.
 - **Hooks vinculam até o reparo no dono**: cumpra o hook no turno, mesmo errado, sem
   pular ou contornar; a recusa é respondida no dono.
+- **Concessão exclusiva**: peça ao operador uma vez com evidência e prossiga no
+  desbloqueado.
 - **Sem adiamento**: cada item aberto termina no ciclo (corrigido, publicado,
   integrado) ou fica durável com cursor e próximo comando exato; "fica para depois"
   sem cursor é violação.

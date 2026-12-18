@@ -28,8 +28,7 @@ reivindicada antes do primeiro efeito, e dois escritores nunca compartilham uma 
 terminado pelo ator que precisa dele, nunca apagado ou fechado
 ([lei](../law.md) 11); o ator se junta ao trabalho ativo por meio do seu dono. Nada é devolvido ao
 operador exceto uma ação que só o operador pode fazer, dada uma vez como passos
-numerados exatos. Concessão exclusiva: peça ao operador uma vez com evidência e prossiga
-no desbloqueado.
+numerados exatos.
 
 ## Sweep de lanes e colisão (operador, 2026-12-07)
 

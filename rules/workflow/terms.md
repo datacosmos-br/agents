@@ -18,8 +18,9 @@ nunca é presumido e nunca recebe substituto.
   sua evidência e seu PR.
 - **ponta**: a branch de integração declarada do repositório; **ponta de integração** é o
   seu commit mais novo.
-- **lane**: uma bead (ou, sem tracker, o assunto da sessão) + sua branch + sua worktree
-  + sua sessão; **worktree** é um checkout Git próprio.
+- **lane**: uma bead (ou, sem tracker, o assunto da sessão, conforme
+  [beads-traceability](beads-traceability.md)) + sua branch + sua worktree + sua sessão;
+  **worktree** é um checkout Git próprio.
 - **ator**: uma sessão, agente ou pessoa agindo; **árvore compartilhada** é o checkout
   usado por mais de um.
 - **runtime**: o artefato instalado que serve o ponto de entrada real; **release

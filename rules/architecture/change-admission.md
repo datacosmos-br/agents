@@ -24,9 +24,9 @@ A propagação de uma regra ajustada em todas as fontes é da [lei 6](../law.md)
 pela ordem `operator-order-2026-12-18-general-execution-alignment`; cópia antiga é
 mudança incompleta.
 
-Toda alteração é anunciada como `de X para Y`, com divergências confirmadas e sugestão de
-aplicação global; sem confirmação, nada muda. A pergunta para só o ponto bloqueado; o resto
-continua no mesmo ciclo.
+Toda alteração de regra ou texto de governança é anunciada como `de X para Y`, com
+divergências confirmadas e sugestão de aplicação global; sem confirmação, nada muda. A
+pergunta para só o ponto bloqueado; o resto continua no mesmo ciclo.
 
 Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com
 tudo isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discussão

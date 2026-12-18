@@ -4,9 +4,10 @@
 
 Every rule, skill and command declares one stable code in its level-one heading;
 every ADR uses its existing number. ``docs/codes-index.md`` records each
-assignment, so a code is never reused or renumbered and a reference can be
-resolved from any project. The check mode fails on a missing, duplicated or
-orphaned code; the apply mode converges the headings and the index.
+assignment with its state, so a code is never reused or renumbered and a
+reference can be resolved from any project. The check mode fails on a missing,
+duplicated or orphaned code; the apply mode converges the headings and the index,
+retiring the code of a removed artifact instead of reusing it.
 """
 
 from __future__ import annotations
@@ -14,7 +15,6 @@ from __future__ import annotations
 import re
 import sys
 from dataclasses import dataclass
-from operator import itemgetter
 from pathlib import Path
 
 from agents_governance.frontmatter import parse_frontmatter
@@ -22,7 +22,10 @@ from agents_governance.frontmatter import parse_frontmatter
 INDEX = Path("docs/codes-index.md")
 _HEADING = re.compile(r"^# (?P<text>.+)$", re.MULTILINE)
 _CODE = re.compile(r"^\[(?P<code>[RSCA]\d{4})\] ")
-_ROW = re.compile(r"^\| (?P<code>[RSCA]\d{4}) \| `(?P<path>[^`]+)` \|$")
+_ROW = re.compile(
+    r"^\| (?P<code>[RSCA]\d{4}) \| `(?P<path>[^`]+)` \|"
+    r"(?: (?P<status>ativo|aposentado) \|)?$"
+)
 _ADR = re.compile(r"ADR-(?P<number>\d{4})")
 _KINDS = ("A", "C", "R", "S")
 
@@ -36,6 +39,14 @@ class Artifact:
     kind: str
     heading: str
     insert: bool = False
+
+
+@dataclass(frozen=True)
+class Registry:
+    """Active path-to-code assignments and retired codes."""
+
+    active: dict[str, str]
+    retired: dict[str, str]
 
 
 def _artifacts(root: Path) -> tuple[Artifact, ...]:
@@ -64,11 +75,12 @@ def _artifacts(root: Path) -> tuple[Artifact, ...]:
     return tuple(found)
 
 
-def _declared(root: Path) -> dict[str, str]:
+def _declared(root: Path) -> dict[str, tuple[str, bool]]:
     path = root / INDEX
     if not path.exists():
         return {}
-    declared: dict[str, str] = {}
+    declared: dict[str, tuple[str, bool]] = {}
+    active_paths: set[str] = set()
     for line in path.read_text(encoding="utf-8").splitlines():
         if "`" not in line:
             continue
@@ -78,31 +90,48 @@ def _declared(root: Path) -> dict[str, str]:
             raise ValueError(msg)
         code = row.group("code")
         artifact = row.group("path")
+        retired = row.group("status") == "aposentado"
         if code in declared:
             msg = f"{path}: code declared twice: {code}"
             raise ValueError(msg)
-        if artifact in declared.values():
-            msg = f"{path}: artifact declared twice: {artifact}"
-            raise ValueError(msg)
-        declared[code] = artifact
+        if not retired:
+            if artifact in active_paths:
+                msg = f"{path}: artifact declared twice: {artifact}"
+                raise ValueError(msg)
+            active_paths.add(artifact)
+        declared[code] = (artifact, retired)
     return declared
 
 
 def _planned(
-    artifacts: tuple[Artifact, ...], declared: dict[str, str]
-) -> dict[str, str]:
-    by_path = {artifact: code for code, artifact in declared.items()}
+    artifacts: tuple[Artifact, ...],
+    declared: dict[str, tuple[str, bool]],
+    *,
+    converge: bool,
+) -> Registry:
+    active = {path: code for code, (path, retired) in declared.items() if not retired}
+    retired = {code: path for code, (path, gone) in declared.items() if gone}
     known = {artifact.relative for artifact in artifacts}
-    for artifact in sorted(set(by_path) - known):
-        msg = f"{INDEX}: indexed artifact is missing: {artifact}"
-        raise ValueError(msg)
+    for path in sorted(set(active) - known):
+        code = active.pop(path)
+        if not converge:
+            msg = f"{INDEX}: active artifact is missing: {path} ({code})"
+            raise ValueError(msg)
+        retired[code] = path
     maxima = dict.fromkeys(_KINDS, 0)
-    for code in declared:
+    for code in (*active.values(), *retired):
         maxima[code[0]] = max(maxima[code[0]], int(code[1:]))
-    planned = dict(by_path)
-    used = set(declared)
+    used = set(active.values()) | set(retired)
     for artifact in sorted(artifacts, key=lambda item: item.relative):
-        if artifact.relative in planned:
+        if artifact.relative in active:
+            continue
+        returned = next(
+            (code for code, path in retired.items() if path == artifact.relative),
+            None,
+        )
+        if returned is not None:
+            del retired[returned]
+            active[artifact.relative] = returned
             continue
         if artifact.kind == "A":
             number = _ADR.search(artifact.path.name)
@@ -117,8 +146,8 @@ def _planned(
             maxima[artifact.kind] += 1
             code = f"{artifact.kind}{maxima[artifact.kind]:04d}"
         used.add(code)
-        planned[artifact.relative] = code
-    return planned
+        active[artifact.relative] = code
+    return Registry(active, retired)
 
 
 def _code(heading: str) -> str | None:
@@ -126,9 +155,18 @@ def _code(heading: str) -> str | None:
     return None if match is None else match.group("code")
 
 
-def _verify(artifacts: tuple[Artifact, ...], planned: dict[str, str]) -> None:
+def _verify(artifacts: tuple[Artifact, ...], registry: Registry) -> None:
+    present = {artifact.relative for artifact in artifacts}
+    for path in registry.active:
+        if path not in present:
+            msg = f"{INDEX}: active artifact is missing: {path}"
+            raise ValueError(msg)
+    for code, path in registry.retired.items():
+        if path in present:
+            msg = f"{INDEX}: retired code {code} still owns {path}"
+            raise ValueError(msg)
     for artifact in artifacts:
-        expected = planned[artifact.relative]
+        expected = registry.active[artifact.relative]
         current = _code(artifact.heading)
         if artifact.kind == "A":
             number = _ADR.search(artifact.path.name)
@@ -149,9 +187,9 @@ def _rewrite(artifact: Artifact, code: str) -> str:
     return _CODE.sub(f"[{code}] ", artifact.heading, count=1)
 
 
-def _apply(artifacts: tuple[Artifact, ...], planned: dict[str, str]) -> None:
+def _apply(artifacts: tuple[Artifact, ...], active: dict[str, str]) -> None:
     for artifact in artifacts:
-        heading = _rewrite(artifact, planned[artifact.relative])
+        heading = _rewrite(artifact, active[artifact.relative])
         if heading == artifact.heading:
             continue
         text = artifact.path.read_text(encoding="utf-8")
@@ -171,17 +209,20 @@ def _apply(artifacts: tuple[Artifact, ...], planned: dict[str, str]) -> None:
         artifact.path.write_text(updated, encoding="utf-8")
 
 
-def _write_index(root: Path, planned: dict[str, str]) -> None:
+def _write_index(root: Path, registry: Registry) -> None:
     lines = [
         "# Códigos dos artefatos",
         "",
         "<!-- generated by tools/codes_gate.py; do not edit -->",
         "",
-        "| Código | Caminho |",
-        "| --- | --- |",
+        "| Código | Caminho | Estado |",
+        "| --- | --- | --- |",
     ]
-    rows = sorted(planned.items(), key=itemgetter(1))
-    lines.extend(f"| {code} | `{path}` |" for path, code in rows)
+    rows = [(code, path, "ativo") for path, code in registry.active.items()]
+    rows.extend((code, path, "aposentado") for code, path in registry.retired.items())
+    lines.extend(
+        f"| {code} | `{path}` | {state} |" for code, path, state in sorted(rows)
+    )
     (root / INDEX).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -203,13 +244,13 @@ def main(argv: list[str] | None = None) -> None:
     if "--root" in arguments:
         root = Path(arguments[arguments.index("--root") + 1]).resolve()
     artifacts = _artifacts(root)
-    planned = _planned(artifacts, _declared(root))
+    registry = _planned(artifacts, _declared(root), converge=mode == "apply")
     if mode == "apply":
-        _apply(artifacts, planned)
-        _write_index(root, planned)
+        _apply(artifacts, registry.active)
+        _write_index(root, registry)
         sys.stdout.write(f"codes applied: {len(artifacts)} artifacts\n")
         return
-    _verify(artifacts, planned)
+    _verify(artifacts, registry)
     sys.stdout.write(f"codes verified: {len(artifacts)} artifacts\n")
 
 

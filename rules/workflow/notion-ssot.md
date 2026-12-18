@@ -30,11 +30,11 @@ Notion está disponível.
 ## Conexão
 
 Antes de qualquer escrita, a conexão MCP prova ser a Datacosmos HQ: a identidade do
-servidor responde Datacosmos HQ e o fetch da página SSOT do tema funciona. Se a
-identidade reportar Home, a sessão estiver deslogada ou o fetch der
-`object_not_found`: não escreva no Notion, não crie página na Home, reporte "HQ não
-conectada nesta conexão MCP" com a evidência e siga nas outras superfícies. Só o
-operador reautoriza a integração no workspace certo.
+servidor responde Datacosmos HQ e uma página conhecida da HQ abre. Se a identidade
+reportar Home, a sessão estiver deslogada ou a página conhecida não abrir: não escreva
+no Notion, não crie página na Home, reporte "HQ não conectada nesta conexão MCP" com a
+evidência e siga nas outras superfícies. Página do tema ausente não é desconexão: é o
+caso de criação da skill. Só o operador reautoriza a integração no workspace certo.
 
 ## Fatos atuais
 

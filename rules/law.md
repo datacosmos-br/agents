@@ -68,13 +68,13 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
 9. **Runtime é a prova.** Uma mudança é correta quando seu ponto de entrada real, na
    revisão alegada, faz o alegado no menor comando que prova; checkout editável não prova release
    instalado. Mudança em runtime vivo nomeia sua recuperação primeiro; runtime quebrado
-   é restaurado antes de outro trabalho, e incidente não é mantido nem criado: detectado,
-   é hotfix imediato; se só puder depois, vira bugfix documentado no tracker. Repare
+   é restaurado antes de outro trabalho; incidente não se mantém nem se cria: detectado,
+   hotfix imediato; se só depois, bugfix documentado no tracker. Repare
    produção defeituosa primeiro; testes provam o comportamento público real, nunca por
    stub, mock ou harness falsificado ([observável](testing/observable-runtime.md));
    dependência ausente é condição declarada do dono. Código, lint e testes passam. A ação
-   vai até o fim: produção, ou o pacote ao operador para abrir o protocolo de mudança e
-   propagar via GMUD onde ela existe.
+   vai até o fim: produção, ou pacote ao operador para abrir a mudança e propagar via
+   GMUD onde houver.
 10. **Termine o ciclo.** Done é o plano inteiro, mesclado na ponta após review e CI
     verde, sem erro e vivo no nível acordado com evidência; inacabado diz em progresso
     e o passo que falta. Bloqueio - gate, lock, outro ator, operação longa

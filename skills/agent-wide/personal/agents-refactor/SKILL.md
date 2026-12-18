@@ -1,6 +1,6 @@
 ---
 name: agents-refactor
-description: "Refatora AGENTS.md, regras, docs e ADRs inflados com divulgação progressiva e sem contradições. USE FOR: artefato de instrução ou governança estiver grande, duplicado ou contraditório."
+description: "Refatora AGENTS.md, regras, docs e ADRs inflados com divulgação progressiva e sem contradições. USE FOR: artefato de instrução ou governança estiver grande, duplicado ou contraditório. DO NOT USE FOR: código comum ou artefato já mínimo."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
@@ -69,11 +69,13 @@ não muda uma decisão do leitor sai ou vira ponteiro.
 
 ## Códigos e referências
 
-Todo artefato declara seu código (R/S/C/A) no título e no índice global. Referencie
-outro artefato pelo código com a seção (ex.: `S0013 §Processo`), nunca copiando o texto
-dele; duplicação é violação. O índice é a SSOT código → caminho/URL → título: código
-sem entrada, entrada para dois artefatos ou renumerar alias sem decisão e mapa é
-defeito.
+Todo artefato do catálogo de governança declara seu código: regra, skill e comando no
+título (R/S/C); ADR pelo próprio número (`ADR-####`, indexado como `A####`). Doc/runbook
+e AGENTS.md de projeto referenciam esses códigos e não recebem código próprio.
+Referencie outro artefato pelo código com a seção (ex.: `S0013 §Processo`), nunca
+copiando o texto dele; duplicação é violação. O índice `docs/codes-index.md`, gerado por
+`tools/codes_gate.py`, é a correlação código → caminho: código sem entrada, entrada para
+dois artefatos ou renumerar alias sem decisão e mapa é defeito.
 
 ## Prova de aceitação
 

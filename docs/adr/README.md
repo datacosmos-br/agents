@@ -35,6 +35,8 @@
 | `ADR-0047` | 2026-12-16 | Accepted                                                                                                   | Toda sessão de agente, manual ou Gas City, segue o fluxo único de contexto: lê o contexto do projeto ao abrir, grava o fato durável no mesmo turno na superfície dona e reconcilia antes de fechar.                                                                                                                                                                                                                                                                                                   |
 | `ADR-0048` | 2026-12-16 | Accepted                                                                                                   | Fronteira FLEXT de CLI/API enforçada: regra always-on, skills donas, varredura ast-grep e gate no catálogo nativo do consumidor; um subcomando é caso de uso atômico; skills do Gas City fornecidas por `~/gc`.                                                                                                                                                                                                                                                                                        |
 
+| `ADR-0049` | 2026-12-18 | Accepted | Códigos globais dos artefatos de governança (`R/S/C/A`), declarados no artefato e no índice gerado; código estável, nunca reutilizado ou renumerado, referência sempre pelo código. |
+
 ## Deleted records
 
 Superseded ADRs whose files were deleted (operator ruling 2026-12-12; ADR-0006).

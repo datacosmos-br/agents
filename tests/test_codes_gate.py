@@ -46,15 +46,15 @@ def test_apply_is_stable_and_appends_new_codes(tmp_path: Path) -> None:
     _catalog(tmp_path)
     main(["--mode", "apply", "--root", str(tmp_path)])
     first = _index(tmp_path)
-    assert "| S0001 | `skills/alpha/SKILL.md` |" in first
-    assert "| S0002 | `skills/beta/SKILL.md` |" in first
-    assert "| A0007 | `docs/adr/ADR-0007-decision.md` |" in first
+    assert "| S0001 | `skills/alpha/SKILL.md` | ativo |" in first
+    assert "| S0002 | `skills/beta/SKILL.md` | ativo |" in first
+    assert "| A0007 | `docs/adr/ADR-0007-decision.md` | ativo |" in first
     _artifact(tmp_path, "skills/aaa/SKILL.md", "Aaa")
     main(["--mode", "apply", "--root", str(tmp_path)])
     second = _index(tmp_path)
-    assert "| S0001 | `skills/alpha/SKILL.md` |" in second
-    assert "| S0002 | `skills/beta/SKILL.md` |" in second
-    assert "| S0003 | `skills/aaa/SKILL.md` |" in second
+    assert "| S0001 | `skills/alpha/SKILL.md` | ativo |" in second
+    assert "| S0002 | `skills/beta/SKILL.md` | ativo |" in second
+    assert "| S0003 | `skills/aaa/SKILL.md` | ativo |" in second
 
 
 def test_check_rejects_a_heading_code_mismatch(tmp_path: Path) -> None:
@@ -73,5 +73,19 @@ def test_check_rejects_a_missing_indexed_artifact(tmp_path: Path) -> None:
     _catalog(tmp_path)
     main(["--mode", "apply", "--root", str(tmp_path)])
     (tmp_path / "commands/run.md").unlink()
-    with pytest.raises(ValueError, match="indexed artifact is missing"):
+    with pytest.raises(ValueError, match="active artifact is missing"):
         main(["--mode", "check", "--root", str(tmp_path)])
+
+
+def test_removed_artifact_retires_its_code_without_reuse(tmp_path: Path) -> None:
+    """Retire a removed artifact's code and never hand it to a new one."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    (tmp_path / "commands/run.md").unlink()
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    assert "| C0001 | `commands/run.md` | aposentado |" in _index(tmp_path)
+    _artifact(tmp_path, "commands/new.md", "New")
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    final = _index(tmp_path)
+    assert "| C0002 | `commands/new.md` | ativo |" in final
+    assert "| C0001 | `commands/new.md`" not in final
