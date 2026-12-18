@@ -4,10 +4,10 @@
 
 - [Context](#context)
 - [Decision](#decision)
-  - [Reconciliation and TODO decision amendment — 2026-10-23](#reconciliation-and-todo-decision-amendment-2026-10-23)
-  - [Command catalog reconciliation - 2026-10-23](#command-catalog-reconciliation-2026-10-23)
+    - [Reconciliation and TODO decision amendment — 2026-10-23](#reconciliation-and-todo-decision-amendment-2026-10-23)
+    - [Command catalog reconciliation - 2026-10-23](#command-catalog-reconciliation-2026-10-23)
 - [Consequences](#consequences)
-  - [Artifact-only fixture storage amendment - 2026-10-26](#artifact-only-fixture-storage-amendment-2026-10-26)
+    - [Artifact-only fixture storage amendment - 2026-10-26](#artifact-only-fixture-storage-amendment-2026-10-26)
 
 <!-- TOC END -->
 
@@ -98,10 +98,11 @@ proofs; this amendment does not assert their convergence.
 The operator assigns shared artifact storage and executable test ownership to
 distinct populations. The normative contract is
 [`testing/observable-runtime`](https://github.com/datacosmos-br/agents/blob/dev/rules/testing/observable-runtime.md#testes-observáveis);
-the [behavioral regression procedure](https://github.com/datacosmos-br/agents/blob/dev/skills/project-wide/testing/tdd-workflow/references/procedure.md#test-selection)
+the
+[behavioral regression procedure](https://github.com/datacosmos-br/agents/blob/dev/skills/project-wide/testing/tdd-workflow/references/procedure.md#test-selection)
 consumes it. The shared enforcement implementation and its project projections must
-follow that owner without interpreting artifact bytes. This amendment records
-source authority, not published propagation or installed acceptance.
+follow that owner without interpreting artifact bytes. This amendment records source
+authority, not published propagation or installed acceptance.
 
 Global rules and conditional procedures compose by reference. Provider-managed
 blocks are withdrawn by their existing authors, and AI Hub owns deployment of

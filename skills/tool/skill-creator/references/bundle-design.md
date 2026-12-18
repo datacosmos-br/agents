@@ -22,7 +22,8 @@ nenhum modelo consegue possuir por completo.
 1. Fluxos especializados - Procedimentos com várias etapas para domínios específicos
 2. Integrações com ferramentas - Instruções para formatos de arquivo ou APIs específicos
 3. Conhecimento de domínio - Conhecimentos, schemas e lógica de negócio da empresa
-4. Recursos incluídos - Scripts, referências e assets para tarefas complexas e repetitivas
+4. Recursos incluídos - Scripts, referências e assets para tarefas complexas e
+   repetitivas
 
 ### Anatomia de uma skill
 
@@ -45,8 +46,8 @@ skill-name/
 
 **Qualidade dos metadados:** `name` e `description` no frontmatter YAML determinam
 quando o agente usará a skill. Especifique o que a skill faz e quando utilizá-la.
-Aplique o contrato vigente de description, definido por $skill-governance e pelo catálogo.
-Não imponha aqui um segundo contrato de estilo para o frontmatter.
+Aplique o contrato vigente de description, definido por $skill-governance e pelo
+catálogo. Não imponha aqui um segundo contrato de estilo para o frontmatter.
 
 #### Recursos incluídos (opcionais)
 

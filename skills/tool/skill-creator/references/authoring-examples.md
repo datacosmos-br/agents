@@ -47,9 +47,11 @@ a análise mostra:
 2. Seria útil incluir na skill um script `scripts/rotate_pdf.py`
 
 Exemplo: Ao projetar uma skill `frontend-webapp-builder` para pedidos como "Crie um
-aplicativo de tarefas" ou "Crie um painel para acompanhar meus passos", a análise mostra:
+aplicativo de tarefas" ou "Crie um painel para acompanhar meus passos", a análise
+mostra:
 
-1. Criar uma aplicação web frontend exige a mesma estrutura inicial HTML/React a cada vez
+1. Criar uma aplicação web frontend exige a mesma estrutura inicial HTML/React a cada
+   vez
 2. Seria útil incluir na skill um modelo `assets/hello-world/` com os arquivos do
    projeto inicial HTML/React
 
@@ -84,9 +86,9 @@ demonstrar a estrutura, mas a maioria das skills não precisa de todos eles.
 
 #### Atualize o SKILL.md
 
-**Estilo de escrita:** Escreva toda a skill na **forma imperativa ou infinitiva**,
-com o verbo no início da instrução, sem usar a segunda pessoa. Use linguagem objetiva
-e instrucional, como "Para realizar X, faça Y", em vez de "Você deve fazer X" ou "Se você
+**Estilo de escrita:** Escreva toda a skill na **forma imperativa ou infinitiva**, com o
+verbo no início da instrução, sem usar a segunda pessoa. Use linguagem objetiva e
+instrucional, como "Para realizar X, faça Y", em vez de "Você deve fazer X" ou "Se você
 precisar fazer X". Isso mantém consistência e clareza para o consumo por IA.
 
 Para completar o SKILL.md, responda:

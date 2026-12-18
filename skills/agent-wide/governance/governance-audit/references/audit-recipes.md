@@ -18,7 +18,8 @@ primeiro bloqueio.
 
 - conflitos de status: trabalho marcado em andamento enquanto uma dependência aberta o
   bloqueia;
-- bloqueios obsoletos: trabalho bloqueado cujo bloqueador declarado não está mais aberto;
+- bloqueios obsoletos: trabalho bloqueado cujo bloqueador declarado não está mais
+  aberto;
 - trabalho em andamento sem dono ou sem worker;
 - epics abertos sem descrição material;
 - concentração de claims e inflação de prioridade;
@@ -32,7 +33,8 @@ declaradas, propriedade viva e evidência atual do runtime.
 - resolva cada arquivo citado e identificador de tracker através de seu dono canônico;
 - identifique ancestrais fechados ainda apresentados como contexto vivo;
 - compare os bytes da fonte canônica com as projeções físicas declaradas;
-- trate caminhos graváveis duplos ou divergência entre fonte e projeção como bloqueantes;
+- trate caminhos graváveis duplos ou divergência entre fonte e projeção como
+  bloqueantes;
 - preserve as projeções durante a auditoria e recomende correção no dono da fonte.
 
 ## Verificações de corpus externo e histórico
@@ -45,20 +47,20 @@ declaradas, propriedade viva e evidência atual do runtime.
   de provedor atuais;
 - classifique cada comportamento como já possuído, extensão de dono, capacidade distinta
   exigida ou resíduo rejeitado;
-- rejeite projeções copiadas, updaters/runtimes estrangeiros, caminhos privados, aliases,
-  fallback, retry, falha normalizada e comportamento sem consumidor atual.
+- rejeite projeções copiadas, updaters/runtimes estrangeiros, caminhos privados,
+  aliases, fallback, retry, falha normalizada e comportamento sem consumidor atual.
 
 O corpus fornecido permanece inalterado. Um recurso ilegível, licença ausente para
-conteúdo que seria copiado, efeito executável que não pode ser atribuído ou dono atual não
-resolvido é um P1 e para essa unidade. A síntese original de comportamento geral pode
-continuar apenas quando sua evidência e propriedade estiverem completas.
+conteúdo que seria copiado, efeito executável que não pode ser atribuído ou dono atual
+não resolvido é um P1 e para essa unidade. A síntese original de comportamento geral
+pode continuar apenas quando sua evidência e propriedade estiverem completas.
 
 ## Severidade e relatório
 
 - **P0**: orquestradores mutantes duplos, trabalho em voo sem dono ou duas verdades
   graváveis;
-- **P1**: bloqueios obsoletos, contrato de epic ausente, concentração de claims, trabalho
-  zumbi ou podridão de link canônico;
+- **P1**: bloqueios obsoletos, contrato de epic ausente, concentração de claims,
+  trabalho zumbi ou podridão de link canônico;
 - **P2**: inflação de prioridade, arqueologia de notas, referências mortas ou deriva de
   prosa não autoritativa.
 

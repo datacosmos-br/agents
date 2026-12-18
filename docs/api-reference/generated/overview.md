@@ -18,11 +18,11 @@
 - Main facades: `AgentsGovernanceConstants`, `AgentsGovernanceModels`,
   `AgentsGovernanceProtocols`, `AgentsGovernanceTypes`, `AgentsGovernanceUtilities`
 - Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
-- Public symbol exports: `AgentProfile`, `audit_agent_profiles`, `APPROVAL_NAMESPACES`,
-  `ApprovedArtifact`, `approval_tags`, `audit_precedence`, `core_tags`,
-  `resolve_approval_tags`, `resolve_reference`, `supersedes_identity` (+61 more)
+- Public symbol exports: `checked_git`, `read_git`, `run_process`, `AgentProfile`,
+  `audit_agent_profiles`, `APPROVAL_NAMESPACES`, `ApprovedArtifact`, `approval_tags`,
+  `audit_precedence`, `core_tags` (+71 more)
 - Exported module shortcuts: *none*
-- Generated module pages: `23`
+- Generated module pages: `24`
 
 ## Next Pages
 

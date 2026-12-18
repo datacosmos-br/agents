@@ -36,16 +36,17 @@ the three is missing, record nothing or fold the fact into the owning document.
 
 The template belongs to `doc-criteria`; the content it must carry is:
 
-- the forces and constraints at play (deadline, load, team, cost) stated up front, and the
-  deciders who must sign off;
+- the forces and constraints at play (deadline, load, team, cost) stated up front, and
+  the deciders who must sign off;
 - two or more named options, each assessed on the same dimensions that matter here
   (complexity, cost, scalability, operability, familiarity) with its strengths and
   weaknesses, including the option of changing nothing;
-- the trade-off analysis that links the chosen option to the stated forces, in prose, not a
-  score;
-- consequences in three parts: what becomes easier, what becomes harder, and what must be
-  revisited and when;
-- follow-up actions, each pointing to its owning tracker item rather than living in the ADR.
+- the trade-off analysis that links the chosen option to the stated forces, in prose,
+  not a score;
+- consequences in three parts: what becomes easier, what becomes harder, and what must
+  be revisited and when;
+- follow-up actions, each pointing to its owning tracker item rather than living in the
+  ADR.
 
 A superseded decision keeps its record and points to the one that replaces it.
 
@@ -55,7 +56,8 @@ Keep a glossary of the domain terms the code and the people use, owned by the pr
 documentation owner and linked, not copied, from other documents.
 
 - One canonical term per concept, a one-line definition and the terms to avoid for it.
-  Resolve a fuzzy or overloaded word ("account" as customer or as user) before it spreads.
+  Resolve a fuzzy or overloaded word ("account" as customer or as user) before it
+  spreads.
 - Check each stated behavior against the code. A contradiction between the glossary or a
   claim and the implementation is surfaced and settled before the text is published.
 - The glossary holds meaning only: no implementation detail, plan or decision rationale.

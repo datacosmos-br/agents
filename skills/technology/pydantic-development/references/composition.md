@@ -42,9 +42,10 @@ frozen-model hashing still requires hashable field values.
 - After model validators are instance methods (v2.12+ deprecated the `@classmethod`
   form):
 
-Use the native `m.model_validator(mode="after")` instance-method contract and
-return the validated model. The [boundary procedure](boundary.md#2-validation-practice--centralized-owners)
-owns validator ordering, context and failure behavior.
+Use the native `m.model_validator(mode="after")` instance-method contract and return the
+validated model. The
+[boundary procedure](boundary.md#2-validation-practice--centralized-owners) owns
+validator ordering, context and failure behavior.
 
 - A validator defined on a base runs for subclasses; overriding replaces it.
 - Namespace facade inheritance, data inheritance and nested containment are distinct.
@@ -69,8 +70,8 @@ model/service types (DIP):
 Model/service projection follows the accepted branch-matched ADR-018 and
 [projection procedure](typing-diagnosis.md#project-owned-model-and-service-protocol-projection).
 Its target coverage is not proof of implementation. Never hand-mirror an omitted
-contract or replace an authored DI port with a service's projected implementation.
-New ports join the existing family; consume its capability instead of the implementation.
+contract or replace an authored DI port with a service's projected implementation. New
+ports join the existing family; consume its capability instead of the implementation.
 
 ## 8. Protocol-typed fields
 
@@ -108,7 +109,8 @@ operator's domain policy, not an upstream ban on literals:
   representation at the outward boundary. Preserve the strictness and required
   default-validation policy of each preset. Consumers do not repeat these settings.
 - Discriminated unions take `Literal[c.Kind.LINE]` tags; enum members are valid
-  discriminator values (`tests/types/unions/test_discriminated_union.py:406-434@v2.14.1`).
+  discriminator values
+  (`tests/types/unions/test_discriminated_union.py:406-434@v2.14.1`).
 
 The [owning enum contract](declaration.md#flext-enum-and-schema-contracts) and the
 projected model determine the concrete domain and discriminated-union members.

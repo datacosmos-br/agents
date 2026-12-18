@@ -247,7 +247,8 @@ flext-infra run -- grep -rn "listAll\|findAll" src/main/java --include="*.java"
 flext-infra run -- grep -rn "PanacheMongoEntity\|PanacheMongoRepository" src/main/java --include="*.java" # [QUARKUS]
 ```
 
-The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+The commit hook runs `make check` once; between edits use `make lint` and the narrow
+tests
 ([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 Read `pom.xml`, `build.gradle`, or `build.gradle.kts` to determine the build tool and

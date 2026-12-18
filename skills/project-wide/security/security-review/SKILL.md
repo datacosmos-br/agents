@@ -9,7 +9,7 @@ metadata:
 
 Activate for credentials, authentication, authorization, untrusted input, dependencies,
 containers, persistence, network boundaries, or scanner output. Follow the complete
-[procedure](references/router-procedure.md) and preserve its owners, evidence contracts, failure
-propagation, and required output standard. For server-side fetches of influenced URLs,
-check-then-use races and code that turns model or tool output into actions, add the
-patterns in [outbound and agent execution](references/outbound-and-agents.md).
+[procedure](references/router-procedure.md) and preserve its owners, evidence contracts,
+failure propagation, and required output standard. For server-side fetches of influenced
+URLs, check-then-use races and code that turns model or tool output into actions, add
+the patterns in [outbound and agent execution](references/outbound-and-agents.md).

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import IO
 
 import pytest
+
 from tools import artifact_gate, strict_subprocess, waza_gate
 from tools.strict_subprocess import acquire_lock
 

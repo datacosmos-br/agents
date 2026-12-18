@@ -40,10 +40,10 @@ com a forma singular.
 
 Entre edições use o executor de [comandos canônicos](canonical-commands.md) para o lint
 rápido declarado (`make lints` em FLEXT e onde adotado, agents incluído) e só os testes
-estreitos da mudança. Use `make tests` em FLEXT e onde adotado (seleção incremental Testmon, seletor
-manual de arquivo proibido), `make test` nos demais repos Make com a forma singular.
-Nunca check à mão nem "até não haver diff"; plano, prompt, skill ou bead que peça outro
-é corrigido no dono.
+estreitos da mudança. Use `make tests` em FLEXT e onde adotado (seleção incremental
+Testmon, seletor manual de arquivo proibido), `make test` nos demais repos Make com a
+forma singular. Nunca check à mão nem "até não haver diff"; plano, prompt, skill ou bead
+que peça outro é corrigido no dono.
 
 A execução do hook prova o commit só se o estado do checkout permanece inalterado
 (índice, arquivos rastreados e não rastreados) após a execução.

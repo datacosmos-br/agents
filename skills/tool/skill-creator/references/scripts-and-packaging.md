@@ -39,7 +39,7 @@ ai-hub run -- scripts/package_skill.py <path/to/skill-folder> ./dist
 ```
 
 O empacotador confere os metadados antes de gravar `<skill-name>.zip`. Mantém a
-estrutura da skill, exclui caches de bytecode e recusa links simbólicos no pacote
-ou no arquivo de saída. Só substitui o ZIP após a escrita completa. Se a validação recusar
-o rascunho, a CLI retorna código 1 e indica o motivo sem criar o arquivo. Corrija a
-causa antes de tentar de novo. A publicação continua com o consumidor do catálogo.
+estrutura da skill, exclui caches de bytecode e recusa links simbólicos no pacote ou no
+arquivo de saída. Só substitui o ZIP após a escrita completa. Se a validação recusar o
+rascunho, a CLI retorna código 1 e indica o motivo sem criar o arquivo. Corrija a causa
+antes de tentar de novo. A publicação continua com o consumidor do catálogo.

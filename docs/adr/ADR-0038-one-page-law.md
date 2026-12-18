@@ -9,8 +9,8 @@
 
 <!-- TOC END -->
 
-**Status:** Accepted **Date:** 2026-11-03 **Scope:** `rules/law.md`, `AGENTS.md` prelude,
-every rule, skill, command and evaluation that restated a law
+**Status:** Accepted **Date:** 2026-11-03 **Scope:** `rules/law.md`, `AGENTS.md`
+prelude, every rule, skill, command and evaluation that restated a law
 
 ## Authority
 
@@ -58,11 +58,12 @@ Hub owns re-projection of the provider homes, which retires the deleted rules' c
 Project governance (FLEXT `AGENTS.md`, its law skill and ADRs) is rewritten to the same
 law in its own repository.
 
-The [branch and PR rule](https://github.com/datacosmos-br/agents/blob/dev/rules/git/gitflow-branch-pr.md) owns validation by
-native commit and push hooks and integration CI.
-[Canonical commands](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md) owns background
-execution. The operator decision `operator-decision-2026-11-21-hooks-and-ci-own-gates`
-is tracked under `ag-ri5i`.
+The
+[branch and PR rule](https://github.com/datacosmos-br/agents/blob/dev/rules/git/gitflow-branch-pr.md)
+owns validation by native commit and push hooks and integration CI.
+[Canonical commands](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+owns background execution. The operator decision
+`operator-decision-2026-11-21-hooks-and-ci-own-gates` is tracked under `ag-ri5i`.
 
 The operator may combine related local branches into one complete work step and
 validate the combined result in one pull request and its exact-head integration CI.

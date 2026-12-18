@@ -12,21 +12,22 @@ requests tipados, rotas, formatadores, códigos de saída ou execução do frame
 Não ative para composição de Result (`$flext-result`), portas de serviço
 (`$flext-service`), propriedade de configuração ou scripts sem essa dependência.
 
-Carregue `$solid`, `$py-dev` e `$flext-development` antes desta skill. Confirme o lock
-e a fachada pública do consumidor. Leia [o procedimento](references/procedure.md)
-para escolher o binding nativo. O outcome é `rules/architecture/cli-api-boundary.md`. Leia [a referência de serviços como comandos](references/model-as-command.md)
-ao expor um subcomando ou migrar um serviço usado como entrada da CLI.
-Leia [execução e processos](references/execution.md) ao criar apps, escolher a
-fronteira de execução ou invocar binários externos.
+Carregue `$solid`, `$py-dev` e `$flext-development` antes desta skill. Confirme o lock e
+a fachada pública do consumidor. Leia [o procedimento](references/procedure.md) para
+escolher o binding nativo. O outcome é `rules/architecture/cli-api-boundary.md`. Leia
+[a referência de serviços como comandos](references/model-as-command.md) ao expor um
+subcomando ou migrar um serviço usado como entrada da CLI. Leia
+[execução e processos](references/execution.md) ao criar apps, escolher a fronteira de
+execução ou invocar binários externos.
 
 ## Procedimento
 
 1. Identifique o request e a operação já existentes. Use `service_routes` quando a
-   superfície deriva das operações públicas do serviço; use `ResultCommandRoute`
-   quando o projeto declara comandos próprios; use `run_result_command` para um
-   comando único. Aplique somente APIs presentes na revisão instalada. Um subcomando é
-   um caso de uso completo do usuário, nunca um passo interno: o verbo atômico
-   (`close`) faz tudo que o caso de uso exige; verbos de passo (`close-bead`) não existem.
+   superfície deriva das operações públicas do serviço; use `ResultCommandRoute` quando
+   o projeto declara comandos próprios; use `run_result_command` para um comando único.
+   Aplique somente APIs presentes na revisão instalada. Um subcomando é um caso de uso
+   completo do usuário, nunca um passo interno: o verbo atômico (`close`) faz tudo que o
+   caso de uso exige; verbos de passo (`close-bead`) não existem.
 2. Deixe a fachada validar argv uma vez. Cada subcomando chama o handler de
    serviço que recebe o request e retorna `p.Result`. A gramática própria e o
    comando único mudam o registro da rota, sem deslocar a operação para a CLI.

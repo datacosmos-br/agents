@@ -10,5 +10,6 @@ Curated operational guides live here. Keep API behavior in generated reference p
 sourced from code and docstrings.
 
 - [Governance bundle](governance-bundle.md)
+- [Skill sources audit](skill-sources-audit.md)
 - [Back to project docs](../index.md)
 - [API Reference](../api-reference/README.md)

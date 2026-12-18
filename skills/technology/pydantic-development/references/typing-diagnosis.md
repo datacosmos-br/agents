@@ -23,7 +23,8 @@ Where the project requires import-time schema completeness, lazy module loading
 does not authorize `defer_build=True` after import. Reconcile the preset owner
 and prove a fresh public import; a later schema build is different evidence.
 
-External references: [dataclass transforms](https://typing.python.org/en/latest/spec/dataclasses.html),
+External references:
+[dataclass transforms](https://typing.python.org/en/latest/spec/dataclasses.html),
 [Pydantic fields](https://docs.pydantic.dev/latest/concepts/fields/) and
 [configuration](https://docs.pydantic.dev/latest/concepts/config/).
 
@@ -43,11 +44,11 @@ on a floor requiring postponed evaluation, an unquoted self-reference without th
 postponement fails before Pydantic can resolve it. Prove a fresh public import and
 recursive validation under the actual floor rather than copying an incomplete snippet.
 
-Fix a proven export, dependency or namespace defect at its owner, without rebuild
-calls, copied namespace maps or metadata patches. Under FLEXT ADR-018, a local class
-retains its runtime class and closure; its generated protocol receives deterministic
-lexical qualification. Hoisting or renaming the runtime class is not a namespace fix.
-See [native annotation resolution at v2.14.1](https://github.com/pydantic/pydantic/blob/v2.14.1/docs/internals/resolving_annotations.md).
+Fix a proven export, dependency or namespace defect at its owner, without rebuild calls,
+copied namespace maps or metadata patches. Under FLEXT ADR-018, a local class retains
+its runtime class and closure; its generated protocol receives deterministic lexical
+qualification. Hoisting or renaming the runtime class is not a namespace fix. See
+[native annotation resolution at v2.14.1](https://github.com/pydantic/pydantic/blob/v2.14.1/docs/internals/resolving_annotations.md).
 
 ## Project-owned model and service protocol projection
 

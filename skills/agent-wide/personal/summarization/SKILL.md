@@ -8,8 +8,9 @@ metadata:
 
 # Sumarização
 
-Comprima material fornecido sem mudar fatos, atribuição, incerteza ou contexto de decisão.
-Selecione a estrutura específica de audiência em [modelos de resumo](references/approach-templates.md).
+Comprima material fornecido sem mudar fatos, atribuição, incerteza ou contexto de
+decisão. Selecione a estrutura específica de audiência em
+[modelos de resumo](references/approach-templates.md).
 
 ## Contrato
 

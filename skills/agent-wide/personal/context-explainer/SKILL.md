@@ -8,7 +8,8 @@ metadata:
 # Explicação com contexto
 
 Reescreva o material para que uma pessoa recém-chegada acompanhe tudo sem perguntar,
-esclarecendo em vez de recriar. O método está em [procedimento](references/procedure.md).
+esclarecendo em vez de recriar. O método está em
+[procedimento](references/procedure.md).
 
 ## Contrato
 

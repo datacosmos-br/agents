@@ -7,8 +7,8 @@ metadata:
 
 # Configuration Schema Migration
 
-Read [the complete procedure](references/procedure.md) before changing a configuration schema,
-serialized representation, environment mapping, loader, validator, or generated
+Read [the complete procedure](references/procedure.md) before changing a configuration
+schema, serialized representation, environment mapping, loader, validator, or generated
 configuration contract.
 
 One approved migration produces one final contract. It rewires every scoped producer and

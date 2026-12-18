@@ -7,13 +7,13 @@
    verificado é marcado como proposto.
 4. Converta cada ideia em passos pequenos, um por linha, cada um com o resultado
    observável e a verificação nomeada; quando o passo toca código, também os arquivos
-   exatos e a verificação como comando e saída esperada. Verificação que a fonte não dá fica
-   `[TODO]`, nunca inventada. Passo que
-   passa de uma sessão focada, tem mais de três critérios, cruza subsistemas ou traz "e" no
-   título é dividido. Passo não é "tratar erros" nem "ajustar": nomeie o comportamento.
-5. Ordene pela dependência real e registre `Bloqueado por:` por passo; só a fronteira, os
-   passos sem bloqueio pendente, anda em paralelo. Entre passos desbloqueados, o de maior
-   risco vem primeiro.
+   exatos e a verificação como comando e saída esperada. Verificação que a fonte não dá
+   fica `[TODO]`, nunca inventada. Passo que passa de uma sessão focada, tem mais de
+   três critérios, cruza subsistemas ou traz "e" no título é dividido. Passo não é
+   "tratar erros" nem "ajustar": nomeie o comportamento.
+5. Ordene pela dependência real e registre `Bloqueado por:` por passo; só a fronteira,
+   os passos sem bloqueio pendente, anda em paralelo. Entre passos desbloqueados, o de
+   maior risco vem primeiro.
 6. Registre responsável, prazo e dependência apenas quando informados; o resto é
    `[TODO]`.
 7. Registre decisões tomadas (escolha e motivo) e as pendências que ninguém decidiu, sem

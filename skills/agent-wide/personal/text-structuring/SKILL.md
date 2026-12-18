@@ -17,7 +17,8 @@ O método está em [procedimento](references/procedure.md).
    acidental da origem.
 3. Ordene segundo a lógica do assunto (contexto, decisão, pendência), preservando tudo.
 4. Mantenha significado, nomes, números, links, tabelas e blocos de código intactos.
-5. Reestruturação mínima viável: sem novas ideias, interpretações ou formatação excessiva.
+5. Reestruturação mínima viável: sem novas ideias, interpretações ou formatação
+   excessiva.
 6. Entregue só a versão estruturada; diferenças relevantes vão em nota curta separada.
 
 Material vazio ou escopo ambíguo bloqueia: nomeie o defeito e peça o recorte.

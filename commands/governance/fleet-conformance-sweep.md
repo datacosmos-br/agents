@@ -31,9 +31,9 @@ do dono mudar, atualize a régua e recalcule a evidência dependente.
 3. Componha `$codemod` para selecionar o catálogo empacotado e o overlay do projeto.
    Meça o escopo completo pelo diagnóstico declarado, sem executar reescrita nesta
    fase. Regras novas seguem autoria e fixtures da skill, em cópias de teste.
-4. Produza D1 (consumidores de charts), D2 (facades de gitops), D3 (contratos de helpers)
-   e D4 (protocolos candidatos a resíduo), quando esses alvos pertencerem ao escopo.
-   Confirme achados estáticos na fonte, configuração, consumidores e testes.
+4. Produza D1 (consumidores de charts), D2 (facades de gitops), D3 (contratos de
+   helpers) e D4 (protocolos candidatos a resíduo), quando esses alvos pertencerem ao
+   escopo. Confirme achados estáticos na fonte, configuração, consumidores e testes.
 
 ## G2 — Resolver decisões de interface
 
@@ -43,9 +43,9 @@ sem autorização mantém fechada apenas a mutação que dela depende.
 
 ## G3 — Corrigir o dono
 
-Corrija ambiguidade ou restrição indevida no validador antes de migrar consumidores.
-Não renomeie consumidores em massa para satisfazer uma regra incorreta. Entregue a
-revisão pelo próprio projeto; `$search-first` e `$ssot` resolvem capacidade e autoridade.
+Corrija ambiguidade ou restrição indevida no validador antes de migrar consumidores. Não
+renomeie consumidores em massa para satisfazer uma regra incorreta. Entregue a revisão
+pelo próprio projeto; `$search-first` e `$ssot` resolvem capacidade e autoridade.
 
 ## G4 — Integrar por dependência
 

@@ -42,9 +42,10 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
   worktree que não é o da sua lane, nem reuse o nome de outra lane. Se a sua lane foi
   retirada ou a branch mudou sob você, recrie o worktree a partir da ref publicada da
   sua Bead e reaplique o trabalho por patch; o conteúdo já publicado nunca é perdido.
-- Ferramentas do host nos [comandos canônicos](canonical-commands.md): sem `bd`, `gc`
-  ou `gh`, o comando do AI Hub que depende da ferramenta ausente emite WARNING com a
-  ferramenta e o efeito pendente, ou erro tipado (`operator-order-2026-12-17-absent-tool-warns`, AI Hub ADR-0006).
+- Ferramentas do host nos [comandos canônicos](canonical-commands.md): sem `bd`, `gc` ou
+  `gh`, o comando do AI Hub que depende da ferramenta ausente emite WARNING com a
+  ferramenta e o efeito pendente, ou erro tipado
+  (`operator-order-2026-12-17-absent-tool-warns`, AI Hub ADR-0006).
 - Donos no protocolo de sobrecarga dos [comandos canônicos](canonical-commands.md):
   `~/ai-hub`, `~/flext` e `~/rope`; o mesmo protocolo rege o hotfix de falhas do AI Hub
   (`operator-order-2026-12-17-overload-optimizes-owners`).

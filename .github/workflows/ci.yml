@@ -314,6 +314,16 @@ jobs:
             .reports/gates/**/original-receipt.json
             .reports/gates/**/check/**/*.sarif
             .reports/gates/**/check/**/*.md
+            .reports/tests/**/junit.xml
+            .reports/tests/**/run-context.json
+            .reports/tests/**/run-accounting.json
+            .reports/tests/**/selection-plan.json
+            .reports/tests/**/testmon-selection.json
+            .reports/tests/**/testmon-inventory.json
+            .reports/tests/**/selection-outcome.json
+            .reports/tests/**/suite-outcome.json
+            .reports/tests/**/cache-before.json
+            .reports/tests/**/cache-after.json
             .reports/codegen-plan.json
             .reports/codegen-publication.json
             .reports/codegen-publication/**/*.json
@@ -322,7 +332,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      # Preserve the declared gate receipts and the JUnit test receipt after
+      # Preserve the declared gate and structured pytest receipts after
       # the primary check or a custom step fails. Only these structured
       # receipts are archived, never the raw test report tree (logs, profiles,
       # coverage). A setup failure alone leaves no gate receipts and must not
@@ -337,6 +347,15 @@ jobs:
             .reports/gates/**/check/**/*.sarif
             .reports/gates/**/check/**/*.md
             .reports/tests/**/junit.xml
+            .reports/tests/**/run-context.json
+            .reports/tests/**/run-accounting.json
+            .reports/tests/**/selection-plan.json
+            .reports/tests/**/testmon-selection.json
+            .reports/tests/**/testmon-inventory.json
+            .reports/tests/**/selection-outcome.json
+            .reports/tests/**/suite-outcome.json
+            .reports/tests/**/cache-before.json
+            .reports/tests/**/cache-after.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

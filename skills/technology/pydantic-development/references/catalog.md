@@ -58,14 +58,15 @@ versioned in [internals](internals.md) and [runtime](runtime.md).
   for deferred building is a capability, not automatic project authorization.
 - The official "use `TypedDict` over nested models" performance advice is rejected:
   `TypedDict` is not a FLEXT contract. Use narrower models, adapter reuse and the
-  lifecycle-appropriate [preset](declaration.md#4-preset-selection--read-only-mutable-strict).
+  lifecycle-appropriate
+  [preset](declaration.md#4-preset-selection--read-only-mutable-strict).
 - Preserve the selected preset's string-cache and mutability settings. An upstream
   optimization does not authorize a consumer override or automatic feature enablement.
 
-Profile the real consumer before tuning validators, adapters or nested payloads;
-compare cold and unchanged execution with the same semantics and inputs. Native
-capabilities are chosen for the current contract, not enabled as a feature checklist.
-Reference: [v2.14.1 performance guidance](https://github.com/pydantic/pydantic/blob/v2.14.1/docs/concepts/performance.md).
+Profile the real consumer before tuning validators, adapters or nested payloads; compare
+cold and unchanged execution with the same semantics and inputs. Native capabilities are
+chosen for the current contract, not enabled as a feature checklist. Reference:
+[v2.14.1 performance guidance](https://github.com/pydantic/pydantic/blob/v2.14.1/docs/concepts/performance.md).
 
 ## 3. Experimental features policy
 
@@ -100,7 +101,7 @@ index grants no exception or automatic rewrite authority.
 Run diagnostics, generation, repair, formatting, checks, and tests only through the root
 Make dispatcher, invoking each verb directly without an apply selector. Before tests,
 exercise the real runtime path (import the facade, validate a representative payload).
-The boundary audit command (`/pydantic-boundary-audit`) inventories this removal catalog's
-violations per repository and feeds `make mod` migrations. A claimed automatic cure
-must identify its actual native rule and fixtures; the table alone does not establish
-implemented coverage or semantic equivalence.
+The boundary audit command (`/pydantic-boundary-audit`) inventories this removal
+catalog's violations per repository and feeds `make mod` migrations. A claimed automatic
+cure must identify its actual native rule and fixtures; the table alone does not
+establish implemented coverage or semantic equivalence.

@@ -63,11 +63,11 @@ effort); convergence is a separate follow-on epic.
 
 ## Next actions (ordered queue, estimates are focused agent-work hours)
 
-1. **`.2` enforcement rules** (flext-infra): 7 native codemod rules for the removal catalog
-   (`model_rebuild`, unjustified `model_construct`/`SkipValidation`,
-   `serialize_as_any=True`, catch-normalized `ValidationError`, `json.loads`+validate,
-   raw pydantic imports at consumers, v1 `@validator`) + registry + `mod-check` green.
-   Est. **2–3 h**, one lane, one session.
+1. **`.2` enforcement rules** (flext-infra): 7 native codemod rules for the removal
+    catalog (`model_rebuild`, unjustified `model_construct`/`SkipValidation`,
+    `serialize_as_any=True`, catch-normalized `ValidationError`, `json.loads`+validate,
+    raw pydantic imports at consumers, v1 `@validator`) + registry + `mod-check` green.
+    Est. **2–3 h**, one lane, one session.
 2. **`.5` toolchain reconciliation**: revalidate the registered premise against the
    current setup/upg contract and fleet locks. The September lock-deletion procedure
    is superseded; no lock is deleted from that old instruction. Preserve the Bead's
@@ -104,10 +104,10 @@ code.
   response.
 - 2026-09-08: mise root cause chain: the ai-hub generator (AiHubMiseConfigService)
   forced `lockfile=true` + `tool_config.locked=true`
-  - `mise lock --global --bump` while its GitHub resolution was unauthenticated (403
-    rate limit), leaving a stale global lock that broke `mise install` fleet-wide;
-    operator ordered extermination of the lock regime (fleet runs unlocked and current);
-    fix branch `fix/extinguish-mise-lock`.
+    - `mise lock --global --bump` while its GitHub resolution was unauthenticated (403
+        rate limit), leaving a stale global lock that broke `mise install` fleet-wide;
+        operator ordered extermination of the lock regime (fleet runs unlocked and
+        current); fix branch `fix/extinguish-mise-lock`.
 - 2026-09-08: execution model: main session acts as coordinator; bounded changes are
   dispatched to subagents; simple foreground edits continue in the main session.
 
@@ -205,17 +205,18 @@ Beads (filed in the workspace `bd`):
   `ban-ai-hub-crg-library-boundary.yml`) for the anti-catalog; assess adding enforcement
   catalog rows where runtime detection already exists.
 - (D) `flext-vjj1s.3` — Automated migration: inventory via
-  `commands/inspection/pydantic-boundary-audit`, then `make mod` (native codemod + Rope + LSP)
-  per repository. Known targets: `model_construct()` in
-  `flext-infra/src/flext_infra/deps/toml_phase.py` and
-  `flext-ldif/src/flext_ldif/_models/results.py`; diffuse `SkipValidation` uses (justify
-  at owner or exterminate); any `ValidationError` catch that normalizes;
-  `json.loads`+validate pairs; raw-base model declarations in consumers. Depends on (B)
-  and (C).
+    `commands/inspection/pydantic-boundary-audit`, then `make mod` (native codemod +
+    Rope + LSP) per repository. Known targets: `model_construct()` in
+    `flext-infra/src/flext_infra/deps/toml_phase.py` and
+    `flext-ldif/src/flext_ldif/_models/results.py`; diffuse `SkipValidation` uses
+    (justify at owner or exterminate); any `ValidationError` catch that normalizes;
+    `json.loads`+validate pairs; raw-base model declarations in consumers. Depends on
+    (B) and (C).
 - (E) `flext-vjj1s.4` — Superproject law pointers (Phase 3 scope).
 
-Migration loop (per repository, one bead lane at a time): audit → detect (native codemod) →
-rewire (`make mod`) → gates → runtime proof → land on integration → retire lane.
+Migration loop (per repository, one bead lane at a time): audit → detect (native
+codemod) → rewire (`make mod`) → gates → runtime proof → land on integration → retire
+lane.
 
 ## Phase 5 — reconcile toolchain acceptance with current owners
 

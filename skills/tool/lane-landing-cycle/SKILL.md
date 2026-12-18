@@ -43,12 +43,12 @@ repair and revalidation in the same phase; recording it alone never clears accep
 
 ## 3. Classify generated outputs by owner
 
-Read the project generator declaration and inspect each changed output before
-staging. A generated file belongs in the PR when its tracked source changed and
-the canonical generator produced it. Elect generated paths and their versioning
-from the repository's current declaration, not a remembered artifact list.
-Regenerate through that project's declared CI context where required and verify the fixed
-point. Preserve unrelated worktree changes and repair source drift at its owner.
+Read the project generator declaration and inspect each changed output before staging. A
+generated file belongs in the PR when its tracked source changed and the canonical
+generator produced it. Elect generated paths and their versioning from the repository's
+current declaration, not a remembered artifact list. Regenerate through that project's
+declared CI context where required and verify the fixed point. Preserve unrelated
+worktree changes and repair source drift at its owner.
 
 ## 4. Land, prove, retire
 
@@ -64,11 +64,12 @@ its own verdict: once `wip save` has opened the PR, on approval of that head it 
 `wip ship` and `wip land` require `gc.review.verdict=APPROVED` on the PR head SHA
 (ai-hub ADR-0045). The author never records its own approval.
 
-Assess retirement only through that owner's explicit disposable-lane authority,
-fresh ancestry and complete preservation/runtime-reference proof. Integration ancestry
-alone authorizes no removal. Preserve adopted primary, integration, shared and foreign
-contexts. A clean or stable checkout is not a development prerequisite; unresolved preservation
-evidence blocks the destructive retirement only, never authorizes forced removal.
+Assess retirement only through that owner's explicit disposable-lane authority, fresh
+ancestry and complete preservation/runtime-reference proof. Integration ancestry alone
+authorizes no removal. Preserve adopted primary, integration, shared and foreign
+contexts. A clean or stable checkout is not a development prerequisite; unresolved
+preservation evidence blocks the destructive retirement only, never authorizes forced
+removal.
 
 ## 5. Judgment calls this cycle encodes
 

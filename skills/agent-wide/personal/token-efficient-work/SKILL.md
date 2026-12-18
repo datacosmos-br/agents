@@ -20,5 +20,5 @@ obrigatória (`$verification-loop`, lei 9). O método está em
 4. Dimensione a checagem pelo risco que ela descarta; nomeie o risco antes de rodar.
 5. Responda no tamanho da pergunta; o diff e a saída já mostram o que mudou.
 
-Estado compartilhado (git, tracker, lane alheia) e retomada após compactação nunca contam
-como já estabelecidos.
+Estado compartilhado (git, tracker, lane alheia) e retomada após compactação nunca
+contam como já estabelecidos.

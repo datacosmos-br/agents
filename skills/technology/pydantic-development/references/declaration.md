@@ -1,8 +1,9 @@
 ## 1. model_rebuild is a defect — declarations are always strict
 
-Read [complete-declaration diagnosis](typing-diagnosis.md#complete-declarations-at-import)
-for the cause analysis and owner repair. A schema required at import is not
-qualified by a later rebuild; preserve the selected project's strict boundary.
+Read
+[complete-declaration diagnosis](typing-diagnosis.md#complete-declarations-at-import)
+for the cause analysis and owner repair. A schema required at import is not qualified by
+a later rebuild; preserve the selected project's strict boundary.
 
 ## 2. Facade law (FLEXT members)
 
@@ -75,12 +76,12 @@ Import-time schema completeness is separate from lazy module imports. Where
 ADR-028 requires complete declarations after import, `defer_build=True` is an
 implementation gap, not permission to defer proof to later validation.
 
-Native `use_enum_values=False` retains enum members in validated Python data;
-`True` extracts primitive values during validation. JSON serialization is a
-separate operation. The selected FLEXT ADR currently requires type preservation;
-the older primitive-storage target is superseded. Keep enum defaults validated
-and make generated read/write annotations match the concrete model's semantics.
-See [the versioned configuration contract](https://github.com/pydantic/pydantic/blob/v2.14.1/pydantic/config.py).
+Native `use_enum_values=False` retains enum members in validated Python data; `True`
+extracts primitive values during validation. JSON serialization is a separate operation.
+The selected FLEXT ADR currently requires type preservation; the older primitive-storage
+target is superseded. Keep enum defaults validated and make generated read/write
+annotations match the concrete model's semantics. See
+[the versioned configuration contract](https://github.com/pydantic/pydantic/blob/v2.14.1/pydantic/config.py).
 
 The underlying runtime schema keeps `strict`, `revalidate_instances` and
 `validate_default` as separate controls
@@ -91,8 +92,9 @@ or trust-boundary defect.
 
 ## 5. Identity models — id, timestamps, version
 
-Continue with [identity contracts](composition.md#5-identity-models--id-timestamps-version).
-The selected public owner establishes fields, timestamp/version behavior and native
+Continue with
+[identity contracts](composition.md#5-identity-models--id-timestamps-version). The
+selected public owner establishes fields, timestamp/version behavior and native
 equality; an old field inventory does not establish the current API.
 
 ## 6. Inheritance and MRO rules
@@ -103,7 +105,8 @@ different owners. Verify effective policy rather than treating C3 as config merg
 
 ## 7. Protocol declaration in p — obligatory
 
-Continue with [structural contracts](composition.md#7-protocol-declaration-in-p--obligatory)
-and [protocol-typed fields](composition.md#8-protocol-typed-fields). The project-owned
+Continue with
+[structural contracts](composition.md#7-protocol-declaration-in-p--obligatory) and
+[protocol-typed fields](composition.md#8-protocol-typed-fields). The project-owned
 payload projection preserves the original schema; a runtime DI port is a distinct
 schema-excluded capability.

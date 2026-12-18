@@ -31,6 +31,7 @@ class TestWebappServer(IsolatedAsyncioTestCase):
     """Validate argv, cwd, readiness, return codes and cleanup without mocks."""
 
     @staticmethod
+    @pytest.mark.slow
     async def test_multiple_servers_preserve_argv_cwd_and_exit() -> None:
         """Reach both real servers and preserve shell metacharacters as data."""
         with TemporaryDirectory() as temporary:

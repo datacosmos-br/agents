@@ -13,22 +13,23 @@
 4. **Registro vivo.** Cada ação e cada hora vão para o registro do incidente, em um fuso
    só, com comando, exit e saída decisiva: a bead onde Beads está selecionado
    (`rules/workflow/beads-traceability.md`), senão o PR ou o registro de landing; o
-   handoff só aponta para ele, sem criar tracker substituto. Essa linha do tempo alimenta
-   o postmortem.
+   handoff só aponta para ele, sem criar tracker substituto. Essa linha do tempo
+   alimenta o postmortem.
 5. **Fim.** Restaurado só quando a entrada real do serviço responde, com prova no turno
    (lei 9), e há janela de observação declarada.
 
 ## Postmortem
 
-Escreva em até alguns dias, com a memória fresca, a partir do registro do incidente e dos logs. Campos, na
-ordem: título, data, autores, estado, resumo, impacto, causa raiz, gatilho, resolução,
-detecção, ações, lições, linha do tempo, material de apoio.
+Escreva em até alguns dias, com a memória fresca, a partir do registro do incidente e
+dos logs. Campos, na ordem: título, data, autores, estado, resumo, impacto, causa raiz,
+gatilho, resolução, detecção, ações, lições, linha do tempo, material de apoio.
 
 - **Resumo**: uma ou duas frases: o que falhou, por quanto tempo, em que condição.
-- **Impacto**: números com unidade; estimativa vem rotulada. "Grande" sem número não vale.
-- **Causa raiz e gatilho** são campos separados. A causa é a condição latente; o gatilho,
-  o evento que a expôs. Aprofunde até a causa gerar ações (cinco porquês); "erro humano"
-  indica que o sistema não impediu o erro: nomeie essa lacuna.
+- **Impacto**: números com unidade; estimativa vem rotulada. "Grande" sem número não
+  vale.
+- **Causa raiz e gatilho** são campos separados. A causa é a condição latente; o
+  gatilho, o evento que a expôs. Aprofunde até a causa gerar ações (cinco porquês);
+  "erro humano" indica que o sistema não impediu o erro: nomeie essa lacuna.
 - **Detecção**: como se soube. Se uma pessoa viu antes do monitoramento, isso é uma
   lacuna e gera ação.
 - **Resolução**: um passo por linha, em ordem.
@@ -50,5 +51,6 @@ detecção, ações, lições, linha do tempo, material de apoio.
   de ação está na prioridade certa. Postmortem sem revisão não conta como entregue.
 - Onde Beads está selecionado, cada ação vira bead (`discovered-from` a bead do
   incidente); sem seleção, as ações ficam no PR ou handoff. Em ambos são integradas pelo
-  ciclo normal; a lição que muda governança corrige o texto dono (`$op-learning`, lei 12).
+  ciclo normal; a lição que muda governança corrige o texto dono (`$op-learning`, lei
+  12).
 - O registro da sessão do incidente segue `commands/governance/record-session.md`.
