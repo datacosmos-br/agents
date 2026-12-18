@@ -16,10 +16,9 @@ fato.
 ## Regras
 
 1. Uma página canônica por tema, na Datacosmos HQ. Antes de criar, busque o
-   título e o assunto em todos os workspaces conectados; a página canônica na HQ
-   é atualizada, nunca copiada. Página encontrada fora da HQ (a Home HQ, por
-   exemplo) não vira canônica: migra para a HQ, com a origem apontando à página
-   antiga e um aviso nela com o link do destino.
+   título e o assunto na HQ; a página canônica é atualizada, nunca copiada. A Home
+   HQ é deprecated: nunca é lida, escrita ou usada para criar página, e página
+   encontrada fora da HQ não vira canônica.
 2. Cada dado cita a origem com link: arquivo, doc ou ADR do repositório na ponta,
    PR, issue Jira, e-mail, Drive, reunião ou agenda. A página nunca cita bead: o
    fato que ele registra é citado pelo arquivo, doc ou PR que o prova. Fato é o
@@ -45,7 +44,7 @@ fato.
    sem mudar o sentido; links internos apontam para a canônica. Os princípios da
    lei valem para páginas, skills e regras, adaptados ao meio: um dono por fato,
    referência em vez de cópia, nada especulativo.
-9. Escrever no Notion é permitido; e-mail e comentário no Jira exigem OK
-   explícito do operador.
+9. Escrever no Notion, Jira e Confluence é permitido; a direção dos ponteiros é a
+   única restrição. E-mail exige OK explícito do operador.
 
 Procedimento passo a passo: [procedure.md](references/procedure.md).

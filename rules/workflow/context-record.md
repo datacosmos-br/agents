@@ -32,11 +32,20 @@ contexto do projeto antes de qualquer efeito: busca e memória do OpenViking
 (`openviking_search`/`openviking_find`) do tema e do checkpoint, a bead canônica
 do trabalho, o plano/handoff mais novo em disco com o cursor que ele nomeia, e
 `AGENTS.md`, docs e ADRs do repositório. Com o Notion disponível, leia também a
-referência única do tema na Datacosmos HQ e as posições mais novas que ela cita;
-conteúdo ainda no Home é origem a migrar, não segunda verdade. Fato já registrado é
+referência única do tema na Datacosmos HQ e as posições mais novas que ela cita; a
+Home é deprecated e nunca é lida, escrita ou usada. Fato já registrado é
 relido, não rederivado, e fato fechado não volta como pergunta nem pedido de
 confirmação. Tracker suspenso ou ausente segue
 [rastreabilidade de Beads](beads-traceability.md): nada de store substituto.
+
+## Donos por lugar
+
+Código → repositório na branch de integração; trabalho → Beads; memória →
+OpenViking; documentação → Notion HQ (um tema = uma página); demanda → Jira;
+arquitetura publicada → Confluence; decisão → ADR no repositório dono. Um fato
+vive só no seu dono; a correlação entre lugares é padronizada e coesa. Agentes
+podem modificar Notion, Jira e Confluence; a direção dos ponteiros é a única
+restrição.
 
 ## Gravar ao descobrir
 
@@ -55,7 +64,8 @@ correspondente enquanto acontece:
   outra, e um [TODO] só fica depois de procurado em todas as fontes, dizendo onde
   se procurou. Código-fonte, docs, ADRs, regras e skills do repositório não
   apontam para o Notion; quem liga os dois lados é a bead, que pode citar a
-  referência. As regras da HQ valem para toda sessão, automação e skill, com as
+  referência. Jira e Confluence nunca citam Notion nem bead; mantêm o fato técnico
+  e a origem de código. As regras da HQ valem para toda sessão, automação e skill, com as
   adaptações de cada uma; procedimento na skill `notion-ssot`;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
 
