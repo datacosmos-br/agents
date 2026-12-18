@@ -19,10 +19,10 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
    decisiva, ou `file:line`); compare contagens só sob a mesma ferramenta, revisão e
    escopo; "funciona" precisa de execução do mesmo turno, e o não checado é dito não
    verificado. O agente decide, mescla e registra no tracker, perguntando só sobre regra,
-   acordo, arquitetura ou risco de runtime, ou lacuna que a pesquisa não fecha
+   acordo, arquitetura ou risco de runtime, ou lacuna não pesquisável
    (`operator-ruling-2026-11-14-agent-autonomy`). Pergunte com contexto e poucas por vez:
-   o que se sabe, a regra e o que a resposta decide. Bloqueio é nomeado no dono e para só o que bloqueia;
-   afirmação errada é corrigida onde foi feita. Nunca invente sucesso,
+   o que se sabe, a regra e o que ela decide. Bloqueio é nomeado no dono e para só o que bloqueia;
+   afirmação errada é corrigida onde dita. Nunca invente sucesso,
    minta em status ou maquie resultado; bypass de hook, gate, regra, permissão ou
    revisão é proibido sem exceção. O status é o medido, com a falha nomeada, exit e
    saída decisiva; sem prova é não verificado ou falho.
@@ -97,4 +97,4 @@ Analise criticamente o trabalho e as regras contra a necessidade do projeto, o p
     de ambiente só é alegada reproduzida, evidenciada e isolada (lei 1); o agente a
     repara na causa e continua (lei 8).
 
-Termos de ferramenta e ambiente: [termos](workflow/terms.md).
+Termos: [termos](workflow/terms.md).

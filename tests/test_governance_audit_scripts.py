@@ -19,6 +19,8 @@ from flext_infra import c, m, p, u
 
 from agents_governance import ApprovedArtifact, audit_precedence
 
+pytestmark = pytest.mark.slow
+
 
 @pytest.fixture
 def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:

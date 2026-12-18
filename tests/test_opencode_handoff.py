@@ -17,6 +17,8 @@ from flext_infra import m, p, u
 
 from agents_governance import GovernanceBundle
 
+pytestmark = pytest.mark.slow
+
 _SESSION = "ses_Synthetic"
 _PRIVATE_FILE = 0o600
 _PRIVATE_DIRECTORY = 0o700
