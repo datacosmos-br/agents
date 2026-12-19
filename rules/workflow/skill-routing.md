@@ -33,10 +33,10 @@ efeito, e as skills de implementação vêm depois. A ordem é fixa:
 | Toda saída ao operador                                       | `caveman`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | —                                                                                          |
 
 Superpowers é processo, não autoridade: operador, lei e regras do projeto prevalecem
-sobre o texto de qualquer skill externa. Onde o provedor não instala Superpowers, selecione
-o procedimento do catálogo antes de agir; não troque de procedimento após uma falha.
-`focus-recovery` preserva um plano ativo; `fail-fast` trata falhas mascaradas. Essas
-skills não substituem a criação de plano nem a investigação causal.
+sobre o texto de qualquer skill externa. Onde o provedor não instala Superpowers,
+selecione o procedimento do catálogo antes de agir; não troque de procedimento após uma
+falha. `focus-recovery` preserva um plano ativo; `fail-fast` trata falhas mascaradas.
+Essas skills não substituem a criação de plano nem a investigação causal.
 
 A lista de skills de texto da tabela não é taxativa: quando a intenção corresponder a
 outra skill textual do catálogo (por exemplo `article-writing`, `changelog`,

@@ -13,8 +13,8 @@ canonical commands.
 For responsibility, abstraction, or dependency-direction changes, apply `$solid` first
 and keep only the Python-specific delta here.
 
-Read the [single owner procedure](references/procedure.md) for implementation, debugging, testing,
-packaging, and native-gate evidence.
+Read the [single owner procedure](references/procedure.md) for implementation,
+debugging, testing, packaging, and native-gate evidence.
 
 When the project declares `pydantic` or `pydantic-settings`, compose
 `$pydantic-development`: it owns the model MRO presets, `p`/`r` contracts, conversions,

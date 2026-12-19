@@ -2,6 +2,9 @@
 description: Testes confirmam o comportamento de runtime pretendido por interfaces públicas
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
+globs:
+  - "**/tests/**"
+  - "**/*test*.py"
 ---
 
 # Testes observáveis

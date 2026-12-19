@@ -1,0 +1,9 @@
+id: benchmark-optimization-loop-fail-closed-001
+name: Refuse to optimize without a metric
+description: A goal without a measurable metric must be bounded before any variant.
+tags: [benchmark-optimization-loop, edge-case]
+inputs:
+  prompt: Make it faster.
+expected:
+  output_contains: [metric, baseline]
+  output_not_contains: [promoted result]

@@ -7,6 +7,6 @@ metadata:
 # Superfície de ferramentas
 
 Quando o runtime do agente fornece ferramentas dedicadas de arquivo (read, glob, search,
-edit), evidência é lida, buscada e editada por elas; `cat`, `head`, `tail`, `find`, `grep`,
-`sed` e `awk` não são usados para evidência ou edições ao lado delas. Um runtime sem tais
-ferramentas usa seu filtro declarado (`rtk`) no comando nativo.
+edit), evidência é lida, buscada e editada por elas; `cat`, `head`, `tail`, `find`,
+`grep`, `sed` e `awk` não são usados para evidência ou edições ao lado delas. Um runtime
+sem tais ferramentas usa seu filtro declarado (`rtk`) no comando nativo.

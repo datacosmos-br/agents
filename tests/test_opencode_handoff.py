@@ -17,6 +17,9 @@ from flext_infra import m, p, u
 
 from agents_governance import GovernanceBundle
 
+# Real SQLite and executable round-trips carry the declared slow budget.
+pytestmark = [pytest.mark.slow]
+
 _SESSION = "ses_Synthetic"
 _PRIVATE_FILE = 0o600
 _PRIVATE_DIRECTORY = 0o700

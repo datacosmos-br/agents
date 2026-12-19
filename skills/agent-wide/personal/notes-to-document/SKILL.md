@@ -16,7 +16,8 @@ Converta notas soltas em documento sem acrescentar fatos. O método está em
    pergunta.
 2. Estruture com títulos e ordem lógica; preserve fatos, nomes, números, datas, links e
    código das notas.
-3. Expanda abreviações em frases completas só quando o sentido está sustentado nas notas.
+3. Expanda abreviações em frases completas só quando o sentido está sustentado nas
+   notas.
 4. Lacuna vira `[TODO: ...]`; nunca preencha com suposição.
 5. Separe fato, proposta e decisão; não promova proposta a decisão.
 6. Feche com lista curta de perguntas em aberto. Entregue o documento onde o operador

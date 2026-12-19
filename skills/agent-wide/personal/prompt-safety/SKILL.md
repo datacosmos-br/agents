@@ -7,7 +7,8 @@ metadata:
 
 # Revisão de segurança de prompt
 
-Ative para uma revisão solicitada de segurança, injeção, privacidade ou execução governada
-de um prompt. Não ative para edição de texto cuja semântica aprovada deve permanecer
-inalterada. Siga o [procedimento completo](references/router-procedure.md) e preserve seus donos,
-contratos de evidência, propagação de falha e padrão de saída exigido.
+Ative para uma revisão solicitada de segurança, injeção, privacidade ou execução
+governada de um prompt. Não ative para edição de texto cuja semântica aprovada deve
+permanecer inalterada. Siga o [procedimento completo](references/router-procedure.md) e
+preserve seus donos, contratos de evidência, propagação de falha e padrão de saída
+exigido.

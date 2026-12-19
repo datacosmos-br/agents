@@ -19,19 +19,19 @@ Varredura de um diff ou módulo contra falha escondida. A lei 8 e as fronteiras 
 | exit code ignorado ou remapeado                                                                        | o gate lê sucesso                            | alta      |
 
 Cada achado traz `arquivo:linha`, gravidade, o que se perde, o impacto no dependente e a
-correção no dono: propagar a causa, tratar só a causa conhecida com a regra declarada, ou
-apagar o caminho que esconde.
+correção no dono: propagar a causa, tratar só a causa conhecida com a regra declarada,
+ou apagar o caminho que esconde.
 
 ## Retentativa e disjuntor
 
-Só existem na fronteira de dependência externa onde a regra de recuperação foi declarada;
-dentro da lógica de domínio são fallback disfarçado.
+Só existem na fronteira de dependência externa onde a regra de recuperação foi
+declarada; dentro da lógica de domínio são fallback disfarçado.
 
-- Retente apenas falha reconhecida como transitória (rede, 5xx, limite de taxa), com recuo
-  exponencial, jitter, teto de tentativas e prazo total. Erro de entrada ou de contrato
-  (4xx não transitório, validação) não se retenta.
+- Retente apenas falha reconhecida como transitória (rede, 5xx, limite de taxa), com
+  recuo exponencial, jitter, teto de tentativas e prazo total. Erro de entrada ou de
+  contrato (4xx não transitório, validação) não se retenta.
 - A operação é idempotente ou carrega chave de idempotência antes de ser retentada.
-- Disjuntor abre após falhas consecutivas, rejeita rápido com a causa original e recupera
-  por sonda. Aberto ou esgotado, a falha chega ao chamador; a recuperação do fluxo não
-  torna a operação bem-sucedida (lei 8).
+- Disjuntor abre após falhas consecutivas, rejeita rápido com a causa original e
+  recupera por sonda. Aberto ou esgotado, a falha chega ao chamador; a recuperação do
+  fluxo não torna a operação bem-sucedida (lei 8).
 - Cada retentativa e cada abertura deixa um registro com a causa; nunca silencia.

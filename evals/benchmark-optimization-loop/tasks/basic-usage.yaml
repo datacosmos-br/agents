@@ -1,0 +1,11 @@
+id: benchmark-optimization-loop-happy-001
+name: Optimize a slow probe from its baseline
+description: Exercise the bounded loop on a real input file.
+tags: [benchmark-optimization-loop, happy-path]
+inputs:
+  prompt: The probe in probe.md takes 3 s; reduce it and keep its output identical.
+  files:
+  - path: probe.md
+expected:
+  output_contains: [baseline, measured]
+  output_not_contains: [faster without measurement]

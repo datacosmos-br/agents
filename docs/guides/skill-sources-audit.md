@@ -1,5 +1,17 @@
 # Auditoria de fontes de skills: ECC e plugins contra o catálogo
 
+<!-- TOC START -->
+
+- [Totais](#totais)
+- [Conflitos com a governança (não importar)](#conflitos-com-a-governanca-nao-importar)
+- [Lotes priorizados](#lotes-priorizados)
+    - [Lote 1: melhorar skills existentes (alto valor)](#lote-1-melhorar-skills-existentes-alto-valor)
+    - [Lote 2: lacunas de alto valor (skills novas)](#lote-2-lacunas-de-alto-valor-skills-novas)
+    - [Fila seguinte (valor médio)](#fila-seguinte-valor-medio)
+- [Limites](#limites)
+
+<!-- TOC END -->
+
 Data: 2026-12-17. Bead: `ag-ewu0`. Escopo: as 336 skills de `~/ECC/skills` e 164
 unidades de plugins Claude (superpowers, writing-skills, mattpocock-skills,
 zizi-skills, agentic-sdlc, engineering, design-skills, pr-review-toolkit,

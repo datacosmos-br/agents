@@ -112,8 +112,10 @@ Additional versioned validation details:
   it is not required between already typed internal components
   (`docs/concepts/validation_decorator.md:410-418@v2.14.1`).
 
-These contracts follow [validators](https://github.com/pydantic/pydantic/blob/v2.14.1/docs/concepts/validators.md)
-and [instance revalidation](https://github.com/pydantic/pydantic/blob/v2.14.1/pydantic/config.py)
+These contracts follow
+[validators](https://github.com/pydantic/pydantic/blob/v2.14.1/docs/concepts/validators.md)
+and
+[instance revalidation](https://github.com/pydantic/pydantic/blob/v2.14.1/pydantic/config.py)
 at v2.14.1. They are not permission to weaken the project's presets.
 
 ## 3. Serialization practice

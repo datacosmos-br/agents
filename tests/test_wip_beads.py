@@ -22,6 +22,10 @@ from flext_infra import c, m, p, u
 
 from agents_governance import GovernanceBundle
 
+# Real WIP CLI processes carry the declared slow budget, so host I/O latency
+# never turns a real-process proof into an ordinary timeout.
+pytestmark = [pytest.mark.slow]
+
 _BD_STUB = r"""import json
 import os
 import sys
@@ -458,6 +462,7 @@ def test_empty_normalized_title_preserves_native_rejection(wip_case: WipCase) ->
     assert failure["exit"] == 1
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("apply", [False, True])
 def test_all_six_modes_keep_dry_run_reports_and_observed_notes(
     wip_case: WipCase, *, apply: bool

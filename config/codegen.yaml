@@ -16,6 +16,13 @@ Infra:
       # with its consumer here. The base already provides waza and jscpd as
       # prebuilt releases; no second source exists for them.
       tools:
+        # The CLI/API boundary gate scans through the native ast-grep runner.
+        - name: aqua:ast-grep/ast-grep
+          version: latest
+          version_probe:
+            binary: ast-grep
+            arguments: [ --version ]
+            pattern: "^ast-grep {version}$"
         # `make shell` lints the GitHub workflows.
         - name: actionlint
           version: latest

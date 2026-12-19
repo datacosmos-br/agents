@@ -6,10 +6,11 @@ mechanisms; the selected project owns aliases, exposure and its outward protocol
 ## 3. Serialization practice
 
 - Subclass exposure follows the declared payload contract. Where supported at the
-  selected floor, model/dataclass polymorphic serialization is narrower than the
-  global `serialize_as_any` runtime flag. Preserve the approved field exposure;
-  enabling a capability can expose additional subclass fields, not merely speed up
-  the same output. See [the native distinction](https://docs.pydantic.dev/latest/concepts/serialization/).
+  selected floor, model/dataclass polymorphic serialization is narrower than the global
+  `serialize_as_any` runtime flag. Preserve the approved field exposure; enabling a
+  capability can expose additional subclass fields, not merely speed up the same output.
+  See
+  [the native distinction](https://docs.pydantic.dev/latest/concepts/serialization/).
 
 Per-field duck typing, when the contract genuinely requires it, uses
 `SerializeAsAny[User]` on that field only.
@@ -19,9 +20,9 @@ Per-field duck typing, when the contract genuinely requires it, uses
   call-level `exclude_unset/exclude_none/exclude_defaults`.
 - One serializer per field/model; plain and wrap cannot be combined
   (`docs/concepts/serialization.md:227-229@v2.14.1`); `@field_serializer` validates
-  field names (v2.13). Prefer `PlainSerializer` inside the `t` alias so the type owns its
-  output shape everywhere it is used. Root payloads wrap in `m.RootModel[...]` instead
-  of dict contracts.
+  field names (v2.13). Prefer `PlainSerializer` inside the `t` alias so the type owns
+  its output shape everywhere it is used. Root payloads wrap in `m.RootModel[...]`
+  instead of dict contracts.
 - Python and JSON modes have distinct representation contracts. Under the governed
   type-preserving enum policy, Python fields/dumps retain members and JSON emits
   their values. A library requesting a Python mapping does not automatically require

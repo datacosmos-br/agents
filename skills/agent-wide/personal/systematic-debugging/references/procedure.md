@@ -4,7 +4,8 @@
 
 - Leia a saída completa. Se veio filtrada ou truncada, recupere o bruto por leitura
   delimitada; sem o bruto, o diagnóstico é inconclusivo.
-- Não repita um efeito colateral só para recuperar saída. Redija segredos antes de citar.
+- Não repita um efeito colateral só para recuperar saída. Redija segredos antes de
+  citar.
 - Registre o comando, o diretório, o exit e a primeira falha causal (lei 1).
 
 ## 2. Cheque o instrumento
@@ -30,16 +31,16 @@ A medida errada custa mais horas que o código errado.
 
 ## 4. Laço de reprodução
 
-O laço é um comando já executado na entrada real que fica vermelho com o sintoma exato do
-operador (lei 9), não um teste novo escrito antes. Formas, da mais direta à mais
+O laço é um comando já executado na entrada real que fica vermelho com o sintoma exato
+do operador (lei 9), não um teste novo escrito antes. Formas, da mais direta à mais
 indireta: CLI com fixture, requisição ao serviço em execução, replay de um artefato
 capturado, harness mínimo, bisseção automática entre dois estados, comparação entre
 versões ou configurações.
 
-Aperte o laço até ser rápido, determinístico e executável sem humano. Falha intermitente:
-o alvo é elevar a taxa de reprodução (repetir, paralelizar, estreitar a janela), não um
-repro limpo. Depois reduza o cenário um elemento por vez até todo o que resta ser
-necessário para o vermelho.
+Aperte o laço até ser rápido, determinístico e executável sem humano. Falha
+intermitente: o alvo é elevar a taxa de reprodução (repetir, paralelizar, estreitar a
+janela), não um repro limpo. Depois reduza o cenário um elemento por vez até todo o que
+resta ser necessário para o vermelho.
 
 Sem laço possível, pare: liste o que tentou e peça acesso ao ambiente que reproduz, um
 artefato capturado e redigido, ou permissão para instrumentar. Não proponha correção.
@@ -59,8 +60,8 @@ presente, mostre o ranking uma vez, sem bloquear.
 
 Uma variável por sonda, cada uma ligada a uma previsão. Prefira observação somente
 leitura e depurador a logs; nunca logar tudo e filtrar. Marque cada log temporário com
-um prefixo único (`[DEBUG-a4f2]`) para removê-los com uma busca. Desempenho: meça a linha
-de base com o perfilador nativo antes de qualquer hipótese (lei 1).
+um prefixo único (`[DEBUG-a4f2]`) para removê-los com uma busca. Desempenho: meça a
+linha de base com o perfilador nativo antes de qualquer hipótese (lei 1).
 
 ## 7. Corrija no dono
 
@@ -78,8 +79,8 @@ reconsidere o desenho.
 1. Repita o laço original, não o minimizado, contra o dono corrigido, quando for
    idempotente ou isolado; se mutar estado, valide o mesmo caso por replay seguro,
    fixture ou harness sem efeitos colaterais.
-2. Fixe a regressão pelo `$tdd-workflow`, depois da prova de runtime, em fronteira estável.
-   Sem fronteira estável possível, registre a ausência como achado.
+2. Fixe a regressão pelo `$tdd-workflow`, depois da prova de runtime, em fronteira
+   estável. Sem fronteira estável possível, registre a ausência como achado.
 3. Remova as sondas por busca do prefixo e apague protótipos descartáveis.
 4. Registre o comando, o diretório, o exit e a hipótese confirmada na bead, se Beads
    estiver selecionado (`rules/workflow/beads-traceability.md`), senão no PR ou handoff;

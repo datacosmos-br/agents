@@ -1,10 +1,10 @@
 # Execução de plano com gitflow, beads e Gas City
 
-Padrão para conduzir qualquer plano longo (épico, hotfix, bugfix) até o fim sem estourar o
-contexto. O handoff é o contexto durável; a conversa é descartável. Vale quando o projeto
-declara Beads e Gas City como tracker e despachante; sem essa seleção explícita, use o
-tracker e os gates declarados pelo projeto e não tente despachar por um runtime ausente
-ou suspenso.
+Padrão para conduzir qualquer plano longo (épico, hotfix, bugfix) até o fim sem estourar
+o contexto. O handoff é o contexto durável; a conversa é descartável. Vale quando o
+projeto declara Beads e Gas City como tracker e despachante; sem essa seleção explícita,
+use o tracker e os gates declarados pelo projeto e não tente despachar por um runtime
+ausente ou suspenso.
 
 ## 1. Handoff primeiro (goal ≤ 4k tokens)
 
@@ -14,15 +14,15 @@ como handoff em um arquivo do workspace de planos. O handoff tem:
 - **Goal**: o objetivo em texto curto, **no máximo ~4k tokens** - cabe no orçamento de
   instrução de uma sessão nova e basta para executar sem reler a conversa.
 - **Regras da retomada**: o que vale em toda retomada (protocolo, verbos, restrições).
-- **Tabela de estado**: por slice/fase - bead, estado (`FEITO/EM EXECUÇÃO/DESPACHADO/BLOQUEADA`),
-  evidência (PR, SHA, comando).
+- **Tabela de estado**: por slice/fase - bead, estado
+  (`FEITO/EM EXECUÇÃO/DESPACHADO/BLOQUEADA`), evidência (PR, SHA, comando).
 - **Próximo passo**: o comando concreto para retomar.
 - **Defeitos conhecidos e donos**: para não redescobrir.
 - **Decisões pendentes do operador**.
 - **Lições operacionais** da sessão.
 
-Não escreva o handoff a partir de memória: derive-o de `gc bd`, `git log`, `gh pr list` e dos
-logs medidos.
+Não escreva o handoff a partir de memória: derive-o de `gc bd`, `git log`, `gh pr list`
+e dos logs medidos.
 
 O teste de um bom handoff: quem nunca viu esta conversa retoma o próximo comando exato e
 confia no que já está feito, sem redescobrir. Para isso:
@@ -31,13 +31,13 @@ confia no que já está feito, sem redescobrir. Para isso:
   momento da escrita; o que não foi conferido sai rotulado como não verificado.
 - **Grave ao longo do trabalho**, não em rajada no fim: decisão, unidade pousada,
   adiamento e lição entram no registro quando acontecem
-  (`rules/workflow/context-record.md`), e o que foi tentado, descartado ou decidido nunca
-  existe só no contexto.
+  (`rules/workflow/context-record.md`), e o que foi tentado, descartado ou decidido
+  nunca existe só no contexto.
 - **Sessão sem diff também grava.** Árvore limpa é um fato a declarar, não motivo para
   pular o registro: restrições permanentes, pins e o modo como o sistema que funciona
   quebra valem mais que o commit; nunca fabrique um commit para parecer produtivo.
-- **Fecho sem prompt de retomada.** Quando a continuação já existe e foi reconciliada com
-  o estado real, feche o registro do mesmo jeito (estado, lições, ambiente limpo,
+- **Fecho sem prompt de retomada.** Quando a continuação já existe e foi reconciliada
+  com o estado real, feche o registro do mesmo jeito (estado, lições, ambiente limpo,
   processos que você iniciou encerrados); se estiver desatualizada, atualize-a antes de
   fechar.
 - **Quem iniciou outras sessões fecha por último.** O registro da sessão-mãe relata o
@@ -49,8 +49,8 @@ confia no que já está feito, sem redescobrir. Para isso:
 ## 2. Beads são a verdade da execução
 
 - Um bead por slice, com escopo e aceite; dependências explícitas (`gc bd dep add`).
-- Claim antes de editar; feche com evidência nas 4 fontes (registro, git, medição, intenção):
-  motivo de fechamento, notas de evidência e selo `val<stamp>`.
+- Claim antes de editar; feche com evidência nas 4 fontes (registro, git, medição,
+  intenção): motivo de fechamento, notas de evidência e selo `val<stamp>`.
 - Ao adotar lane alheia ociosa: siga a regra de abandono declarada (idle sem atividade
   além do limiar configurado, tipicamente 1h), com prova de que o dono parou (sem
   processo ou sessão viva), transferência no tracker e preservação do WIP sujo no forge
@@ -63,7 +63,8 @@ confia no que já está feito, sem redescobrir. Para isso:
 ## 3. Gitflow por tipo de mudança
 
 Toda lane usa a identidade `wip/<bead-id>` (regra da lane). Épico, hotfix, bugfix e docs
-são escopos da mudança - vão no título do commit/PR (`feat:`, `fix:`, `hotfix:`, `docs:`)
+são escopos da mudança - vão no título do commit/PR (`feat:`, `fix:`, `hotfix:`,
+`docs:`)
 
 - não ramos diferentes.
 
@@ -74,8 +75,8 @@ são escopos da mudança - vão no título do commit/PR (`feat:`, `fix:`, `hotfi
 
 Nunca empurre direto na branch de integração. `git fetch` e absorva a ponta por
 `git merge --no-ff` antes de cada checkpoint, nunca rebase/reset/force/stash. Uma lane
-entrega UM PR e só é aposentada (worktree+branch) depois de: integração provada (merge no
-ramo de integração), declaração de conclusão/obsolescência pelo dono ou operador,
+entrega UM PR e só é aposentada (worktree+branch) depois de: integração provada (merge
+no ramo de integração), declaração de conclusão/obsolescência pelo dono ou operador,
 preservação de cada contribuição no forge com manifesto e HEAD exatos, e confirmação de
 que a lane não está protegida, viva ou `in_progress`.
 
@@ -87,15 +88,15 @@ que a lane não está protegida, viva ou `in_progress`.
   unit) e nunca crie duplicado: um sling sobre bead já expandida só re-roteia.
 - Acompanhe pelos donos, não por polling: `gc bd`, `gc session list`, journal do
   supervisor, `gh run watch` para o gate.
-- O worker entrega o PR; a sessão valida (diff no aceite, teste que falha sem a mudança),
-  roda o gate obrigatório (`verify`), mergeia e registra o merge na bead de entrega. Os
-  beads de controle do workflow (`implement` root, drain unit, step specs) são
-  fechados pelo `core.control-dispatcher`/reconciliação do convoy; feche à mão só o
+- O worker entrega o PR; a sessão valida (diff no aceite, teste que falha sem a
+  mudança), roda o gate obrigatório (`verify`), mergeia e registra o merge na bead de
+  entrega. Os beads de controle do workflow (`implement` root, drain unit, step specs)
+  são fechados pelo `core.control-dispatcher`/reconciliação do convoy; feche à mão só o
   que ele não avança, e registre o defeito no dono.
 - Se o worker morrer/ociosar: `gc bd unclaim <bead> --force` com lease expirada, adote
   o diff, teste em cgroup, commite pelo hook, empurre e abra o PR.
-- Defeito de infraestrutura (ex.: Actions desabilitado no repo) é corrigido no dono, nunca
-  contornado por `--admin` sem a decisão do operador.
+- Defeito de infraestrutura (ex.: Actions desabilitado no repo) é corrigido no dono,
+  nunca contornado por `--admin` sem a decisão do operador.
 
 ## 5. Subagentes para fan-out
 

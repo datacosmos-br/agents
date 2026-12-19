@@ -23,8 +23,8 @@ momento do efeito.
    consequências — não status de execução.
 3. **Cursor/plan** recebe a sequência ordenada de execução com estado medido
    por superfície e decisões do operador em vigor; é a única fonte ordenada.
-4. **Handoff** é curto: aponta ADRs, cursor, bead de rastreio, regras e docs de apoio por
-   caminho; declara a sessão dona e o que não deve ser re-derivado.
+4. **Handoff** é curto: aponta ADRs, cursor, bead de rastreio, regras e docs de apoio
+   por caminho; declara a sessão dona e o que não deve ser re-derivado.
 5. **Retrospectiva** usa a tabela canônica `| Acerto ou erro | Evidência e
    consequência | Regra para a retomada |` — autocrítica com evidência, que
    vira regra/skill para a próxima sessão não repetir.

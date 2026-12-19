@@ -7,8 +7,8 @@ metadata:
 
 # C++ Development
 
-Read [the procedure](references/procedure.md) before changing C or C++ source, headers, build
-definitions, ABI, ownership, concurrency, or native tests.
+Read [the procedure](references/procedure.md) before changing C or C++ source, headers,
+build definitions, ABI, ownership, concurrency, or native tests.
 
 Use the standard, toolchain, dependency manager, build graph, formatter, static
 analysis, and test framework declared by the project. Do not replace them with a

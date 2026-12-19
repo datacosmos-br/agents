@@ -9,5 +9,5 @@ metadata:
 
 Use esta skill quando uma execução de agente falha repetidamente, consome tokens sem
 progresso, entra em loop nas mesmas ferramentas ou deriva da tarefa pretendida. Siga o
-[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de
-evidência, propagação de falha e padrão de saída exigido.
+[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos
+de evidência, propagação de falha e padrão de saída exigido.

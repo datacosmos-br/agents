@@ -16,7 +16,8 @@ em [procedimento](references/procedure.md).
    conversas ou detalhes de projeto.
 2. Aponte perguntas sem resposta, requisitos, datas, donos, metas, contexto, recursos,
    decisões e próximos passos ausentes, além de afirmações ambíguas.
-3. Distinga o que falta de verdade do que é irrelevante ou inferível do próprio material.
+3. Distinga o que falta de verdade do que é irrelevante ou inferível do próprio
+   material.
 4. Para cada lacuna importante, diga por que ela importa e transforme-a em pergunta
    respondível.
 5. Priorize o que bloqueia progresso, confunde ou muda uma decisão.

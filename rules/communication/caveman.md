@@ -35,8 +35,8 @@ acrescenta o que é próprio de texto:
    só quando exigido pelo contrato da skill roteada, preservando fatos e intenção.
 5. Texto transformado mantém o idioma da fonte; sem fonte, vale a lei 12.
 6. Conflito interno é citado com os trechos, nunca corrigido com valor externo.
-7. Escopo ambíguo ou material vazio bloqueia: nomear o defeito e pedir o recorte;
-   "nada a corrigir" é resposta válida em uma linha. Ambiguidade no conteúdo não bloqueia
+7. Escopo ambíguo ou material vazio bloqueia: nomear o defeito e pedir o recorte; "nada
+   a corrigir" é resposta válida em uma linha. Ambiguidade no conteúdo não bloqueia
    quando é o objeto da tarefa (`missing-info-analysis`, `inconsistency-detection`):
    reportar como lacuna citada ou conflito.
 8. Ler o escopo inteiro antes de mudar e, depois, conferir contra o original números,
