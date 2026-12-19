@@ -6,7 +6,7 @@
 - [Decision](#decision)
 - [Consequences](#consequences)
 - [Amendment 2026-11-27 — development generation runs inside make check](#amendment-2026-11-27-development-generation-runs-inside-make-check)
-- [Amendment 2026-12-17 — internal validation CLI and 4-bucket repository layout](#amendment-2026-12-17-internal-validation-cli-and-4-bucket-repository-layout)
+- [Amendment 2026-12-17 — internal validation CLI and 4-bucket repository layout](#amendment-2026-12-17--internal-validation-cli-and-4-bucket-repository-layout)
 
 <!-- TOC END -->
 

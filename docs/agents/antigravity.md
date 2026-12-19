@@ -61,4 +61,4 @@
 - [Antigravity Docs — Rules, Skills, Hooks, Plugins,
   MCP](https://antigravity.google/llms.txt)
 - Skill interna `agy-customizations`
-  (`/opt/antigravity/builtin/skills/agy-customizations`)
+  (fornecida pela instalação do Antigravity)

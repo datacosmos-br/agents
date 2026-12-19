@@ -19,8 +19,8 @@
   frontmatter `applyTo`.
 - **Prompt files:** `.github/prompts/*.prompt.md` (modelos reutilizáveis com variáveis
   de entrada).
-- **Skills e Agentes customizados:** skills em `.github/skills/<nome>/SKILL.md` e
-  `~/.copilot/skills/`; agentes customizados em `.github/agents/*.agent.md`.
+- **Skills:** skills de projeto em `.github/skills/`, `.claude/skills/` ou `.agents/skills/`; skills pessoais em `~/.copilot/skills/` ou `~/.agents/skills/`.
+- **Agentes customizados:** `.github/agents/*.agent.md`.
 
 ## Como configurar
 

@@ -35,11 +35,16 @@ def test_agent_dossiers_bijection_and_structure() -> None:
 
     for filename in physical:
         text = (_AGENTS_DOCS / filename).read_text(encoding="utf-8")
-        assert "<!-- TOC START -->" in text, filename
-        assert "<!-- TOC END -->" in text, filename
+        toc = re.search(
+            r"<!-- TOC START -->(.*?)<!-- TOC END -->", text, re.DOTALL
+        )
+        assert toc and len(
+            re.findall(r"^- \[[^\]]+\]\(#[a-z0-9-]+\)$", toc.group(1), re.MULTILINE)
+        ) == len(_REQUIRED_HEADINGS), filename
         for heading in _REQUIRED_HEADINGS:
             assert heading in text, f"{filename}: missing {heading}"
-        assert _HTTP_LINK.search(text), f"{filename}: missing external source URL"
+        sources = text.partition("## Fontes")[2]
+        assert _HTTP_LINK.search(sources), f"{filename}: missing external source URL"
 
 
 def test_neutral_agent_profiles_conform_to_documented_contract() -> None:

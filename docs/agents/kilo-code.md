@@ -26,8 +26,8 @@
 
 1. **Modos customizados:** restringir ferramentas por modo (ex.: `Architect` sem escrita
    em código de produção).
-2. **Skills compartilhadas:** apontar ou publicar em `.agents/skills/` para evitar
-   duplicação com `.kilocode/skills/`.
+2. **Skills compartilhadas:** consumir `~/.agents/skills/` publicado pelo AI Hub;
+   não duplicar skills em `.kilocode/skills/` ou `.agents/skills/` do projeto.
 
 ## Como precisa ser configurado na frota
 

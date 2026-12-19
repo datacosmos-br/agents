@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING or __package__:
+from agents_governance.gates.strict_subprocess import run_main
     from agents_governance.gates.strict_subprocess import run_main
 else:
     from agents_governance.gates.strict_subprocess import run_main

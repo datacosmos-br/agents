@@ -27,6 +27,6 @@ def compose_gates_service(
 
     """
     return GovernanceGatesService(
-        ports=ports or GovernanceGatePorts(),
+        ports=ports if ports is not None else GovernanceGatePorts(),
         repository_root=repository_root or _DEFAULT_ROOT,
     )

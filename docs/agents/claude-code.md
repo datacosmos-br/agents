@@ -37,8 +37,7 @@
    sandbox em `.claude/settings.json` (compartilhado) ou `.claude/settings.local.json`
    (local, ignorado no Git).
 3. **MCP:** declare servidores em `.mcp.json` (projeto) ou `~/.claude.json` /
-   `~/.claude/settings.json`.
-
+3. **MCP:** declare servidores em `.mcp.json` (projeto) ou `~/.claude.json` (usuário).
 ## Como precisa ser configurado na frota
 
 - O AI Hub materializa `~/.claude/skills/` e `~/.claude/rules/` a partir do catálogo
@@ -48,7 +47,7 @@
   hook) devem ser impostas via `PreToolUse` / `PostToolUse` / `Stop` hooks, nunca
   confiando apenas em prosa.
 - Em subagentes de revisão (`revisao-independente.md`), enviar apenas pedido, diff,
-  docs/ADRs e comentários do PR, sem briefing do autor.
+  docs/ADRs, regras de review do projeto e todos os comentários do PR, inclusive resolvidos, sem briefing do autor.
 
 ## Boas práticas (canônicas e de terceiros)
 

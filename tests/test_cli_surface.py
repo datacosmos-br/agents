@@ -98,7 +98,10 @@ def test_cli_routes_help_and_readonly_checks(argv: list[str]) -> None:
 @pytest.mark.parametrize(
     ("argv", "expected_call"),
     [
+        (["audit", "bundle"], ("audit_bundle", None)),
         (["audit", "inventory"], ("audit_inventory", None)),
+        (["docs", "check-links"], ("docs_check_links", None)),
+        (["evals", "normalize", "--mode", "check"], ("evals_normalize", "check")),
         (["audit", "duplicates"], ("audit_duplicates", None)),
         (["beads", "sync-activation"], ("beads_sync_activation", _REPO_ROOT)),
         (
@@ -140,7 +143,7 @@ def test_cli_rejects_invalid_literal_options_without_traceback() -> None:
         ],
         m.Cli.RunRequest(cwd=_REPO_ROOT, check=False),
     ).unwrap()
-    assert completed.exit_code != 0
+    assert completed.exit_code == _USAGE_ERROR_CODE
     assert "Traceback" not in completed.stderr
 
 
@@ -150,7 +153,8 @@ def test_cli_propagates_gate_error_without_traceback(
     """Operational gate errors return failure exit code without leaking tracebacks."""
     ports = _FakePorts(fail_label="gate_waza")
     exit_code = run_cli(["gate", "waza"], ports=ports, repository_root=_REPO_ROOT)
-    assert exit_code != 0
+    assert exit_code == 1
+    assert ports.calls == [("gate_waza", None)]
     captured = capsys.readouterr()
     assert "Traceback" not in captured.err
 
