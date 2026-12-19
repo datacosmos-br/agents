@@ -35,7 +35,10 @@ do trabalho, o plano/handoff mais novo em disco com o cursor que ele nomeia, e
 referência única do tema na Datacosmos HQ e as posições mais novas que ela cita; a
 Home é deprecated e nunca é lida, escrita ou usada. Fato já registrado é
 relido, não rederivado, e fato fechado não volta como pergunta nem pedido de
-confirmação. Tracker suspenso ou ausente segue
+confirmação. Na análise de conteúdo, o ponto atual pesa mais: ao cruzar fontes do mesmo
+assunto, a mais nova decide; a mais antiga só desempata o que a nova não responde, e a
+superada não é consultada. Recência não vence autoridade: operador e lei acima de
+qualquer documento. Tracker suspenso ou ausente segue
 [rastreabilidade de Beads](beads-traceability.md): nada de store substituto.
 
 ## Donos por lugar

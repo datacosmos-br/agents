@@ -62,5 +62,3 @@ trabalho inacabado numa branch de integração é contorno ([lei](../law.md) 6, 
 A revisão rejeita isso de qualquer autor; só a decisão do operador sobre aquele ponto
 admite um.
 
-Na análise de conteúdo, o ponto atual pesa mais: quanto mais antigo o registro, menor seu
-valor de desempate; registro superado não governa.
