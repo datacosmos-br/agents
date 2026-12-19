@@ -16,6 +16,7 @@ import os
 import sys
 from pathlib import Path
 
+import pytest
 from flext_infra import c, m, p, u
 
 _NON_ENGLISH = {"LANG": "pt_BR.UTF-8", "LANGUAGE": "pt_BR:pt"}
@@ -63,6 +64,7 @@ def _git(root: Path, *arguments: str) -> None:
     ).unwrap()
 
 
+@pytest.mark.slow
 def test_non_repository_root_takes_the_inventory_proof_under_non_english_locale(
     tmp_path: Path,
 ) -> None:
