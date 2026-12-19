@@ -5,7 +5,7 @@
 - [Status](#status)
 - [Context](#context)
 - [Decision](#decision)
-    - [Owners and contract](#owners-and-contract)
+  - [Owners and contract](#owners-and-contract)
     - [Findings](#findings)
     - [External projects](#external-projects)
     - [Residue removed in the same cutover](#residue-removed-in-the-same-cutover)

@@ -3,7 +3,7 @@
 <!-- TOC START -->
 
 - [0. Estado medido (2026-12-02)](#0-estado-medido-2026-12-02)
-    - [Repositórios](#repositorios)
+  - [Repositórios](#repositorios)
     - [Progresso F0 (runtime sadio)](#progresso-f0-runtime-sadio)
     - [Beads absorvidas (já abertas)](#beads-absorvidas-ja-abertas)
     - [Evidências de duplicação suspeita (a validar)](#evidencias-de-duplicacao-suspeita-a-validar)
