@@ -37,8 +37,8 @@ residue-free; never infer merge or closure.
   and decisive output. "Should pass" or "logic is correct" is not evidence.
 - Generated projections are never hand-edited: change the owner input and regenerate
   through its declared verb; run the declared fast-lint verb between edits
-  (`rules/workflow/make-check-uma-vez.md`). Record the commit hook's command, exit status
-  and decisive output as evidence.
+  (`rules/workflow/make-check-uma-vez.md`). Record the commit hook's command, exit
+  status and decisive output as evidence.
 - On resume, reconcile bead notes against live `git status`/`git log` first; the
   worktree is fresher than the note and wins.
 

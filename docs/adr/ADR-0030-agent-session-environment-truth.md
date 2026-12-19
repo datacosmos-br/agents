@@ -9,8 +9,8 @@
 <!-- TOC END -->
 
 **Status:** Amended by ADR-0038 **Date:** 2026-09-27 **Scope:** startup recovery and
-environment preflight in `commands/governance/session-preflight.md`; the deleted operating
-rules in `rules/law.md`
+environment preflight in `commands/governance/session-preflight.md`; the deleted
+operating rules in `rules/law.md`
 
 ## Context
 

@@ -36,7 +36,8 @@ reflects the actual state of the code.
 flext-infra run -- make lint
 ```
 
-The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+The commit hook runs `make check` once; between edits use `make lint` and the narrow
+tests
 ([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Codemap Workflow

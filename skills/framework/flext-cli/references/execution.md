@@ -11,12 +11,13 @@ globais compartilhadas. Essa callback configura o runtime injetado do framework.
 Execute com `cli.execute_app(app, prog_name=..., args=...)` e entregue o Result a
 `cli.finalize_result` na fronteira externa. Essa finalização devolve o exit code.
 
-Para um único comando, `run_result_command` já cria, registra, executa e finaliza o
-app. As opções seguem o nome do programa, sem token de subcomando. `args=None` usa
+Para um único comando, `run_result_command` já cria, registra, executa e finaliza o app.
+As opções seguem o nome do programa, sem token de subcomando. `args=None` usa
 `sys.argv[1:]`; help explícito prevalece sobre a docstring do modelo. Nesse método,
 `success_formatter=None` liga um formatador vazio e não há saída de sucesso. A seleção
 de mensagem do valor ou `success_message` pertence às
-[rotas declaradas](procedure.md#saída-e-falhas). Não construa outro app para repetir isso.
+[rotas declaradas](procedure.md#saída-e-falhas). Não construa outro app para repetir
+isso.
 
 | Necessidade                       | Fronteira pública                                                                |
 | --------------------------------- | -------------------------------------------------------------------------------- |

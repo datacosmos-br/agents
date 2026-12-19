@@ -11,7 +11,8 @@ Models compose by inheritance and composition. Each field is declared once, at t
 that owns its meaning; a model that extends another never repeats an inherited field,
 shared shapes become one base or one composed part, and one domain has one model family.
 The result has fewer models, no duplicated data and no repeated domain, and anything
-derived from the models (a protocol mirror, a schema, a form) follows the same hierarchy.
+derived from the models (a protocol mirror, a schema, a form) follows the same
+hierarchy.
 
 1. Read the models, their consumers and their serialized shapes through the project's
    native tools, and group the fields that repeat across models.

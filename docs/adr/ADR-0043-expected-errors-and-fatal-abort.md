@@ -29,13 +29,13 @@ Ordem do operador em 2026-12-07, na sessão de integração do AI Hub:
 >
 > veja que erros conhecidos ou esperados (sem silenciamento), serviços e cli tem que
 > tratar, e não abortar o programa se não for algo grave, coloque isso como regra
-> fundamental, regras e tem que usar u.Cli.logging , WARNING - mero aviso de coisa errada
-> sem impacto no funcioannamento, ERROR - falha , recuperada por regras, FATAL - processo
-> abortado , info - chamadas normais e informativas, debug - em toda entrada de handler,
-> informacoes importantes, auto logging em comopnentes globais de apoio a diagnositico,
-> trace -> debug + trace stack (se excessao em todos logging ), isso tb tem que fazer
-> parte das regras fundamentais, o tratamento é sermpre nos services ou cli, o propagada
-> pela api, depende do local de uso
+> fundamental, regras e tem que usar u.Cli.logging , WARNING - mero aviso de coisa
+> errada sem impacto no funcioannamento, ERROR - falha , recuperada por regras, FATAL -
+> processo abortado , info - chamadas normais e informativas, debug - em toda entrada de
+> handler, informacoes importantes, auto logging em comopnentes globais de apoio a
+> diagnositico, trace -> debug + trace stack (se excessao em todos logging ), isso tb
+> tem que fazer parte das regras fundamentais, o tratamento é sermpre nos services ou
+> cli, o propagada pela api, depende do local de uso
 >
 > correção: regras e tem que deixar de usar u.Cli.logging e usar
 > u.(trace|debug|info|warning|error|fatal)
@@ -46,11 +46,12 @@ continuação declarada e FATAL apenas no encerramento por falha grave irrecuper
 
 ## Context
 
-Antes desta decisão, a [lei](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) 8 não distinguia explicitamente
-condição esperada, recuperação e aborto grave. A sessão de origem registrou, em
-2026-12-07, que `ai-hub-maintain.service` terminou com `git.exc.GitCommandError` em
-`git symbolic-ref --quiet HEAD`, uma condição de checkout destacado conhecida,
-porque nenhuma camada a tratou.
+Antes desta decisão, a
+[lei](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) 8 não distinguia
+explicitamente condição esperada, recuperação e aborto grave. A sessão de origem
+registrou, em 2026-12-07, que `ai-hub-maintain.service` terminou com
+`git.exc.GitCommandError` em `git symbolic-ref --quiet HEAD`, uma condição de checkout
+destacado conhecida, porque nenhuma camada a tratou.
 
 Timeout de provedor, dependência ou arquivo opcional ausente, formato não suportado,
 modelo ou tier indisponível, entrada inválida, condição de host declarada e resposta
@@ -59,9 +60,10 @@ sozinha sua gravidade.
 
 ## Decision
 
-1. A [lei 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) concentra o contrato normativo. Serviço ou CLI
-   decide tratamento e severidade no local de uso. A API propaga a falha pelo seu
-   contrato, preservando o Result ou a exceção original; não inventa recuperação.
+1. A [lei 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) concentra o
+    contrato normativo. Serviço ou CLI decide tratamento e severidade no local de uso. A
+    API propaga a falha pelo seu contrato, preservando o Result ou a exceção original;
+    não inventa recuperação.
 2. O tratamento preserva causa e resultado. Recuperação declarada permite continuar
    o trabalho independente saudável; falha da operação conserva o bloqueio dos seus
    dependentes e aparece no resumo.
@@ -80,10 +82,11 @@ sozinha sua gravidade.
 
 ## Consequences
 
-A [lei 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) é o único owner normativo. Seus requisitos substituem
-os arquivos concorrentes `expected-errors.md` e `expected-error-handling.md`, sem
-uma rota de compatibilidade. Serviços e CLIs que abortam numa condição esperada
-não grave, engolem a causa ou inventam um segundo logger são corrigidos no dono.
+A [lei 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md) é o único owner
+normativo. Seus requisitos substituem os arquivos concorrentes `expected-errors.md` e
+`expected-error-handling.md`, sem uma rota de compatibilidade. Serviços e CLIs que
+abortam numa condição esperada não grave, engolem a causa ou inventam um segundo logger
+são corrigidos no dono.
 
 A superfície `u.trace|debug|info|warning|error|fatal` pertence à ferramenta
 nativa: se `u.info`, `u.error` ou `u.fatal` ainda não existirem no pin, a

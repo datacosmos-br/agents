@@ -187,7 +187,8 @@ if __name__ == "__main__":
 
 Your implementation MUST prioritize composability and code reuse:
 
-> Consolidated: this guidance is owned by `node_mcp_server-part4.md` (single copy there).
+> Consolidated: this guidance is owned by `node_mcp_server-part4.md` (single copy
+> there).
 
 ### Python-Specific Best Practices
 

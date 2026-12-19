@@ -11,7 +11,8 @@
 - **Status:** Amended by ADR-0038
 - **Date:** 2026-10-03
 - **Scope:** now owned by `rules/coordination/inter-session-mail.md`
-- **Tracking:** bead `gc-13572e` (DotGasCity hardening cutover); operator directive 2026-10-03
+- **Tracking:** bead `gc-13572e` (DotGasCity hardening cutover); operator directive
+    2026-10-03
 
 ## Context
 

@@ -5,7 +5,8 @@ podridão de contexto — antes que uma restrição real seja violada em silênc
 
 ## Instalação
 
-Declare o contrato da tarefa uma vez, depois faça desta a primeira linha de toda resposta:
+Declare o contrato da tarefa uma vez, depois faça desta a primeira linha de toda
+resposta:
 
 ```text
 **<nome> · t<N> · ctx ok|ctx aging|ctx thin**
@@ -24,13 +25,13 @@ autodeclarada do contrato.
 - **Qualquer falta, descontinuidade de contador ou perda declarada:**
   1. Pare de confiar no estado de chat propenso a drift.
   2. Valide o dono do checkpoint e o conteúdo completo. Quando o tracker canônico
-     selecionado estiver disponível, publique um checkpoint durável atomicamente (objetivo,
-     decisões, arquivos, evidência verificada, próximo passo). Enquanto estiver
-     explicitamente suspenso, não publique tracker ou ledger substituto e reancore no plano
-     aprovado, arquivos canônicos e evidência Git/PR/CI autorizada.
+     selecionado estiver disponível, publique um checkpoint durável atomicamente
+     (objetivo, decisões, arquivos, evidência verificada, próximo passo). Enquanto
+     estiver explicitamente suspenso, não publique tracker ou ledger substituto e
+     reancore no plano aprovado, arquivos canônicos e evidência Git/PR/CI autorizada.
   3. Releia as instruções do projeto + o checkpoint antes de continuar.
-  4. Revalide fatos recentes contra arquivos canônicos e a superfície de tracker declarada
-     antes de agir sobre eles.
+  4. Revalide fatos recentes contra arquivos canônicos e a superfície de tracker
+     declarada antes de agir sobre eles.
 
 ## Regras críticas
 

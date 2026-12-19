@@ -20,8 +20,9 @@ their application; generated files remain outputs, not another authority.
 
 ### Native behavior checklist before implementation
 
-Use the official [complete documentation](https://pydantic.dev/docs/validation/latest/llms-full.txt)
-as a research index, then follow the detailed owner:
+Use the official
+[complete documentation](https://pydantic.dev/docs/validation/latest/llms-full.txt) as a
+research index, then follow the detailed owner:
 
 - [Declarations](declaration.md#flext-enum-and-schema-contracts): full enum domains,
   narrow literals, central storage policy, preserved strictness/defaults and separate
@@ -85,7 +86,8 @@ field, overload or MRO findings to a checker; retain runtime and static evidence
 
 ### Project-owned model and service protocol projection
 
-Use [protocol projection](typing-diagnosis.md#project-owned-model-and-service-protocol-projection)
+Use
+[protocol projection](typing-diagnosis.md#project-owned-model-and-service-protocol-projection)
 and selected ADR-018 for inventory, originating schema, semantic owner and rollout.
 
 ### Invariant review of a model
@@ -98,18 +100,19 @@ transitions, relations between fields, preconditions) and judge each by where it
   optional fields, constrained `t` aliases, and a frozen preset when the value never
   changes after admission.
 - **At admission.** What the structure cannot express belongs to a native
-  `field_validator`/`model_validator` at the one construction point; nothing re-checks it
-  downstream. An invariant kept only in a docstring, or maintained by caller code, is a
-  defect.
+  `field_validator`/`model_validator` at the one construction point; nothing re-checks
+  it downstream. An invariant kept only in a docstring, or maintained by caller code, is
+  a defect.
 - **After admission.** Every mutation point (assignment, `model_copy`, collection
-  mutation) either uses the owner's validated assignment or reconstruction path or is removed
-  (`model_copy(update=...)` does not validate); mutable internals are not exposed.
-- **Fit.** An invariant that prevents no real bug, or contradicts the domain contract, is
-  deleted rather than enforced. A model with several responsibilities or no behavior or
-  constraint of its own is split or merged by the owner of the contract.
+  mutation) either uses the owner's validated assignment or reconstruction path or is
+  removed (`model_copy(update=...)` does not validate); mutable internals are not
+  exposed.
+- **Fit.** An invariant that prevents no real bug, or contradicts the domain contract,
+  is deleted rather than enforced. A model with several responsibilities or no behavior
+  or constraint of its own is split or merged by the owner of the contract.
 
-Report each finding as the invariant, where it lives, the state it fails to forbid and the
-smallest owner-correct change, backed by a proof that the relevant construction or
+Report each finding as the invariant, where it lives, the state it fails to forbid and
+the smallest owner-correct change, backed by a proof that the relevant construction or
 mutation now rejects the invalid state. Rate nothing numerically: the evidence is the
 rejected operation.
 

@@ -25,14 +25,14 @@ pacote nem execute para descobrir.
 
 ## 3. Classifique
 
-| Seletor | Resultado | Motivo |
-| --- | --- | --- |
-| versão exata (`pkg@1.2.3`, `pkg==1.2.3`) | SEGURO | fixa só o seletor direto |
-| digest `@sha256:` completo (com ou sem tag) | SEGURO | fixa o conteúdo da imagem |
-| sem versão, `@latest`, outra dist-tag, `uvx pkg@latest` | ALTO | resolve para código futuro |
-| imagem com tag ou sem tag, sem digest | ALTO | toda tag pode mover |
-| `^`, `~`, intervalo, curinga, `>=`, `==1.*` | MÉDIO | admite mais de uma versão |
-| caminho local, script, binário, editável, URL, VCS | REVISAR | exige revisão de fonte e integridade |
+| Seletor                                                 | Resultado | Motivo                               |
+| ------------------------------------------------------- | --------- | ------------------------------------ |
+| versão exata (`pkg@1.2.3`, `pkg==1.2.3`)                | SEGURO    | fixa só o seletor direto             |
+| digest `@sha256:` completo (com ou sem tag)             | SEGURO    | fixa o conteúdo da imagem            |
+| sem versão, `@latest`, outra dist-tag, `uvx pkg@latest` | ALTO      | resolve para código futuro           |
+| imagem com tag ou sem tag, sem digest                   | ALTO      | toda tag pode mover                  |
+| `^`, `~`, intervalo, curinga, `>=`, `==1.*`             | MÉDIO     | admite mais de uma versão            |
+| caminho local, script, binário, editável, URL, VCS      | REVISAR   | exige revisão de fonte e integridade |
 
 SEGURO vale só para o seletor direto: não prova integridade, procedência nem a árvore
 transitiva sem lockfile ou controle equivalente. Não há veredito de segurança completo.

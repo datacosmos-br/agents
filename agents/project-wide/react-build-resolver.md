@@ -56,7 +56,8 @@ flext-infra run -- make lint
 flext-infra run -- make build
 ```
 
-The commit hook runs `make check` once; between edits use `make lint` and the narrow tests
+The commit hook runs `make check` once; between edits use `make lint` and the narrow
+tests
 ([check once](../../rules/workflow/make-check-uma-vez.md)).
 
 ## Resolution Workflow

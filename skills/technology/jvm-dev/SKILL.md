@@ -7,7 +7,8 @@ metadata:
 
 # JVM Development
 
-Read [the procedure](references/procedure.md) for Java, Kotlin, Gradle, Maven, or mixed JVM work.
+Read [the procedure](references/procedure.md) for Java, Kotlin, Gradle, Maven, or mixed
+JVM work.
 
 The repository owns language levels, plugins, dependency resolution, formatting, static
 analysis, frameworks, and test engines. Use its wrapper and canonical tasks; never

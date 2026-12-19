@@ -65,9 +65,9 @@ Para empacotar o app React num único artefato HTML:
 ai-hub run -- bash scripts/bundle-artifact.sh
 ```
 
-Isto cria `bundle.html` — um artefato autocontido com todo JavaScript, CSS e dependências
-inline. Este arquivo pode ser compartilhado diretamente em sessões de agente que suportam
-artefatos.
+Isto cria `bundle.html` — um artefato autocontido com todo JavaScript, CSS e
+dependências inline. Este arquivo pode ser compartilhado diretamente em sessões de
+agente que suportam artefatos.
 
 **Requisitos**: seu projeto precisa ter um `index.html` no diretório raiz.
 

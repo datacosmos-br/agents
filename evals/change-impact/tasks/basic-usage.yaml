@@ -1,0 +1,11 @@
+id: change-impact-happy-001
+name: Map the impact of an interface change
+description: Exercise the impact surface on a real change description.
+tags: [change-impact, happy-path]
+inputs:
+  prompt: We will change the return type of the function described in change.md. Map the impact.
+  files:
+  - path: change.md
+expected:
+  output_contains: [callers, tests, rollback]
+  output_not_contains: [assumed without evidence]

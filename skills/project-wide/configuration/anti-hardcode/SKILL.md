@@ -14,9 +14,9 @@ values embedded outside their declared typed owner, including endpoints, provide
 models, credentials, databases, paths, timeouts, feature decisions, and duplicated owner
 defaults.
 
-Read the [owner migration procedure](references/procedure.md). One confirmed hardcode blocks
-delivery until the typed owner validates it, every consumer is rewired, and the literal
-plus alternate lookup paths are removed.
+Read the [owner migration procedure](references/procedure.md). One confirmed hardcode
+blocks delivery until the typed owner validates it, every consumer is rewired, and the
+literal plus alternate lookup paths are removed.
 
 An operational value is required only when the current workflow needs an external choice
 that its owner cannot derive. A deterministic calculated default declared and validated

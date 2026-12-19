@@ -11,9 +11,10 @@ metadata:
 # PR Sheriff
 
 Activate only for explicit pull-request triage, landing or receiving review feedback in
-one repository selected by active configuration. Never infer a repository or scan an organization. Follow the
-complete [procedure](references/router-procedure.md) and preserve its owners, evidence
-contracts, failure propagation, and required output standard.
+one repository selected by active configuration. Never infer a repository or scan an
+organization. Follow the complete [procedure](references/router-procedure.md) and
+preserve its owners, evidence contracts, failure propagation, and required output
+standard.
 
 Resolve repository ownership and association from active local configuration; AI Hub may
 supply that metadata but is not an SSH or credential gate. Collect PR evidence with
@@ -25,4 +26,5 @@ Use the [PR Sheriff review triage](references/triage.md) procedure for the mecha
 loop, decision rules, and landing traps; preserve the canonical router contract.
 
 To receive and answer review feedback (verify before implementing, push back with
-evidence, ask about an unclear item), use [receiving review](references/receiving-review.md).
+evidence, ask about an unclear item), use
+[receiving review](references/receiving-review.md).

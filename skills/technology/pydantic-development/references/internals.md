@@ -15,8 +15,8 @@ their installed versions. Re-verify a mechanism before relying on it at a new fl
   `__pydantic_core_schema__` (`docs/internals/architecture.md:4-48@v2.14.1`).
 - Only the fixed core-schema set is supported; there are no custom schema types
   (`docs/internals/architecture.md:39-45@v2.14.1`).
-- Serialization rules travel inside the same schema under `serialization`; JSON
-  Schema is derived from the core schema (`docs/internals/architecture.md:81-131@v2.14.1`).
+- Serialization rules travel inside the same schema under `serialization`; JSON Schema
+  is derived from the core schema (`docs/internals/architecture.md:81-131@v2.14.1`).
 
 The native schema connects compiled core validation with Python callbacks. A Python
 validator or serializer remains Python code invoked by that runtime; it is not
@@ -25,7 +25,8 @@ instead of duplicating admission in consumers, and profile actual callback costs
 
 ## 2. Class creation pipeline and its cost
 
-At class creation `ModelMetaclass.__new__` (`pydantic/_internal/_model_construction.py`):
+At class creation `ModelMetaclass.__new__`
+(`pydantic/_internal/_model_construction.py`):
 
 1. Captures the defining frame's locals as a weak-valued snapshot
    (`:209-210`, `:780-797@v2.14.1`).
@@ -44,8 +45,9 @@ Reuse already built in:
 
 - Within one build, repeated types collapse to `definition-ref` schemas
   (`_generate_schema.py:2776-2845@v2.14.1`).
-- A nested complete model reuses its stored schema (`_generate_schema.py:839-856@v2.14.1`)
-  and its prebuilt Rust validator/serializer (`pydantic-core/src/common/prebuilt.rs:7-43@v2.14.1`).
+- A nested complete model reuses its stored schema
+  (`_generate_schema.py:839-856@v2.14.1`) and its prebuilt Rust validator/serializer
+  (`pydantic-core/src/common/prebuilt.rs:7-43@v2.14.1`).
 - PEP 695 `type` aliases become one named definition per build, keyed by alias
   identity (`_generate_schema.py:1390-1408@v2.14.1`).
 
@@ -70,12 +72,12 @@ before claiming that a different composition is smaller or faster.
   Module globals and later validation have their own resolution lifetime; do not
   generalize the snapshot rule into a ban on every local or nested declaration.
 
-An outer namespace still being built or an unavailable sibling can leave an
-annotation unresolved. Diagnose the actual creation scope, exported identity and
-import lifetime through [complete declarations](typing-diagnosis.md#complete-declarations-at-import).
-A required schema must be complete at the project's declared boundary; upstream's
-ability to build it on first use is different evidence. Repair a proven owner defect
-without guessed namespace maps, a copied preset or an automatic runtime-class hoist.
+An outer namespace still being built or an unavailable sibling can leave an annotation
+unresolved. Diagnose the actual creation scope, exported identity and import lifetime
+through [complete declarations](typing-diagnosis.md#complete-declarations-at-import). A
+required schema must be complete at the project's declared boundary; upstream's ability
+to build it on first use is different evidence. Repair a proven owner defect without
+guessed namespace maps, a copied preset or an automatic runtime-class hoist.
 
 ## 4. Configuration merge is shallow and follows `bases` order
 
@@ -92,6 +94,7 @@ without guessed namespace maps, a copied preset or an automatic runtime-class ho
 The selected preset owns its effective policy. Data inheritance, namespace facade
 composition, contained models and dependency injection remain separate relationships;
 inspect effective fields/configuration and public behavior rather than inferring them
-from a class header. See [the native configuration warning](https://docs.pydantic.dev/latest/concepts/config/).
+from a class header. See
+[the native configuration warning](https://docs.pydantic.dev/latest/concepts/config/).
 
 Continued in `runtime.md` (validation runtime, equality, TypeAdapter, settings sources).

@@ -25,14 +25,14 @@ cannot be identified from the project.
    - A rename or type change is an explicit sequence inside this one approved change:
      expand (add the new shape, nullable or defaulted), establish dual-write or
      equivalent synchronization, backfill, roll out every reader and writer to the new
-     shape, then a later contract migration removes the synchronization and drops the old
-     shape. The contract migration lands only after every deployed consumer has
+     shape, then a later contract migration removes the synchronization and drops the
+     old shape. The contract migration lands only after every deployed consumer has
      switched; once it lands, no dual path survives.
-   - A new constraint on populated data (`NOT NULL`, check, foreign key, unique) needs no
-     replacement column: clean or backfill the data first, then add the constraint with
-     the engine's documented online validation and lock strategy. Without an online path,
-     require an approved maintenance window; stop when the deployment constraints cannot
-     be met.
+   - A new constraint on populated data (`NOT NULL`, check, foreign key, unique) needs
+     no replacement column: clean or backfill the data first, then add the constraint
+     with the engine's documented online validation and lock strategy. Without an online
+     path, require an approved maintenance window; stop when the deployment constraints
+     cannot be met.
    - Keep schema (DDL) and data (DML) in separate migrations.
    - Backfill in bounded, resumable, idempotent batches and measure it on
      production-sized data; a migration that works on 100 rows may lock on 10M.

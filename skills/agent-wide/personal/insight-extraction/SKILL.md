@@ -16,7 +16,8 @@ Extraia o que o material indica sem ir além dele. O método está em
 2. Entregue só padrões, implicações e conclusões não óbvias que o conteúdo sustenta.
 3. Cada insight traz o trecho de evidência; separe observação de interpretação.
 4. Declare limites: associação não é causa e sinal fraco não vira tendência.
-5. Não use conhecimento externo nem repita o que já está dito; o original fica inalterado.
+5. Não use conhecimento externo nem repita o que já está dito; o original fica
+   inalterado.
 6. Se nada for sustentado, diga isso em uma linha.
 
 Material vazio ou escopo ambíguo bloqueia: nomeie o defeito e peça o recorte.

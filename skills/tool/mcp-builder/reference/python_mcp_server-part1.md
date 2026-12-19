@@ -59,17 +59,20 @@ Python MCP servers must follow this naming pattern:
 
 The name should be:
 
-> Consolidated: this guidance is owned by `mcp_best_practices-part1.md` (single copy there).
+> Consolidated: this guidance is owned by `mcp_best_practices-part1.md` (single copy
+> there).
 
 ## Tool Implementation
 
 ### Tool Naming
 
-> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy there).
+> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy
+> there).
 
 **Avoid Naming Conflicts**: Include the service context to prevent overlaps:
 
-> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy there).
+> Consolidated: this guidance is owned by `node_mcp_server-part2.md` (single copy
+> there).
 
 ### Tool Structure with FastMCP
 
@@ -203,7 +206,8 @@ class UserSearchInput(BaseModel):
 
 **JSON format**:
 
-> Consolidated: this guidance is owned by `node_mcp_server-part3.md` (single copy there).
+> Consolidated: this guidance is owned by `node_mcp_server-part3.md` (single copy
+> there).
 
 ## Pagination Implementation
 

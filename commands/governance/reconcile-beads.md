@@ -12,9 +12,9 @@ metadata:
 
 Treat `$ARGUMENTS` as bounds, exact bead IDs, and an optional CSV path. Load the
 `wip-beads` skill and read its `references/organization.md` with the linked
-`organization-procedure.md`. Resolve tracker authority and Gas City state before effects.
-A suspended tracker remains read-only unless the current operator explicitly authorizes
-mutations to that exact store.
+`organization-procedure.md`. Resolve tracker authority and Gas City state before
+effects. A suspended tracker remains read-only unless the current operator explicitly
+authorizes mutations to that exact store.
 
 1. Run the skill inventory script with explicit `--limit` and `--integration`; pass
    repeated or comma-separated `--beads` when supplied. Use `--limit 0` only for an

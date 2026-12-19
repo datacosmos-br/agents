@@ -19,8 +19,8 @@ Read the selected status, owner-returned context, requirements and scenarios, ac
 design, implementation, and project-native tests. In declared order, map each
 requirement and scenario to exact observable implementation and test evidence, and
 verify coherence with the accepted design. Keyword matches and task checkmarks are not
-evidence, and neither is a test that exists: a scenario counts only with a project-native
-test run in this verification, its run line and its passing result.
+evidence, and neither is a test that exists: a scenario counts only with a
+project-native test run in this verification, its run line and its passing result.
 
 The first missing, unreadable, conflicting, or behaviorally divergent item is a blocking
 verification failure. Preserve its raw CLI or filesystem cause and stop independent

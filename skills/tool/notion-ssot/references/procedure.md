@@ -7,13 +7,12 @@
    apontando à antiga, e a antiga recebe no topo um aviso com o link do destino.
    Crie a página só quando nenhum workspace tiver o tema, no lugar que a
    estrutura da HQ reserva ao tipo (projeto, decisão, reunião, guia).
-3. **Fontes.** Leia o dono de cada fato, nesta ordem: e-mail enviado pelo
-   operador, e-mail recebido, Jira pelo MCP Atlassian, Drive, reuniões e agenda
-   pelos conectores; depois o repositório na ponta, PR e CI
-   (`ai-hub wip reviews --state all`) e o bead (`ai-hub wip bead --action show`). Registre o que não
-   pôde ser lido e por quê. O bead orienta a revalidação, mas a página cita a
-   fonte que prova o fato (arquivo, doc ou ADR, PR, Jira, e-mail, Drive, reunião
-   ou agenda), nunca o bead.
+3. **Fontes.** Leia o dono de cada fato, nesta ordem: e-mail enviado pelo operador,
+   e-mail recebido, Jira pelo MCP Atlassian, Drive, reuniões e agenda pelos conectores;
+   depois o repositório na ponta, PR e CI (`ai-hub wip reviews --state all`) e o bead
+   (`ai-hub wip bead --action show`). Registre o que não pôde ser lido e por quê. O bead
+   orienta a revalidação, mas a página cita a fonte que prova o fato (arquivo, doc ou
+   ADR, PR, Jira, e-mail, Drive, reunião ou agenda), nunca o bead.
 4. **Revalidação.** Marque cada afirmação e pendência da canônica e das
    duplicatas como vigente, superada (com o fato novo e a fonte) ou não
    verificada (com o motivo).
