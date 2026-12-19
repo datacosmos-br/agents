@@ -29,7 +29,7 @@ from a chain below records the deviation and its evidence on the bead.
 - CLIProxy inventory API: `http://127.0.0.1:8317/v0/management/model-inventory`
   (the live inventory the pipeline reads once per cycle).
 - Pipeline state: `~/.local/state/ai-hub/model-pipeline/active.json` (the
-  active publication `make install` hard-requires).
+  active publication `make setup` hard-requires).
 - Deployment root: `~/.local/share/ai-hub/runtime/current` → the activated
   release; units run `~/.local/bin/ai-hub` against it.
 - models.dev catalog: ~0.46 s median for the 5.3 MB payload; the local TTL
@@ -53,7 +53,7 @@ generated origin serves only the proxy key and only on a keyring miss.
 
 1. Deploy the release with the lane's worktree as working directory: `env -u
    INVOCATION_ID -u CREDENTIALS_DIRECTORY -u VIRTUAL_ENV -u UV_PROJECT_ENVIRONMENT
-   make install` (timeout 300 s).
+   make setup` (timeout 300 s).
 2. Start: `systemctl --user start ai-hub-model-pipeline` (≤300 s). READY=1
    means one full cycle published: inventory load → probes (real PONG per
    route) → tiers → snapshot → PUT to the management API (CAS + projector
@@ -82,7 +82,7 @@ before starting the pipeline.
 
 ## Bootstrap deadlock (documented, do not improvise)
 
-`make install` hard-requires the pipeline active publication, and the unit
+`make setup` hard-requires the pipeline active publication, and the unit
 runs the currently activated release. When the activated release cannot
 publish (for example, it predates a routing cure), the documented order
 cannot cross: reset provenance → start → install fails at the probe. The
@@ -147,7 +147,7 @@ Closure evidence: `openmoat policy check-diff` before a PR merge,
 
 ## Install idempotence
 
-`make install` twice: the second run must produce a ZERO diff (no state
+`make setup` twice: the second run must produce a ZERO diff (no state
 change, no receipt rewrite). Any diff is a defect in the install lifecycle,
 never normalized away.
 
