@@ -81,9 +81,8 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 ## Escalonamento por risco (Fast-Path vs. Full-Path)
 
 - **Fast-Path** (correção local ≤ 30 linhas, ajuste de doc ou typo sem mudança de
-  contrato público): preflight em 1 comando, doc atualizada no mesmo PR do código e
-  validação pelos gates nativos (`make lints`, `make tests`, hook `make check`), sem
-  subagente revisor obrigatório.
+  contrato público): `session-preflight` antes de qualquer efeito, doc atualizada no mesmo PR do código e
+  validação pelos gates nativos (`make lints`, `make tests`, hook `make check`) e revisor independente do item 6.
 - **Full-Path** (mudança arquitetural, API pública, regra ou migração multi-repo):
   ciclo completo acima com `session-preflight`, ADR e revisor independente.
 
