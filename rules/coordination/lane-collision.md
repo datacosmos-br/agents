@@ -24,10 +24,12 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    merge, nunca por edição direta no workspace compartilhado.
 2. **Identidade**. Com o tracker selecionado e disponível, branch `wip/<bead-id>`;
    worktree `~/<project>-wip-<bead-id>`; sem ele, o assunto no lugar de `<bead-id>`.
-   A lane só começa com a operação **atômica e escopada por sessão** do tracker,
-   nomeando o bead (o claim do bead, com a identidade da sessão), e depois de
-   consultar o manifesto de lanes preservadas. Um claim genérico, sem bead ou sem
-   sessão, não prova posse.
+   Com o tracker selecionado e disponível, a lane só começa com a operação
+   **atômica e escopada por sessão** do tracker, nomeando o bead (o claim do bead,
+   com a identidade da sessão), e depois de consultar o manifesto de lanes
+   preservadas. Um claim genérico, sem bead ou sem sessão, não prova posse. Sem o
+   tracker selecionado e disponível, a lane parte do branch nomeado pelo assunto e
+   do seu PR, com os recibos de Git/PR/CI como evidência.
 3. **Nunca tocar lane alheia.** Não editar, `reset --hard`, `stash`, `checkout` ou
    force-push em branch/worktree de outra sessão. Adoção exige
    **prova medida de que a sessão dona parou** (claim/lease inativo, sem processo vivo),

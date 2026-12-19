@@ -19,6 +19,7 @@ its invocation does not grant isolation, Git publication or retirement authority
 1. **Startup**: pull the integration branch with drift restored; search open PRs and
    remote branches for pre-existing work on the bead; when the tracker is selected and
    available, claim the bead with a lane-note comment; mail the coordinator the bead,
+   branch, and (later) PR, or, without a selected and available tracker, the subject,
    branch, and (later) PR.
 2. **Placement**: `rules/git/gitflow-branch-pr.md`; runtime root: `rules/storage.md`.
 3. **Gates**: commit; the commit hook and CI run the battery in the delivery sequence

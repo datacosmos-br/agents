@@ -23,6 +23,7 @@ import re
 import sys
 from pathlib import Path
 
+from agents_governance.gates.checkout import checkout_root
 from agents_governance.gates.strict_subprocess import run_main
 
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
@@ -105,7 +106,7 @@ def main() -> int:
         Zero for a clean index and links, one if any defect was found.
 
     """
-    root = Path(__file__).resolve().parents[3]
+    root = checkout_root()
     defects = _adr_bijection(root) + _relative_links(root)
     if defects:
         sys.stdout.write("DOCS LINK GATE RED:\n")

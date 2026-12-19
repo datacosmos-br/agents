@@ -49,15 +49,16 @@ Toda lane percorre sem interrupção o ciclo completo FLEXT SOP DONE: `save`, re
 independente (o revisor registra `ai-hub wip approve --bead <id>`), `ship`, `check`,
 `land`, ponta de integração no checkout primário e a bead com Implementado /
 Verificado / Não verificado, e só então, com PR mesclado e prova pós-merge,
-`close --bead` e `clean --bead`; o DONE é o da emenda de 2026-12-13
-do `~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`. A sessão dona de uma lane aquém do DONE
-não abre outra; acumular lanes ou PRs abertos é violação: drene-os antes de qualquer
-trabalho novo (`operator-order-2026-12-17-sop-done-enforced`). A aplicação é devida pelo
-`~/ai-hub`: o AI Hub deve recusar lane nova enquanto houver uma aquém do DONE, e a ordem
-`sop-done-sweep` (gcp-c8e, pendente) fecha o que já está DONE; até lá, cada sessão roda
-`close --bead` e `clean --bead` por conta própria. Sobrecarga do host e hotfix do `ai-hub`
-seguem [comandos canônicos](../workflow/canonical-commands.md). Comando que depende de
-`bd`, `gc` ou `gh` e não consegue executá-lo termina com aviso ou erro explícito;
-qualquer outro desfecho é falha gravíssima. Beads, Dolt e Gas City só são usados quando
+`ai-hub wip close --bead` e `ai-hub wip clean --bead`; o DONE é o da emenda de
+2026-12-13 do `~/ai-hub/docs/adr/0045-ai-hub-as-glue.md`. A sessão dona de uma lane
+aquém do DONE não abre outra; acumular lanes ou PRs abertos é violação: drene-os antes
+de qualquer trabalho novo (`operator-order-2026-12-17-sop-done-enforced`). A aplicação
+é devida pelo `~/ai-hub`: o AI Hub deve recusar lane nova enquanto houver uma aquém do
+DONE, e a ordem `sop-done-sweep` (gcp-c8e, pendente) fecha o que já está DONE; até
+lá, cada sessão roda `ai-hub wip close --bead` e `ai-hub wip clean --bead` por conta
+própria. Sobrecarga do host e hotfix do `ai-hub` seguem
+[comandos canônicos](../workflow/canonical-commands.md). Comando que depende de `bd`,
+`gc` ou `gh` e não consegue executá-lo termina com aviso ou erro explícito; qualquer
+outro desfecho é falha gravíssima. Beads, Dolt e Gas City só são usados quando
 selecionados e disponíveis; ausentes, o passo é pulado com aviso
 (`operator-order-2026-12-17-optional-beads-dolt-gascity`).

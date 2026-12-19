@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from agents_governance.frontmatter import parse_frontmatter
+from agents_governance.gates.checkout import checkout_root
 
 INDEX = Path("docs/codes-index.md")
 _HEADING = re.compile(r"^# (?P<text>.+)$", re.MULTILINE)
@@ -294,9 +295,11 @@ def main(argv: list[str] | None = None) -> None:
     if mode not in {"apply", "check"}:
         msg = f"unknown mode: {mode}"
         raise ValueError(msg)
-    root = Path(__file__).resolve().parents[3]
-    if "--root" in arguments:
-        root = Path(arguments[arguments.index("--root") + 1]).resolve()
+    root = (
+        Path(arguments[arguments.index("--root") + 1]).resolve()
+        if "--root" in arguments
+        else checkout_root()
+    )
     artifacts = _artifacts(root)
     declared = _declared(root)
     registry = _planned(artifacts, declared, converge=mode == "apply")
