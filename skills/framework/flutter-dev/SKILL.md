@@ -7,8 +7,8 @@ metadata:
 
 # [S0076] Flutter Development
 
-Read [the procedure](references/procedure.md) for Dart packages and Flutter applications detected
-through their package manifest.
+Read [the procedure](references/procedure.md) for Dart packages and Flutter applications
+detected through their package manifest.
 
 Follow the declared Dart and Flutter SDK constraints, package manager, analysis
 configuration, architecture, state owner, generated-code policy, and canonical commands.

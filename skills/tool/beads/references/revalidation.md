@@ -24,9 +24,9 @@ truncated query as an empty result.
 
 For each issue, compare its registered premise with integration history, current
 integrated code and measured native behavior under
-`rules/workflow/beads-traceability.md`. Include relevant operator decisions, plans, ADRs,
-dependencies and linked issues. Record commands, working directory, exit codes, decisive
-output and integration revision in Beads.
+`rules/workflow/beads-traceability.md`. Include relevant operator decisions, plans,
+ADRs, dependencies and linked issues. Record commands, working directory, exit codes,
+decisive output and integration revision in Beads.
 
 Keep execution and resumption in Beads, including the current issue and next action. Do
 not maintain CSV progress, Markdown task status or a parallel ledger. Historical exports

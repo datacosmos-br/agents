@@ -4,7 +4,8 @@ Before finalizing your Python MCP server implementation, ensure:
 
 ### Strategic Design
 
-> Consolidated: this guidance is owned by `node_mcp_server-part5.md` (single copy there).
+> Consolidated: this guidance is owned by `node_mcp_server-part5.md` (single copy
+> there).
 
 ### Implementation Quality
 

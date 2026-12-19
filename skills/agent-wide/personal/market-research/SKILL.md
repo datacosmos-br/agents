@@ -8,5 +8,5 @@ metadata:
 # [S0037] Pesquisa de mercado
 
 Produza pesquisa que apoia decisões, não teatro de pesquisa. Siga o
-[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de
-evidência, propagação de falha e padrão de saída exigido.
+[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos
+de evidência, propagação de falha e padrão de saída exigido.

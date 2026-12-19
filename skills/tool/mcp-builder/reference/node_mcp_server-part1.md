@@ -59,7 +59,8 @@ Node/TypeScript MCP servers must follow this naming pattern:
 
 The name should be:
 
-> Consolidated: this guidance is owned by `mcp_best_practices-part1.md` (single copy there).
+> Consolidated: this guidance is owned by `mcp_best_practices-part1.md` (single copy
+> there).
 
 ## Project Structure
 

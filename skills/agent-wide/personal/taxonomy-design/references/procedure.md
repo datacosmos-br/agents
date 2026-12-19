@@ -6,8 +6,8 @@
 3. Escolha os eixos conforme a finalidade. Exemplo (Datacosmos): área é onde o leitor
    procura, tipo é a finalidade, estado é a maturidade, projeto e cliente são relações.
    Vale igual para tags de catálogo, bases do Notion e campos do Jira.
-4. Monte a estrutura: nomes claros, categorias comparáveis, nenhuma vazia, reaproveitando
-   o existente.
+4. Monte a estrutura: nomes claros, categorias comparáveis, nenhuma vazia,
+   reaproveitando o existente.
 5. Escreva o contrato de cada categoria: propósito, inclusão e exclusão, exemplos,
    fronteiras, única ou múltipla, precedência, quando deixar sem classe.
 6. Classifique uma amostra e teste: positivos, negativos, fronteira, sobreposição,

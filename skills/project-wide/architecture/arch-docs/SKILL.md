@@ -7,8 +7,8 @@ metadata:
 
 # [S0080] Architecture Documentation
 
-Read [the evidence procedure](references/procedure.md) before documenting system structure,
-ownership, data flow, runtime topology, or an architectural decision.
+Read [the evidence procedure](references/procedure.md) before documenting system
+structure, ownership, data flow, runtime topology, or an architectural decision.
 
 Use maintained code, configuration, schemas, and runtime observations as the source of
 truth. Invoke `doc-criteria` for project-owned document and ADR templates instead of

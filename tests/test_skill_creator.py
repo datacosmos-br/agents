@@ -38,6 +38,7 @@ def _run(script: Path, cwd: Path, *args: str, accepted: bool = False) -> bytes:
     return result.stderr_bytes
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("script", ["quick_validate.py", "package_skill.py"])
 def test_draft_is_not_a_distribution(
     scripts: Path, tmp_path: Path, script: str

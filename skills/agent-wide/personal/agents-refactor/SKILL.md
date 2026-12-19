@@ -33,13 +33,14 @@ Use esta skill quando:
 
 ## Fronteira com projeções geradas
 
-Uma projeção instalada (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) pertence ao gerador que a declara.
-Em projetos FLEXT/ai-hub, refatore a fonte canônica no repositório de governança e regenere quando
-o arquivo prova propriedade gerenciada (marcador de geração ou declaração do dono); nunca edite a
-cópia instalada. A ausência de marcador **não** prova que o arquivo seja autorável: confirme com o
-dono e com o estado atual do projeto antes de aplicar esta skill diretamente — um `CLAUDE.md` sem
-marcador pode ser só um ponteiro para `@AGENTS.md`, e `AGENTS.md` e o código pertencem ao projeto
-a que pertencem.
+Uma projeção instalada (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) pertence ao gerador que a
+declara. Em projetos FLEXT/ai-hub, refatore a fonte canônica no repositório de
+governança e regenere quando o arquivo prova propriedade gerenciada (marcador de geração
+ou declaração do dono); nunca edite a cópia instalada. A ausência de marcador **não**
+prova que o arquivo seja autorável: confirme com o dono e com o estado atual do projeto
+antes de aplicar esta skill diretamente — um `CLAUDE.md` sem marcador pode ser só um
+ponteiro para `@AGENTS.md`, e `AGENTS.md` e o código pertencem ao projeto a que
+pertencem.
 
 ---
 
@@ -91,9 +92,9 @@ dois artefatos ou renumerar alias sem decisão e mapa é defeito.
 
 ## Processo
 
-Quando o alvo é um catálogo governado, não um arquivo de projeto comum, leia antes a lane
-do repositório: um checkout em `wip/<outro-bead>` pertence a outra sessão. Refatore o dono
-canônico - o fonte; uma projeção instalada só muda pelo seu gerador.
+Quando o alvo é um catálogo governado, não um arquivo de projeto comum, leia antes a
+lane do repositório: um checkout em `wip/<outro-bead>` pertence a outra sessão. Refatore
+o dono canônico - o fonte; uma projeção instalada só muda pelo seu gerador.
 
 ### Fase 1: Encontrar Contradições
 
@@ -197,29 +198,31 @@ Registre instrução e motivo no
 
 ## Carga de contexto e ponteiros
 
-Todo arquivo ou ponteiro gasta um de dois orçamentos: a **carga de contexto** (o que fica
-sempre na janela do agente) ou a **carga cognitiva** (o humano precisa saber que o
-documento existe). Material alcançado só por ponteiro foge da primeira ao preço da linha do
-ponteiro; material sem ponteiro depende só da segunda.
+Todo arquivo ou ponteiro gasta um de dois orçamentos: a **carga de contexto** (o que
+fica sempre na janela do agente) ou a **carga cognitiva** (o humano precisa saber que o
+documento existe). Material alcançado só por ponteiro foge da primeira ao preço da linha
+do ponteiro; material sem ponteiro depende só da segunda.
 
-- **O ponteiro decide o gatilho.** Uma linha da raiz que nomeia um documento diz o que ele é
-  e quais ramos, casos distintos que o documento trata, levam a abri-lo. A redação, não o
-  alvo, define se e quando o agente chega lá. Material obrigatório atrás de ponteiro fraco é
-  bug de variância: afie a redação primeiro e embuta o conteúdo só se isso falhar.
+- **O ponteiro decide o gatilho.** Uma linha da raiz que nomeia um documento diz o que
+  ele é e quais ramos, casos distintos que o documento trata, levam a abri-lo. A
+  redação, não o alvo, define se e quando o agente chega lá. Material obrigatório atrás
+  de ponteiro fraco é bug de variância: afie a redação primeiro e embuta o conteúdo só
+  se isso falhar.
 - **Um gatilho por ramo.** Sinônimos que renomeiam o mesmo ramo se fundem; a palavra que
   dispara vem primeiro e identidade que o corpo já carrega sai.
 - **Embuta o que todo ramo precisa; empurre para trás de ponteiro o que só alguns ramos
-  alcançam.** Referência que deveria estar disclosed e fica no meio dos passos enterra os
-  passos.
-- **Cache só o que o ambiente não responde.** Comando, script e estrutura de pastas já são
-  fonte de verdade em `package.json`, config e `--help`; a instrução guarda a convenção não
-  escrita, o motivo de uma escolha e a armadilha que nenhuma config confessa.
+  alcançam.** Referência que deveria estar disclosed e fica no meio dos passos enterra
+  os passos.
+- **Cache só o que o ambiente não responde.** Comando, script e estrutura de pastas já
+  são fonte de verdade em `package.json`, config e `--help`; a instrução guarda a
+  convenção não escrita, o motivo de uma escolha e a armadilha que nenhuma config
+  confessa.
 - **Cada passo termina em critério de conclusão** verificável e exaustivo; critério vago
   convida a encerrar cedo.
 - **Prefira o alvo positivo à proibição.** A poda inclui a frase que o modelo já obedece
   por padrão: apague a frase inteira em vez de aparar palavras.
-- **Camada que só se acumula é sedimento**: remover parece arriscado e acrescentar parece
-  seguro; a poda corta até a camada que ainda vive.
+- **Camada que só se acumula é sedimento**: remover parece arriscado e acrescentar
+  parece seguro; a poda corta até a camada que ainda vive.
 
 ---
 

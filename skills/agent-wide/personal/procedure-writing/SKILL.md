@@ -12,11 +12,11 @@ Escreva o SOP ou POP a partir da rotina descrita. O método está em
 
 ## Contrato
 
-1. Estrutura: Objetivo, Pré-requisitos, Etapas numeradas (responsável e ferramenta quando
-   informados) e Exceções.
+1. Estrutura: Objetivo, Pré-requisitos, Etapas numeradas (responsável e ferramenta
+   quando informados) e Exceções.
 2. Preserve objetivo e fluxo; não acrescente etapas nem complique a rotina.
-3. Sinalize ambiguidades e variações não resolvidas; responsável, pré-requisito ou exceção
-   ausente fica `[TODO]`, nunca inventado.
+3. Sinalize ambiguidades e variações não resolvidas; responsável, pré-requisito ou
+   exceção ausente fica `[TODO]`, nunca inventado.
 4. A minuta não prova aprovação nem substitui o procedimento oficial; havendo oficial,
    indique origem e revisão consultada.
 

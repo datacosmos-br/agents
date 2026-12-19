@@ -23,4 +23,5 @@ Estruture notas em requisitos sem inventar nenhum. O método está em
 5. O PRD não cria beads nem aprova escopo; decomponha em trabalho com `spec-breakdown`.
 6. Entregue onde o operador pediu, sem cópia paralela das notas.
 
-Notas vazias ou sem problema identificável bloqueiam: nomeie o defeito e peça o material.
+Notas vazias ou sem problema identificável bloqueiam: nomeie o defeito e peça o
+material.

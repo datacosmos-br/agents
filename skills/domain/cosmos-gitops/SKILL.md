@@ -12,11 +12,11 @@ Argo CD declarations, GitOps reconciliation, secret delivery, environment promot
 their gitlinks. Do not activate for generic deployment work or treat repository
 authorization as permission to mutate a cluster.
 
-Read the [delivery procedure](references/procedure.md). Resolve the independent repository owner,
-exact staged revision, declared environment, required review, credentials, native gates,
-and live-action authority before effects. Prefer declarative owners and upstream
-controllers, keep Cosmos-specific policy thin, serialize Helm, keep secrets opaque, and
-integrate members before the umbrella.
+Read the [delivery procedure](references/procedure.md). Resolve the independent
+repository owner, exact staged revision, declared environment, required review,
+credentials, native gates, and live-action authority before effects. Prefer declarative
+owners and upstream controllers, keep Cosmos-specific policy thin, serialize Helm, keep
+secrets opaque, and integrate members before the umbrella.
 
 Missing authorization, credential, deterministic render, known diff, health evidence, or
 required check fails closed. Fix the declarative owner forward; never fall back to a

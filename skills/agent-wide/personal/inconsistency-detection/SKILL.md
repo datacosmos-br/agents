@@ -7,8 +7,8 @@ metadata:
 
 # [S0033] Detecção de inconsistências
 
-Encontre conflitos internos no material fornecido sem corrigi-los com fatos externos
-nem alterar o original. O método detalhado está em [procedimento](references/procedure.md).
+Encontre conflitos internos no material fornecido sem corrigi-los com fatos externos nem
+alterar o original. O método detalhado está em [procedimento](references/procedure.md).
 
 ## Contrato
 

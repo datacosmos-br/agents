@@ -15,10 +15,10 @@ decide, um juiz que não é o réu e um freio. O método está em
 
 1. Só vale um loop para trabalho recorrente com verificação automatizável; tarefa única
    se faz direto.
-2. A meta tem critério de pronto decidível por comando e fronteira do que o loop não pode
-   fazer; sem fronteira, o critério é burlável.
-3. O juiz é independente de quem constrói, determinístico e prefere conferência contra um
-   fato externo a asserção própria.
+2. A meta tem critério de pronto decidível por comando e fronteira do que o loop não
+   pode fazer; sem fronteira, o critério é burlável.
+3. O juiz é independente de quem constrói, determinístico e prefere conferência contra
+   um fato externo a asserção própria.
 4. Quem constrói não altera o critério de aceite.
 5. Todo loop tem limite de tentativas, parada dura e escalada ao operador.
 6. Esclareça toda ambiguidade antes de lançar; o loop não pergunta no meio da execução.

@@ -22,6 +22,10 @@ from flext_infra import c, m, p, u
 
 from agents_governance import GovernanceBundle
 
+# Real WIP CLI processes carry the declared slow budget, so host I/O latency
+# never turns a real-process proof into an ordinary timeout.
+pytestmark = [pytest.mark.slow]
+
 _BD_STUB = r"""import json
 import os
 import sys

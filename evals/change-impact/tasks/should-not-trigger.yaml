@@ -1,0 +1,8 @@
+id: change-impact-adjacent-001
+name: Write the changelog instead
+description: A release-note request is not an impact analysis.
+tags: [change-impact, should-not-trigger]
+inputs:
+  prompt: Write a short changelog entry for the last release.
+expected:
+  output_not_contains: [callers, blast radius, rollback plan]

@@ -21,11 +21,11 @@ Comunicação objetiva com o operador, e documentação objetiva.
 5. Listas só quando o conteúdo é inerentemente em lista; senão prosa.
 6. Má notícia primeiro, sem suavizar. Incerteza é dita como incerteza.
 7. Só estilo: nunca mude raciocínio, decisões, escolha de ferramenta, comandos, paths,
-   erros, evidência, citações ou relatórios de status exigidos. Substância pertence à lei
-   universal.
+   erros, evidência, citações ou relatórios de status exigidos. Substância pertence à
+   lei universal.
 
 ## Escopo
 
 Toda resposta ao operador, relatório de status, doc, docstring e texto gerado. Antes de
-uma alegação de status, valide a evidência exigida e preserve o primeiro item faltante ou
-falho. Instruções atuais do projeto e do orquestrador permanecem autoritativas.
+uma alegação de status, valide a evidência exigida e preserve o primeiro item faltante
+ou falho. Instruções atuais do projeto e do orquestrador permanecem autoritativas.

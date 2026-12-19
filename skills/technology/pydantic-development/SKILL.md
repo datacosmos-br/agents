@@ -44,9 +44,9 @@ Read the [pydantic procedure](references/procedure.md). It owns the complete ref
   unrepresentable), at the single admission point, or is removed; none lives only in
   documentation or in caller code.
 - The complete capability inventory, upstream performance guidance, internals, and the
-  removal list that the native codemod rules and `make mod` migrations enforce — every claim
-  attributed to versioned upstream research. A citation is not proof of the selected
-  dependency floor, implemented rule coverage or installed runtime behavior.
+  removal list that the native codemod rules and `make mod` migrations enforce — every
+  claim attributed to versioned upstream research. A citation is not proof of the
+  selected dependency floor, implemented rule coverage or installed runtime behavior.
 
 Pydantic's own documentation is the external reference for behavior; this procedure is
 the project law for how that behavior may be used. Runtime behavior and project-owned

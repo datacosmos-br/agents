@@ -11,9 +11,9 @@ metadata:
 Archify turns a typed, validated intermediate representation (IR) into architecture
 views: diagrams, codebase maps, sequence and dataflow views, explainers and interactive
 HTML. It is a view layer under `$arch-docs`, which owns evidence, ownership and review;
-code-review-graph (`$crg`) owns structural evidence. AI Hub installs the `archify.mjs` CLI;
-read its schemas and references from its install directory, and `archify.mjs --help` owns
-the grammar. This skill ships no runtime files.
+code-review-graph (`$crg`) owns structural evidence. AI Hub installs the `archify.mjs`
+CLI; read its schemas and references from its install directory, and
+`archify.mjs --help` owns the grammar. This skill ships no runtime files.
 
 ## Create
 

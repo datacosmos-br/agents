@@ -71,6 +71,7 @@ provider e importações no consumidor real antes de declarar melhora. Reutilize
 
 Contrato de `service_routes` verificado no
 [owner público pela fachada](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/src/flext_cli/services/_cli/flextcliservicecli_part_06.py)
-e em [test_service_routes.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_service_routes.py).
-Versão documental: 2.2. Data: 2026-12-16.
-Autor: Marlon Costa <marlon.costa@datacosmos.com.br>.
+e em
+[test_service_routes.py](https://github.com/flext-sh/flext-cli/blob/02162526c9844ea0ba40f7ad3afd7345c33f17e9/tests/unit/test_service_routes.py).
+Versão documental: 2.2. Data: 2026-12-16. Autor: Marlon Costa
+<marlon.costa@datacosmos.com.br>.

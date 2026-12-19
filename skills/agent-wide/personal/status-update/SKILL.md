@@ -12,7 +12,8 @@ Resuma o andamento com evidência e data de corte. O método está em
 
 ## Contrato
 
-1. Confirme projeto, período e público; declare a data de corte e as fontes indisponíveis.
+1. Confirme projeto, período e público; declare a data de corte e as fontes
+   indisponíveis.
 2. Estruture em Feito, Próximos passos e Impedimentos, em bullets curtos.
 3. Cada item cita bead, PR ou documento; concluído exige evidência, e ausência de
    atualização não prova conclusão.
@@ -20,7 +21,7 @@ Resuma o andamento com evidência e data de corte. O método está em
    responsável nem data sem evidência.
 5. Várias fontes se conciliam antes; sem mudança desde o corte anterior, não repita
    histórico como novo; fontes divergentes vão para `inconsistency-detection`.
-6. Gerar o status não autoriza alterar beads nem comunicar terceiros; a verdade dos fatos
-   segue `rules/law.md` (lei 1).
+6. Gerar o status não autoriza alterar beads nem comunicar terceiros; a verdade dos
+   fatos segue `rules/law.md` (lei 1).
 
 Projeto, período ou fontes ausentes bloqueiam: nomeie o defeito e peça o recorte.

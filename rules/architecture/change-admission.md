@@ -46,6 +46,23 @@ tudo isto escrito onde é proposta, em cada sessão, agente, plano, projeto e di
 8. os testes que devem existir antes do pouso, por nome;
 9. prova no ponto de entrada real de um consumidor real.
 
+## Protocolo de aprendizado do operador
+
+Toda correção ou declaração do operador é persistida como regra global no mesmo ciclo,
+nunca descartada em silêncio:
+
+1. reformule a correção como a mudança exata "de X para Y", citando o artefato e a
+   seção;
+2. revalide contra os registros existentes e declare cada divergência antes de escrever;
+3. aplique no dono único e regenere as projeções gerenciadas (cápsula de governança,
+   skills, docs/ADR), registrando no tracker e na memória no mesmo passo;
+4. confirme ao operador o que mudou (de → para) e o que segue divergente;
+5. escale com o bloqueio exato o que não puder aplicar.
+
+A generalização é o padrão; um recorte só existe por ordem explícita do operador. A
+resposta do operador é a última instância de desempate. O que foi aprendido acompanha a
+fonte que o prova, sem duplicar o texto de outro artefato.
+
 Uma afirmação usada como verdade precisa da mesma prova. O que uma regra diz é citado do
 seu dono casado com a branch com `file:line`, nunca da memória, de um resumo ou do
 relatório de outro agente; dois textos que discordam são ambos citados e a ordem de

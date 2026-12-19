@@ -14,8 +14,8 @@ uma falha é desconhecida; o método está em [procedimento](references/procedur
 
 1. Leia a falha inteira e preserve a primeira causa; saída filtrada não é evidência.
 2. Antes de acreditar numa medida, prove o instrumento num caso sabidamente bom.
-3. Sem um comando vermelho na entrada real para o sintoma exato, não há hipótese: construa
-   o laço primeiro.
+3. Sem um comando vermelho na entrada real para o sintoma exato, não há hipótese:
+   construa o laço primeiro.
 4. Ranqueie hipóteses falsificáveis, cada uma com a previsão que a refuta; mude uma
    variável por sonda.
 5. Corrija no dono da causa, apagando-a; sem retry, máscara ou fallback.

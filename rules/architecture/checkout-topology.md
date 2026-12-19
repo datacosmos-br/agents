@@ -9,8 +9,8 @@ metadata:
 # [R0002] Tipo de projeto e topologia de checkout
 
 Cada repositório declara um tipo, nunca inferido: `internal_flext`, `internal` ou
-`third_party_fork`. Geradores reescrevem apenas `internal_flext`, e nenhum cujo tipo seja
-ilegível. Um fork segue seu upstream exceto em identidade de fonte, proveniência de
+`third_party_fork`. Geradores reescrevem apenas `internal_flext`, e nenhum cujo tipo
+seja ilegível. Um fork segue seu upstream exceto em identidade de fonte, proveniência de
 delta, integridade de artefato, configuração de deploy e prova de runtime. Código e
 ferramentas internos miram o piso de runtime do manifesto nativamente, com tipos
 precisos. Um repositório é `workspace` (declara `.gitmodules`) ou `standalone` e alcança

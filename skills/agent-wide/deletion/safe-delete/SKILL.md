@@ -29,4 +29,3 @@ padrão de saída exigido.
   consumidor atual nomeado e prova de que ainda precisa do alvo.
 - Ao aposentar refs, branches ou lanes, nunca invente um OID a partir do sha curto:
   leia do `git rev-parse` ou do `headRefOid` da PR.
-

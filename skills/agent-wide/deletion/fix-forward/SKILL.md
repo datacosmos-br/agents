@@ -32,6 +32,6 @@ Adote o trabalho de outra lane pela doutrina de entrega
 do WIP da lane doadora em `rules/coordination/lane-collision.md`; o fechamento da lane
 encerra o ciclo (item 7: merge-null provado quando superado, branch só apagada após
 integração, bead anotada com a evidência). Só rebase, force-push e reescrita ou
-substituição de branch (replay que reescreve o histórico compartilhado) são proibidos para
-trabalho compartilhado (`rules/law.md` item 11); destroem o histórico de merge que prova
-qual estado de integração foi validado.
+substituição de branch (replay que reescreve o histórico compartilhado) são proibidos
+para trabalho compartilhado (`rules/law.md` item 11); destroem o histórico de merge que
+prova qual estado de integração foi validado.

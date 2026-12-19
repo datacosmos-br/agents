@@ -8,9 +8,9 @@
 - [Binary provenance contract](#binary-provenance-contract)
 - [Bootstrap deadlock (documented, do not improvise)](#bootstrap-deadlock-documented-do-not-improvise)
 - [Hooks chain (OpenMoat)](#hooks-chain-openmoat)
-  - [Read (any session)](#read-any-session)
-  - [Agents: how to work under OpenMoat](#agents-how-to-work-under-openmoat)
-  - [Person at a terminal](#person-at-a-terminal)
+    - [Read (any session)](#read-any-session)
+    - [Agents: how to work under OpenMoat](#agents-how-to-work-under-openmoat)
+    - [Person at a terminal](#person-at-a-terminal)
 - [Install idempotence](#install-idempotence)
 - [Proxy session safety](#proxy-session-safety)
 

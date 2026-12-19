@@ -8,5 +8,6 @@ metadata:
 # [S0015] Escrita de artigo
 
 Escreva conteúdo longo que soa como uma pessoa real com ponto de vista, não um LLM se
-achatando em texto genérico. Siga o [procedimento completo](references/procedure.md) e preserve seus
-donos, contratos de evidência, propagação de falha e padrão de saída exigido.
+achatando em texto genérico. Siga o [procedimento completo](references/procedure.md) e
+preserve seus donos, contratos de evidência, propagação de falha e padrão de saída
+exigido.

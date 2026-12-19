@@ -203,11 +203,13 @@ When exposing tools:
 
 ### Access control
 
-> Consolidated: this guidance is owned by `mcp_best_practices-part2.md` (single copy there).
+> Consolidated: this guidance is owned by `mcp_best_practices-part2.md` (single copy
+> there).
 
 ### Error handling
 
-> Consolidated: this guidance is owned by `mcp_best_practices-part2.md` (single copy there).
+> Consolidated: this guidance is owned by `mcp_best_practices-part2.md` (single copy
+> there).
 
 ## Tool discovery and updates
 

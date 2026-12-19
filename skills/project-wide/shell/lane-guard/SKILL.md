@@ -25,4 +25,3 @@ tool, alternate checkout, hidden selector, retry, or partial-success claim.
   before repeating a long command, and stop only your own duplicate.
 - Remove a temporary probe in the same turn that added it: verify the path is gone
   and the worktree status unchanged, not only the tracked diff.
-

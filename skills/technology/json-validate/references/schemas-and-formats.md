@@ -1,7 +1,8 @@
 # Schemas, referências e formatos
 
-Leia esta referência quando houver schemas reutilizados, `$ref` ou formatos próprios.
-O registro global afeta todas as instâncias; o registro por instância mantém o escopo local.
+Leia esta referência quando houver schemas reutilizados, `$ref` ou formatos próprios. O
+registro global afeta todas as instâncias; o registro por instância mantém o escopo
+local.
 
 ## Conteúdo
 

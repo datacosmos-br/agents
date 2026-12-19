@@ -13,16 +13,18 @@ model's public contract.
   claiming that every schema avoids allocation or is universally faster.
 - Strict mode is resolved per schema, then config, default lax
   (`pydantic-core/src/build_tools.rs:44-47@core-v2.50.1`); in JSON, strings convert to
-  numbers or booleans only when not strict (`input/input_json.rs:152,171,191@core-v2.50.1`).
+  numbers or booleans only when not strict
+  (`input/input_json.rs:152,171,191@core-v2.50.1`).
 - String caching (`cache_strings`, default all) interns repeated strings
   (`pydantic-core/src/tools.rs:141-143@core-v2.50.1`).
 - The default instance policy can reuse an instance of the expected class
-  (`validators/model.rs:174-175@core-v2.50.1`). That is not a zero-cost guarantee or proof
-  that changed mutable state remains valid. Reuse admitted values under the same
+  (`validators/model.rs:174-175@core-v2.50.1`). That is not a zero-cost guarantee or
+  proof that changed mutable state remains valid. Reuse admitted values under the same
   trust state; a changed boundary follows the owner's native revalidation policy.
 - `validate_assignment` copies `__dict__` twice and revalidates the field on every
   assignment (`validators/model.rs:184-240@core-v2.50.1`,
-  `validators/model_fields.rs:220-243@core-v2.50.1`). Frozen models avoid the cost entirely.
+  `validators/model_fields.rs:220-243@core-v2.50.1`). Frozen models avoid the cost
+  entirely.
 - Frozen enforcement includes Python `_check_frozen` (`pydantic/main.py:96-100@v2.14.1`)
   and Rust `FrozenInstance`/`FrozenField` (`validators/model.rs:192-193@core-v2.50.1`).
 
@@ -39,17 +41,19 @@ and the [native instance policy](https://docs.pydantic.dev/latest/concepts/model
   (`_model_construction.py:261-262,512-525@v2.14.1`), regenerated for frozen subclasses.
 
 The current FLEXT contract preserves native model-value equality and compares entity
-identity explicitly by id. Do not restore an identity-based equality/hash override.
-A frozen model can still contain unhashable or mutable values; choose hashable
-collections only when the domain requires them. See [identity contracts](composition.md#5-identity-models--id-timestamps-version).
+identity explicitly by id. Do not restore an identity-based equality/hash override. A
+frozen model can still contain unhashable or mutable values; choose hashable collections
+only when the domain requires them. See
+[identity contracts](composition.md#5-identity-models--id-timestamps-version).
 
 ## 7. TypeAdapter has no cache by type
 
-- `TypeAdapter.__init__` builds a fresh validator and serializer unless the type
-  already carries complete pydantic attributes (`pydantic/type_adapter.py:208-294@v2.14.1`);
+- `TypeAdapter.__init__` builds a fresh validator and serializer unless the type already
+  carries complete pydantic attributes (`pydantic/type_adapter.py:208-294@v2.14.1`);
   there is no type-keyed cache in the module.
 - Upstream instruction: create the adapter once and reuse it
-  (`docs/concepts/type_adapter.md:95-97@v2.14.1`, `docs/concepts/performance.md:21-48@v2.14.1`).
+  (`docs/concepts/type_adapter.md:95-97@v2.14.1`,
+  `docs/concepts/performance.md:21-48@v2.14.1`).
 
 Reuse the existing native `u` adapter owner. Do not add a consumer cache or assume
 that a `t.TypeAdapter` annotation is a constructor. Profile repeated construction
@@ -61,7 +65,8 @@ The selected settings preset/source owns precedence and admission; the
 [procedure](procedure.md#4-pydantic-settings) routes its use. Versioned details:
 
 - Sources are called in priority order and deep-merged with `deep_update` so a lower
-  source can still fill missing nested keys (`pydantic_settings/main.py:485-507@v2.15.0`;
+  source can still fill missing nested keys
+  (`pydantic_settings/main.py:485-507@v2.15.0`;
   `pydantic/_internal/_utils.py:131-139@v2.14.1`).
 - Default priority: init kwargs, environment, dotenv, secrets dir, then field
   defaults; CLI first when enabled (`docs/index.md:3096-3106@v2.15.0`).

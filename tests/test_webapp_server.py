@@ -14,6 +14,10 @@ from unittest import IsolatedAsyncioTestCase
 
 import pytest
 
+# Real webapp servers carry the declared slow budget, so host I/O latency
+# never turns a real-process proof into an ordinary timeout.
+pytestmark = [pytest.mark.slow]
+
 HELPER = (
     Path(__file__).resolve().parents[1]
     / "skills/tool/webapp-test/scripts/with_server.py"
@@ -31,6 +35,7 @@ class TestWebappServer(IsolatedAsyncioTestCase):
     """Validate argv, cwd, readiness, return codes and cleanup without mocks."""
 
     @staticmethod
+    @pytest.mark.slow
     async def test_multiple_servers_preserve_argv_cwd_and_exit() -> None:
         """Reach both real servers and preserve shell metacharacters as data."""
         with TemporaryDirectory() as temporary:

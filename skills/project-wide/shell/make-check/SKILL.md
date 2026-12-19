@@ -8,12 +8,13 @@ metadata:
 
 # [S0106] Make check
 
-Activate when selecting or running a repository's validation; an ordinary writing request
-starts no provisioning.
+Activate when selecting or running a repository's validation; an ordinary writing
+request starts no provisioning.
 
-Read the repository instructions and root Makefile, then run its declared verbs directly,
-never an underlying tool in their place. `rules/workflow/canonical-commands.md` owns the
-verbs, deadlines, profiling, locks and test selection.
+Read the repository instructions and root Makefile, then run its declared verbs
+directly, never an underlying tool in their place.
+`rules/workflow/canonical-commands.md` owns the verbs, deadlines, profiling, locks and
+test selection.
 
 - Follow the project's declared hook and CI rows and the delivery cycle in
   `rules/workflow/agent-delivery-doctrine.md`. Use `make setup` to install the

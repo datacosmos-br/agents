@@ -47,6 +47,6 @@ that every row already has implemented enforcement.
 | Retired `with_config`/`Examples` forms or an unqualified experimental import                                                                                                              | the selected version's public facade and native argument contract                                                                                   | versioned discovery: `config.py:1268-1271`; `json_schema.py:3084-3089`; `missing_sentinel.py:18-25@v2.14.1`    |
 
 pydantic-settings: `read_env_file()` is deprecated in favor of
-`DotEnvSettingsSource._static_read_env_file` (`sources/providers/dotenv.py:189-203@v2.15.0`);
-FLEXT consumes settings only through its `settings` facade, never through source
-internals.
+`DotEnvSettingsSource._static_read_env_file`
+(`sources/providers/dotenv.py:189-203@v2.15.0`); FLEXT consumes settings only through
+its `settings` facade, never through source internals.

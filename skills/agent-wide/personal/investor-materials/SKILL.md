@@ -8,5 +8,5 @@ metadata:
 # [S0035] Materiais para investidores
 
 Construa materiais para investidores consistentes, críveis e fáceis de defender. Siga o
-[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos de
-evidência, propagação de falha e padrão de saída exigido.
+[procedimento completo](references/router-procedure.md) e preserve seus donos, contratos
+de evidência, propagação de falha e padrão de saída exigido.

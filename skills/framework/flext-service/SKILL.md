@@ -9,8 +9,9 @@ metadata:
 
 Ative em um consumidor interno com `flext-core` ao declarar um serviço, compor suas
 portas, configurar seu runtime ou substituir composição manual por capacidades do
-kernel. O outcome é `rules/architecture/cli-api-boundary.md`. Não ative para escolher operações de Result (`$flext-result`), registrar
-comandos (`$flext-cli`), alterar classes Python sem FLEXT ou reorganizar o projeto.
+kernel. O outcome é `rules/architecture/cli-api-boundary.md`. Não ative para escolher
+operações de Result (`$flext-result`), registrar comandos (`$flext-cli`), alterar
+classes Python sem FLEXT ou reorganizar o projeto.
 
 Carregue os ancestrais na ordem `$solid`, `$py-dev`, `$flext-development` e depois
 esta skill. Aplique `$yagni` às abstrações propostas. Este filho possui apenas a

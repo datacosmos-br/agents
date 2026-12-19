@@ -9,11 +9,12 @@ metadata:
 # [S0030] grilling
 
 Entreviste-me incansavelmente sobre cada aspecto deste plano até chegarmos a um
-entendimento compartilhado. Percorra cada ramo da árvore de design, resolvendo dependências
-entre decisões uma a uma. Para cada pergunta, forneça sua resposta recomendada.
+entendimento compartilhado. Percorra cada ramo da árvore de design, resolvendo
+dependências entre decisões uma a uma. Para cada pergunta, forneça sua resposta
+recomendada.
 
-Faça as perguntas uma de cada vez, esperando feedback em cada pergunta antes de continuar.
-Fazer várias perguntas de uma vez é desnorteante.
+Faça as perguntas uma de cada vez, esperando feedback em cada pergunta antes de
+continuar. Fazer várias perguntas de uma vez é desnorteante.
 
 Se uma pergunta puder ser respondida explorando o codebase, explore o codebase em vez
 disso.

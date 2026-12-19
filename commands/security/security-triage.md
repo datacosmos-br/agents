@@ -25,5 +25,5 @@ scanner. Follow an active project tracker only when its runtime is selected, aut
 and available. During suspension, create no substitute tracker or ledger and preserve
 evidence only in separately authorized Git/PR/CI. Use the newest released scanner.
 Closure, false-positive classification and suppression follow
-[scanner closure](../../rules/security/scanner-closure.md). Report every command, exit code, decisive output, affected root, and
-unresolved blocker.
+[scanner closure](../../rules/security/scanner-closure.md). Report every command, exit
+code, decisive output, affected root, and unresolved blocker.

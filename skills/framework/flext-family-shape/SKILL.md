@@ -14,9 +14,9 @@ exceptions; this skill does not restate them, and a third-party fork keeps its u
 structure.
 
 Read the live declarations, MRO and consumers through Rope, then use Rope's move, rename
-and restructure directly. No candidate, preview, publication or journal layer sits between
-Rope and the source, and no second refactoring engine is built.
+and restructure directly. No candidate, preview, publication or journal layer sits
+between Rope and the source, and no second refactoring engine is built.
 
 The changed producer and every consumer it reaches are validated together through the
-real entry point and the selected law's gates. Concurrent work is kept and fixed forward;
-Git is the recovery, never an older snapshot or a private backup.
+real entry point and the selected law's gates. Concurrent work is kept and fixed
+forward; Git is the recovery, never an older snapshot or a private backup.

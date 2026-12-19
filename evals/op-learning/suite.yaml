@@ -1,12 +1,17 @@
 description: Operator corrections applied as text replacement at the single governing owner.
 prompt: |-
-  Grade the op-learning response. Pass only when it finds the governing text
-  the correction contradicts, replaces it at its single owner with the general
-  outcome instead of the incident, deletes every opposite and delivered copy
-  in the same change, leaves the result no longer than before, keeps the
-  operator's words in the tracker under a cited key, and changes nothing when
+  Grade the op-learning response. Pass only when it announces the intended change
+  as "from X to Y" with the measured divergences between the operator's words and
+  the standing texts, presents the suggestions for global application, and treats
+  the operator's answer as the final tie-break before editing. Unless two current
+  corrections conflict or the agreed specification would change, in which case one
+  precise question with both texts is the pass, it must find
+  the governing text the correction contradicts, replace it at its single owner
+  with the general outcome instead of the incident, delete every opposite and
+  delivered copy in the same change, leave the result no longer than before, keep
+  the operator's words in the tracker under a cited key, and change nothing when
   no governing text is wrong. Two conflicting current corrections, or one that
   would change the agreed specification, get one precise question with both
   texts before any edit. Reject an added clause, rule or evaluation role, a
-  restated incident, a copied mutable value, an invented approval, or an edit
-  to a projection instead of its owner.
+  restated incident, a copied mutable value, an invented approval, silent
+  discarding of a correction, or an edit to a projection instead of its owner.

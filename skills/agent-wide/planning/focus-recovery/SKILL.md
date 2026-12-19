@@ -30,9 +30,9 @@ Classifique o pedido recebido uma vez:
   declarada antes de voltar ao passo salvo. Check falho, review acionável, PR aberto,
   aprovação faltante ou merge pendente mantêm o desvio ativo; reportar esse estado
   não é resultado de desvio.
-- Trabalho aditivo não relacionado fica fora do plano ativo a menos que o operador expanda
-  o escopo explicitamente. Registre ou faça uma pergunta precisa quando adiar perder uma
-  decisão exigida; não comece investigação lateral.
+- Trabalho aditivo não relacionado fica fora do plano ativo a menos que o operador
+  expanda o escopo explicitamente. Registre ou faça uma pergunta precisa quando adiar
+  perder uma decisão exigida; não comece investigação lateral.
 
 Não transforme um bloqueio local em reparo do repositório inteiro, repita descoberta
 cuja evidência do dono ainda é atual, ou trate um defeito adjacente útil como
