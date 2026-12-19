@@ -28,8 +28,9 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
    **atômica e escopada por sessão** do tracker, nomeando o bead (o claim do bead,
    com a identidade da sessão), e depois de consultar o manifesto de lanes
    preservadas. Um claim genérico, sem bead ou sem sessão, não prova posse. Sem o
-   tracker selecionado e disponível, a lane parte do branch nomeado pelo assunto e
-   do seu PR, com os recibos de Git/PR/CI como evidência.
+   tracker selecionado e disponível, a lane parte do branch nomeado pelo assunto,
+   depois de consultar o mesmo manifesto de lanes preservadas, com o PR e os
+   recibos de Git/PR/CI como evidência.
 3. **Nunca tocar lane alheia.** Não editar, `reset --hard`, `stash`, `checkout` ou
    force-push em branch/worktree de outra sessão. Adoção exige
    **prova medida de que a sessão dona parou** (claim/lease inativo, sem processo vivo),
