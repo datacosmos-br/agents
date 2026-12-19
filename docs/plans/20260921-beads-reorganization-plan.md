@@ -7,9 +7,9 @@
 - [Protocol de execução (por item)](#protocol-de-execucao-por-item)
 - [Prioridades](#prioridades)
   - [P0 — Limpeza imediata](#p0-limpeza-imediata)
-    - [P1 — Reassignment + alignment](#p1-reassignment-alignment)
-    - [P2 — Grind consolidation](#p2-grind-consolidation)
-    - [P3 — Bulk triage](#p3-bulk-triage)
+  - [P1 — Reassignment + alignment](#p1-reassignment-alignment)
+  - [P2 — Grind consolidation](#p2-grind-consolidation)
+  - [P3 — Bulk triage](#p3-bulk-triage)
 - [Critério de conclusão](#criterio-de-conclusao)
 - [Registro de execução — rodada 2026-09-21 (noite)](#registro-de-execucao-rodada-2026-09-21-noite)
 

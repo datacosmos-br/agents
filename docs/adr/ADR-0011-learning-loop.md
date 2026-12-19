@@ -6,9 +6,9 @@
 - [Context](#context)
 - [Decision](#decision)
   - [Owners and contract](#owners-and-contract)
-    - [Findings](#findings)
-    - [External projects](#external-projects)
-    - [Residue removed in the same cutover](#residue-removed-in-the-same-cutover)
+  - [Findings](#findings)
+  - [External projects](#external-projects)
+  - [Residue removed in the same cutover](#residue-removed-in-the-same-cutover)
 - [Consequences](#consequences)
 - [Approval](#approval)
 
