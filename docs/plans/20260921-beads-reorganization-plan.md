@@ -6,7 +6,7 @@
 - [Categories](#categories)
 - [Protocol de execução (por item)](#protocol-de-execucao-por-item)
 - [Prioridades](#prioridades)
-    - [P0 — Limpeza imediata](#p0-limpeza-imediata)
+  - [P0 — Limpeza imediata](#p0-limpeza-imediata)
     - [P1 — Reassignment + alignment](#p1-reassignment-alignment)
     - [P2 — Grind consolidation](#p2-grind-consolidation)
     - [P3 — Bulk triage](#p3-bulk-triage)
