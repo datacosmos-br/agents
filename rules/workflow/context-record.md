@@ -4,14 +4,15 @@ capsule_summary: |
   Toda sessão lê no início o OpenViking, a bead, o plano/handoff em disco e
   AGENTS.md/docs/ADR do projeto; grava evidência na bead, memória no OpenViking e doc/ADR
   no mesmo PR; e antes de compactar, trocar de lane ou fechar atualiza o cursor do plano
-  com o próximo comando exato e o checkpoint no OpenViking. Ponteiros: código nunca aponta
-  para o Notion; a bead pode apontar para o Notion; o Notion aponta para o código, nunca
-  para a bead.
+  com o próximo comando exato e o checkpoint no OpenViking, e faz o handoff com a próxima
+  bead. Com o Notion disponível, lê e atualiza a referência única do tema na HQ (nunca a
+  Home). Ponteiros: código nunca aponta para o Notion; a bead pode apontar para o Notion;
+  o Notion aponta para o código, nunca para a bead.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---
 
-# Ciclo de contexto da sessão
+# [R0027] Ciclo de contexto da sessão
 
 Delta da [lei](../law.md): uma sessão mantém três superfícies concordando sobre o
 mesmo trabalho — o tracker (bead), a memória (OpenViking) e o cursor em disco
@@ -26,11 +27,24 @@ contexto do projeto antes de qualquer efeito: busca e memória do OpenViking
 (`openviking_search`/`openviking_find`) do tema e do checkpoint, a bead canônica
 do trabalho, o plano/handoff mais novo em disco com o cursor que ele nomeia, e
 `AGENTS.md`, docs e ADRs do repositório. Com o Notion disponível, leia também a
-referência única do tema na Datacosmos HQ e as posições mais novas que ela cita;
-conteúdo ainda no Home é origem a migrar, não segunda verdade. Fato já registrado é
+referência única do tema na Datacosmos HQ e as posições mais novas que ela cita; a
+Home é deprecated e nunca é lida, escrita ou usada. Fato já registrado é
 relido, não rederivado, e fato fechado não volta como pergunta nem pedido de
-confirmação. Tracker suspenso ou ausente segue
+confirmação. Na análise de conteúdo, o ponto atual pesa mais: ao cruzar fontes do mesmo
+assunto, a mais nova decide; a mais antiga só desempata o que a nova não responde, e a
+superada não é fonte de conteúdo nem de decisão (só é lida para consolidar e retirar).
+Recência não vence autoridade: operador e lei acima de qualquer documento. Tracker
+suspenso ou ausente segue
 [rastreabilidade de Beads](beads-traceability.md): nada de store substituto.
+
+## Donos por lugar
+
+Código → repositório na branch de integração; trabalho → tracker selecionado;
+memória → OpenViking; documentação do tema → Notion HQ (um tema = uma página);
+documentação do projeto → repositório (docs/ADR); demanda → Jira; arquitetura
+publicada → Confluence; decisão → ADR no repositório dono. Um fato vive só no seu
+dono; a correlação entre lugares é padronizada e coesa. Agentes podem modificar
+Notion, Jira e Confluence; a direção dos ponteiros é a única restrição.
 
 ## Gravar ao descobrir
 
@@ -45,12 +59,13 @@ correspondente enquanto acontece:
   descreve;
 - **referência do tema no Notion HQ** (dona do estado narrativo do tema, com o
   Notion disponível): posição atual com links às origens — ADR, PR, commit,
-  e-mail, Jira —, nunca à bead; atualize a referência existente em vez de criar
-  outra, e um [TODO] só fica depois de procurado em todas as fontes, dizendo onde
-  se procurou. Código-fonte, docs, ADRs, regras e skills do repositório não
-  apontam para o Notion; quem liga os dois lados é a bead, que pode citar a
-  referência. As regras da HQ valem para toda sessão, automação e skill, com as
-  adaptações de cada uma; procedimento na skill `notion-ssot`;
+  e-mail, Jira, Drive, reunião, agenda —, nunca à bead; atualize a referência
+  existente em vez de criar outra, e um [TODO] só fica depois de procurado em todas
+  as fontes, dizendo onde se procurou. Código-fonte, docs, ADRs, regras e skills do
+  repositório não apontam para o Notion; quem liga os dois lados é a bead, que pode
+  citar a referência. Jira e Confluence nunca citam Notion nem bead; mantêm o fato
+  técnico e a origem de código. As regras da HQ valem para toda sessão, automação e
+  skill, com as adaptações de cada uma; procedimento na skill `notion-ssot`;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o
@@ -63,7 +78,10 @@ no cursor: objetivo, estado medido, itens concluídos com SHA, bloqueios com don
 e o próximo comando exato; publique o checkpoint no OpenViking e a próxima bead.
 Um trabalho integrado atualiza o documento de fechamento do projeto na ponta.
 Adote trabalho concorrente para a frente (lei 11): nunca reverta o registro de
-outro ator.
+outro ator. Registro superado é fechado no tracker, marcado "superado por" e
+arquivado no doc; no acervo local, o útil é consolidado no vigente do tema em
+trabalho, validado contra ele, e só então o superado é removido com marca de
+supressão, um a um - idade não decide sozinha.
 
 ## Fecho
 

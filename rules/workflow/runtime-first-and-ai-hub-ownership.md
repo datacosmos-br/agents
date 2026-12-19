@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-24","route:personal"]'
 ---
 
-# Propriedade do AI Hub
+# [R0033] Propriedade do AI Hub
 
 A ordem de entrega, adoção e propriedade de vermelhos está na
 [doutrina de entrega do agente](agent-delivery-doctrine.md); falhas de ambiente na
@@ -14,6 +14,12 @@ A ordem de entrega, adoção e propriedade de vermelhos está na
   grafo CRG ou o store OpenViking, e nunca rode seus comandos fora do AI Hub. O AI Hub é
   o único projetor e publicador. O dono de hooks é a coorte que o AI Hub declara
   atualmente (`config/agents.yaml`, AI Hub ADR-0045/0030), nunca presumida.
+- `AGENTS.md` compõe blocos de donos distintos: o prelúdio e a cápsula universais
+  vêm do Agents/AI Hub; o escopo local do projeto - suas regras custom - pertence ao
+  próprio projeto e é preservado abaixo deles nos `AGENTS.md` de projeto (o catálogo
+  central publica só prelúdio e cápsula). Nenhum escritor altera o bloco do outro; a
+  projeção de um `AGENTS.md` de projeto nunca apaga o escopo local, e o projeto o
+  mantém atual e no seu tamanho.
 - Toda config vive em `config/` do AI Hub sob seu domínio dono (workspaces, agents,
   tools, mcp, models, services) com uma SSOT; um projeto ajusta só pela sua override, e
   um worktree herda as permissões do seu workspace. Nunca duplique ou mantenha

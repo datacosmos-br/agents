@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","usage:on-demand"]'
 ---
 
-# Prompt enhancer
+# [S0061] Prompt enhancer
 
 Transforma o pedido do operador em contrato executável antes do primeiro efeito. Ative
 quando o pedido é vago, amplo, mistura objetivos ou não diz como provar o resultado. Não

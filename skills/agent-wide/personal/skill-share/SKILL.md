@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Compartilhar uma skill
+# [S0047] Compartilhar uma skill
 
 1. Identifique a versão, o destinatário, o ambiente e o conteúdo autorizado. Distinga
    preparar para distribuição, anunciar um link e enviar um arquivo. Só envie quando o

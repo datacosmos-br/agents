@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Achados de segurança bloqueiam fechamento
+# [R0019] Achados de segurança bloqueiam fechamento
 
 Todo achado reproduzível de um scanner lançado, em qualquer severidade, bloqueia o
 fechamento até sua fonte dona ser corrigida e uma reexecução limpa desse scanner provar,

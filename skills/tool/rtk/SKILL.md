@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0016","detect:opt-in:rtk","effective:2026-09-16","route:agent","subject:mcp","usage:on-demand"]'
 ---
 
-# rtk
+# [S0141] rtk
 
 rtk (Rust Token Killer) is the fleet's command and output economy layer. Rewriting is
 performed by rtk's own native hook: `rtk hook claude` as the Claude Code `PreToolUse`

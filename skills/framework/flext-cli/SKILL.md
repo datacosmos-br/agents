@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-cli","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","subject:python","usage:on-demand"]'
 ---
 
-# Comandos e rotas FLEXT CLI
+# [S0069] Comandos e rotas FLEXT CLI
 
 Ative em um consumidor interno com `flext-cli` ao adicionar ou mudar comandos,
 requests tipados, rotas, formatadores, códigos de saída ou execução do framework.

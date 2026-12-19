@@ -163,6 +163,7 @@ def test_initializer_rejects_non_slug_before_creation(
         ("package_skill.py", ("real/audit-orders", "alias/../out")),
     ],
 )
+@pytest.mark.slow
 def test_authoring_rejects_linked_parents(
     scripts: Path, tmp_path: Path, script: str, args: tuple[str, ...]
 ) -> None:

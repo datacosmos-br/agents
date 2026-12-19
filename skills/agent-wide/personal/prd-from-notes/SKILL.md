@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# PRD a partir de notas
+# [S0043] PRD a partir de notas
 
 Estruture notas em requisitos sem inventar nenhum. O método está em
 [procedimento](references/procedure.md).

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Motor de conteúdo
+# [S0020] Motor de conteúdo
 
 Construa conteúdo nativo de plataforma sem achatar a voz real do autor em lixo de
 plataforma.

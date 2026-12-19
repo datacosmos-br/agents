@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Identidade remota
+# [R0010] Identidade remota
 
 Acesso remoto usa a identidade Git e de forge declarada pelo repositório. Agentes nunca
 reescrevem protocolos remotos, criam aliases de identidade ou escrevem a configuração

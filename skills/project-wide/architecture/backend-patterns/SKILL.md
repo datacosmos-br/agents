@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Backend Patterns
+# [S0081] Backend Patterns
 
 Activate for backend ownership, request lifecycles, persistence, transactions,
 messaging, caching, or background processing. Read the

@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0015","detect:dependency:python:flext-infra","detect:selected-tag:flext","effective:2026-10-20","route:project","subject:flext","usage:on-demand"]'
 ---
 
-# Apply the current gate product contract
+# [S0073] Apply the current gate product contract
 
 Resolve branch-matched FLEXT law through flext-development, then inspect the
 selected tooling registry, typed configuration and native gate implementation.

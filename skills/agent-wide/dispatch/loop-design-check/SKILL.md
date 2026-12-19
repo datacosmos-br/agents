@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Desenho e revisão de loop
+# [S0005] Desenho e revisão de loop
 
 Um loop só devolve o que alguém definiu como pronto: dê-lhe uma meta que uma máquina
 decide, um juiz que não é o réu e um freio. O método está em

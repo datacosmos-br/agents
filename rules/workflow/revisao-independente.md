@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-17","route:both"]'
 ---
 
-# Revisão independente por dois agentes
+# [R0032] Revisão independente por dois agentes
 
 Delta da [lei](../law.md) 10, por ordem do operador
 (`operator-order-2026-12-04-two-agent-review`): toda mudança de código ou governança é

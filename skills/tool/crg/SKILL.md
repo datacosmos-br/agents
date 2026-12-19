@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:code-review-graph","effective:2026-11-03","route:agent","subject:mcp","usage:on-demand"]'
 ---
 
-# crg
+# [S0127] crg
 
 Every session maps code through code-review-graph (CRG) before reading files at random
 or editing, then confirms the exact lines in source (tracker memory

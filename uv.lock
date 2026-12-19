@@ -28,12 +28,14 @@ constraints = [
     { name = "virtualenv", specifier = ">=21.14.13" },
 ]
 overrides = [
+    { name = "flext-cli", git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev" },
     { name = "flext-core", git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev" },
     { name = "flext-infra", git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev" },
     { name = "flext-tests", git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev" },
     { name = "rope", git = "https://github.com/marlon-costa-dc/rope.git?rev=2f24f7a7c5701fa9b0b8a59a69b8e3734e507021" },
 ]
 excludes = [
+    { package = { name = "flext-cli" }, dependencies = ["agents-governance"] },
     { package = { name = "flext-core" }, dependencies = ["agents-governance"] },
     { package = { name = "flext-infra" }, dependencies = ["agents-governance"] },
     { package = { name = "flext-tests" }, dependencies = ["agents-governance"] },
@@ -52,6 +54,11 @@ source = { editable = "." }
 dependencies = [
     { name = "flext-core" },
     { name = "pyyaml" },
+]
+
+[package.optional-dependencies]
+cli = [
+    { name = "flext-cli" },
 ]
 
 [package.dev-dependencies]
@@ -111,9 +118,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "flext-cli", marker = "extra == 'cli'", git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev" },
     { name = "flext-core", git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
 ]
+provides-extras = ["cli"]
 
 [package.metadata.requires-dev]
 codegen = []
@@ -587,7 +596,7 @@ dependencies = [
 [[package]]
 name = "flext-infra"
 version = "0.12.18"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#98efc2b17629acc90b75b3b89b9d6abb3e65e81f" }
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#d2514f88eafa21809cad4058bb230ae4f2d75272" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },

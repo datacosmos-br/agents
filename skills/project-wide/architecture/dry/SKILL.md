@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# DRY
+# [S0084] DRY
 
 Each fact, rule and behavior has one owner; every copy is deleted and its consumers call
 the owner (`rules/law.md` laws 2 and 3) - the v3.3 form *one owner per fact*. Less code

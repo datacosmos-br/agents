@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-27","route:agent"]'
 ---
 
-# Session post-mortem audit
+# [C0023] Session post-mortem audit
 
 Audit one finished (or stalled) agent session against the fleet laws and produce
 a numbered findings report. Inputs: $ARGUMENTS = the session's bead id, plus

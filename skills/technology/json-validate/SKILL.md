@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:npm:z-schema","effective:2026-09-07","route:project","subject:schema","usage:on-demand"]'
 ---
 
-# Validar dados JSON com z-schema
+# [S0112] Validar dados JSON com z-schema
 
 Valide payloads com JSON Schema draft-04, draft-06, draft-07, draft-2019-09 ou
 draft-2020-12. O padrão do z-schema é `draft2020-12`.

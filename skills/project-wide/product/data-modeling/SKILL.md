@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:data-modeling-analysis","usage:on-demand"]'
 ---
 
-# Data Modeling
+# [S0094] Data Modeling
 
 Models compose by inheritance and composition. Each field is declared once, at the model
 that owns its meaning; a model that extends another never repeats an inherited field,

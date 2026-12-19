@@ -18,6 +18,9 @@ Documentation = "https://datacosmos-br.github.io/agents/"
 Homepage = "https://github.com/datacosmos-br/agents"
 Repository = "https://github.com/datacosmos-br/agents"
 
+[project.optional-dependencies]
+cli = ["flext-cli @ git+https://github.com/flext-sh/flext-cli.git@0.12.0-dev"]
+
 [dependency-groups]
 dev = [
   "actionlint-py>=1.7.12.24",
@@ -313,7 +316,7 @@ implicit-any-type-argument = "ignore"
 package_name = "agents_governance"
 
 [tool.flext.namespace]
-scan_dirs = ["src", "tests", "tools"]
+scan_dirs = ["src", "tests"]
 
 [tool.codespell]
 check-filenames = true
@@ -443,7 +446,7 @@ msg = "Use cli.create_app_with_common_params / cli.register_command from flext_c
 [tool.ruff.lint.isort]
 combine-as-imports = true
 force-single-line = false
-known-first-party = ["agents_governance", "tests", "tools"]
+known-first-party = ["agents_governance", "tests"]
 split-on-trailing-comma = false
 
 [tool.ruff.lint.per-file-ignores]
@@ -489,6 +492,7 @@ whitelines = 1
 link-mode = "clone"
 override-dependencies = [
   "rope @ git+https://github.com/marlon-costa-dc/rope.git@2f24f7a7c5701fa9b0b8a59a69b8e3734e507021",
+  "flext-cli @ git+https://github.com/flext-sh/flext-cli.git@0.12.0-dev",
   "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
   "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
@@ -528,6 +532,12 @@ file = "src/**/*[!.]pyc"
 
 [[tool.uv.cache-keys]]
 file = "src/agents_governance/_hatch_build.py"
+
+[[tool.uv.exclude-dependencies]]
+dependencies = ["agents-governance"]
+
+[tool.uv.exclude-dependencies.package]
+name = "flext-cli"
 
 [[tool.uv.exclude-dependencies]]
 dependencies = ["agents-governance"]

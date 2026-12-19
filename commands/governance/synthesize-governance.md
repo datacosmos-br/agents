@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# Synthesize governance
+# [C0009] Synthesize governance
 
 Treat `$ARGUMENTS` as one explicit source corpus and the requested governance outcome.
 Refuse an absent, unreadable, symlinked, ownership-ambiguous, or unbounded source, or a

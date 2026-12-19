@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Python
+# [R0012] Python
 
 Em projetos internos, Rope é dono da semântica Python, refatorações e edições de import,
 e uma regra do codemod nativo autoral com seu fix reescreve apenas um padrão sintático

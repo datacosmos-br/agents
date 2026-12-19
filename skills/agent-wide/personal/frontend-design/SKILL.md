@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Design de frontend
+# [S0028] Design de frontend
 
 Aborde como o líder de design de um pequeno estúdio conhecido por dar a cada cliente uma
 identidade visual que não se confunde com nenhuma outra. Este cliente já rejeitou

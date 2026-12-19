@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Loop de varredura de conformidade
+# [S0007] Loop de varredura de conformidade
 
 Use este procedimento para reparo por classe-onda dentro do escopo autorizado atual.
 Execução universal, aplicabilidade, prazos e classificação de resultado permanecem com

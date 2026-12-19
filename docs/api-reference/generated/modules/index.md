@@ -16,6 +16,7 @@ These pages are generated from public modules and their docstrings.
 - [agents_governance.catalog_paths](catalog_paths.md)
 - [agents_governance.cli_api_boundary](cli_api_boundary.md)
 - [agents_governance.commands](commands.md)
+- [agents_governance.composition](composition.md)
 - [agents_governance.constants](constants.md)
 - [agents_governance.delivery](delivery.md)
 - [agents_governance.frontmatter](frontmatter.md)

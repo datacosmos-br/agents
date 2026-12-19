@@ -6,7 +6,7 @@ metadata:
   version: 3.0.0
 ---
 
-# Sumarização
+# [S0050] Sumarização
 
 Comprima material fornecido sem mudar fatos, atribuição, incerteza ou contexto de
 decisão. Selecione a estrutura específica de audiência em

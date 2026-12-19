@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Gerador de changelog
+# [S0019] Gerador de changelog
 
 Esta skill transforma commits técnicos do git em changelogs polidos e amigáveis que seus
 clientes e usuários realmente entendem e apreciam.

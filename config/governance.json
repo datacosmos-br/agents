@@ -184,6 +184,7 @@
     "flext-strict-architecture": [
       "rule:architecture/change-admission",
       "rule:law",
+      "rule:runtime/flext-logging",
       "skill:flext-development"
     ],
     "gas-city-operations": [
@@ -260,7 +261,8 @@
       "rule:testing/observable-runtime"
     ],
     "operator-alignment": [
-      "rule:law"
+      "rule:law",
+      "rule:workflow/terms"
     ],
     "operator-precedence": [
       "document:AGENTS.md",

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:CMakeLists.txt","detect:marker:compile_commands.json","detect:marker:conanfile.py","detect:marker:conanfile.txt","detect:marker:meson.build","detect:marker:vcpkg.json","effective:2026-08-29","route:project","subject:cpp","supersedes:skill:cpp-development","usage:router"]'
 ---
 
-# C++ Development
+# [S0110] C++ Development
 
 Read [the procedure](references/procedure.md) before changing C or C++ source, headers,
 build definitions, ABI, ownership, concurrency, or native tests.

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Edição de vídeo
+# [S0058] Edição de vídeo
 
 Ative para cortar, montar, processar ou entregar edições a partir de footage-fonte
 existente. Não ative para geração de vídeo só por prompt. Siga o

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:operator-correction-learning","usage:router"]'
 ---
 
-# Aprendizado de correção do operador
+# [S0009] Aprendizado de correção do operador
 
 Ative quando o operador corrige comportamento. A correção vincula o escopo declarado e não
 concede preferência mais ampla.
@@ -20,9 +20,9 @@ maior que o substituído. As palavras do operador vivem no tracker e o texto cit
 chave (`rules/law.md` 12).
 
 Escreva o resultado geral, nunca o incidente. Um valor mutável é nomeado pelo seu dono,
-nunca copiado; um invariante é dito uma vez, no seu dono. Antes de reescrever, confira se o
-texto do dono já não foi aplicado e se a projeção foi regenerada: uma correção repetida em
-outra sessão indica um dos dois.
+nunca copiado; um invariante é dito uma vez, no seu dono. Antes de reescrever, confira
+se o texto do dono já não foi aplicado e se a projeção foi regenerada: uma correção
+repetida em outra sessão indica um dos dois.
 
 Cite decisão do operador só pelas palavras registradas do próprio operador; o resto é não
 verificado. Antes de editar, devolva em uma linha a mudança pretendida de→para e as
@@ -31,5 +31,10 @@ confirmou fica como sugestão de uso global, pendente da confirmação dele e se
 fora do escopo declarado. Duas correções atuais que conflitam,
 ou uma que mudaria a especificação acordada, recebem uma pergunta precisa com os dois
 textos antes de qualquer edição.
+
+A correção é aplicada em todas as fontes na mesma rodada - regra, skill, comando, ADR,
+config, projeção, memória e página do tema, quando disponíveis (existir no repositório
+ou a ferramenta estar acessível; a fonte pulada é reportada com o motivo); nenhuma fica
+para depois.
 
 Quando nenhum texto que governa está errado, não mude nada.

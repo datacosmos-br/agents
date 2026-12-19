@@ -6,7 +6,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Fleet Lane Discipline
+# [S0090] Fleet Lane Discipline
 
 Use when coordinating lanes across a superproject and submodule trees.
 Use the execution context selected by the current invocation, including an authorized

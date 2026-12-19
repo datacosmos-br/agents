@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# GitHub issue list
+# [C0018] GitHub issue list
 
 Treat `$ARGUMENTS` as an explicit repository plus optional `gh issue list` filters.
 Require the repository; reject unknown flags, malformed limits, or an ambiguous target

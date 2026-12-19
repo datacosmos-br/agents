@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-11","route:project"]'
 ---
 
-# Varredura de conformidade da frota FLEXT
+# [C0001] Varredura de conformidade da frota FLEXT
 
 Resolva a população autorizada de `$ARGUMENTS` e do plano vigente. Reutilize esse
 plano e seu tracker. `$flext-development` identifica a lei da revisão selecionada;

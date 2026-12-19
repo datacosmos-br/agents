@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Simplificação de conteúdo
+# [S0022] Simplificação de conteúdo
 
 Reduza a complexidade sem perder a substância. O método está em
 [procedimento](references/procedure.md).

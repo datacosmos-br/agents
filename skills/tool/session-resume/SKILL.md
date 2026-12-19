@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:claude","detect:opt-in:opencode","detect:opt-in:poolside","detect:opt-in:zcode","effective:2026-09-06","route:agent","subject:agents","usage:router"]'
 ---
 
-# Session Resume
+# [S0143] Session Resume
 
 Activate for an explicit request to inspect and resume a foreign session, not ordinary
 continuation of the current conversation.

@@ -6,10 +6,11 @@
 - [Decision](#decision)
 - [Consequences](#consequences)
 - [Amendment 2026-11-27 — development generation runs inside make check](#amendment-2026-11-27-development-generation-runs-inside-make-check)
+- [Amendment 2026-12-17 — internal validation CLI and 4-bucket repository layout](#amendment-2026-12-17-internal-validation-cli-and-4-bucket-repository-layout)
 
 <!-- TOC END -->
 
-- **Status:** Amended by ADR-0038
+- **Status:** Amended by ADR-0038; amended 2026-12-17
 - **Date:** 2026-09-03
 - **Scope:** Package ownership, public API, validation, and delivery boundary; the
   test-verb contract is `rules/workflow/canonical-commands.md`, source cutovers follow
@@ -133,3 +134,20 @@ above for development-local outputs is retired; that generation is now the first
 of `make check`, which then validates. The facade boundary is unchanged. Since the
 2026-12-01 amendment that generation is Beads activation only; it emits no provider
 output.
+
+## Amendment 2026-12-17 — internal validation CLI and 4-bucket repository layout
+
+Per operator decision (2026-12-17), every executable and module in this repository lives
+strictly in one of four buckets: `docs/`, `src/`, `tests/`, or build/release
+artifacts (`dist/`). Standalone scripts in `tools/` and `docs/audit/*.py` are migrated
+into `src/agents_governance/` behind a declarative FLEXT CLI entry point
+(`python -m agents_governance <command> <subcommand>`, following `rules/architecture/cli-api-boundary.md`
+and ADR-0048).
+
+This internal CLI owns only repository-local bundle validation, documentation checks,
+Waza/Python-resource/artifact gates, Beads activation metadata projection, and audit
+inventory. It never writes to provider homes (`~/.agents`, `~/.claude`, `~/.codex`, etc.),
+never adapts provider formats, and never replaces AI Hub's runtime ownership. This
+amends the Decision sentence that this distribution has no executable: the package now
+ships the internal validation CLI (`python -m agents_governance`), and still ships no
+provider projector, hook generator or publication command.

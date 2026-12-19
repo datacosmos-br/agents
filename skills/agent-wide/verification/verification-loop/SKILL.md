@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# Loop de verificação
+# [S0063] Loop de verificação
 
 1. Na retomada e antes de editar, registrar ou integrar, confira a ponta incorporada,
    o código do dono e o estado atual. Memória e relatos só orientam. Uma alegação de

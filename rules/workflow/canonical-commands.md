@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Comandos canônicos
+# [R0026] Comandos canônicos
 
 Agentes, skills, packs, fórmulas, moléculas e Beads usam o executor da aplicação
 gestora uma vez por comando local (`<aplicação> run -- COMANDO [ARG...]`). Ele
@@ -20,7 +20,8 @@ da configuração. Adaptadores reutilizáveis isolam as ferramentas. Corrija
 capacidade ausente ou recusada no dono em fonte e testes. Não execute comandos
 manuais, scripts avulsos ou inline nem ajuste diretamente o estado gerenciado.
 Sem uma ferramenta externa de que o comando depende, ele emite WARNING com a
-ferramenta e o efeito pendente, ou erro tipado; silêncio, falha anônima ou
+ferramenta e o efeito pendente, ou erro tipado; o WARNING é estado pendente, não
+sucesso, e verbo que termina com aviso não está verde; silêncio, falha anônima ou
 resultado fabricado é falha gravíssima (`operator-order-2026-12-17-absent-tool-warns`).
 
 ## Execução

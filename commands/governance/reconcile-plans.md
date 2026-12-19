@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-14","route:agent"]'
 ---
 
-# Reconcile plans
+# [C0005] Reconcile plans
 
 Use $plan-reconciliation for the project or workspace named in `$ARGUMENTS`. With no
 argument, use the current workspace only when its configured identity is unambiguous.

@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# Fail Fast
+# [S0102] Fail Fast
 
 Identifique a operação, seu dono e a fronteira: API, serviço ou CLI. Aplique
 `rules/law.md` lei 8; não imponha saída de processo à API nem encerre trabalho

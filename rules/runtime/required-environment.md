@@ -9,7 +9,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Ambiente obrigatório
+# [R0016] Ambiente obrigatório
 
 Só valores que nenhum dono tipado consegue derivar são obrigatórios. Cada um é lido uma
 vez do ambiente do processo na fronteira tipada; um valor ausente, em branco,

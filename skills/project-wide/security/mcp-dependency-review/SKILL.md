@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Revisão de dependências MCP
+# [S0103] Revisão de dependências MCP
 
 Uma configuração MCP aprovada pode resolver, depois, para outro código. Esta revisão é
 estática: leia o texto, classifique cada seletor e nunca execute. O método está em

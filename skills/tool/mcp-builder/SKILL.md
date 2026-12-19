@@ -9,7 +9,7 @@ metadata:
 Componha com $mcp-patterns: o pai governa a conduta compartilhada; esta skill
 acrescenta o procedimento de construção do servidor.
 
-# Construção de servidores MCP
+# [S0134] Construção de servidores MCP
 
 Use para construir servidores MCP que permitam a agentes executar tarefas reais
 com serviços e APIs externas. Não ative para um endpoint REST sem pedido de MCP.

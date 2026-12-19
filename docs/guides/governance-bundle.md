@@ -56,11 +56,27 @@ source contract is not an installed-artifact or live-publication receipt;
 source/installed byte, mode and digest equality must be measured separately. Native AI
 Hub adoption of this API is not established by this SDK source change.
 
-There is deliberately no executable runtime, projector, provider adapter, hook
-generator, home-directory writer, cleanup command, live model runner, security runner,
-compatibility alias, or second loading path in this package.
+There is deliberately no provider projector, provider adapter, hook generator,
+home-directory writer, cleanup command, live model runner, security runner,
+compatibility alias, or second bundle loading path in this package. Every
+executable and module is meant to live in one of four buckets (`docs/`, `src/`,
+`tests/`, or build/release artifacts `dist/`), and internal repository validation
+runs through `python -m agents_governance <command> <subcommand>` (`audit`, `docs`,
+`beads`, `evals`, `gate`) per [ADR-0008 Amendment 2026-12-17](../adr/ADR-0008-governance-bundle-as-public-facade.md#amendment-2026-12-17--internal-validation-cli-and-4-bucket-repository-layout).
+
+See [Fleet agents (`docs/agents/`)](../agents/README.md) for native discovery,
+required configuration, and best practices across all 10 fleet agents.
 
 ## Local development
+
+| Operation                                     | Root verb         | Evidence supplied                                                                              |
+| --------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------- |
+| Catalog and context budget                    | `make audit`      | Validated public bundle inventory and calculated delivery margin                               |
+| Documentation                                 | `make docs`       | Catalog validation, ADR bijection and relative links                                           |
+| Semantic suite structure                      | `make waza`       | Deterministic projection, token budgets and every suite's spec coverage                        |
+| Complete non-test acceptance                  | `make check`      | Documentation, code/resources, structural rules, workflows, duplication and isolated artifacts |
+| Incremental tests                             | `make tests`      | Native Testmon selection or integrity-checked cache-hit accounting                             |
+| Complete tests (explicit operator order only) | `make tests-full` | Entire applicable suite with `--testmon-noselect`                                              |
 
 Run `make setup` to provision Mise and install the committed locks. Use the
 installed AI Hub for agent work once the environment is ready.

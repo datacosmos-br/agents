@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
 ---
 
-# Coordenação entre atores
+# [R0006] Coordenação entre atores
 
 Todo plano começa alinhando com os atores no seu escopo: sessões Claude pela mensageria
 nativa de sessão, todo outro ator por `gc mail` sob seu coordenador

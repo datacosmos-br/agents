@@ -7,7 +7,7 @@ metadata:
   version: 3.0.0
 ---
 
-# Simplify
+# [S0100] Simplify
 
 The default pass for every change, applying laws 2 and 6 of `rules/law.md` to the paths
 the change owns.

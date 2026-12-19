@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Ideação de conteúdo
+# [S0021] Ideação de conteúdo
 
 Desenvolva as ideias e aberturas a partir do que foi dado. O método está em
 [procedimento](references/procedure.md).

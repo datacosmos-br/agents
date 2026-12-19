@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:@playwright/test","detect:dependency:npm:playwright","effective:2026-08-28","route:project","subject:playwright","usage:on-demand"]'
 ---
 
-# Playwright E2E
+# [S0139] Playwright E2E
 
 Activate only for observable browser behavior in a project with a detected Playwright
 dependency. Pure logic and known non-browser boundaries stay in the project's narrower

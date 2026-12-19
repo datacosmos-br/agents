@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0039","detect:dependency:python:pydantic","detect:dependency:python:pydantic-settings","detect:marker:pyproject.toml","effective:2026-09-08","extends:py-dev","route:project","subject:python","usage:router"]'
 ---
 
-# Pydantic Development
+# [S0116] Pydantic Development
 
 Apply when the active project declares `pydantic` or `pydantic-settings` as a
 dependency. Composes `$py-dev` (and through it `$solid`); keep only the

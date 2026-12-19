@@ -7,7 +7,7 @@ metadata:
   version: 1.3.0
 ---
 
-# dry-refactoring
+# [S0129] dry-refactoring
 
 Guided workflow to eliminate copy-paste duplication detected by jscpd.
 

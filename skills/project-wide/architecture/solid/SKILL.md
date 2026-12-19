@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# SOLID
+# [S0085] SOLID
 
 Applies at a responsibility or dependency boundary the change touches; dependency
 inversion is `rules/law.md` law 4.

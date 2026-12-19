@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:fal-ai","effective:2026-08-28","route:agent","subject:fal-ai","usage:on-demand"]'
 ---
 
-# fal.ai Media Generation
+# [S0131] fal.ai Media Generation
 
 Activate only for an explicit fal.ai image, video, or audio generation/edit. Metadata
 inspection or media work assigned to another owner does not activate it.

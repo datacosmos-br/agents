@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Cadeia de suprimentos
+# [R0020] Cadeia de suprimentos
 
 Todo resolvedor, uv incluído, espera um cooldown contínuo de pelo menos sete dias,
 definido uma vez na configuração do gerenciador de pacotes dono e do Dependabot como um

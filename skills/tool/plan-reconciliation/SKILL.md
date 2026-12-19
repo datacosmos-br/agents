@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:plan-reconciliation","effective:2026-11-03","extends:arch-docs","extends:beads","extends:doc-criteria","extends:focus-recovery","route:agent","subject:beads","usage:router"]'
 ---
 
-# Plan reconciliation
+# [S0138] Plan reconciliation
 
 Activate for an explicit request to reconcile a project's accumulated plans, their
 attachments, implementation evidence and tracker links (`/reconcile-plans`); never for a

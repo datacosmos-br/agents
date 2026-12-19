@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-14","route:both"]'
 ---
 
-# Admissão de mudança
+# [R0001] Admissão de mudança
 
 Persista cada declaração do operador sob a [lei](../law.md), preservando seu escopo
 completo. O mecanismo que o operador nomeia é o dono da mudança: nunca o substitua por
@@ -19,6 +19,10 @@ levado ao operador, uma regra por pergunta, e nenhum código, commit, pull reque
 ou brief delegado a assume antes do sim explícito. Um texto de regra que chegou a uma
 branch sem isso é levado ao operador de imediato. Todo brief a um agente delegado
 carrega esta proibição.
+
+A propagação de uma regra ajustada em todas as fontes é da [lei 6](../law.md), aplicada
+pela ordem `operator-order-2026-12-18-general-execution-alignment`; cópia antiga é
+mudança incompleta.
 
 Uma mudança arquitetural, e qualquer alegação sobre a arquitetura, é admitida só com
 tudo isto escrito onde é proposta, em cada sessão, agente, plano, projeto e discussão

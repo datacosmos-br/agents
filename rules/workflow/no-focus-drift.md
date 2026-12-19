@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-18","route:both"]'
 ---
 
-# Sem desvio de foco
+# [R0037] Sem desvio de foco
 
 Aplica-se a toda sessão de agente. Decisão do operador de 2026-12-18. Projeção das
 regras donas [higiene de execução](execution-hygiene.md) e [doutrina de entrega do

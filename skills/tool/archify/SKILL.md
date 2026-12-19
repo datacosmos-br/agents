@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:archify","effective:2026-11-14","extends:arch-docs","route:agent","subject:architecture","usage:on-demand"]'
 ---
 
-# archify
+# [S0122] archify
 
 Archify turns a typed, validated intermediate representation (IR) into architecture
 views: diagrams, codebase maps, sequence and dataflow views, explainers and interactive

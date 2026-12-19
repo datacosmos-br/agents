@@ -36,6 +36,7 @@
     },
     {
       "matchPackageNames": [
+        "flext-cli",
         "flext-core",
         "flext-infra",
         "flext-tests",

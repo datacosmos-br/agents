@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:internal","detect:selected-tag:third-party-fork","effective:2026-09-04","route:project","subject:deployment","supersedes:skill:deployment-lifecycle","usage:router"]'
 ---
 
-# Deployment lifecycle
+# [S0065] Deployment lifecycle
 
 Resolve project profile, source identity, upstream identity when applicable, integrated
 commit, manifest-owned runtime, build owner, deployment target, and native acceptance

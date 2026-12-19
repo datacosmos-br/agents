@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Workspace Toolchain
+# [S0089] Workspace Toolchain
 
 Activate when a task needs a binary, runtime dependency, PATH surface, tool pin, local
 environment, or a decision about where that tool belongs. General code changes without a

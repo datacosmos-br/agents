@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0030","detect:opt-in:runtime-heal","effective:2026-10-28","route:project","subject:deployment","usage:on-demand"]'
 ---
 
-# Runtime heal
+# [S0067] Runtime heal
 
 Recover a failed runtime service to proven readiness: diagnose at the failing
 layer, cure the owner the traceback names, and close only with command

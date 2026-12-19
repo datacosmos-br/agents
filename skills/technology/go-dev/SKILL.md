@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Go Development
+# [S0111] Go Development
 
 Activate from a detected Go module/workspace. Before edits, resolve project law, Go
 version, modules, generated owners, public APIs and consumers, runtime, and native

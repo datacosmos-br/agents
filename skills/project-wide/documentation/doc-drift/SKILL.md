@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Documentation drift
+# [S0092] Documentation drift
 
 Compare active documentation with code, declared configuration, and canonical upstream
 documentation. Treat commands and schemas as executable interfaces.

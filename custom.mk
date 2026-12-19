@@ -9,8 +9,9 @@
 # state roots its tools require as target-specific exports.
 
 pre-check:
-	$(if $(filter Y C,$(CI)),,@$(UV_RUN) python tools/sync_beads_activation.py)
-	@EVAL_YAML_MODE=$(if $(filter Y C,$(CI)),check,apply) $(UV_RUN) python tools/normalize_eval_yaml.py
+	$(if $(filter Y C,$(CI)),,@$(UV_RUN) python -m agents_governance beads sync-activation)
+	@$(UV_RUN) python -m agents_governance codes $(if $(filter Y C,$(CI)),check,apply)
+	@$(UV_RUN) python -m agents_governance evals normalize --mode $(if $(filter Y C,$(CI)),check,apply)
 
 # post-check composes the repository's gates once, through the same handlers
 # as their public verbs.
@@ -22,17 +23,17 @@ _custom-runtime: export ARTIFACT_STATE_ROOT := $(or $(XDG_CACHE_HOME),$(HOME)/.c
 _custom-publish: export ARTIFACT_STATE_ROOT := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/agents-governance/artifacts
 
 _custom-audit:
-	@$(UV_RUN) python tools/audit_bundle.py
+	@$(UV_RUN) python -m agents_governance audit bundle
 
 _custom-docs: _custom-audit
-	@$(UV_RUN) python tools/check_docs_links.py
+	@$(UV_RUN) python -m agents_governance docs check-links
 
 # Skill Python resources: Ruff and Pyrefly over the bundle inventory.
 _custom-python-resources:
-	@PYTHON_RESOURCES_OPERATION=check $(UV_RUN) python tools/python_resources_gate.py
+	@$(UV_RUN) python -m agents_governance gate python-resources --operation check
 
 _custom-waza:
-	@$(UV_RUN) python tools/waza_gate.py
+	@$(UV_RUN) python -m agents_governance gate waza
 
 # Every tracked skill script, so a new one is linted without a list edit.
 _custom-shell:
@@ -40,10 +41,10 @@ _custom-shell:
 	@shellcheck $(sort $(wildcard skills/*/*/scripts/*.sh skills/*/*/*/scripts/*.sh))
 
 _custom-runtime:
-	@ARTIFACT_MODE=runtime $(UV_RUN) python tools/artifact_gate.py
+	@$(UV_RUN) python -m agents_governance gate artifact --mode runtime
 
 _custom-publish:
-	@ARTIFACT_MODE=publish $(UV_RUN) python tools/artifact_gate.py
+	@$(UV_RUN) python -m agents_governance gate artifact --mode publish
 
 _custom-crg-check:
 	@ai-hub sync-crg-workspaces --check

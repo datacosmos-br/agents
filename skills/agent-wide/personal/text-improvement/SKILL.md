@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Melhoria de texto
+# [S0054] Melhoria de texto
 
 Diagnostique o material e encaminhe à skill de texto certa; não reescreva por conta
 própria. O método está em [procedimento](references/procedure.md).

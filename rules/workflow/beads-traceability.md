@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:personal"]'
 ---
 
-# Rastreabilidade de Beads
+# [R0025] Rastreabilidade de Beads
 
 Só seleção explícita de projeto ou operador ativa Beads, nunca um diretório `.beads/`,
 binário ou endpoint; nada sonda, inicializa ou escreve um tracker não selecionado, e um

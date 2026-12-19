@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:router"]'
 ---
 
-# Clean Architecture
+# [S0082] Clean Architecture
 
 Applies to every change in an internal project; a third-party fork follows its upstream
 (`rules/architecture/checkout-topology.md`). Ports and inward dependencies follow

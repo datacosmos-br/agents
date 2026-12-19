@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-03","route:agent"]'
 ---
 
-# Plan handoff
+# [C0020] Plan handoff
 
 Treat `$ARGUMENTS` as one local plan directory. Require `00-index.md`; reject an
 ambiguous, missing, symlinked, or transcript-only handoff before any effect.
@@ -26,11 +26,14 @@ ambiguous, missing, symlinked, or transcript-only handoff before any effect.
 2. Run the plan's preflight commands exactly, read-only where it declares read-only.
    Record command, working directory, exit code, and decisive output. On divergence,
    investigate provenance, correct the plan at its owner, and preserve all dirty work.
-3. Reconcile the next bead with the canonical tracker before claiming. If the tracker
-   runtime is suspended, do not create a substitute; proceed only through separately
-   authorized Git/PR/CI evidence and leave closure open.
-4. Claim one concrete next bead and state the objective, owned paths, allowed worktree,
-   gates, stop condition, and current integration lane before mutation.
+3. When the tracker is selected and available, reconcile the next bead with the
+   canonical tracker before claiming. If the tracker is absent, selected but
+   unavailable, or suspended, do not create a substitute; proceed only through
+   separately authorized Git/PR/CI evidence and leave closure open.
+4. When the tracker is selected and available, claim one concrete next bead. In every
+   handoff, state the objective, owned paths, allowed worktree, gates, stop condition,
+   and current integration lane before mutation; without a tracker, record them in the
+   session branch and its PR description.
 
 Return the accepted/rejected handoff decision, the first claimed bead, measured
 preflight deltas, and the exact next command. A failed gate, dirty unexplained work,

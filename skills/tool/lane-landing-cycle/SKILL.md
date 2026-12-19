@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:lane-landing-cycle","effective:2026-12-17","route:agent","subject:beads","subject:git","subject:github","usage:router"]'
 ---
 
-# Lane landing cycle
+# [S0133] Lane landing cycle
 
 The verified mechanical cycle for one work unit on a governed repository lane,
 from authorized placement to any authorized retirement, under `rules/law.md` item 10.

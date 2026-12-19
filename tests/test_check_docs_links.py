@@ -17,10 +17,16 @@ _HEADER = "| ADR | Date | Status | Decision |\n| --- | --- | --- | --- |\n"
 
 
 def _root(tmp_path: Path, index: str, files: tuple[str, ...]) -> Path:
-    tools = tmp_path / "tools"
-    tools.mkdir()
+    tools = tmp_path / "src" / "agents_governance" / "gates"
+    tools.mkdir(parents=True)
     for name in ("check_docs_links.py", "strict_subprocess.py"):
-        shutil.copyfile(_REPOSITORY / "tools" / name, tools / name)
+        shutil.copyfile(
+            _REPOSITORY / "src" / "agents_governance" / "gates" / name,
+            tools / name,
+        )
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "agents-governance"\n', encoding="utf-8"
+    )
     adr = tmp_path / "docs" / "adr"
     adr.mkdir(parents=True)
     (adr / "README.md").write_text(index, encoding="utf-8")
@@ -31,8 +37,11 @@ def _root(tmp_path: Path, index: str, files: tuple[str, ...]) -> Path:
 
 def _run(root: Path) -> p.Cli.CommandOutput:
     return u.Cli.run(
-        [sys.executable, str(root / "tools" / "check_docs_links.py")],
-        m.Cli.RunRequest(check=False),
+        [
+            sys.executable,
+            str(root / "src" / "agents_governance" / "gates" / "check_docs_links.py"),
+        ],
+        m.Cli.RunRequest(cwd=root, check=False),
     ).unwrap()
 
 

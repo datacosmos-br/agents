@@ -14,8 +14,8 @@ import pytest
 import yaml
 from flext_infra import u
 
-from tools.strict_subprocess import run_main
-from tools.sync_beads_activation import main
+from agents_governance.gates.strict_subprocess import run_main
+from agents_governance.gates.sync_beads_activation import main
 
 
 class TestsBeadsActivation:
@@ -50,7 +50,7 @@ class TestsBeadsActivation:
         )
         command = (
             sys.executable,
-            str(source / "tools/sync_beads_activation.py"),
+            str(source / "src/agents_governance/gates/sync_beads_activation.py"),
             "--root",
             str(tmp_path),
         )

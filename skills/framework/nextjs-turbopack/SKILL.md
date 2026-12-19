@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:dependency:npm:next","effective:2026-08-28","route:project","subject:nextjs","subject:turbopack","usage:on-demand"]'
 ---
 
-# Next.js and Turbopack
+# [S0077] Next.js and Turbopack
 
 Activate only when the detected Next.js project and requested path involve its bundler,
 cache, development startup/HMR, or production build behavior.

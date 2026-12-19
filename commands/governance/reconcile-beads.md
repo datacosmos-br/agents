@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","route:agent"]'
 ---
 
-# Reconcile Beads
+# [C0004] Reconcile Beads
 
 Treat `$ARGUMENTS` as bounds, exact bead IDs, and an optional CSV path. Load the
 `wip-beads` skill and read its `references/organization.md` with the linked
