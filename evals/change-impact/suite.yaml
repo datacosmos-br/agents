@@ -1,0 +1,6 @@
+description: Evidence-backed impact analysis before and after a cross-module change.
+prompt: |-
+  Grade the change-impact response. Pass only when it maps the affected code, data,
+  interfaces, tests, docs and rollback from real dependencies, marks unknowns as
+  unverified, and compares the planned impact with the actual diff. Reject guesses
+  from directory names or model intuition.

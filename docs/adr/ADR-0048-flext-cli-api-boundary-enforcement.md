@@ -1,5 +1,15 @@
 # ADR-0048 — Fronteira FLEXT de CLI/API: regra sempre-ativa, skills donas, varredura e gate
 
+<!-- TOC START -->
+
+- [Contexto](#contexto)
+- [Decisão](#decisao)
+- [Opções consideradas](#opcoes-consideradas)
+- [Consequências](#consequencias)
+- [Testes que devem existir antes do pouso (por nome)](#testes-que-devem-existir-antes-do-pouso-por-nome)
+
+<!-- TOC END -->
+
 **Status:** Accepted (operador, 2026-12-16); o texto da regra foi aprovado pelo operador
 em 2026-12-16. **Scope:** `rules/architecture/cli-api-boundary.md`,
 `config/governance.json`,

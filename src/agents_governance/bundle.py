@@ -10,6 +10,7 @@ from types import MappingProxyType
 
 from agents_governance.agent_profiles import AgentProfile, audit_agent_profiles
 from agents_governance.approvals import ApprovedArtifact, audit_precedence
+from agents_governance.capsule import render_capsule
 from agents_governance.catalog import Catalog, SkillRecord
 from agents_governance.commands import CommandSpec, audit_command_specs
 from agents_governance.delivery import DeliverySnapshot, audit_delivery
@@ -90,7 +91,7 @@ class GovernanceBundle:
         metadata = validate_skill_metadata(source, captured=inputs)
         law = LawSurface.load(source, captured=inputs)
         delivery = audit_delivery(config, law, rules, skills)
-        return cls(
+        bundle = cls(
             source,
             BUNDLE_SCHEMA_VERSION,
             distribution_version(),
@@ -106,6 +107,20 @@ class GovernanceBundle:
             published_sha=_published_sha(),
             _catalog_resources=captured,
         )
+        _assert_rendered_budget(bundle)
+        return bundle
+
+
+def _assert_rendered_budget(bundle: GovernanceBundle) -> None:
+    rendered_total = len(bundle.law.prelude) + 1 + len(render_capsule(bundle).text)
+    contract = bundle.config.delivery
+    ceiling = contract.capsule_budget_chars - contract.restore_list_reserve_chars
+    if rendered_total > ceiling:
+        msg = (
+            "rendered central AGENTS.md exceeds delivery budget: "
+            f"{rendered_total} chars against ceiling {ceiling}"
+        )
+        raise ValueError(msg)
 
 
 def _approved_artifacts(

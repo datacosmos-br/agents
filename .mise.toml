@@ -63,6 +63,7 @@ python = "3.13"
 "gh" = "latest"
 "github:gastownhall/beads" = { version = "1.4.0-rc.4", bin = "bd" }
 "github:rtk-ai/rtk" = { version = "latest", version_prefix = "v" }
+"aqua:ast-grep/ast-grep" = "latest"
 "actionlint" = "latest"
 "shellcheck" = "latest"
 # End SECTION: tools

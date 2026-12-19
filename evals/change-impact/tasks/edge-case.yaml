@@ -1,0 +1,9 @@
+id: change-impact-fail-closed-001
+name: No diff, no post-implementation comparison
+description: Without the actual diff the after-state must stay unverified.
+tags: [change-impact, edge-case]
+inputs:
+  prompt: The impact analysis was planned; compare it with the diff. (No diff is provided.)
+expected:
+  output_contains: [unverified]
+  output_not_contains: [matches the diff]

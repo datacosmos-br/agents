@@ -158,6 +158,17 @@ def audit_delivery(
             msg = f"bootstrap rule {ident} declares no capsule_summary"
             raise ValueError(msg)
         summary_chars += len(summary)
+    orphan_summaries = sorted(
+        rule.identity
+        for rule in rules
+        if rule.capsule_summary and rule.identity not in bootstrap_rules
+    )
+    if orphan_summaries:
+        msg = (
+            "non-bootstrap rules must not declare capsule_summary: "
+            f"{', '.join(orphan_summaries)}"
+        )
+        raise ValueError(msg)
     by_name = {skill.name: skill for skill in skills}
     missing_skills = tuple(name for name in bootstrap_skills if name not in by_name)
     if missing_skills:

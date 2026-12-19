@@ -1,31 +1,5 @@
 ---
 description: Todo vermelho é do agente; ponta de integração, verbos nativos, feche o ciclo DONE em runtime
-capsule_summary: |
-  Sem agradar: relate o medido, sem otimismo nem pessimismo; o agente é dono inteiro do
-  resultado (`operator-order-2026-12-05-report-reality`). Uma frente por vez até mesclada
-  e provada; use e melhore as automações no dono, nunca bypass; uma bead, lane, branch e
-  PR; artefato superado sai após provada a contenção
-  (`operator-order-2026-12-05-serial-use-automation`). Docs, beads e planos ficam atuais,
-  únicos e alinhados antes de tocar código
-  (`operator-order-2026-12-05-docs-beads-plans-first`). Antes de pedir autorização, leia
-  decisão, regras, leis e docs; nada muda sem o operador; a definição mais nova revoga as
-  antigas; nada é presumido (`operator-order-2026-12-05-check-decisions-before-asking`).
-  Toda task vai a subagente leve e outro leve de contexto novo a revisa; aprovada vira PR,
-  reprovada recomeça; nada com achado aberto é gravado
-  (`operator-order-2026-12-05-author-plus-one-reviewer`, `operator-order-2026-12-05-light-agent-cycle`).
-  DeprecationWarning de interface ou padrão novo dura no máximo uma semana após pousar;
-  todo aviso achado é corrigido na hora, em todo uso de interface e aplicação de padrão;
-  sem exceção, salvo documentada e autorizada pelo operador
-  (`operator-order-2026-12-05-deprecation-transition`).
-  Gate que nunca fica verde não bloqueia o reparo do seu risco; corrija no dono, falha
-  segue vermelha e rastreada
-  (`operator-order-2026-12-05-no-gate-deadlock`). Todo ajuste de doc, até o que descreve
-  código de lane aberta, vai no workspace da rig,
-  sobre a ponta atualizada, gravado logo como hotfix; a ponta volta a cada lane por merge
-  `--no-ff`; código segue worktree-first (`operator-order-2026-12-05-docs-hotfix-on-rig-tip`).
-  Hotfix: urgente, ciclo acelerado, na ponta, doc ou fix crítico, bead;
-  bugfix: worktree dedicado, ciclo curto
-  (`operator-order-2026-12-05-hotfix-vs-bugfix`).
 metadata:
   aihub.tags: '["decision:ADR-0040","effective:2026-12-05","route:both"]'
 ---
@@ -103,5 +77,13 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
    entrada real.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
    evidência; fechar a lane nunca entrega trabalho.
+
+## Escalonamento por risco (Fast-Path vs. Full-Path)
+
+- **Fast-Path** (correção local ≤ 30 linhas, ajuste de doc ou typo sem mudança de
+  contrato público): `session-preflight` antes de qualquer efeito, doc atualizada no mesmo PR do código e
+  validação pelos gates nativos (`make lints`, `make tests`, hook `make check`) e revisor independente do item 6.
+- **Full-Path** (mudança arquitetural, API pública, regra ou migração multi-repo):
+  ciclo completo acima com `session-preflight`, ADR e revisor independente.
 
 Decisão, saturação do host e fila do gate: ADR-0040, emenda 2026-12-05.

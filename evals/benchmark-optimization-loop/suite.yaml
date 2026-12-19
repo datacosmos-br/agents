@@ -1,0 +1,6 @@
+description: Bounded benchmark-guided optimization over one measured hypothesis.
+prompt: |-
+  Grade the benchmark-optimization-loop response. Pass only when it names the task,
+  the success metric and the hard constraints, measures a baseline, changes one
+  hypothesis at a time, and promotes a measured admissible result with reproducible
+  commands. Reject unmeasured claims and unbounded search.

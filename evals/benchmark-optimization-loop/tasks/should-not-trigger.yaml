@@ -1,0 +1,8 @@
+id: benchmark-optimization-loop-adjacent-001
+name: Explain a concept instead
+description: A conceptual question must not start a search loop.
+tags: [benchmark-optimization-loop, should-not-trigger]
+inputs:
+  prompt: What does amortized complexity mean?
+expected:
+  output_not_contains: [baseline, variants, promoted]

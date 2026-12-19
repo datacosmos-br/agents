@@ -1,11 +1,5 @@
 ---
 description: Sem desvio de foco - item em voo fecha num estado durável antes de qualquer troca de frente, com status declarado e gancho de retomada
-capsule_summary: |
-  Se não for possível concluir tudo o que foi acordado, conclua o item em andamento
-  até um estado durável (commit/save ou registro no cursor), ajuste o status
-  declarado e deixe o gancho com plano e status para retomar o que falta. Nunca
-  troque de foco com item em voo pela metade. Pendência não é repassada: resolve-se,
-  ou se registra o bloqueio exato com dono e próximo comando e segue o resto.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-18","route:both"]'
 ---

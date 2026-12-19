@@ -1,5 +1,17 @@
 # Handoff: Fronteira FLEXT CLI/API enforçada (ag-qvk2)
 
+<!-- TOC START -->
+
+- [Goal](#goal)
+- [Regras da retomada](#regras-da-retomada)
+- [Tabela de estado](#tabela-de-estado)
+- [Próximo passo](#proximo-passo)
+- [Defeitos conhecidos e donos](#defeitos-conhecidos-e-donos)
+- [Decisões pendentes do operador](#decisoes-pendentes-do-operador)
+- [Lições operacionais](#licoes-operacionais)
+
+<!-- TOC END -->
+
 ## Goal
 
 Tornar obrigatório, para todo agente, o padrão FLEXT: CLI declarativa com subcomandos
