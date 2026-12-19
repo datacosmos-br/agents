@@ -8,7 +8,7 @@ metadata:
 # [R0006] Coordenação entre atores
 
 Todo plano começa alinhando com os atores no seu escopo: sessões Claude pela mensageria
-nativa de sessão, todo outro ator por `gc mail` (skill `gc-mail`) sob seu coordenador
+nativa de sessão, todo outro ator por `gc mail` sob seu coordenador
 ativo (`operator-order-2026-11-21-do-it-align-ccd-gc-mail`); sem canal, decisões e
 bloqueios vão para a bead dona. Decisões, handoffs e bloqueios vão para esse canal e para
 a bead, uma ordem do operador é repassada nas palavras do próprio operador, e um canal

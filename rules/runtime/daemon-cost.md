@@ -1,10 +1,5 @@
 ---
 description: Daemons baratos, limitados e que calculam fatos compartilhados uma vez
-capsule_summary: |
-  Nenhum daemon pesa no desktop: sem varredura de HOME ou worktrees em ciclo,
-  sem poll curto sem backoff, sem trabalho refeito quando nada mudou, toda unit
-  com teto de CPU, IO e memória. Fatos compartilhados têm um dono que calcula
-  uma vez e todos leem o registro.
 metadata:
   # Why (aligned on lane wip/ag-6fih, ai-hub deploy unblock): this rule is
   # host-scoped — it names host tools (bd/gh/crg/make) — so it must stay on the

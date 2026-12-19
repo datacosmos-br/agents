@@ -9,7 +9,7 @@ capsule_summary: |
   removida pelo dono e após constar preservada no manifesto. Gate de admissão e
   locks compartilhados não são burlados. Toda execução de agente, sessão ou subagente
   roda com nice ≥ 10 e paralelismo nunca acima de 4; mais só pedindo ao operador com o
-  motivo (`operator-order-2026-12-05-load-cap`).
+  motivo.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---

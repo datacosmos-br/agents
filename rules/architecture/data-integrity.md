@@ -11,19 +11,19 @@ metadata:
 
 # [R0004] Reality and facts are never destroyed
 
-Authority: ADR-0046 (operator order, 2026-12-15; tracker `ag-usdv`, which holds
-the verbatim wording). Governed repositories apply it to every reconciled record.
+Autoridade: ADR-0046 (ordem do operador em `ag-usdv`). Todo repositório governado
+aplica esta regra a registros reconciliados.
 
-## Rule
+## Regra
 
-- Records are **united without duplicating**: one fact keeps one owner; a duplicate
-  observation is consolidated with its provenance, never dropped.
-- A divergence between sources is evidence to investigate: neither forced to agree
-  nor discarded. The resolution names the canonical source **per field**, with the
-  evidence that decided it.
-- An ambiguity is never resolved by discarding data: the strict refusal stands
-  until an authorized rule resolves it.
-- No operation destroys an observed fact: no deletion, overwrite or normalization
-  merely to make records agree.
-- Uniting records is the default disposition; a refusal must state which authorized
-  rule it protects and what evidence would resolve it.
+- Registros são **unidos sem duplicar**: um fato mantém um dono; observação
+  duplicada é consolidada com proveniência, nunca descartada.
+- Divergência entre fontes é evidência a investigar: nem forçada a concordar,
+  nem descartada. A resolução nomeia a fonte canônica **por campo**, com a
+  evidência que decidiu.
+- Ambiguidade nunca se resolve descartando dado: a recusa estrita permanece até
+  que uma regra autorizada a resolva.
+- Nenhuma operação destrói um fato observado: sem remoção, sobrescrita ou
+  normalização apenas para fazer registros concordarem.
+- Unir registros é a disposição padrão; uma recusa deve indicar qual regra
+  autorizada protege e qual evidência a resolveria.
