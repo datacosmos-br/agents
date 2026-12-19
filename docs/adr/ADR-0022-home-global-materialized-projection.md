@@ -127,3 +127,13 @@ not copied into this package or inferred by an adapter.
 Per the operator order of 2026-11-27 and FLEXT ADR-037, the `make check` named above is
 retired; the same checkout-only generation now runs as the first stage of `make check`.
 The projection boundary of this decision is unchanged.
+
+## Amendment 2026-12-19 — deletion is effective; Git history is the only recovery
+
+Operator decision 2026-12-19: a deletion removes the exact target at once. There is no
+quarantine, trash, retention directory, backup copy or waiting period; when something
+must come back it is checked and recovered from Git history. Decision item 5 above is
+the record of the 2026-09-18 transition and stays as history, but its doctrine
+"deletion outside git only with backup" is superseded: untracked material that must be
+recoverable is committed before it is deleted. The procedure is owned by
+[`safe-delete`](../../skills/agent-wide/deletion/safe-delete/references/router-procedure.md).
