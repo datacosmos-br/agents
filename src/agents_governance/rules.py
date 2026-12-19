@@ -22,6 +22,9 @@ from agents_governance.resources import CatalogResource, catalog_members, source
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
+_DATED_OPERATOR_SLUG = re.compile(
+    r"operator-(?:order|ruling|decision)-\d{4}-\d{2}-\d{2}"
+)
 _FRONTMATTER_FIELDS = frozenset({
     "capsule_summary",
     "description",
@@ -136,6 +139,11 @@ def _validate_spec(spec: RuleSpec) -> None:
     if not spec.body.strip():
         msg = "rule body must be non-empty"
         raise ValueError(msg)
+    if spec.capsule_summary is not None and _DATED_OPERATOR_SLUG.search(
+        spec.capsule_summary
+    ):
+        msg = "capsule_summary must not contain dated operator slugs"
+        raise ValueError(msg)
     _validate_activation(spec)
     _validate_links_and_tags(spec)
 
@@ -248,6 +256,9 @@ def _metadata(
             msg = f"{path}: capsule_summary must be non-empty text"
             raise ValueError(msg)
         summary = value.strip()
+        if _DATED_OPERATOR_SLUG.search(summary):
+            msg = f"{path}: capsule_summary must not contain dated operator slugs"
+            raise ValueError(msg)
     return description, globs, tags, summary
 
 
