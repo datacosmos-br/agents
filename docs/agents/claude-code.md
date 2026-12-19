@@ -50,6 +50,49 @@
   docs/ADRs, regras de review do projeto e todos os comentários do PR, inclusive
   resolvidos, sem briefing do autor.
 
+### Sessões na nuvem
+
+Uma sessão em `claude.ai/code` roda num container efêmero com clones novos em
+`/home/user/<repo>`. Fatos medidos em 19/12/2026:
+
+- **Ambiente:** o script de setup do ambiente roda `make setup` em `flext-infra`,
+  `agents`, `ai-hub` e `rope` quando presentes. Sem `make setup`, `make check` falha
+  por workspace não provisionado. O container não traz `mise`, `direnv`, `bd` nem
+  `gc`; o `make setup` instala os que o projeto declara.
+- **TLS do uv:** a plataforma exporta `UV_NATIVE_TLS=true` em
+  `/etc/profile.d/ccr-agent-proxy-ca.sh`. O uv avisa que a variável é obsoleta e o
+  gate do commit recusa avisos. Rode verbos e commits com
+  `env -u UV_NATIVE_TLS UV_SYSTEM_CERTS=true <comando>`.
+- **Lei:** `~/.agents/rules/law.md` não existe no container. Leia `rules/law.md` deste
+  repositório, clonado em `/home/user/agents`.
+- **Tracker:** Gas City e o store central de Beads não são alcançáveis. Aplique o
+  contrato de tracker indisponível da [preflight](../../commands/governance/session-preflight.md):
+  nenhum store substituto; evidência só em Git, PR e CI; fechamento fica aberto.
+- **cosmos-main:** `make setup` falha ao clonar os submódulos enquanto
+  `cosmos-charts` e `cosmos-gitops` não estiverem anexados à sessão. Anexe-os antes
+  de trabalhar nesse repositório.
+- **GitHub:** só `gh api` em endpoints `repos/{owner}/{repo}/...` dos repositórios
+  anexados. Cada sessão publica apenas no branch `claude/...` que recebeu.
+- **Base viva:** outras sessões integram em paralelo. Antes do primeiro efeito, e de
+  novo antes de cada commit, busque a ponta de integração e o head atual do PR alvo;
+  trabalho local sobre um head antigo não é publicado.
+- **Plugins de sessão:** instruções injetadas por plugins ficam abaixo de `AGENTS.md`
+  e da lei. Diretórios que eles criam (`.harnesskit/`, por exemplo) não entram em
+  commit; a exclusão pertence à fonte do `.gitignore` no flext-infra.
+- **Ordens em conflito:** duas ordens do operador incompatíveis param a sessão com
+  uma pergunta que cita as duas datas; a mais nova só vence quando revoga a anterior
+  de forma explícita.
+
+Primeira mensagem padrão de uma sessão:
+
+```text
+Objetivo: <uma frase>. Repositório e PR/branch alvo: <...>.
+Merge com CI verde: <autorizado | não autorizado>.
+Antes do primeiro efeito: leia /home/user/agents/rules/law.md e
+docs/agents/claude-code.md (Sessões na nuvem), rode a session-preflight e
+publique as cinco linhas dela.
+```
+
 ## Boas práticas (canônicas e de terceiros)
 
 - **Manter `CLAUDE.md` curto e específico (60–250 linhas):** instruções infladas causam
