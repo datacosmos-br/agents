@@ -13,10 +13,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import NamedTuple
 
-if __package__:
-    from agents_governance.gates.inventory import source_digest, source_revision
-else:
-    from inventory import source_digest, source_revision
+from agents_governance.gates.inventory import source_digest, source_revision
 
 _CATEGORIES = {
     "rules",

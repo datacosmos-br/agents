@@ -6,7 +6,7 @@
 - [Decision](#decision)
 - [Consequences](#consequences)
 - [Amendment 2026-11-27 — development generation runs inside make check](#amendment-2026-11-27-development-generation-runs-inside-make-check)
-- [Amendment 2026-12-17 — internal validation CLI and 4-bucket repository layout](#amendment-2026-12-17--internal-validation-cli-and-4-bucket-repository-layout)
+- [Amendment 2026-12-17 — internal validation CLI and 4-bucket repository layout](#amendment-2026-12-17-internal-validation-cli-and-4-bucket-repository-layout)
 
 <!-- TOC END -->
 
@@ -147,4 +147,7 @@ and ADR-0048).
 This internal CLI owns only repository-local bundle validation, documentation checks,
 Waza/Python-resource/artifact gates, Beads activation metadata projection, and audit
 inventory. It never writes to provider homes (`~/.agents`, `~/.claude`, `~/.codex`, etc.),
-never adapts provider formats, and never replaces AI Hub's runtime ownership.
+never adapts provider formats, and never replaces AI Hub's runtime ownership. This
+amends the Decision sentence that this distribution has no executable: the package now
+ships the internal validation CLI (`python -m agents_governance`), and still ships no
+provider projector, hook generator or publication command.

@@ -41,7 +41,8 @@ relative links) unenforced.
    proves fit; the measured numbers are exposed on the bundle snapshot.
 3. **Docs linking gate** (`src/agents_governance/gates/check_docs_links.py`, wired into
    `make docs`): the ADR index table is a bijection with physical ADR files, and every
-   relative Markdown link under `docs/` resolves. Stdlib-only so CI runs it bare.
+   relative Markdown link under `docs/` resolves. Stdlib-only (no third-party
+   dependencies), run via `python -m agents_governance docs check-links`.
 4. **Marker reconciliation**: `.gitignore` names the canonical `managed-by` + version
    marker contract (ADR-0015) for materialized provider paths, replacing the ambiguous
    "AI Hub owner marker" wording.

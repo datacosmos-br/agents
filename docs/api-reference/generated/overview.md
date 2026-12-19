@@ -22,7 +22,7 @@
   `audit_agent_profiles`, `APPROVAL_NAMESPACES`, `ApprovedArtifact`, `approval_tags`,
   `audit_precedence`, `core_tags` (+71 more)
 - Exported module shortcuts: *none*
-- Generated module pages: `24`
+- Generated module pages: `25`
 
 ## Next Pages
 

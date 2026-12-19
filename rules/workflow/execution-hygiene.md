@@ -3,13 +3,13 @@ description: Execução segura e sem WIP - checkout do dono como diretório de t
 capsule_summary: |
   Um comando que opera em outro repositório declara a worktree do dono como
   diretório de trabalho da invocação: o cwd nunca é seletor. Antes de criar item de
-  tracker, busque equivalente; item existente é adotado, nunca duplicado. Gate
-  vermelho é trabalho: repare ou escale com causa medida, e nenhuma fase fecha com
-  gate vermelho. Mutação de tracker em mais de cinco itens carrega tabela de
-  evidência por item antes da primeira escrita e read-back depois. Lane abre pelo
-  dono de lane disponível no projeto. Investigação longa só continua enquanto produz
-  cadeia causal escrita (sintoma, mecanismo, prova, dono da correção). Hooks
-  vinculam até o reparo no dono.
+  tracker, busque equivalente no tracker selecionado; item existente é adotado,
+  nunca duplicado. Gate vermelho é trabalho: repare ou escale com causa medida, e
+  nenhuma fase fecha com gate vermelho. Mutação de tracker em mais de cinco itens
+  carrega tabela de evidência por item antes da primeira escrita e read-back depois.
+  Lane abre pelo dono de lane disponível no projeto. Investigação longa só continua
+  enquanto produz cadeia causal escrita (sintoma, mecanismo, prova, dono da
+  correção). Hooks vinculam até o reparo no dono.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---
@@ -54,6 +54,7 @@ um desvio observado na execução real.
   sem cursor é violação.
 - **Propriedade não é desculpa**: "é de outro" ou "é do operador" se resolve
   mensageiando e registrando; adotar lane alheia exige prova de dona parada, posse
-  transferida no tracker e WIP preservado no forge
+  transferida no tracker selecionado, ou registrada no PR conforme a exceção sem
+  tracker, e WIP preservado no forge
   ([lane-collision](../coordination/lane-collision.md) §3); só bloqueio vivo
   comprovado para aquele ponto.

@@ -8,9 +8,9 @@ metadata:
 
 # [S0013] Refatoração de artefatos de governança
 
-Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md
-etc.) para seguir os **princípios de divulgação progressiva** - mantendo o essencial na
-raiz e organizando o restante em arquivos vinculados e categorizados.
+Refatore artefatos de instrução e governança inflados (AGENTS.md, CLAUDE.md, regras,
+runbooks e ADRs) para seguir os **princípios de divulgação progressiva** - mantendo o
+essencial na raiz e organizando o restante em arquivos vinculados e categorizados.
 
 ---
 
@@ -30,6 +30,9 @@ Use esta skill quando:
 - "meu AGENTS.md está longo demais"
 - "divulgação progressiva para minhas instruções"
 - "limpe minha configuração de agente"
+- "esta regra está inflada, duplicada ou contraditória"
+- "este runbook ou doc de governança está inflado"
+- "este ADR repete o corpo normativo de outra fonte"
 
 ## Fronteira com projeções geradas
 
@@ -61,12 +64,12 @@ pertencem.
 Vale para regra, doc/runbook, ADR e AGENTS.md. Cada tipo guarda só o seu mínimo; o que
 não muda uma decisão do leitor sai ou vira ponteiro.
 
-| Tipo | O mínimo que fica |
-| --- | --- |
-| Regra | Código, escopo, gatilho, quem age, obrigação ou proibição, condição de parada e evidência de cumprimento. Exceção só se existir, com autoridade explícita. |
-| Doc/runbook | Objetivo, público, pré-condições, passos, como conferir, como parar e fonte vigente. Cite a regra pelo código e seção, sem reescrevê-la. |
-| ADR | Código, status, contexto, decisão, alternativas e consequências. Preserve o histórico: decisão mudada vincula a sucessora, não reescreve a antiga. |
-| AGENTS.md | Entrada curta: escopo, primeiros passos, como localizar regras, ferramentas do dono e bloqueios à vista. Aponte para os donos; não replique o manual. |
+| Tipo        | O mínimo que fica                                                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Regra       | Código, escopo, gatilho, quem age, obrigação ou proibição, condição de parada e evidência de cumprimento. Exceção só se existir, com autoridade explícita. |
+| Doc/runbook | Objetivo, público, pré-condições, passos, como conferir, como parar e fonte vigente. Cite a regra pelo código e seção, sem reescrevê-la.                   |
+| ADR         | Código, status, contexto, decisão, alternativas e consequências. Preserve o histórico: decisão mudada vincula a sucessora, não reescreve a antiga.         |
+| AGENTS.md   | Entrada curta: escopo, primeiros passos, como localizar regras, ferramentas do dono e bloqueios à vista. Aponte para os donos; não replique o manual.      |
 
 ## Códigos e referências
 

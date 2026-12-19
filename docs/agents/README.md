@@ -3,9 +3,8 @@
 <!-- TOC START -->
 
 - [Matriz comparativa dos 10 agentes](#matriz-comparativa-dos-10-agentes)
-- [Princípios transversais (fontes canônicas e de
-  terceiros)](#principios-transversais-fontes-canonicas-e-de-terceiros)
-- [Perfis neutros em `agents/`](#perfis-neutros-em-agents)
+- [Princípios transversais (fontes canônicas e de terceiros)](#principios-transversais-fontes-canonicas-e-de-terceiros)
+- [Perfis neutros em agents/](#perfis-neutros-em-agents)
 - [Dossiês por agente](#dossies-por-agente)
 
 <!-- TOC END -->

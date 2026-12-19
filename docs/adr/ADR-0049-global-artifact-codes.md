@@ -1,5 +1,14 @@
 # ADR-0049 - Códigos globais dos artefatos de governança
 
+<!-- TOC START -->
+
+- [Contexto](#contexto)
+- [Decisão](#decisao)
+- [Opções consideradas](#opcoes-consideradas)
+- [Consequências](#consequencias)
+
+<!-- TOC END -->
+
 **Status:** Accepted (operador, 2026-12-18).
 **Scope:** `rules/law.md` (lei 12), `src/agents_governance/gates/codes_gate.py`
 (`python -m agents_governance codes check|apply`), `docs/codes-index.md`,
@@ -13,7 +22,7 @@ referenciem por eles e que o mesmo padrão valha em documentos de projeto, ADRs,
 Notion, Confluence e Jira. Antes, um artefato era citado pelo caminho ou pelo nome, e o
 texto de uma regra era copiado em outra superfície; a cópia passava a divergir do dono.
 
-O catálogo medido tem 36 regras, 148 skills, 24 comandos e 33 ADRs. Nenhuma identidade
+O catálogo medido tem 37 regras, 150 skills, 24 comandos e 33 ADRs. Nenhuma identidade
 numérica estável existia para regra, skill ou comando; ADRs já têm número no nome.
 
 ## Decisão
@@ -45,7 +54,7 @@ numérica estável existia para regra, skill ou comando; ADRs já têm número n
 
 ## Consequências
 
-- Os 241 artefatos atuais declaram código; o índice é gerado e verificado.
+- Os 244 artefatos atuais declaram código; o índice é gerado e verificado.
 - Um código aposentado permanece no índice e nunca é entregue a outro artefato.
 - A referência fica curta e resolvível globalmente, e a duplicação de texto entre
   artefatos passa a ser detectável por revisão.

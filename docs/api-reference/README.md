@@ -29,6 +29,6 @@ This section is generated from public exports and real docstrings.
 
 - Primary facades: `AgentsGovernanceConstants`, `AgentsGovernanceModels`,
   `AgentsGovernanceProtocols`, `AgentsGovernanceTypes`, `AgentsGovernanceUtilities`
-- Generated module pages: `24`
+- Generated module pages: `25`
 
 Back to [project docs](../index.md).

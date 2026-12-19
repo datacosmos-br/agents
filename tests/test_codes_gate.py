@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+
 from agents_governance.gates.codes_gate import main
 
 _HEADER = """---
@@ -38,7 +39,9 @@ def _catalog(root: Path) -> None:
 
 
 def _index(root: Path) -> str:
-    return (root / "docs/codes-index.md").read_text(encoding="utf-8")
+    """Return the index rows with their column padding collapsed."""
+    text = (root / "docs/codes-index.md").read_text(encoding="utf-8")
+    return "\n".join(" ".join(line.split()) for line in text.splitlines())
 
 
 def test_apply_is_stable_and_appends_new_codes(tmp_path: Path) -> None:

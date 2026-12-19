@@ -13,7 +13,8 @@
 ## Comportamento e descoberta nativa
 
 - **Versão atual vs legada:** `MoonshotAI/kimi-code` (TypeScript, binário único, ativo)
-  substituiu `MoonshotAI/kimi-cli` (Python, arquivado).
+  substituiu `MoonshotAI/kimi-cli` (Python, arquivado). Afirmação apoiada apenas em
+  fontes de terceiros; não verificada em fonte canônica da Moonshot.
 - **Instruções raiz:** lê `AGENTS.md` por diretório.
 - **Configuração e Estado:** `~/.kimi/config.toml` (timeouts de MCP em `[mcp]`, modelo,
   provedor), logs e sessões em `~/.kimi/`.

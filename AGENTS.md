@@ -9,9 +9,9 @@ ranked below only the operator's own words and above every other rule,
 skill, ADR and document. Every other rule adds one tool or project fact and never
 restates a law. When two paths are correct, take the shorter: less code, the native
 tool called directly, the cause deleted rather than covered.
+<!-- /AIHUB-INVIOLABLE-LAW-PRELUDE -->
 
 Project AGENTS.md keeps its own scope below; a project rule never weakens this law.
-<!-- /AIHUB-INVIOLABLE-LAW-PRELUDE -->
 
 ## AGENTS.md — agents
 

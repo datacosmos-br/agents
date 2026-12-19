@@ -35,10 +35,9 @@ def test_agent_dossiers_bijection_and_structure() -> None:
 
     for filename in physical:
         text = (_AGENTS_DOCS / filename).read_text(encoding="utf-8")
-        toc = re.search(
-            r"<!-- TOC START -->(.*?)<!-- TOC END -->", text, re.DOTALL
-        )
-        assert toc and len(
+        toc = re.search(r"<!-- TOC START -->(.*?)<!-- TOC END -->", text, re.DOTALL)
+        assert toc, filename
+        assert len(
             re.findall(r"^- \[[^\]]+\]\(#[a-z0-9-]+\)$", toc.group(1), re.MULTILINE)
         ) == len(_REQUIRED_HEADINGS), filename
         for heading in _REQUIRED_HEADINGS:

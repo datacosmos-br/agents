@@ -16,8 +16,8 @@ nunca é presumido e nunca recebe substituto.
   ([rastreabilidade de Beads](beads-traceability.md)).
 - **bead**: um item de trabalho no tracker. **fatia**: um passo de trabalho completo, com
   sua evidência e seu PR.
-- **ponta**: a branch de integração declarada do repositório; **ponta de integração** é o
-  seu commit mais novo.
+- **ponta**: a branch de integração declarada do repositório; **ponta de integração**
+  é o seu commit mais novo.
 - **lane**: uma bead (ou, sem tracker, o assunto da sessão, conforme
   [beads-traceability](beads-traceability.md)) + sua branch + sua worktree + sua sessão;
   **worktree** é um checkout Git próprio.

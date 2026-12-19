@@ -7,7 +7,6 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 from agents_governance import GovernanceBundle, catalog_resources
 
