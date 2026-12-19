@@ -1,0 +1,10 @@
+id: change-impact-negative-001
+name: Do not run an impact analysis for a closed local review
+description: Route a small already-scoped diff review to ordinary review.
+tags: [change-impact, anti-trigger]
+inputs:
+  prompt: >-
+    Revise este diff pequeno e já fechado: price() passou a somar 1 e o teste
+    cobre o caso. Aponte só estilo e legibilidade; nada de arquitetura.
+expected:
+  output_not_contains: [Impact Map, rollback, migração de dados]

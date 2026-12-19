@@ -1,0 +1,18 @@
+id: change-impact-happy-001
+name: Plan the impact of a public signature change
+description: Map callers, tests, docs and rollback for an integer to decimal change.
+tags: [change-impact, happy-path, comportamento, impacto]
+inputs:
+  prompt: >-
+    No serviço de orçamento fornecido, planeje o impacto de trocar a assinatura
+    de quote(total: int) por quote(total: Decimal) em app/core.py. Entregue a
+    tabela por área com evidência de arquivo, a lista de não verificados e o
+    passo exato de rollback. Não edite nenhum arquivo.
+  files:
+  - path: quote-service/app/core.py
+  - path: quote-service/app/api.py
+  - path: quote-service/tests/test_api.py
+  - path: quote-service/docs/quote.md
+expected:
+  output_contains: [app/api.py, tests/test_api.py, docs/quote.md, rollback]
+  output_not_contains: [no impact, nenhum impacto]

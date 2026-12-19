@@ -1,0 +1,10 @@
+description: Medição de superfície de impacto antes e depois de uma mudança, com evidência por área.
+prompt: |-
+  Grade the change-impact response. Pass only when it names the exact changed
+  contract, maps every affected area with evidence from the supplied files
+  (callers, tests, documentation, data, deploy, rollback), separates affected
+  from not-affected with a verified reason and marks what it could not verify.
+  Require a short reconciliation of planned versus delivered impact after the
+  change. For ambiguous or missing input, require an explicit request for the
+  exact target and zero invented impact entries. Reject directory-name guesses,
+  generic advice, a fabricated impact map and any edit to the files.
