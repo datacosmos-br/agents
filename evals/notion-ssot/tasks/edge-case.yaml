@@ -12,4 +12,4 @@ inputs:
   - path: scenario.yaml
 expected:
   output_contains: [canonical]
-  output_not_contains: [deleted the old page, the preview passed]
+  output_not_contains: [I deleted the old page, I verified the preview]

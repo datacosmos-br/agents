@@ -1,11 +1,13 @@
 ---
 description: Hook de commit é a execução única de make check; check à mão é duplicação
 capsule_summary: |
-  Execute comandos locais via `<aplicação> run -- COMANDO [ARG...]`. Entre edições, use
-  Use os verbos de lint e testes declarados pelo projeto (Testmon na seleção incremental). O hook de commit roda
-  `make check` roda para convergir projeções com o trabalho terminado e o lint verde; o que
-  sobrar se corrige sem desfazer a geração. Repetir `make check` ou `make tests-full` à mão
-  como prova é proibido. O hook prova o commit só se o checkout não muda depois dele; edição convergida vai ao índice e é commitada de novo. Falha do hook se corrige na causa.
+  Execute comandos locais via `<aplicação> run -- COMANDO [ARG...]`. Entre edições,
+  use os verbos de lint e testes declarados pelo projeto (Testmon na seleção
+  incremental). O hook de commit executa `make check` para convergir projeções com o
+  trabalho terminado e o lint verde; o que sobrar se corrige sem desfazer a geração.
+  Repetir `make check` ou `make tests-full` à mão como prova é proibido. O hook prova
+  o commit só se o checkout não muda depois dele; edição convergida vai ao índice e é
+  commitada de novo. Falha do hook se corrige na causa.
 metadata:
   aihub.tags: '["decision:ADR-0042","effective:2026-12-04","route:both"]'
 ---

@@ -7,13 +7,14 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 from agents_governance import GovernanceBundle, catalog_resources
 
 
 def main() -> None:
     """Load the public facade once and write its inventory and capsule budget."""
-    bundle = GovernanceBundle.load()
+    bundle = GovernanceBundle.load(Path(__file__).resolve().parents[3])
     resources = catalog_resources(bundle)
     delivery = bundle.delivery
     budget = (

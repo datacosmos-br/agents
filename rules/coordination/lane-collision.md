@@ -22,7 +22,8 @@ O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é
 1. **Uma sessão, uma lane.** A sessão edita apenas a própria worktree. O checkout
    primário e o branch `dev` são de integração: mudanças entram por pull request e
    merge, nunca por edição direta no workspace compartilhado.
-2. **Identidade**. Branch `wip/<bead-id>`; worktree `~/<project>-wip-<bead-id>`.
+2. **Identidade**. Com o tracker selecionado e disponível, branch `wip/<bead-id>`;
+   worktree `~/<project>-wip-<bead-id>`; sem ele, o assunto no lugar de `<bead-id>`.
    A lane só começa com a operação **atômica e escopada por sessão** do tracker,
    nomeando o bead (o claim do bead, com a identidade da sessão), e depois de
    consultar o manifesto de lanes preservadas. Um claim genérico, sem bead ou sem

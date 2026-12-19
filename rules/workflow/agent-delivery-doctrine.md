@@ -22,9 +22,10 @@ Ordens do operador para toda sessão, projeto e agente.
 6. **Sem agradar.** O relato não agrada nem é otimista ou pessimista; o agente é dono
    inteiro do resultado, com fato e evidência pela [lei 1](../law.md)
    (`operator-order-2026-12-05-report-reality`).
-7. **Uma frente por vez, pelas nossas automações.** A sessão leva uma bead até mesclada
-   e provada antes de outra; segundo plano e subagentes servem a ela. Automação que já
-   faz a função é usada e melhorada no dono (item 2), nunca refeita ao lado. Uma bead,
+7. **Uma frente por vez, pelas nossas automações.** A sessão leva uma bead (com o tracker
+   selecionado e disponível) até mesclada e provada antes de outra; segundo plano e
+   subagentes servem a ela. Automação que já faz a função é usada e melhorada no dono
+   (item 2), nunca refeita ao lado. Uma bead,
    lane, branch e PR: o mesmo assunto entra no PR aberto e lane superada sai pela
    [regra de gitflow](../git/gitflow-branch-pr.md). Artefato superado sai após provada a
    contenção; bypass e erro silenciado são defeito ([leis 2, 4, 6, 8 e 10](../law.md))
@@ -76,7 +77,8 @@ Estrito e ordenado; nenhuma skill, ADR, instrução ou memória o contradiz.
 8. **Deploy por último**, do release da revisão integrada, provando de novo no ponto de
    entrada real.
 9. **Done** é a [lei 10](../law.md), com docs e ADRs atualizados e Bead fechada com
-   evidência; fechar a lane nunca entrega trabalho.
+   evidência quando o tracker está selecionado e disponível; fechar a lane nunca
+   entrega trabalho.
 
 ## Escalonamento por risco (Fast-Path vs. Full-Path)
 

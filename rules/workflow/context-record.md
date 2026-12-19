@@ -4,9 +4,10 @@ capsule_summary: |
   Toda sessão lê no início o OpenViking, a bead, o plano/handoff em disco e
   AGENTS.md/docs/ADR do projeto; grava evidência na bead, memória no OpenViking e doc/ADR
   no mesmo PR; e antes de compactar, trocar de lane ou fechar atualiza o cursor do plano
-  com o próximo comando exato e o checkpoint no OpenViking. Ponteiros: código nunca aponta
-  para o Notion; a bead pode apontar para o Notion; o Notion aponta para o código, nunca
-  para a bead.
+  com o próximo comando exato e o checkpoint no OpenViking, e faz o handoff com a próxima
+  bead. Com o Notion disponível, lê e atualiza a referência única do tema na HQ (nunca a
+  Home). Ponteiros: código nunca aponta para o Notion; a bead pode apontar para o Notion;
+  o Notion aponta para o código, nunca para a bead.
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-16","route:both"]'
 ---
@@ -31,8 +32,9 @@ Home é deprecated e nunca é lida, escrita ou usada. Fato já registrado é
 relido, não rederivado, e fato fechado não volta como pergunta nem pedido de
 confirmação. Na análise de conteúdo, o ponto atual pesa mais: ao cruzar fontes do mesmo
 assunto, a mais nova decide; a mais antiga só desempata o que a nova não responde, e a
-superada não é consultada. Recência não vence autoridade: operador e lei acima de
-qualquer documento. Tracker suspenso ou ausente segue
+superada não é fonte de conteúdo nem de decisão (só é lida para consolidar e retirar).
+Recência não vence autoridade: operador e lei acima de qualquer documento. Tracker
+suspenso ou ausente segue
 [rastreabilidade de Beads](beads-traceability.md): nada de store substituto.
 
 ## Donos por lugar
@@ -57,13 +59,13 @@ correspondente enquanto acontece:
   descreve;
 - **referência do tema no Notion HQ** (dona do estado narrativo do tema, com o
   Notion disponível): posição atual com links às origens — ADR, PR, commit,
-  e-mail, Jira —, nunca à bead; atualize a referência existente em vez de criar
-  outra, e um [TODO] só fica depois de procurado em todas as fontes, dizendo onde
-  se procurou. Código-fonte, docs, ADRs, regras e skills do repositório não
-  apontam para o Notion; quem liga os dois lados é a bead, que pode citar a
-  referência. Jira e Confluence nunca citam Notion nem bead; mantêm o fato técnico
-  e a origem de código. As regras da HQ valem para toda sessão, automação e skill, com as
-  adaptações de cada uma; procedimento na skill `notion-ssot`;
+  e-mail, Jira, Drive, reunião, agenda —, nunca à bead; atualize a referência
+  existente em vez de criar outra, e um [TODO] só fica depois de procurado em todas
+  as fontes, dizendo onde se procurou. Código-fonte, docs, ADRs, regras e skills do
+  repositório não apontam para o Notion; quem liga os dois lados é a bead, que pode
+  citar a referência. Jira e Confluence nunca citam Notion nem bead; mantêm o fato
+  técnico e a origem de código. As regras da HQ valem para toda sessão, automação e
+  skill, com as adaptações de cada uma; procedimento na skill `notion-ssot`;
 - **cursor em disco**: o plano/handoff vivo, atualizado a cada passo.
 
 Nada é declarado feito sem essa prova; uma recusa canônica é registrada com o

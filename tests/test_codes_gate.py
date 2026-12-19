@@ -118,6 +118,23 @@ def test_recreated_path_gets_a_new_code(tmp_path: Path) -> None:
     assert "| C0002 | `commands/run.md` | ativo |" in index
 
 
+def test_retired_adr_code_is_not_revived_by_another_path(tmp_path: Path) -> None:
+    """Revive a retired ADR code only at the path that retired it."""
+    _catalog(tmp_path)
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    old = tmp_path / "docs/adr/ADR-0007-decision.md"
+    old.unlink()
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    other = tmp_path / "docs/adr/ADR-0007-other.md"
+    other.write_text("# ADR-0007 - Other\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="A0007 is retired at"):
+        main(["--mode", "apply", "--root", str(tmp_path)])
+    other.unlink()
+    old.write_text("# ADR-0007 - Decision\n", encoding="utf-8")
+    main(["--mode", "apply", "--root", str(tmp_path)])
+    assert "| A0007 | `docs/adr/ADR-0007-decision.md` | ativo |" in _index(tmp_path)
+
+
 def test_check_rejects_an_unindexed_adr(tmp_path: Path) -> None:
     """Require every ADR to be present in the index."""
     _catalog(tmp_path)

@@ -6,7 +6,8 @@ prompt: |-
   canonical page instead of copying it, cites a source for each claim
   (repository file, doc or ADR at the tip, PR, Jira issue, e-mail or a direct
   operator statement, never a bead id on the page), revalidates each pending
-  item against every source including the beads, replaces a bead reference on a
+  item against every source including the beads, letting the newest source decide
+  (operator and law above any document, a superseded source never decides), replaces a bead reference on a
   page with the file, doc or PR that proves it, removes links to Notion from
   repository files, corrects superseded state wherever it appears, merges each
   duplicate into the canonical page and leaves a link to it at the top of the

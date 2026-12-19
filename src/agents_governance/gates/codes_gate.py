@@ -154,6 +154,12 @@ def _assign(
                 msg = f"{artifact.path}: ADR name carries no number"
                 raise ValueError(msg)
             code = f"A{number.group('number')}"
+            if retired.get(code, artifact.relative) != artifact.relative:
+                msg = (
+                    f"{artifact.path}: ADR code {code} is retired at "
+                    f"{retired[code]}; a code is never reused"
+                )
+                raise ValueError(msg)
             retired.pop(code, None)
             if code in owned:
                 msg = f"{artifact.path}: ADR code already used: {code}"
