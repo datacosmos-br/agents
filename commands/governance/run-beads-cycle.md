@@ -10,7 +10,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-09-10","route:agent"]'
 ---
 
-# Beads Cycle
+# [C0007] Beads Cycle
 
 Treat `$ARGUMENTS` as bounds for the cycle execution and run the cycle of the
 `wip-beads` skill, which owns the order, batch limits, gates and closure reasons.

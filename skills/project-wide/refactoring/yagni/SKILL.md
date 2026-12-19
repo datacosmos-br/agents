@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# YAGNI
+# [S0101] YAGNI
 
 Code, options, settings, dependencies, abstractions and compatibility paths exist only
 for a current consumer (`rules/law.md` laws 2 and 6). Having none is the evidence for

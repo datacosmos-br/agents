@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Extração de insights
+# [S0034] Extração de insights
 
 Extraia o que o material indica sem ir além dele. O método está em
 [procedimento](references/procedure.md).

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:fix-forward-collaboration","usage:router"]'
 ---
 
-# Colaboração fix-forward
+# [S0002] Colaboração fix-forward
 
 Ao adotar o trabalho de PR de uma lane sobreposta, inventarie primeiro suas threads de
 review não resolvidas e checks falhando com `pr-sheriff`, usando resolução de forge do

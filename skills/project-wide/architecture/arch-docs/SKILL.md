@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:architecture-documentation","usage:on-demand"]'
 ---
 
-# Architecture Documentation
+# [S0080] Architecture Documentation
 
 Read [the evidence procedure](references/procedure.md) before documenting system
 structure, ownership, data flow, runtime topology, or an architectural decision.

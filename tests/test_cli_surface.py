@@ -56,6 +56,10 @@ class _FakePorts:
         self.calls.append(("evals_normalize", mode))
         self._maybe_fail("evals_normalize")
 
+    def codes(self, mode: Literal["apply", "check"]) -> None:
+        self.calls.append(("codes", mode))
+        self._maybe_fail("codes")
+
     def gate_python_resources(
         self, operation: Literal["check", "fix", "format"]
     ) -> None:
@@ -85,6 +89,8 @@ class _FakePorts:
         ["docs", "--help"],
         ["beads", "--help"],
         ["evals", "--help"],
+        ["codes", "--help"],
+        ["codes", "check"],
         ["gate", "--help"],
         ["docs", "check-links"],
         ["evals", "normalize", "--mode", "check"],

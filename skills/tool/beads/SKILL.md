@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:beads","effective:2026-11-03","route:agent","subject:beads","supersedes:skill:beads-orchestrator","supersedes:skill:beads-reval","supersedes:skill:beads-worker","usage:router"]'
 ---
 
-# Beads
+# [S0124] Beads
 
 Activate when the project or current operator explicitly selects an existing canonical
 Beads route and the request concerns its durable tracker. The route may be

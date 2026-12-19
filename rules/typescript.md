@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# TypeScript
+# [R0023] TypeScript
 
 O runtime, versão do TypeScript, sistema de módulos, gerenciador de pacotes e framework
 declarados pelo projeto se aplicam; nenhuma arquitetura de outro repositório é imposta.

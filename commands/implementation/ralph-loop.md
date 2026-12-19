@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","route:agent"]'
 ---
 
-# Bounded delivery loop
+# [C0016] Bounded delivery loop
 
 Treat `$ARGUMENTS` as one authorized objective and acceptance boundary. Resolve missing
 facts through current sources before asking about a non-derivable decision. Preserve

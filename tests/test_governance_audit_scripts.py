@@ -19,6 +19,8 @@ from flext_infra import c, m, p, u
 from agents_governance import ApprovedArtifact, audit_precedence
 from agents_governance.gates.inventory import get_git_info, source_revision
 
+pytestmark = pytest.mark.slow
+
 
 @pytest.fixture
 def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:

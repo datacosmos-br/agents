@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0048","effective:2026-12-16","route:project"]'
 ---
 
-# Varredura da fronteira FLEXT CLI/API
+# [C0002] Varredura da fronteira FLEXT CLI/API
 
 Resolva a população autorizada de `$ARGUMENTS`, do tracker e do plano vigente; sem
 população nomeada, recuse começar. O outcome é `rules/architecture/cli-api-boundary.md`;

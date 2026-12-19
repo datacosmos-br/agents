@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Detecção de inconsistências
+# [S0033] Detecção de inconsistências
 
 Encontre conflitos internos no material fornecido sem corrigi-los com fatos externos nem
 alterar o original. O método detalhado está em [procedimento](references/procedure.md).

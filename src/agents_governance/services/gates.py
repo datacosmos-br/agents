@@ -15,6 +15,7 @@ from agents_governance.gates import (
     artifact_gate,
     audit_bundle,
     check_docs_links,
+    codes_gate,
     find_duplicates,
     inventory,
     normalize_eval_yaml,
@@ -83,6 +84,10 @@ class GateRunnerPort(Protocol):
         """Normalize or verify Waza eval YAML files."""
         ...
 
+    def codes(self, mode: Literal["apply", "check"]) -> None:
+        """Converge or verify artifact codes against the codes index."""
+        ...
+
     def gate_python_resources(
         self, operation: Literal["check", "fix", "format"]
     ) -> None:
@@ -141,6 +146,11 @@ class GovernanceGatePorts:
     def evals_normalize(mode: Literal["apply", "check"]) -> None:
         """Normalize or verify Waza eval YAML files."""
         normalize_eval_yaml.run(mode)
+
+    @staticmethod
+    def codes(mode: Literal["apply", "check"]) -> None:
+        """Converge or verify artifact codes against the codes index."""
+        codes_gate.main(["--mode", mode])
 
     @staticmethod
     def gate_python_resources(
@@ -251,6 +261,24 @@ class GovernanceGatesService:
             lambda: self._ports.evals_normalize(req.mode),
             label=f"evals normalize ({req.mode})",
         )
+
+    def codes_check(self, _req: EmptyGateRequest) -> p.Result[str]:
+        """Verify artifact codes against the codes index.
+
+        Returns:
+            Result message on completion.
+
+        """
+        return self._run_gate(lambda: self._ports.codes("check"), label="codes check")
+
+    def codes_apply(self, _req: EmptyGateRequest) -> p.Result[str]:
+        """Converge artifact codes and regenerate the codes index.
+
+        Returns:
+            Result message on completion.
+
+        """
+        return self._run_gate(lambda: self._ports.codes("apply"), label="codes apply")
 
     def gate_python_resources(self, req: PythonResourcesRequest) -> p.Result[str]:
         """Validate or format Python skill resources.

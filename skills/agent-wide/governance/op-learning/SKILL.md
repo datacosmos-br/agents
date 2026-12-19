@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","supersedes:skill:operator-correction-learning","usage:router"]'
 ---
 
-# Aprendizado de correção do operador
+# [S0009] Aprendizado de correção do operador
 
 Ative quando o operador corrige comportamento. A correção vincula o escopo declarado e não
 concede preferência mais ampla.
@@ -31,5 +31,11 @@ confirmou fica como sugestão de uso global, pendente da confirmação dele e se
 fora do escopo declarado. Duas correções atuais que conflitam,
 ou uma que mudaria a especificação acordada, recebem uma pergunta precisa com os dois
 textos antes de qualquer edição.
+
+Antes de editar regra, confirme a mudança pretendida de X para Y, as divergências e a
+aplicação global; sem confirmação, não edite. A correção é aplicada em todas as fontes na
+mesma rodada - regra, skill, comando, ADR, config, projeção, memória e página do tema,
+quando disponíveis (existir no repositório ou a ferramenta estar acessível; a fonte pulada
+é reportada com o motivo); nenhuma fica para depois.
 
 Quando nenhum texto que governa está errado, não mude nada.

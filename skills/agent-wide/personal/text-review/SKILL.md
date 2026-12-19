@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Revisão de texto
+# [S0055] Revisão de texto
 
 Corrija e enxugue o texto fornecido sem mudar o que ele diz. O método está em
 [procedimento](references/procedure.md).

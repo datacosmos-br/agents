@@ -7,7 +7,7 @@ metadata:
   version: 1.2.0
 ---
 
-# Anti-pulo de fase
+# [S0006] Anti-pulo de fase
 
 Pular um ciclo de fase é defeito crítico de entrega. Cria alegações falsas de DONE,
 comportamento não mesclado, validação estagnada, estado de tracker aberto, WIP

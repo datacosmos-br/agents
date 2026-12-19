@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Triagem de skew de runtime
+# [S0062] Triagem de skew de runtime
 
 Use quando um daemon que publica configuração para um binário de longa duração falha
 após redeploy, upgrade ou restart — 4xx/5xx na publicação, conflitos CAS ou serviços

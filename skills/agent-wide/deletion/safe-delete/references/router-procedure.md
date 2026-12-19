@@ -26,15 +26,18 @@ nunca uma sequência de compatibilidade ou rollback.
    desconhecido/concorrente.
 2. Inspecione referências, status do repositório, handles ou locks abertos, tipos de
    arquivo especiais e o dono canônico antes da mutação.
-3. Preserve no lugar conteúdo desconhecido, sujo, bloqueado, vivo, de banco de dados,
-   symlink e de arquivo especial. Escale o bloqueio exato; nunca infira propriedade pelo
-   nome.
+3. Preservar é estado temporário, nunca fecho: conteúdo desconhecido, sujo, bloqueado,
+   vivo, de banco de dados, symlink ou especial é classificado, tem dono resolvido e
+   próximo passo registrado; fica preservado só enquanto o bloqueio for real, e os demais
+   alvos exatos seguem. Nunca infira propriedade pelo nome.
 4. Remova saída gerada apenas através de sua primitiva de limpeza declarada. Uma saída
    diferente de zero, timeout, sinal ou limpeza incompleta propaga como a falha causal e
    deixa cada alvo posterior intocado.
 5. Para material não rastreado aprovado que exige recuperação, mova o alvo exato
    atomicamente para a quarentena ou lixeira declarada no mesmo sistema de arquivos do
-   repositório. Se nenhuma existir, pare para um destino aprovado.
+   repositório. Se nenhuma existir, crie a quarentena declarada; se o destino exigir
+   autorização que só o operador dá, peça-a uma vez com o comando exato e continue os
+   alvos que não dependem dela.
 6. Verifique que o alvo pretendido está ausente da superfície ativa, os itens
    preservados permanecem intactos, o diff do repositório está delimitado e os gates
    nativos estão verdes.
@@ -48,8 +51,9 @@ caminho relativo, tipo de arquivo, modo, propriedade, tamanho, timestamps, alvo 
 de symlink, classificação de dono canônico, estado do repositório e evidência de
 processo/lock vivo para cada entrada incluída. Registre subárvores `.venv` como
 artefatos regeneráveis excluídos sem percorrer, copiar, arquivar ou colocar seu conteúdo
-em quarentena. Uma entrada ausente, dono desconhecido, processo ativo, lock aberto,
-banco de dados ou arquivo especial para antes do primeiro movimento.
+em quarentena. Um bloqueio numa entrada interna retém o objeto de nível superior inteiro, sem
+objeto parcial: ele é reportado com o bloqueio exato e registrado como retido no
+manifest; os outros objetos de nível superior seguem.
 
 A quarentena aprovada deve ser um diretório físico no mesmo sistema de arquivos com modo
 `0700`; nenhum componente de caminho, manifest ou destino pode ser um symlink. Crie e
@@ -75,7 +79,9 @@ ou excluído permanece intocado.
 - Nunca use a cautela de aposentadoria de artefatos para reter código rastreado
   substituído após um cutover aprovado; reconexão atômica e exclusão são a operação
   segura.
-- Nunca repita uma exclusão com falha, substitua outro comando ou continue com um
-  conjunto parcial de alvos.
+- Nunca repita uma exclusão com falha nem substitua outro comando; o conjunto parcial
+  é reportado como falho, com o que foi concluído e o que falta, e a causa é corrigida
+  antes de retomar. Nenhum alvo substituído sobrevive ao cutover aprovado; adiar a
+  remoção é violação.
 - Relate o que foi movido ou removido, seu local de recuperação ou irreversibilidade, e
   a evidência exata de validação.

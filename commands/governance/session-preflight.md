@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0028","effective:2026-09-27","route:agent","supersedes:command:session-recover","supersedes:command:session-startup"]'
 ---
 
-# Session preflight
+# [C0008] Session preflight
 
 Resolve each requested repository from `$ARGUMENTS`; otherwise use the active project.
 Follow `rules/coordination/inter-session-mail.md`, which owns adoption and lane

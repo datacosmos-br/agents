@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Pesquisa profunda
+# [S0026] Pesquisa profunda
 
 Produza relatórios de pesquisa completos e citados, de múltiplas fontes web, usando as
 ferramentas MCP firecrawl e exa. Siga o

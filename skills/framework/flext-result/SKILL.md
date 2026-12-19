@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---
 
-# FLEXT Result
+# [S0074] FLEXT Result
 
 Activate for a detected internal FLEXT consumer when explaining or simplifying
 `FlextResult`/`r` construction, composition, failure propagation, or extraction. Do not

@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-11-03","route:project","subject:flext","usage:on-demand"]'
 ---
 
-# Apply the selected family shape
+# [S0072] Apply the selected family shape
 
 Resolve branch-matched FLEXT law through $flext-development and read its current ADR-014
 before a family migration. The project owns the family layout, facade composition and

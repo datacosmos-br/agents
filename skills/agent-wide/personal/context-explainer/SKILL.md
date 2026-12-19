@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Explicação com contexto
+# [S0023] Explicação com contexto
 
 Reescreva o material para que uma pessoa recém-chegada acompanhe tudo sem perguntar,
 esclarecendo em vez de recriar. O método está em

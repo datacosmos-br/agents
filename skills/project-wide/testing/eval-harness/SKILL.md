@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Avaliação de comportamento
+# [S0107] Avaliação de comportamento
 
 Antes de escrever, identifique o comportamento observável, entradas, referência de
 comparação, artefato esperado, limite de falha, critério de sucesso, responsável e

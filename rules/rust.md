@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Rust
+# [R0017] Rust
 
 A toolchain declarada e o workspace Cargo do projeto são donos de builds, features e
 dependências; nenhuma arquitetura de outro repositório é imposta. Falha viaja como

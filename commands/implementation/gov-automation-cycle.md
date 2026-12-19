@@ -7,7 +7,7 @@ metadata:
   aihub.tags: '["decision:ADR-0020","effective:2026-09-11","route:project"]'
 ---
 
-# Ciclo de automação FLEXT
+# [C0014] Ciclo de automação FLEXT
 
 Execute uma fatia aprovada do tracker. Resolva o projeto e a revisão consumida pelo
 preflight vigente; `$flext-development` identifica a lei FLEXT correspondente.

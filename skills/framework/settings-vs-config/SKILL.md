@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-18","extends:flext-development","route:project","subject:flext","usage:on-demand"]'
 ---
 
-# Settings vs Config
+# [S0079] Settings vs Config
 
 Activate when a task decides where a value lives. `settings` are runtime-adjustable:
 values a user, operator, or running code may change per deployment or per process,

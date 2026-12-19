@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0020","effective:2026-09-10","route:agent"]'
 ---
 
-# Advance — review, repair, and advance the active phase
+# [C0011] Advance — review, repair, and advance the active phase
 
 Use `$ARGUMENTS` to locate the plan, bead, or project. Read the current authority
 and branch-matched owning skills before acting. For a formal handoff, run

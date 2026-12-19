@@ -8,7 +8,7 @@ metadata:
   aihub.tags: '["decision:ADR-0048","effective:2026-12-16","route:both"]'
 ---
 
-# Fronteira de CLI e API
+# [R0003] Fronteira de CLI e API
 
 O usuário de CLI ou API depende só da superfície declarada; a implementação fica
 atrás de um serviço composto na borda.

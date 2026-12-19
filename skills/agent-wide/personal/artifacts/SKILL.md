@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Construtor de artefatos
+# [S0016] Construtor de artefatos
 
 Para construir artefatos frontend HTML poderosos, siga estes passos:
 

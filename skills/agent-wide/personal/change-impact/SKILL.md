@@ -9,7 +9,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-18","usage:on-demand"]'
 ---
 
-# Change Impact Analysis
+# [S0150] Change Impact Analysis
 
 Read-only by default. Prove the impact surface from real dependencies and existing documentation before implementation. Mark unknowns explicitly as `unverified`.
 

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:wip-beads","effective:2026-09-10","route:agent","subject:beads","supersedes:skill:beads-cycle","supersedes:skill:beads-organization","usage:router"]'
 ---
 
-# wip-beads — Continuous bead governance
+# [S0146] wip-beads — Continuous bead governance
 
 ## What this is and when to reach for it
 

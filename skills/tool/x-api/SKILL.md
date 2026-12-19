@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:x-api","effective:2026-08-28","route:agent","subject:x-api","usage:on-demand"]'
 ---
 
-# X API
+# [S0148] X API
 
 Activate only for an explicit X API read or publication. Discussion of the letter X,
 supplied social text, or work owned by another publisher does not activate it.

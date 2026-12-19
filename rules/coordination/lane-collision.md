@@ -14,7 +14,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
-# Colisão entre sessões
+# [R0007] Colisão entre sessões
 
 O operador exige que as sessões trabalhem sem colidir. A unidade de trabalho é a
 **lane**: um bead, um branch, uma worktree, uma sessão.

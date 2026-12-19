@@ -16,7 +16,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-12-07","route:both"]'
 ---
 
-# Roteamento de skills
+# [R0034] Roteamento de skills
 
 Delta da [lei](../law.md): uma tarefa escolhe sua skill de processo antes de qualquer
 efeito, e as skills de implementação vêm depois. A ordem é fixa:

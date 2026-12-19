@@ -7,7 +7,7 @@ globs:
   - "**/*test*.py"
 ---
 
-# Testes observáveis
+# [R0022] Testes observáveis
 
 Resultados esperados vêm do contrato público, nunca do código sob teste, e valores de
 configuração são lidos do seu dono, nunca congelados. Testes nunca duplicam código de

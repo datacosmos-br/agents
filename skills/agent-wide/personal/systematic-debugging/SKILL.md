@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Depuração sistemática
+# [S0051] Depuração sistemática
 
 Uma correção sem explicação causal cria uma segunda incógnita. Ative quando a causa de
 uma falha é desconhecida; o método está em [procedimento](references/procedure.md).

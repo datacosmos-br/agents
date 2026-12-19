@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-15","usage:on-demand"]'
 ---
 
-# Revisão do planejamento orçamentário
+# [S0041] Revisão do planejamento orçamentário
 
 Lições do ciclo Datacosmos 2027 (v3.2 → v4.6), todas comprovadas em documentos.
 

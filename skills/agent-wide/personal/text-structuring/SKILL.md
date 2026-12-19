@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-14","usage:on-demand"]'
 ---
 
-# Estruturação de texto
+# [S0056] Estruturação de texto
 
 Reorganize o material fornecido numa estrutura clara e legível sem acrescentar ideias.
 O método está em [procedimento](references/procedure.md).

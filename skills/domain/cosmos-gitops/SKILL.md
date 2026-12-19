@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:cosmos-gitops","effective:2026-08-29","route:project","subject:argocd","subject:cosmos-gitops","subject:helm","usage:router"]'
 ---
 
-# Cosmos GitOps
+# [S0064] Cosmos GitOps
 
 Activate when project selection declares `cosmos-gitops` and work touches Cosmos charts,
 Argo CD declarations, GitOps reconciliation, secret delivery, environment promotion, or

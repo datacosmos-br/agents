@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-12-17","usage:on-demand"]'
 ---
 
-# Incidente e postmortem sem culpa
+# [S0032] Incidente e postmortem sem culpa
 
 Restaure primeiro, explique depois, e registre o que o sistema permitiu, nunca quem
 errou. O método está em [procedimento](references/procedure.md).

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:context7","detect:selected-tag:documentation","effective:2026-08-29","route:project","subject:context7","supersedes:skill:context7-documentation","usage:on-demand"]'
 ---
 
-# Context7 Documentation
+# [S0126] Context7 Documentation
 
 Activate only for an explicit current external library, framework, or API documentation
 lookup. Repository-owned documentation does not activate it.

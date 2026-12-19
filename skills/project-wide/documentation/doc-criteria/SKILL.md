@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:documentation-criteria","usage:on-demand"]'
 ---
 
-# Documentation Criteria
+# [S0091] Documentation Criteria
 
 Select the smallest project-owned documentation set that preserves a current
 requirement, decision, interface, implementation contract, or execution plan. Do not

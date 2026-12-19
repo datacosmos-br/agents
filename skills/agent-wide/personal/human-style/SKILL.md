@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:human-writing-style","usage:on-demand"]'
 ---
 
-# Estilo humano de escrita
+# [S0031] Estilo humano de escrita
 
 Faça com que todo texto gerado pareça escrito por uma pessoa real, não por um modelo de
 linguagem. Esta skill codifica os padrões que denunciam autoria de IA e fornece regras

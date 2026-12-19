@@ -22,12 +22,8 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from agents_governance.gates.strict_subprocess import run_main
-    from agents_governance.gates.strict_subprocess import run_main
-else:
-    from agents_governance.gates.strict_subprocess import run_main
 
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
 _DELETED_HEADING = "\n## Deleted records\n"

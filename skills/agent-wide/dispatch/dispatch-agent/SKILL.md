@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","usage:on-demand"]'
 ---
 
-# Delegar trabalho
+# [S0004] Delegar trabalho
 
 1. Confirme o pedido ou papel que autoriza delegar. Explique o ganho e a confiança na
    correspondência com o especialista mais adequado do catálogo ativo. Uma limpeza

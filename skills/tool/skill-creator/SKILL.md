@@ -9,7 +9,7 @@ metadata:
 Componha com $skill-governance. O pai define o contrato do catálogo, a hierarquia,
 as avaliações e a entrega; esta skill acrescenta o procedimento de autoria.
 
-# Criar e manter skills
+# [S0144] Criar e manter skills
 
 Produza uma skill reutilizável a partir de tarefas concretas. Para uma skill existente,
 retome a etapa que precisa mudar e preserve suas capacidades.

@@ -6,6 +6,8 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
+# [S0030] grilling
+
 Entreviste-me incansavelmente sobre cada aspecto deste plano até chegarmos a um
 entendimento compartilhado. Percorra cada ramo da árvore de design, resolvendo
 dependências entre decisões uma a uma. Para cada pergunta, forneça sua resposta

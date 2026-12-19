@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Descoberta de marca
+# [S0017] Descoberta de marca
 
 Ative quando uma marca precisa de uma identidade ou brief de posicionamento baseado em
 evidência, eliciado de fundadores ou stakeholders. Não ative só para imitar um estilo de

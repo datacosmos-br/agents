@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:dmux","effective:2026-08-28","route:agent","subject:dmux","usage:on-demand"]'
 ---
 
-# dmux Workflows
+# [S0128] dmux Workflows
 
 Activate only when the operator explicitly requests dmux or parallel agent panes. Keep
 small or dependent work sequential.

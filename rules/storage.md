@@ -4,7 +4,7 @@ metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-11-03","route:both"]'
 ---
 
-# Armazenamento
+# [R0021] Armazenamento
 
 Um dono de armazenamento tipado por projeto valida todo caminho físico antes de efeitos
 e prepara no filesystem de destino. `/tmp` não guarda checkout de trabalho, ambiente,

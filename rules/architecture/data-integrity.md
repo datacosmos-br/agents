@@ -9,7 +9,7 @@ metadata:
   aihub.tags: '["decision:ADR-0046","effective:2026-12-15","route:both"]'
 ---
 
-# Realidade e fatos nunca são destruídos
+# [R0004] Reality and facts are never destroyed
 
 Autoridade: ADR-0046 (ordem do operador em `ag-usdv`). Todo repositório governado
 aplica esta regra a registros reconciliados.

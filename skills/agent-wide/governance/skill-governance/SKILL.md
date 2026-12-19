@@ -7,7 +7,7 @@ metadata:
   version: 2.1.0
 ---
 
-# Governança de skills
+# [S0011] Governança de skills
 
 Leia o [procedimento completo](references/procedure.md). Antes de editar, compare o
 resultado, a ativação e os efeitos com os donos do catálogo ativo. Crie uma identidade

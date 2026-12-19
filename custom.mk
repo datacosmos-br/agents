@@ -10,6 +10,7 @@
 
 pre-check:
 	$(if $(filter Y C,$(CI)),,@$(UV_RUN) python -m agents_governance beads sync-activation)
+	@$(UV_RUN) python -m agents_governance codes $(if $(filter Y C,$(CI)),check,apply)
 	@$(UV_RUN) python -m agents_governance evals normalize --mode $(if $(filter Y C,$(CI)),check,apply)
 
 # post-check composes the repository's gates once, through the same handlers

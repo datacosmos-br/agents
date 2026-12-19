@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:selected-tag:third-party-fork","effective:2026-09-04","route:project","subject:upstream","supersedes:skill:upstream-fork-maintenance","usage:router"]'
 ---
 
-# Upstream fork maintenance
+# [S0068] Upstream fork maintenance
 
 Activate only for a managed fork whose verified upstream owner is outside the internal
 owner set. Read the pinned upstream revision, contribution guide, architecture,

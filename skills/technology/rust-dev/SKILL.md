@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Rust Development
+# [S0118] Rust Development
 
 Follow the active workspace's edition, feature policy, crate boundaries, public APIs,
 and documented commands.

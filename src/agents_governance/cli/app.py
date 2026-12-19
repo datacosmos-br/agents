@@ -138,6 +138,35 @@ def create_cli_app(
     )
     cli.add_group(app, group=evals_group, name="evals")
 
+    codes_group = cli.create_group(
+        name="codes",
+        help_text="Artifact code index commands.",
+    )
+    cli.register_result_routes(
+        codes_group,
+        (
+            cli.result_route(
+                metadata=m.Cli.CommandMetadata(
+                    name="check",
+                    help_text="Verify artifact codes against the codes index.",
+                ),
+                model_cls=EmptyGateRequest,
+                handler=service.codes_check,
+                success_formatter=_format_message,
+            ),
+            cli.result_route(
+                metadata=m.Cli.CommandMetadata(
+                    name="apply",
+                    help_text="Converge artifact codes and regenerate the index.",
+                ),
+                model_cls=EmptyGateRequest,
+                handler=service.codes_apply,
+                success_formatter=_format_message,
+            ),
+        ),
+    )
+    cli.add_group(app, group=codes_group, name="codes")
+
     gate_group = cli.create_group(
         name="gate",
         help_text="Repository quality and artifact gates.",

@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","usage:on-demand"]'
 ---
 
-# Auditoria de governança
+# [S0008] Auditoria de governança
 
 Resolva as instruções ativas do projeto, dono do tracker, documentos canônicos, dono da
 projeção e estado de runtime antes de auditar. Você detecta, documenta e recomenda; o

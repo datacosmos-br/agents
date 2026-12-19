@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0031","effective:2026-10-23","usage:on-demand"]'
 ---
 
-# Behavioral Regression Workflow
+# [S0108] Behavioral Regression Workflow
 
 Activate when implementing or correcting observable behavior that needs real-runtime
 proof and subsequent regression validation. Read the

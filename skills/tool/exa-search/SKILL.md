@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0008","detect:opt-in:exa","effective:2026-08-28","route:agent","subject:exa","usage:on-demand"]'
 ---
 
-# Exa Search
+# [S0130] Exa Search
 
 Activate only for an explicit Exa-backed web, code, company, or people search. Local
 repository search and supplied closed sources do not activate it.

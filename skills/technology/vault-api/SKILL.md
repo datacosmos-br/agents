@@ -6,7 +6,7 @@ metadata:
   aihub.tags: '["activation:opt-in","decision:ADR-0038","detect:opt-in:vault","effective:2026-09-07","route:project","subject:vault","usage:on-demand"]'
 ---
 
-# Vault API
+# [S0120] Vault API
 
 ## Provenance
 

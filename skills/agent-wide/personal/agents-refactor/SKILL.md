@@ -1,12 +1,12 @@
 ---
 name: agents-refactor
-description: "Refatora AGENTS.md, CLAUDE.md e similares inflados com divulgação progressiva e sem contradições. USE FOR: arquivo de instrução de agente estiver grande, duplicado ou contraditório."
+description: "Refatora AGENTS.md, regras, docs e ADRs inflados com divulgação progressiva e sem contradições. USE FOR: artefato de instrução ou governança estiver grande, duplicado ou contraditório. DO NOT USE FOR: código-fonte, configuração de build ou runtime, ou artefato já mínimo."
 license: MIT
 metadata:
   aihub.tags: '["decision:ADR-0038","effective:2026-09-07","usage:on-demand"]'
 ---
 
-# Refatoração de MD de Agente
+# [S0013] Refatoração de artefatos de governança
 
 Refatore arquivos de instrução de agente inflados (AGENTS.md, CLAUDE.md, COPILOT.md
 etc.) para seguir os **princípios de divulgação progressiva** - mantendo o essencial na
@@ -55,6 +55,40 @@ pertencem.
 | 5. Podar      | Sinalizar para exclusão       | Instruções redundantes/vagas            |
 
 ---
+
+## Tipos de artefato e o mínimo de cada um
+
+Vale para regra, doc/runbook, ADR e AGENTS.md. Cada tipo guarda só o seu mínimo; o que
+não muda uma decisão do leitor sai ou vira ponteiro.
+
+| Tipo | O mínimo que fica |
+| --- | --- |
+| Regra | Código, escopo, gatilho, quem age, obrigação ou proibição, condição de parada e evidência de cumprimento. Exceção só se existir, com autoridade explícita. |
+| Doc/runbook | Objetivo, público, pré-condições, passos, como conferir, como parar e fonte vigente. Cite a regra pelo código e seção, sem reescrevê-la. |
+| ADR | Código, status, contexto, decisão, alternativas e consequências. Preserve o histórico: decisão mudada vincula a sucessora, não reescreve a antiga. |
+| AGENTS.md | Entrada curta: escopo, primeiros passos, como localizar regras, ferramentas do dono e bloqueios à vista. Aponte para os donos; não replique o manual. |
+
+## Códigos e referências
+
+Todo artefato do catálogo de governança declara seu código: regra, skill e comando no
+título (R/S/C); ADR pelo próprio número (`ADR-####`, indexado como `A####`). Doc/runbook
+e AGENTS.md de projeto referenciam esses códigos e não recebem código próprio.
+Referencie outro artefato pelo código com a seção (ex.: `S0013 §Processo`), nunca
+copiando o texto dele; duplicação é violação. O índice `docs/codes-index.md`, gerado por
+`python -m agents_governance codes apply`, é a correlação código → caminho: código sem
+entrada, entrada para dois artefatos ou renumerar alias sem decisão e mapa é defeito.
+
+## Prova de aceitação
+
+1. Cobertura: para cada regra, mostre trecho de origem → seção final → comportamento
+   preservado (escopo, comando, limite, permissão, bloqueio, evidência, exceção).
+2. Navegação: alguém sem contexto sai do AGENTS.md, acha a regra, identifica o dono e
+   sabe o próximo passo sem ler cópias.
+3. Regressão: aplique a uma regra repetida com escopos distintos, um ADR superado, um
+   AGENTS.md que contraria o dono, um código ausente/duplicado/movido, um link privado
+   indevido e uma simplificação que perdeu confirmação ou mudou limite.
+4. Reaplicação: rodar de novo no mesmo conteúdo não cria duplicata, código extra nem
+   mudança semântica.
 
 ## Processo
 
@@ -201,6 +235,8 @@ do ponteiro; material sem ponteiro depende só da segunda.
 [ ] Fase 4: estrutura de arquivos criada com links corretos
 [ ] Fase 5: instruções redundantes/vagas removidas
 [ ] Ponteiros: cada ponteiro da raiz mapeia a um único ramo e nomeia seu gatilho; nenhum comando ou estrutura de pastas copiado de package.json/config
+[ ] Códigos: cada artefato declara o seu; referências só por código e seção
+[ ] Cobertura e reaplicação provadas (Prova de aceitação)
 [ ] Verifique: cada arquivo vinculado é autocontido
 [ ] Verifique: o arquivo raiz tem menos de 50 linhas
 [ ] Verifique: todos os links funcionam

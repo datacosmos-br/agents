@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0038","detect:dependency:python:flext-core","detect:selected-tag:flext","effective:2026-09-17","extends:flext-development","route:project","subject:flext","subject:python","usage:on-demand"]'
 ---
 
-# FLEXT settings vs config ownership
+# [S0070] FLEXT settings vs config ownership
 
 Activate when a FLEXT project task decides where a value lives - `FlextSettings`
 external inputs (environment variables, `.env`, nested sources) versus `FlextConfig`

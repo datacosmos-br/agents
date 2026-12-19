@@ -10,7 +10,7 @@ metadata:
   aihub.tags: '["decision:ADR-0042","effective:2026-12-04","route:both"]'
 ---
 
-# make check roda uma vez, no hook de commit
+# [R0030] make check roda uma vez, no hook de commit
 
 Delta do [ciclo de entrega](agent-delivery-doctrine.md#o-ciclo-de-entrega)
 (`operator-order-2026-12-04-hook-is-the-check`,

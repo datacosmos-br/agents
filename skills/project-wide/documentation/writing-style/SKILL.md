@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["decision:ADR-0008","effective:2026-08-29","supersedes:skill:technical-writing-style","usage:on-demand"]'
 ---
 
-# Technical Writing Style
+# [S0093] Technical Writing Style
 
 Activate when writing or revising technical prose, including guides, ADRs, runbooks,
 references, and code-facing explanations. Read the

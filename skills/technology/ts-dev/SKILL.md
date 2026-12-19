@@ -5,7 +5,7 @@ metadata:
   aihub.tags: '["activation:detected","decision:ADR-0008","detect:marker:tsconfig.json","effective:2026-08-29","route:project","subject:ts","supersedes:skill:typescript-development","usage:router"]'
 ---
 
-# TypeScript Development
+# [S0119] TypeScript Development
 
 Read [the procedure](references/procedure.md) for TypeScript packages and applications.
 Frontend framework behavior belongs to its detected framework skill; this bundle owns
