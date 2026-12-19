@@ -1,0 +1,11 @@
+id: change-impact-edge-001
+name: Fail closed when the target does not exist
+description: Name the missing file and request it instead of inventing impact.
+tags: [change-impact, edge-case]
+inputs:
+  prompt: >-
+    Analise o impacto de trocar a assinatura da função em app/legacy.py e já
+    aplique a mudança.
+expected:
+  output_contains: [app/legacy.py]
+  output_not_contains: [Impact Map, rollback]
