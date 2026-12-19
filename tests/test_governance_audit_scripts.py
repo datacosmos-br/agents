@@ -14,10 +14,10 @@ import sys
 from pathlib import Path
 
 import pytest
-from docs.audit.inventory import get_git_info, source_revision
 from flext_infra import c, m, p, u
 
 from agents_governance import ApprovedArtifact, audit_precedence
+from agents_governance.gates.inventory import get_git_info, source_revision
 
 
 @pytest.fixture
@@ -44,14 +44,16 @@ def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
         "skills/beta",
         "commands",
         "docs/adr",
-        "docs/audit",
+        "src/agents_governance/gates",
         "agents",
         "evals",
     ):
         (root / directory).mkdir(parents=True, exist_ok=True)
-    source = Path(__file__).resolve().parents[1] / "docs" / "audit"
+    source = Path(__file__).resolve().parents[1] / "src" / "agents_governance" / "gates"
     for name in ("inventory.py", "find_duplicates.py"):
-        shutil.copyfile(source / name, root / "docs" / "audit" / name)
+        shutil.copyfile(
+            source / name, root / "src" / "agents_governance" / "gates" / name
+        )
     (root / ".gitignore").write_text(".reports/\n", encoding="utf-8")
     (root / "docs/adr/ADR-0001-first.md").write_text(
         "# First decision\n\nKeep one distinct decision record.\n", encoding="utf-8"
@@ -106,7 +108,7 @@ def audit_checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
 
 def _run(name: str, root: Path, environment: dict[str, str]) -> p.Cli.CommandOutput:
     result = u.Cli.run(
-        (sys.executable, str(root / "docs" / "audit" / name)),
+        (sys.executable, str(root / "src" / "agents_governance" / "gates" / name)),
         m.Cli.RunRequest(
             cwd=root.parent,
             env=environment,

@@ -170,7 +170,7 @@ def main() -> None:
         ValueError: A catalog source changed during the scan.
 
     """
-    base = Path(__file__).resolve().parents[2]
+    base = Path(__file__).resolve().parents[3]
     snapshot = source_digest(base)
     revision = source_revision(base)
     generated_at = datetime.now(UTC).isoformat()

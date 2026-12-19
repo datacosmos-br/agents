@@ -14,15 +14,15 @@ from pathlib import Path
 import pytest
 from flext_infra import m, p, u
 
-from tools.strict_subprocess import CommandError, capture_strict
+from agents_governance.gates.strict_subprocess import CommandError, capture_strict
 
-_TOOLS = Path(__file__).resolve().parents[1] / "tools"
+_SRC = Path(__file__).resolve().parents[1] / "src"
 _CHILD_FAILURE = 3
 _GATE = (
     "import sys\n"
-    f"sys.path.insert(0, {str(_TOOLS)!r})\n"
+    f"sys.path.insert(0, {str(_SRC)!r})\n"
     "from pathlib import Path\n"
-    "from strict_subprocess import capture_strict, run_main\n"
+    "from agents_governance.gates.strict_subprocess import capture_strict, run_main\n"
     "run_main(lambda: capture_strict(\n"
     "    (sys.executable, '-c', sys.argv[1]), Path('.'), 'falha'))\n"
 )
@@ -115,8 +115,8 @@ def test_controlled_return_keeps_code_and_reports_failure_once(
     """Emit one failure diagnostic for a nonzero return and none on success."""
     script = (
         "import sys\n"
-        f"sys.path.insert(0, {str(_TOOLS)!r})\n"
-        "from strict_subprocess import run_main\n"
+        f"sys.path.insert(0, {str(_SRC)!r})\n"
+        "from agents_governance.gates.strict_subprocess import run_main\n"
         f"run_main(lambda: {cli_return_code!r})\n"
     )
     completed = _run_script(script, (), verbose=cli_verbose)
@@ -135,9 +135,9 @@ def test_argument_parser_preserves_help_and_error_exits(
     argument, expected_code = cli_argument_case
     script = (
         "import sys\n"
-        f"sys.path.insert(0, {str(_TOOLS)!r})\n"
+        f"sys.path.insert(0, {str(_SRC)!r})\n"
         "from argparse import ArgumentParser\n"
-        "from strict_subprocess import run_main\n"
+        "from agents_governance.gates.strict_subprocess import run_main\n"
         "run_main(lambda: ArgumentParser(prog='gate').parse_args())\n"
     )
     completed = _run_script(script, (argument,), verbose=cli_verbose)
@@ -160,8 +160,8 @@ def test_system_exit_preserves_native_status_without_duplicate_message(
     argument, expected_code, summary = cli_system_exit_case
     script = (
         "import sys\n"
-        f"sys.path.insert(0, {str(_TOOLS)!r})\n"
-        "from strict_subprocess import run_main\n"
+        f"sys.path.insert(0, {str(_SRC)!r})\n"
+        "from agents_governance.gates.strict_subprocess import run_main\n"
         f"def main():\n    raise SystemExit({argument})\n"
         "run_main(main)\n"
     )

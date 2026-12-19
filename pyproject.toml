@@ -18,6 +18,11 @@ Documentation = "https://datacosmos-br.github.io/agents/"
 Homepage = "https://github.com/datacosmos-br/agents"
 Repository = "https://github.com/datacosmos-br/agents"
 
+[project.optional-dependencies]
+cli = [
+  "flext-cli @ git+https://github.com/flext-sh/flext-cli.git@0.12.0-dev",
+]
+
 [dependency-groups]
 dev = [
   "actionlint-py>=1.7.12.24",
@@ -313,7 +318,7 @@ implicit-any-type-argument = "ignore"
 package_name = "agents_governance"
 
 [tool.flext.namespace]
-scan_dirs = ["src", "tests", "tools"]
+scan_dirs = ["src", "tests"]
 
 [tool.codespell]
 check-filenames = true

@@ -13,7 +13,10 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import NamedTuple
 
-from inventory import source_digest, source_revision
+if __package__:
+    from agents_governance.gates.inventory import source_digest, source_revision
+else:
+    from inventory import source_digest, source_revision
 
 _CATEGORIES = {
     "rules",
@@ -154,7 +157,7 @@ def main() -> None:
         ValueError: The checkout or its content changed since inventory creation.
 
     """
-    base = Path(__file__).resolve().parents[2]
+    base = Path(__file__).resolve().parents[3]
     inventory_path = base / ".reports" / "governance-audit" / "inventory.json"
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     if inventory["source_revision"] != source_revision(base):

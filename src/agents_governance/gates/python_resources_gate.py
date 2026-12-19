@@ -6,24 +6,20 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import Literal, cast
 
 from agents_governance import GovernanceBundle
-
-if TYPE_CHECKING or __package__:
-    from tools.strict_subprocess import run_main, run_strict
-else:
-    from strict_subprocess import run_main, run_strict
+from agents_governance.gates.strict_subprocess import run_main, run_strict
 
 
-def main() -> None:
+def run(operation: Literal["check", "fix", "format"]) -> None:
     """Run the requested operation over every executable Python resource.
 
     Raises:
         ValueError: The inventory is empty or the operation is unsupported.
 
     """
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[3]
     bundle = GovernanceBundle.load(root)
     resources = tuple(
         sorted(
@@ -36,7 +32,6 @@ def main() -> None:
     if not resources:
         msg = "bundle exposes no executable Python resources"
         raise ValueError(msg)
-    operation = os.environ["PYTHON_RESOURCES_OPERATION"]
     commands: tuple[tuple[str, ...], ...]
     if operation == "format":
         commands = (("ruff", "format", *resources),)
@@ -62,7 +57,6 @@ def main() -> None:
                 ),
                 "src",
                 "tests",
-                "tools",
                 *resources,
             ),
         )
@@ -73,6 +67,20 @@ def main() -> None:
     environment.pop("PYTHONPATH", None)
     for command in commands:
         run_strict(command, root, f"Python resources: {operation}", environment)
+
+
+def main() -> None:
+    """Read PYTHON_RESOURCES_OPERATION from env and execute run().
+
+    Raises:
+        ValueError: The operation environment variable is unsupported.
+
+    """
+    operation = os.environ["PYTHON_RESOURCES_OPERATION"]
+    if operation not in {"check", "fix", "format"}:
+        msg = f"unknown Python resource operation: {operation}"
+        raise ValueError(msg)
+    run(cast(Literal["check", "fix", "format"], operation))
 
 
 if __name__ == "__main__":

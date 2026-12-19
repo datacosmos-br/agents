@@ -8,34 +8,22 @@ import os
 import sys
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
-from typing import TYPE_CHECKING
 
-from flext_infra import u
+from agents_governance.gates.strict_subprocess import (
+    CommandError,
+    acquire_lock,
+    capture_strict,
+    describe,
+    publish,
+    run_main,
+    run_strict,
+)
 
-if TYPE_CHECKING or __package__:
-    from tools.strict_subprocess import (
-        CommandError,
-        acquire_lock,
-        capture_strict,
-        describe,
-        publish,
-        run_main,
-        run_strict,
-    )
-else:
-    from strict_subprocess import (
-        CommandError,
-        acquire_lock,
-        capture_strict,
-        describe,
-        publish,
-        run_main,
-        run_strict,
-    )
-
-_WAZA = ("mise", "exec", "--", "waza")
+_MAX_POOL_WORKERS = 8
+_WAZA_MINIMUM_VERSION = (0, 38, 7)
 
 
 def _run(
@@ -47,12 +35,12 @@ def _run(
     return run_strict(command, cwd, f"WAZA {label}", environment)
 
 
-def _state_root(repository: Path) -> Path:
-    configured = os.environ.get("WAZA_STATE_ROOT")
-    if configured is None:
-        msg = "WAZA_STATE_ROOT is required"
-        raise ValueError(msg)
-    raw = Path(configured)
+def _default_state_root() -> Path:
+    cache_home = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache"))
+    return cache_home / "agents-governance" / "waza"
+
+
+def _validate_state_root(raw: Path, repository: Path) -> Path:
     if not raw.is_absolute() or raw.is_relative_to(repository):
         msg = "WAZA_STATE_ROOT must be an absolute external path"
         raise ValueError(msg)
@@ -67,12 +55,17 @@ def _state_root(repository: Path) -> Path:
     return raw.resolve()
 
 
-_WAZA_MINIMUM_VERSION = (0, 38, 7)
+def _state_root(repository: Path) -> Path:
+    configured = os.environ.get("WAZA_STATE_ROOT")
+    if configured is None:
+        msg = "WAZA_STATE_ROOT is required"
+        raise ValueError(msg)
+    return _validate_state_root(Path(configured), repository)
 
 
-def _spec_command(skill: Path, evaluation: Path) -> tuple[str, ...]:
+def _spec_command(waza_bin: str, skill: Path, evaluation: Path) -> tuple[str, ...]:
     return (
-        *_WAZA,
+        waza_bin,
         "spec",
         "verify",
         "--skill",
@@ -89,15 +82,12 @@ def _spec_command(skill: Path, evaluation: Path) -> tuple[str, ...]:
 
 
 def _verify_suites(
-    repository: Path, projection: Path, evaluations: tuple[Path, ...]
+    repository: Path,
+    projection: Path,
+    evaluations: tuple[Path, ...],
+    waza_bin: str,
 ) -> int:
     """Verify every projected suite concurrently; publish evidence in order.
-
-    Each ``waza spec verify`` reads only the immutable projection, so the
-    suites are independent: a bounded pool runs them in parallel to keep the
-    gate inside its budget, while evidence is published in the sorted suite
-    order and the first failure escapes as its native exception with the
-    suite's own stdout/stderr forwarded first.
 
     Returns:
         The number of verified suites.
@@ -117,9 +107,10 @@ def _verify_suites(
         if len(owners) != 1:
             msg = f"projected skill owner is not unique: {name}"
             raise ValueError(msg)
-        jobs.append((name, _spec_command(owners[0], evaluation)))
+        jobs.append((name, _spec_command(waza_bin, owners[0], evaluation)))
     verified = 0
-    with u.Infra.bounded_pool(len(jobs)) as pool:
+    workers = max(1, min(_MAX_POOL_WORKERS, os.cpu_count() or 4, len(jobs)))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [
             pool.submit(capture_strict, command, repository, f"WAZA spec {name}")
             for name, command in jobs
@@ -144,9 +135,8 @@ def _verify_suites(
 
 
 def _verify(repository: Path, projection: Path) -> None:
-    version = _run((*_WAZA, "--version"), repository, "version")
-    # The toolchain owner (.mise.toml) selects the release; the gate proves a
-    # compatible floor so newer toolchain selections never break this gate.
+    waza_bin = _run(("mise", "which", "waza"), repository, "resolve binary").strip()
+    version = _run((waza_bin, "--version"), repository, "version")
     digits = tuple(
         int(part)
         for part in version
@@ -161,14 +151,14 @@ def _verify(repository: Path, projection: Path) -> None:
     environment = dict(os.environ)
     environment["WAZA_PROJECTION_ROOT"] = str(projection)
     _run(
-        (sys.executable, "tools/render_waza_projection.py"),
+        (sys.executable, "-m", "agents_governance.gates.render_waza_projection"),
         repository,
         "projection fixed point",
         environment,
     )
     _run(
         (
-            *_WAZA,
+            waza_bin,
             "tokens",
             "check",
             str(projection / "skills"),
@@ -180,7 +170,14 @@ def _verify(repository: Path, projection: Path) -> None:
     )
     for surface in (repository / "rules", repository / "commands"):
         _run(
-            (*_WAZA, "tokens", "check", str(surface), "--strict", "--no-update-check"),
+            (
+                waza_bin,
+                "tokens",
+                "check",
+                str(surface),
+                "--strict",
+                "--no-update-check",
+            ),
             repository,
             f"{surface.name} token budgets",
         )
@@ -188,7 +185,7 @@ def _verify(repository: Path, projection: Path) -> None:
     if not evaluations:
         msg = "Waza projection contains no evaluation suites"
         raise ValueError(msg)
-    verified = _verify_suites(repository, projection, evaluations)
+    verified = _verify_suites(repository, projection, evaluations, waza_bin)
     if verified != len(evaluations):
         msg = f"Waza verified {verified} suites, expected {len(evaluations)}"
         raise RuntimeError(msg)
@@ -196,27 +193,37 @@ def _verify(repository: Path, projection: Path) -> None:
     sys.stdout.flush()
 
 
-def main() -> None:
+def run(state_root: Path | None = None) -> None:
     """Lock the Waza state and verify all suites in an isolated projection.
 
     Raises:
-        ValueError: The lock is not a physical file.
+        ValueError: The state root or lock is not valid.
 
     """
     started = perf_counter()
-    repository = Path(__file__).resolve().parents[1]
-    state = _state_root(repository)
-    lock_path = state / "waza.lock"
+    repository = Path(__file__).resolve().parents[3]
+    resolved_state = _validate_state_root(
+        state_root or _default_state_root(), repository
+    )
+    lock_path = resolved_state / "waza.lock"
     if lock_path.is_symlink() or (lock_path.exists() and not lock_path.is_file()):
         msg = f"Waza lock must be a physical file: {lock_path}"
         raise ValueError(msg)
     with lock_path.open("a+b") as lock:
         acquire_lock(lock, lock_path)
-        with tempfile.TemporaryDirectory(prefix="gate-", dir=state) as temporary:
+        with tempfile.TemporaryDirectory(
+            prefix="gate-", dir=resolved_state
+        ) as temporary:
             _verify(repository, Path(temporary) / "waza-projection")
     sys.stdout.write(
         f"WAZA wall time including child processes: {perf_counter() - started:.3f}s\n"
     )
+
+
+def main() -> None:
+    """Lock the Waza state from WAZA_STATE_ROOT and verify all suites."""
+    repository = Path(__file__).resolve().parents[3]
+    run(_state_root(repository))
 
 
 if __name__ == "__main__":

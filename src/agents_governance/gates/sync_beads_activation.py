@@ -7,24 +7,30 @@ from __future__ import annotations
 import sys
 import tomllib
 from pathlib import Path
-from typing import TYPE_CHECKING
 from uuid import UUID
 
 import yaml
-from flext_infra import FlextInfraCli, m, p, r
+from flext_cli import cli as flext_cli, m as cli_m
+from flext_core import m, p, r
 
-if TYPE_CHECKING or __package__:
-    from tools.strict_subprocess import run_main
-else:
-    from strict_subprocess import run_main
+from agents_governance.gates.strict_subprocess import run_main
 
 
 class _Options(m.FrozenModel):
     """Project this repository's portable Beads identity."""
 
     root: Path = m.Field(
-        default=Path(__file__).resolve().parents[1], description="Repository root"
+        default=Path(__file__).resolve().parents[3],
+        description="Repository root",
     )
+
+
+class BeadsProjectSpec(m.FrozenModel):
+    """Tracked Beads project specification subset."""
+
+    model_config = m.ConfigDict(extra="ignore", frozen=True)
+
+    database: str = m.Field(min_length=1, description="Project Dolt database name")
 
 
 class BeadsActivation(m.FrozenModel):
@@ -61,22 +67,8 @@ class BeadsMetadata(m.FrozenModel):
 
 def project(root: Path) -> None:
     """Publish only byte changes after validating both tracked owners."""
-    # YAML is the external document: decode its native forms once into the
-    # contract's canonical types before strict validation (a list is not a
-    # tuple, and a string is not a Path, under a strict model).
     document = yaml.safe_load((root / "config/beads.yaml").read_text(encoding="utf-8"))
-    spec = m.Infra.BeadsProjectSpec.model_validate({
-        **document,
-        "ownership_command_prefix": tuple(
-            document.get("ownership_command_prefix") or ()
-        ),
-        "custom_issue_types": tuple(document.get("custom_issue_types") or ()),
-        "ownership_command_cwd": (
-            Path(str(document["ownership_command_cwd"]))
-            if document.get("ownership_command_cwd") is not None
-            else None
-        ),
-    })
+    spec = BeadsProjectSpec.model_validate(document)
     activation = BeadsActivation.model_validate(
         yaml.safe_load(
             (root / "config/beads-activation.yaml").read_text(encoding="utf-8")
@@ -114,10 +106,10 @@ def main(args: tuple[str, ...] | None = None) -> int:
 
     """
     arguments = sys.argv[1:] if args is None else args
-    return FlextInfraCli.run_result_command(
+    return flext_cli.run_result_command(
         _Options,
         _activate,
-        m.Cli.CommandMetadata(name=Path(__file__).name),
+        cli_m.Cli.CommandMetadata(name=Path(__file__).name),
         args=tuple("--help" if arg == "-h" else arg for arg in arguments),
     )
 

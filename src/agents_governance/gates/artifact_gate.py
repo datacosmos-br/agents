@@ -21,14 +21,10 @@ from contextlib import nullcontext
 from pathlib import Path
 from textwrap import indent
 from types import FrameType, TracebackType
-from typing import TYPE_CHECKING, Literal, NamedTuple, Self, cast
+from typing import Literal, NamedTuple, Self, cast
 
 from agents_governance import GovernanceBundle, catalog_resources
-
-if TYPE_CHECKING or __package__:
-    from tools.strict_subprocess import acquire_lock, run_main, run_strict
-else:
-    from strict_subprocess import acquire_lock, run_main, run_strict
+from agents_governance.gates.strict_subprocess import acquire_lock, run_main, run_strict
 
 _IGNORED_DIST_FILES = frozenset({".gitignore"})
 _DISTRIBUTION_COUNT = 2
@@ -387,7 +383,7 @@ def _smoke(
                 # The repository's declared error set is the strictness this proof
                 # inherits, so it is not weaker than the gate that checks the source.
                 "--config",
-                str(Path(__file__).resolve().parents[1] / "pyproject.toml"),
+                str(Path(__file__).resolve().parents[3] / "pyproject.toml"),
                 # Import resolution stays on the isolated interpreter, and only the
                 # smoke directory is searched, so the installed wheel is what gets
                 # checked and never this source tree.
@@ -503,31 +499,31 @@ def _execute(
         _publish(repository, cache_root)
 
 
-def main() -> None:
-    """Validate the execution mode and lock the selected artifact operation.
+def _default_state_root() -> Path:
+    cache_home = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache"))
+    return cache_home / "agents-governance" / "artifacts"
+
+
+def run(
+    mode: Literal["build", "publish", "runtime", "validate"],
+    *,
+    state_root: Path | None = None,
+    profile: bool = False,
+) -> None:
+    """Execute the artifact gate with typed parameters.
 
     Raises:
-        ValueError: The requested mode, profile or state directory is invalid.
+        ValueError: The mode, profile, state directory, or lock is invalid.
 
     """
-    mode = os.environ.get("ARTIFACT_MODE")
     if mode not in {"build", "publish", "runtime", "validate"}:
         msg = "ARTIFACT_MODE must select build, publish, runtime, or validate"
         raise ValueError(msg)
-    mode = cast(Literal["build", "publish", "runtime", "validate"], mode)
-    profile = os.environ.get("ARTIFACT_PROFILE")
-    if profile not in {None, "", "0", "1"}:
-        msg = "ARTIFACT_PROFILE must be unset, 0, or 1"
-        raise ValueError(msg)
-    if profile == "1" and mode != "runtime":
+    if profile and mode != "runtime":
         msg = "ARTIFACT_PROFILE=1 requires the existing runtime operation"
         raise ValueError(msg)
-    repository = Path(__file__).resolve().parents[1]
-    configured = os.environ.get("ARTIFACT_STATE_ROOT")
-    if configured is None:
-        msg = "ARTIFACT_STATE_ROOT is required"
-        raise ValueError(msg)
-    cache_root = Path(configured)
+    repository = Path(__file__).resolve().parents[3]
+    cache_root = state_root or _default_state_root()
     if not cache_root.is_absolute() or cache_root.is_relative_to(repository):
         msg = "ARTIFACT_STATE_ROOT must be an absolute external path"
         raise ValueError(msg)
@@ -542,7 +538,7 @@ def main() -> None:
         raise ValueError(msg)
     profile_root = (
         Path(tempfile.mkdtemp(prefix="runtime-profile-", dir=cache_root))
-        if profile == "1"
+        if profile
         else None
     )
     if profile_root is not None:
@@ -558,6 +554,33 @@ def main() -> None:
     ):
         acquire_lock(lock, lock_path)
         _execute(mode, repository, cache_root, profile_root=profile_root)
+
+
+def main() -> None:
+    """Validate the execution mode from env and lock the artifact operation.
+
+    Raises:
+        ValueError: The requested mode, profile or state directory is invalid.
+
+    """
+    mode = os.environ.get("ARTIFACT_MODE")
+    if mode not in {"build", "publish", "runtime", "validate"}:
+        msg = "ARTIFACT_MODE must select build, publish, runtime, or validate"
+        raise ValueError(msg)
+    typed_mode = cast(Literal["build", "publish", "runtime", "validate"], mode)
+    profile_raw = os.environ.get("ARTIFACT_PROFILE")
+    if profile_raw not in {None, "", "0", "1"}:
+        msg = "ARTIFACT_PROFILE must be unset, 0, or 1"
+        raise ValueError(msg)
+    configured = os.environ.get("ARTIFACT_STATE_ROOT")
+    if configured is None:
+        msg = "ARTIFACT_STATE_ROOT is required"
+        raise ValueError(msg)
+    run(
+        typed_mode,
+        state_root=Path(configured),
+        profile=(profile_raw == "1"),
+    )
 
 
 if __name__ == "__main__":

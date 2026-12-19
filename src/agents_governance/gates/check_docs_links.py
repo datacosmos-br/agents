@@ -24,10 +24,10 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING or __package__:
-    from tools.strict_subprocess import run_main
+from agents_governance.gates.strict_subprocess import run_main
+    from agents_governance.gates.strict_subprocess import run_main
 else:
-    from strict_subprocess import run_main
+    from agents_governance.gates.strict_subprocess import run_main
 
 _ADR_ROW = re.compile(r"`(ADR-\d{4})`")
 _DELETED_HEADING = "\n## Deleted records\n"
@@ -109,7 +109,7 @@ def main() -> int:
         Zero for a clean index and links, one if any defect was found.
 
     """
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[3]
     defects = _adr_bijection(root) + _relative_links(root)
     if defects:
         sys.stdout.write("DOCS LINK GATE RED:\n")
